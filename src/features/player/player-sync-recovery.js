@@ -101,7 +101,7 @@ export function pauseRoomForPlaybackIssue(reason, options = {}) {
   // dentro de una sala lo renderiza inmediatamente sendVideoEventMessage.
   if (shouldAnnounceIssue && (!state.session.activeRoom || !state.session.transport)) {
     const displayName = getDisplayName();
-    const issueText = `${displayName} ${describePlaybackIssueChat(reason)} en ${formatSeconds(issueTime)}`;
+    const issueText = `${displayName} ${describePlaybackIssueChat()} en ${formatSeconds(issueTime)}`;
     renderMessage({
       id: `issue-${localNow}-${reason}`,
       from: state.session.clientId,
@@ -136,7 +136,7 @@ export function pauseRoomForPlaybackIssue(reason, options = {}) {
   });
 }
 
-function describePlaybackIssueChat(reason) {
+function describePlaybackIssueChat() {
   return "tiene inconvenientes en el video";
 }
 

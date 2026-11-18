@@ -6,7 +6,7 @@ import { configurePresenceActivity, upsertParticipantRecord, isParticipantRecent
 
 export function renderDisplayName(name = getDisplayName()) {
   if (dom.nameDisplay) {
-    dom.nameDisplay.textContent = name || makeGuestName(state.session.clientId);
+    dom.nameDisplay.textContent = name || makeGuestName();
     syncNameInputWidth();
   }
 }
@@ -69,7 +69,7 @@ export function renderPresence() {
     })
     .map(([id, name]) => {
       const displayName = id === state.session.clientId
-        ? `(Vos) ${name || makeGuestName(state.session.clientId)}`
+        ? `(Vos) ${name || makeGuestName()}`
         : name || makeParticipantLabel(id);
       return displayName;
     });

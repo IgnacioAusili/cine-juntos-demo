@@ -175,7 +175,7 @@ export function hasFirebaseConfig(config) {
   return Boolean(config.apiKey && config.authDomain && config.databaseURL && config.projectId && config.appId);
 }
 
-export function makeGuestName(clientId) {
+export function makeGuestName() {
   const animal = GUEST_ANIMALS[Math.floor(Math.random() * GUEST_ANIMALS.length)];
   const adjectiveForm = GUEST_ADJECTIVE_FORMS[Math.floor(Math.random() * GUEST_ADJECTIVE_FORMS.length)];
   const gender = GUEST_ANIMAL_GENDER.get(animal.toLocaleLowerCase("es-AR")) || "masculine";

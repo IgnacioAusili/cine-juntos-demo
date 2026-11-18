@@ -1,6 +1,6 @@
 import { dom } from "../../../core/dom.js";
 
-export function wirePlayerOverlayVolumeEvents({ volumeState, overlayState, clearHideTimer, setOverlayVisible, scheduleHide, revealOverlay }) {
+export function wirePlayerOverlayVolumeEvents({ volumeState, overlayState, clearHideTimer, setOverlayVisible, scheduleHide }) {
   const isVolumeControlTarget = (target) =>
     target instanceof Element && Boolean(target.closest('.player-volume-group__slider'));
   const keepVolumeControlsDuringDrag = (event) => {
@@ -11,7 +11,7 @@ export function wirePlayerOverlayVolumeEvents({ volumeState, overlayState, clear
     dom.playerFrame.classList.add('player-frame--volume-control-dragging');
     setOverlayVisible(true);
   };
-  const finishVolumeControlDrag = (event) => {
+  const finishVolumeControlDrag = () => {
     if (!volumeState.active) return;
     volumeState.active = false;
     dom.playerVolumeGroup?.classList.remove('u-dragging');

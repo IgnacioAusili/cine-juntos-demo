@@ -18,10 +18,10 @@ export function createSwipeReply(
   const swipeDirection = 1;
   const messageOnLeft = !(hint.closest(".message")?.classList.contains('message--mine') ?? false);
 
-  let state = "idle", pointerId = null, pointerType = "", tracking = false, directionLocked = false;
-  let startX = 0, startY = 0, currentX = 0, currentY = 0, currentDx = 0, currentDy = 0;
+  let state = "idle", pointerId = null, tracking = false, directionLocked = false;
+  let startX = 0, startY = 0, currentDx = 0, currentDy = 0;
   let offset = 0, progress = 0, renderFrameId = 0, animationCleanup = null;
-  let blockClick = false, confirmPulseTimer = null, hintVisible = false, thresholdReached = false;
+  let blockClick = false, confirmPulseTimer = null, thresholdReached = false;
   function setSwipeTransform(value) {
     for (const target of swipeTargets) target.style.transform = value;
   }
@@ -57,7 +57,6 @@ export function createSwipeReply(
       setSwipeTransform(offset > 0 ? `translateX(${offset * swipeDirection}px)` : "");
       hint.style.opacity = hintOpacity > 0 ? String(hintOpacity) : "0";
       hint.style.transform = `translate(${hintX}px, -50%) scale(${hintScale})`;
-      hintVisible = offset > EPS;
       setThreshold(offset >= THRESHOLD);
     });
   }
@@ -68,7 +67,7 @@ export function createSwipeReply(
     hint.style.opacity = "0";
     hint.style.transform = `translate(${messageOnLeft ? -14 : 14}px, -50%) scale(0.72)`;
     bubble.classList.remove('message--swipe-dragging', 'message--swipe-settling', 'message--swipe-ready', 'message--swipe-confirmed');
-    hintVisible = thresholdReached = false;
+    thresholdReached = false;
   }
   function cancelAnimation() {
     if (!animationCleanup) return;
@@ -106,8 +105,7 @@ export function createSwipeReply(
     }
     activeCaptureTarget = defaultCaptureTarget;
     pointerId = null;
-    pointerType = "";
-    startX = startY = currentX = currentY = currentDx = currentDy = offset = progress = 0;
+    startX = startY = currentDx = currentDy = offset = progress = 0;
     animationCleanup = null;
     setState("idle");
   }
@@ -134,11 +132,10 @@ export function createSwipeReply(
       ? event.target
       : defaultCaptureTarget;
     pointerId = event.pointerId;
-    pointerType = event.pointerType || "mouse";
     tracking = true;
     directionLocked = false;
-    startX = currentX = event.clientX;
-    startY = currentY = event.clientY;
+    startX = event.clientX;
+    startY = event.clientY;
     currentDx = currentDy = offset = progress = 0;
     blockClick = false;
     setTransitions("");
@@ -162,8 +159,6 @@ export function createSwipeReply(
   }
   function updateSwipe(clientX, clientY) {
     if (!tracking) return;
-    currentX = clientX;
-    currentY = clientY;
     currentDx = clientX - startX;
     currentDy = clientY - startY;
     if (!directionLocked) {

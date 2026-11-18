@@ -78,10 +78,10 @@ function describeVideoEvent(action, currentState) {
       ? `${name} le ha recargado el video`
       : `${name} le ha cargado el video`;
   }
-  if (action === "hold") return `${name} ${describePlaybackIssue(currentState.issueReason)} en ${time}`;
+  if (action === "hold") return `${name} ${describePlaybackIssue()} en ${time}`;
   return "";
 }
 
-function describePlaybackIssue(reason) {
+function describePlaybackIssue() {
   return "tiene inconvenientes en el video";
 }

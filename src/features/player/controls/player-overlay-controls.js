@@ -6,7 +6,6 @@ import { wirePlayerOverlayVolumeEvents } from "./player-overlay-volume-events.js
 
 const PLAYER_OVERLAY_IDLE_MS = 3000;
 const PLAYER_OVERLAY_LEAVE_HIDE_DELAY_MS = 800;
-const MOBILE_OVERLAY_TOGGLE_LOCK_MS = 320;
 const MOBILE_PLAYER_MEDIA_QUERY = "(max-width: 980px) and (hover: none) and (pointer: coarse)";
 let hideTimer = null;
 const volumeState = { active: false };
@@ -106,7 +105,15 @@ export function wirePlayerOverlayControls({ togglePlayback } = {}) {
     .forEach((controls) => controls.addEventListener("click", resetHideTimerAfterControlClick));
 
   const touchState = { mobileTouchInteractionActive: false, suppressMobileVideoRevealUntil: 0, videoClickTimer: null };
-  wireMobileVideoOverlayGestures({ touchState, isMobileTouchDevice, clearHideTimer, isInlinePlayerDialogVisible, setOverlayVisible, scheduleHide });
+  wireMobileVideoOverlayGestures({
+    touchState,
+    isMobileTouchDevice,
+    clearHideTimer,
+    hideTooltip,
+    isInlinePlayerDialogVisible,
+    setOverlayVisible,
+    scheduleHide,
+  });
 
   dom.videoPlayer.addEventListener("click", (event) => {
     if (event.target !== dom.videoPlayer) return;
@@ -227,7 +234,7 @@ export function wirePlayerOverlayControls({ togglePlayback } = {}) {
   // contraído. En ese caso el mouseleave del video inicia el margen corto de
   // salida y la flecha no alcanzaba a reiniciar el contador normal de la barra.
   // Tratarla como una interacción del video mantiene ambos recorridos en 3 s.
-  wirePlayerOverlayVolumeEvents({ volumeState, overlayState, clearHideTimer, setOverlayVisible, scheduleHide, revealOverlay });
+  wirePlayerOverlayVolumeEvents({ volumeState, overlayState, clearHideTimer, setOverlayVisible, scheduleHide });
 
   const revealOverlayFromCollapseHandle = (event) => {
     if (event?.pointerType && event.pointerType !== "mouse") return;

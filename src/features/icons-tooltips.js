@@ -1,23 +1,9 @@
-import { dom } from "../core/dom.js";
 import { initializeBubbleChrome } from "./tooltip/tooltip-bubble-chrome.js";
 import { wireTooltipEvents } from "./tooltip/tooltip-events.js";
-import { hideTooltip, refreshTooltipForTarget } from "./tooltip/tooltip-behavior.js";
 export { wireTooltipEvents } from "./tooltip/tooltip-events.js";
 export { hideTooltip, refreshTooltipForTarget } from "./tooltip/tooltip-behavior.js";
-import { state } from "../core/state.js";
-import {
-  buildContinuousBubblePath,
-  clampBubbleTailCenter,
-} from "../core/continuous-bubble.js";
 import { setConnection } from "./session/session-ui.js";
 import { createForeignDocumentIcon } from "./foreign-lucide-icon.js";
-import {
-  isTouchPointer,
-  TOUCH_LONG_PRESS_DELAY_MS,
-} from "../core/touch-interactions.js";
-
-
-
 export function initializeUi() {
   initializeBubbleChrome();
   hydrateIcons();

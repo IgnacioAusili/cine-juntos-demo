@@ -147,7 +147,7 @@ export const state = {
 
 state.session.knownParticipants = new Set([state.session.clientId]);
 const persistedName = readPersistedName();
-const initialDisplayName = persistedName || makeGuestName(state.session.clientId);
+const initialDisplayName = persistedName || makeGuestName();
 if (!persistedName) localStorage.setItem(SESSION_NAME_KEY, initialDisplayName);
 state.session.knownMembers = new Map([[state.session.clientId, initialDisplayName]]);
 state.session.knownMemberRecords = new Map([[

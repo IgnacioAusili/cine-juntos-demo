@@ -7,13 +7,11 @@ import {
   FULLSCREEN_SNAP_THRESHOLD,
 } from "../../../core/utils.js";
 import {
-  hideTooltip,
   setControlIcon,
 } from "../../icons-tooltips.js";
 import { setSyncStatus } from "../../session/session-ui.js";
 import {
   logEvent,
-  state,
 } from "../../../core/state.js";
 import { isMiniPlayerActive } from "../mini-player/mini-player.js";
 import { wirePlayerOverlayControls } from "../controls/player-overlay-controls.js";
@@ -30,9 +28,6 @@ import {
   restoreFullscreenScroll,
 } from "./fullscreen-scroll.js";
 
-const PLAYER_OVERLAY_IDLE_MS = 3000;
-const PLAYER_OVERLAY_LEAVE_HIDE_DELAY_MS = 800;
-const MOBILE_OVERLAY_TOGGLE_LOCK_MS = 320;
 const MOBILE_PLAYER_MEDIA_QUERY = "(max-width: 980px) and (hover: none) and (pointer: coarse)";
 const PAGE_SCROLL_SNAP_THRESHOLD_RATIO = 0.16;
 let fallbackFullscreenActive = false;

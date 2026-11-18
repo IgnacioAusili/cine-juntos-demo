@@ -1,6 +1,4 @@
 import { dom } from "../../core/dom.js";
-import { initializeAboutDialog } from "./session-about-dialog.js";
-import { showErrorDialog, showLoadReplaceDialog, showSlowLoadDialog, showResumeVideoDialog } from "./session-dialogs.js";
 export { initializeAboutDialog } from "./session-about-dialog.js";
 export { showErrorDialog, showLoadReplaceDialog, showSlowLoadDialog, showResumeVideoDialog } from "./session-dialogs.js";
 import { state, logEvent } from "../../core/state.js";

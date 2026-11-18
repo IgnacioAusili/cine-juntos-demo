@@ -2,18 +2,25 @@ import { dom } from "../../../core/dom.js";
 
 const MOBILE_OVERLAY_TOGGLE_LOCK_MS = 320;
 
-export function wireMobileVideoOverlayGestures({ touchState, isMobileTouchDevice, clearHideTimer, isInlinePlayerDialogVisible, setOverlayVisible, scheduleHide }) {
-const isTouchPointer = (event) => event?.pointerType === "touch" || event?.pointerType === "pen";
+export function wireMobileVideoOverlayGestures({
+  touchState,
+  isMobileTouchDevice,
+  clearHideTimer,
+  hideTooltip,
+  isInlinePlayerDialogVisible,
+  setOverlayVisible,
+  scheduleHide,
+}) {
+  const isTouchPointer = (event) => event?.pointerType === "touch" || event?.pointerType === "pen";
   const VIDEO_GESTURE_MOVE_THRESHOLD = 10;
   const supportsPointerEvents = "PointerEvent" in window;
-  let lastTouchPointerAt = 0;
   let activeVideoTouchGesture = null;
-  let mobileTouchHidVisibleOverlay = false;
   let mobileOverlayLockedUntil = 0;
   const trackVideoTouchStart = (event) => {
     if (
       event.target !== dom.videoPlayer
       || !isMobileTouchDevice()
+      || isInlinePlayerDialogVisible()
       || !isTouchPointer(event)
     ) return;
 
@@ -31,7 +38,6 @@ const isTouchPointer = (event) => event?.pointerType === "touch" || event?.point
     }
     // El inicio solo registra el estado. La barra se alterna al soltar, nunca
     // mientras el dedo permanece apoyado sobre el video.
-    mobileTouchHidVisibleOverlay = dom.playerFrame.classList.contains('player-frame--overlay-visible');
     activeVideoTouchGesture = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -59,7 +65,6 @@ const isTouchPointer = (event) => event?.pointerType === "touch" || event?.point
     const blocked = activeVideoTouchGesture.blocked;
     activeVideoTouchGesture = null;
     if (blocked) return true;
-    if (moved || event.target !== dom.videoPlayer) lastTouchPointerAt = Date.now();
     return moved;
   };
   const toggleOverlayFromVideo = (event) => {
@@ -69,27 +74,27 @@ const isTouchPointer = (event) => event?.pointerType === "touch" || event?.point
       || !isMobileTouchDevice()
     ) return;
 
-    if (event.defaultPrevented) {
-      lastTouchPointerAt = Date.now();
+    if (isInlinePlayerDialogVisible()) {
       touchState.mobileTouchInteractionActive = false;
-      mobileTouchHidVisibleOverlay = false;
+      return;
+    }
+
+    if (event.defaultPrevented) {
+      touchState.mobileTouchInteractionActive = false;
       return;
     }
 
     event.preventDefault();
-    lastTouchPointerAt = Date.now();
     touchState.mobileTouchInteractionActive = false;
     // El gesto se resuelve al soltar; bloquear los eventos de mouse
     // sintéticos posteriores evita que la barra rebote inmediatamente.
     touchState.suppressMobileVideoRevealUntil = Date.now() + 700;
     if (dom.playerFrame.classList.contains('player-frame--no-content')) {
-      mobileTouchHidVisibleOverlay = false;
       touchState.suppressMobileVideoRevealUntil = 0;
       dom.playerFrame.classList.remove('player-frame--cursor-hidden');
       setOverlayVisible(true);
       return;
     }
-    mobileTouchHidVisibleOverlay = false;
     clearHideTimer();
     const isVisible = dom.playerFrame.classList.contains('player-frame--overlay-visible');
     if (isVisible) {
@@ -119,7 +124,6 @@ const isTouchPointer = (event) => event?.pointerType === "touch" || event?.point
     if (!isTouchPointer(event)) return;
     activeVideoTouchGesture = null;
     touchState.mobileTouchInteractionActive = false;
-    mobileTouchHidVisibleOverlay = false;
   }, { passive: true });
   if (!supportsPointerEvents) {
     let activeLegacyTouchGesture = null;
@@ -128,7 +132,11 @@ const isTouchPointer = (event) => event?.pointerType === "touch" || event?.point
       return touch ? { id: touch.identifier, x: touch.clientX, y: touch.clientY } : null;
     };
     dom.videoPlayer.addEventListener("touchstart", (event) => {
-      if (!isMobileTouchDevice() || event.target !== dom.videoPlayer) return;
+      if (
+        !isMobileTouchDevice()
+        || event.target !== dom.videoPlayer
+        || isInlinePlayerDialogVisible()
+      ) return;
       const point = getLegacyTouchPoint(event);
       if (!point) return;
       touchState.mobileTouchInteractionActive = true;
@@ -137,7 +145,6 @@ const isTouchPointer = (event) => event?.pointerType === "touch" || event?.point
         activeLegacyTouchGesture = { ...point, moved: false, blocked: true };
         return;
       }
-      mobileTouchHidVisibleOverlay = dom.playerFrame.classList.contains('player-frame--overlay-visible');
       activeLegacyTouchGesture = { ...point, moved: false };
     }, { passive: true });
     dom.videoPlayer.addEventListener("touchmove", (event) => {
@@ -158,10 +165,7 @@ const isTouchPointer = (event) => event?.pointerType === "touch" || event?.point
       const moved = activeLegacyTouchGesture.moved;
       const blocked = activeLegacyTouchGesture.blocked;
       activeLegacyTouchGesture = null;
-      if (blocked || moved) {
-        lastTouchPointerAt = Date.now();
-        return;
-      }
+      if (blocked || moved) return;
       toggleOverlayFromVideo(event);
     }, { passive: false });
     dom.videoPlayer.addEventListener("touchcancel", () => {

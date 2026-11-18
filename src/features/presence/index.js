@@ -166,7 +166,7 @@ function syncEditNameButtonState() {
 export function updateDisplayName(value, sourceInput, { allowLobbyEdit = false } = {}) {
   const nextName = normalizeDisplayName(value).slice(0, DISPLAY_NAME_MAX_LENGTH);
   const lockedName = normalizeDisplayName(localStorage.getItem("cine-juntos-name"))
-    || makeGuestName(state.session.clientId);
+    || makeGuestName();
 
   if (state.chat.nameChangeCount >= NAME_CHANGE_LIMIT && !allowLobbyEdit) {
     if (dom.nameInput) dom.nameInput.value = lockedName;
@@ -181,7 +181,7 @@ export function updateDisplayName(value, sourceInput, { allowLobbyEdit = false }
   if (sourceInput !== dom.nameInput) dom.nameInput.value = nextName;
   if (sourceInput !== dom.lobbyNameInput) dom.lobbyNameInput.value = nextName;
   if (sourceInput === dom.nameInput) syncNameInputWidth();
-  localStorage.setItem("cine-juntos-name", nextName.trim() || makeGuestName(state.session.clientId));
+  localStorage.setItem("cine-juntos-name", nextName.trim() || makeGuestName());
   state.session.knownMembers.set(state.session.clientId, getDisplayName());
   upsertParticipantRecord(state.session.clientId, { name: getDisplayName() });
   renderDisplayName();

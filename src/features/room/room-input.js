@@ -86,7 +86,7 @@ export function resetRoomEntryButtons() {
 
 export function consumeRoomCreationAttempt() {
   const now = Date.now();
-  let attempts = [];
+  let attempts;
   try {
     attempts = JSON.parse(localStorage.getItem(ROOM_CREATE_ATTEMPTS_KEY) || "[]");
   } catch {

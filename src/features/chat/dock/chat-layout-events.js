@@ -1,16 +1,17 @@
 import { dom } from "../../../core/dom.js";
-import { logEvent, state } from "../../../core/state.js";
+import { state } from "../../../core/state.js";
 import { CHAT_DOCK_META } from "../../../core/utils.js";
-import { autoResizeMessageInput, handlePasteEvent, hideEmojiPicker, normalizeEmojiShortcodesInput, repositionEmojiPicker, submitMessageFrom, toggleEmojiPicker, updateCharCounter, wireFloatingComposerLayout, wireComposerScrollbar } from "../composer/chat-input.js";
-import { setReplyTarget } from "../messages/chat-reply.js";
-import { checkScrollPosition, syncUnreadBadgesWithVisibility } from "../messages/unread-counters.js";
-import { fillChatHistoryViewport, loadOlderChatHistory } from "../messages/chat-history.js";
-import { copyMessageText, hideMessageMenu, showMessageMenu } from "../messages/message-menu.js";
+import { wireFloatingComposerLayout } from "../composer/chat-input.js";
+import { fillChatHistoryViewport } from "../messages/chat-history.js";
 import { captureExternalChatCollapseScroll, setChatDock, setExternalChatAutoExpandEnabled, setInsideChatAutoExpandEnabled, setInsideChatStyle, setInsideChatVisible, syncChatAutoExpandControls, syncExternalChatCollapseHandleOffset, wireResponsiveSessionLayout } from "../chat-layout.js";
-import { scheduleMessageTimeAdjustment } from "../messages/message-time-layout.js";
-import { focusChatInput } from "../composer/chat-input-focus.js";
 import { hideTooltip } from "../../icons-tooltips.js";
-import { applyDampenedWheelScroll, clearCollapsePointerHover, handleCollapseButtonClick, hasVerticalScroll, isMobileChatLayout, setCollapsePointerHover, isCollapsePointerHovered, shouldBlockWheelForComposerControl, shouldBlockWheelForContainer, shouldBlockWheelForTextarea } from "../chat-event-helpers.js";
+import {
+  clearCollapsePointerHover,
+  handleCollapseButtonClick,
+  isMobileChatLayout,
+  setCollapsePointerHover,
+  isCollapsePointerHovered,
+} from "../chat-event-helpers.js";
 
 export function wireChatLayoutEvents() {
 syncChatAutoExpandControls();
@@ -102,9 +103,9 @@ dom.dockChatButton.addEventListener("click", () => {
 });
 
 [
-  [dom.messageEmojiButton, dom.messageInput],
-  [dom.overlayEmojiButton, dom.overlayMessageInput],
-].forEach(([button, input]) => {
+  dom.messageEmojiButton,
+  dom.overlayEmojiButton,
+].forEach((button) => {
   const preserveInputFocus = (event) => event.preventDefault();
   button?.addEventListener("pointerdown", preserveInputFocus);
   button?.addEventListener("mousedown", preserveInputFocus);

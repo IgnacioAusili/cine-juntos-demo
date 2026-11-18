@@ -38,16 +38,16 @@ export default {
     },
     {
       files: [
-        "public/styles/mini-player-adjustments.css",
-        "public/styles/mini-player-touch-layout.css",
-        "public/styles/mobile-touch-portrait-overrides.css",
-        "public/styles/player-control-line-layout.css",
-        "public/styles/player-controls-density.css",
-        "public/styles/player-controls-layout.css",
-        "public/styles/player-empty-state.css",
-        "public/styles/player-overlay-states.css",
-        "public/styles/player-seek-slider.css",
-        "public/styles/player-volume-layout.css",
+        "public/styles/mini-player/mini-player-adjustments.css",
+        "public/styles/mini-player/mini-player-touch-layout.css",
+        "public/styles/mobile/mobile-touch-portrait-overrides.css",
+        "public/styles/player/player-control-line-layout.css",
+        "public/styles/player/player-controls-density.css",
+        "public/styles/player/player-controls-layout.css",
+        "public/styles/player/player-empty-state.css",
+        "public/styles/player/player-overlay-states.css",
+        "public/styles/player/player-seek-slider.css",
+        "public/styles/player/player-volume-layout.css",
       ],
       rules: {
         // El bloque de control de video valida modificadores BEM sin renombrar clases heredadas.
