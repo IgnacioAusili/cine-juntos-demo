@@ -15,9 +15,9 @@
 .message-form.message-form--overlay .reply-preview {
   background: rgba(18, 24, 27, 0.46);
   border-left-color: rgba(47, 184, 164, 0.32);
-  border-top-color: rgba(47, 184, 164, 0.12);
-  border-right-color: rgba(47, 184, 164, 0.12);
-  border-bottom-color: rgba(47, 184, 164, 0.12);
+  border-top-color: var(--teal-glow-faint);
+  border-right-color: var(--teal-glow-faint);
+  border-bottom-color: var(--teal-glow-faint);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -34,7 +34,7 @@
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.005)),
     rgba(12, 15, 17, 0.26);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--white-alpha-06);
   overflow: hidden;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -45,14 +45,14 @@
   box-shadow:
     0 8px 18px -14px rgba(0, 0, 0, 0.24),
     0 2px 8px -6px rgba(0, 0, 0, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    0 0 0 1px var(--white-alpha-04) inset;
 }
 
 .player-frame[data-chat-style="panel"] .message-form.message-form--overlay .message-form__input-wrapper {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.006)),
     rgba(27, 30, 32, 0.62);
-  border-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--white-alpha-06);
 }
 
 .message-form.message-form--overlay::after {
@@ -62,7 +62,7 @@
   bottom: 8px;
   z-index: 0;
   height: 1px;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--black-alpha-50);
   border-radius: 999px;
   box-shadow: 0 0 14px 5px rgba(0, 0, 0, 0.14);
   filter: blur(5px);
@@ -157,7 +157,7 @@
   width: 100%;
   min-height: 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--scrollbar-thumb-color);
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .icon-button {
@@ -232,6 +232,6 @@
   box-shadow:
     0 16px 26px -12px rgba(0, 0, 0, 0.48),
     0 7px 14px -8px rgba(0, 0, 0, 0.24),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 0 1px var(--white-alpha-10),
     0 0 0 1px rgba(47, 184, 164, 0.08) inset;
 }

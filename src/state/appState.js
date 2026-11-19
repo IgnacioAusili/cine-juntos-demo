@@ -1,5 +1,5 @@
 import { dom } from "../core/dom.js";
-import { isDebugMode } from "../core/debug-mode.js";
+import { isDebugMode, isMobileKeyboardDiagnosticsEnabled } from "../core/debug-mode.js";
 import {
   EXAMPLE_VIDEO_URL,
   makeGuestName,
@@ -196,6 +196,7 @@ export function makeMemberPayload() {
 
 export function logEvent(kind, message) {
   if (!isDebugMode()) return;
+  if (kind === "mobile-keyboard-debug" && !isMobileKeyboardDiagnosticsEnabled()) return;
 
   const now = new Date();
   const time = now.toLocaleTimeString("es-AR", {

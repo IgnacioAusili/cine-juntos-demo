@@ -63,14 +63,14 @@
 }
 
 .message.message--mine .message__bubble--emoji-only .message__time-anchor {
-  border-color: rgba(47, 184, 164, 0.34);
-  background: rgba(47, 184, 164, 0.16);
+  border-color: var(--teal-glow-bright);
+  background: var(--teal-glow-soft);
   border-radius: 14px;
 }
 
 .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
-  border-color: rgba(240, 140, 58, 0.28);
-  background: rgba(240, 140, 58, 0.12);
+  border-color: var(--amber-glow-medium);
+  background: var(--amber-glow-subtle);
   border-radius: 14px;
 }
 

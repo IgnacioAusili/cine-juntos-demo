@@ -30,14 +30,15 @@ export function syncSingleColumnContentGap(grid, ticket, footer) {
   grid.style.setProperty("--lobby-vertical-content-gap", `${gap.toFixed(2)}px`);
 }
 
-function centerHeroInAvailableSpace(hero, availableTop, availableBottom) {
+export function centerHeroInAvailableSpace(hero, availableTop, availableBottom, centerOffset = 0) {
   const heroRect = hero.getBoundingClientRect();
   const availableHeight = availableBottom - availableTop;
   if (availableHeight <= 0) return;
 
   const minimumShift = availableTop - heroRect.top;
   const maximumShift = availableBottom - heroRect.bottom;
-  const centeredShift = (availableTop + availableBottom - heroRect.top - heroRect.bottom) / 2;
+  const centeredShift = (availableTop + availableBottom - heroRect.top - heroRect.bottom) / 2
+    + centerOffset;
   const shift = availableHeight >= heroRect.height
     ? Math.min(maximumShift, Math.max(minimumShift, centeredShift))
     : maximumShift;

@@ -8,9 +8,9 @@
   box-sizing: border-box;
   margin-bottom: 5px;
   border: 0;
-  border-left: 2px solid rgba(255, 255, 255, 0.28);
+  border-left: 2px solid var(--white-alpha-28);
   border-radius: 5px 5px 0 5px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--white-alpha-04);
   color: inherit;
   font-family: inherit;
   font-size: inherit;
@@ -75,7 +75,7 @@
 
 /* La marca del reply permanece a la izquierda también en mensajes propios. */
 .message.message--mine .message__reply {
-  border-left: 2px solid rgba(255, 255, 255, 0.28);
+  border-left: 2px solid var(--white-alpha-28);
   border-radius: 5px 5px 0 5px;
   text-align: left;
 }

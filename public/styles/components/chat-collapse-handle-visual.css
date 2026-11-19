@@ -1,21 +1,26 @@
 /* En todos los anchos se conserva la misma pieza visual. El tamaño de la zona
    interactiva se define arriba según el dock, pero el círculo y el icono
    no cambian entre contraer/expandir ni entre lateral/inferior. */
+.session-view[data-chat-dock] {
+  --chat-collapse-icon-anchor-size: 28px;
+  --chat-collapse-icon-size: 20px;
+}
+
 .session-view[data-chat-dock] .chat-area__collapse-handle .chat-area__collapse-icon-anchor {
-  width: 28px;
-  height: 28px;
-  flex-basis: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: var(--chat-collapse-icon-anchor-size);
+  height: var(--chat-collapse-icon-anchor-size);
+  flex-basis: var(--chat-collapse-icon-anchor-size);
+  border: 1px solid var(--white-alpha-20);
   border-radius: 999px;
-  background: rgba(20, 24, 28, 0.9);
+  background: var(--surface-dark-alpha-90);
   box-shadow:
-    0 4px 14px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 4px 14px var(--black-alpha-35),
+    inset 0 1px 0 var(--white-alpha-08);
 }
 
 .session-view[data-chat-dock] .chat-area__collapse-handle svg {
-  width: 20px;
-  height: 20px;
+  width: var(--chat-collapse-icon-size);
+  height: var(--chat-collapse-icon-size);
   stroke-width: 2.2px;
 }
 
@@ -27,8 +32,8 @@
 }
 
 .session-view[data-chat-dock] .chat-area__collapse-handle [data-lucide]:empty::before {
-  min-width: 20px;
-  font-size: 20px;
+  min-width: var(--chat-collapse-icon-size);
+  font-size: var(--chat-collapse-icon-size);
 }
 
   /* En lateral contraído la zona de hover es más angosta que el círculo.

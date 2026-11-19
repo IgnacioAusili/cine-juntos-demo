@@ -58,13 +58,13 @@
 }
 
 .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
-  border-color: rgba(240, 140, 58, 0.28);
-  background: rgba(240, 140, 58, 0.12);
+  border-color: var(--amber-glow-medium);
+  background: var(--amber-glow-subtle);
 }
 
 .message.message--mine .message__bubble--emoji-only .message__time-anchor {
-  border-color: rgba(47, 184, 164, 0.34);
-  background: rgba(47, 184, 164, 0.16);
+  border-color: var(--teal-glow-bright);
+  background: var(--teal-glow-soft);
 }
 
 .message.message--mine .message__bubble {
@@ -149,27 +149,27 @@
 }
 
 .message:not(.message--mine).message--media-only .message__time-anchor {
-  border-color: rgba(240, 140, 58, 0.28);
+  border-color: var(--amber-glow-medium);
 }
 
 .message.message--mine.message--media-only .message__time-anchor {
-  border-color: rgba(47, 184, 164, 0.34);
-  background: rgba(47, 184, 164, 0.16);
+  border-color: var(--teal-glow-bright);
+  background: var(--teal-glow-soft);
 }
 
 .message:not(.message--mine).message--media-only .message__time-anchor {
-  border-color: rgba(240, 140, 58, 0.28);
-  background: rgba(240, 140, 58, 0.12);
+  border-color: var(--amber-glow-medium);
+  background: var(--amber-glow-subtle);
 }
 
 .message.message--mine .message__bubble {
-  border-color: rgba(47, 184, 164, 0.34);
-  background: rgba(47, 184, 164, 0.16);
+  border-color: var(--teal-glow-bright);
+  background: var(--teal-glow-soft);
 }
 
 .message:not(.message--mine) .message__bubble {
-  border-color: rgba(240, 140, 58, 0.28);
-  background: rgba(240, 140, 58, 0.12);
+  border-color: var(--amber-glow-medium);
+  background: var(--amber-glow-subtle);
 }
 
 .message__bubble--quote-only {
@@ -225,13 +225,13 @@
 }
 
 .message:not(.message--mine) .message__bubble--quote-only > .message__time-row > .message__time-anchor--quote-only {
-  border-color: rgba(240, 140, 58, 0.28);
-  background: rgba(240, 140, 58, 0.12);
+  border-color: var(--amber-glow-medium);
+  background: var(--amber-glow-subtle);
 }
 
 .message.message--mine .message__bubble--quote-only > .message__time-row > .message__time-anchor--quote-only {
-  border-color: rgba(47, 184, 164, 0.34);
-  background: rgba(47, 184, 164, 0.16);
+  border-color: var(--teal-glow-bright);
+  background: var(--teal-glow-soft);
 }
 
 .message.message--system {

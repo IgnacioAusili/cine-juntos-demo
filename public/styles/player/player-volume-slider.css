@@ -19,7 +19,7 @@
   appearance: none;
   border: 0;
   border-radius: 999px;
-  background: #fff;
+  background: var(--pure-white);
 }
 
 .player-volume-group__input::-moz-range-thumb {
@@ -27,7 +27,7 @@
   height: var(--volume-thumb-size);
   border: 0;
   border-radius: 999px;
-  background: #fff;
+  background: var(--pure-white);
 }
 
 .player-rate-select {
@@ -37,7 +37,7 @@
 }
 
 .player-frame__tool {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: var(--white-alpha-14);
   background: rgba(17, 21, 24, 0.62);
   backdrop-filter: blur(12px);
 }
@@ -48,10 +48,10 @@
   height: 28px;
   align-items: center;
   gap: 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--white-alpha-14);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  background: var(--white-alpha-08);
+  color: var(--pure-white);
   padding: 0;
   backdrop-filter: blur(12px);
   cursor: pointer;
@@ -90,9 +90,9 @@
 .player-controls-bar .player-rate-select::after {
   width: 7px;
   height: 7px;
-  color: rgba(255, 255, 255, 0.74);
-  border-right-color: rgba(255, 255, 255, 0.74);
-  border-bottom-color: rgba(255, 255, 255, 0.74);
+  color: var(--white-alpha-74);
+  border-right-color: var(--white-alpha-74);
+  border-bottom-color: var(--white-alpha-74);
   border-right-width: 2px;
   border-bottom-width: 2px;
 }
@@ -125,7 +125,7 @@
   width: max-content;
   min-width: 0;
   gap: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--white-alpha-16);
   border-radius: 10px;
   background: rgba(34, 43, 47, 0.84);
   backdrop-filter: blur(14px) saturate(1.08);
@@ -144,7 +144,7 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #fff;
+  color: var(--pure-white);
   padding: 5px 8px;
   font: inherit;
   font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
@@ -181,22 +181,22 @@
 }
 
 .player-select:hover {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--white-alpha-28);
+  background: var(--white-alpha-14);
 }
 
 .player-select[data-disabled="true"] {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.42);
+  border-color: var(--white-alpha-08);
+  background: var(--white-alpha-04);
+  color: var(--white-alpha-42);
   cursor: not-allowed;
   box-shadow: none;
   opacity: 0.68;
 }
 
 .player-select[data-disabled="true"]:hover {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--white-alpha-08);
+  background: var(--white-alpha-04);
 }
 
 /* En pantallas táctiles algunos navegadores conservan :hover y :focus-within
@@ -205,20 +205,20 @@
    resaltado. */
 @media (hover: none) {
   .player-rate-select:hover:not(.player-rate-select--open) {
-    border-color: rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--white-alpha-14);
+    background: var(--white-alpha-08);
   }
 
   .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):hover:not(.player-rate-select--open),
   .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):focus-within:not(.player-rate-select--open) {
-    color: rgba(255, 255, 255, 0.74);
+    color: var(--white-alpha-74);
     transform: none;
   }
 
   .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):hover:not(.player-rate-select--open)::after,
   .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):focus-within:not(.player-rate-select--open)::after {
-    color: rgba(255, 255, 255, 0.74);
-    border-right-color: rgba(255, 255, 255, 0.74);
-    border-bottom-color: rgba(255, 255, 255, 0.74);
+    color: var(--white-alpha-74);
+    border-right-color: var(--white-alpha-74);
+    border-bottom-color: var(--white-alpha-74);
   }
 }

@@ -1,10 +1,10 @@
 /* La hora de imagen mantiene los mismos tonos que la hora de una cita. */
 .player-frame[data-chat-style="panel"] .chat-message-list.chat-message-list--overlay .message.message--mine.message--media-only .message__time-anchor {
-  border-color: rgba(47, 184, 164, 0.2);
-  background: rgba(47, 184, 164, 0.12);
+  border-color: var(--teal-glow-medium);
+  background: var(--teal-glow-faint);
 }
 
 .player-frame[data-chat-style="float"] .chat-message-list.chat-message-list--overlay .message.message--mine.message--media-only .message__time-anchor {
-  border-color: rgba(47, 184, 164, 0.2);
-  background: rgba(47, 184, 164, 0.12);
+  border-color: var(--teal-glow-medium);
+  background: var(--teal-glow-faint);
 }

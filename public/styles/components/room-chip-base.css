@@ -28,14 +28,14 @@
   display: inline-flex;
   align-items: center;
   margin-bottom: 0;
-  color: #eef1f3;
+  color: var(--text-bright);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
-  text-shadow: 0 0 7px rgba(255, 255, 255, 0.16);
+  text-shadow: 0 0 7px var(--white-alpha-16);
 }
 
 .room-chip__heading {
@@ -93,7 +93,7 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   white-space: nowrap;
-  background: linear-gradient(180deg, #ffffff 0%, #ffc896 45%, #f08c3a 100%);
+  background: linear-gradient(180deg, var(--pure-white) 0%, var(--amber-highlight) 45%, var(--accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -144,7 +144,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #ffffff;
+  color: var(--pure-white);
   cursor: pointer;
   gap: 6px;
   margin-left: 2px;
@@ -164,9 +164,9 @@
 .room-chip__code--button:focus-visible {
   filter: brightness(1.15) saturate(1.05);
   text-shadow:
-    0 0 6px rgba(255, 255, 255, 0.22),
+    0 0 6px var(--white-alpha-22),
     0 0 14px rgba(255, 188, 120, 0.24),
-    0 0 24px rgba(240, 140, 58, 0.16);
+    0 0 24px var(--amber-glow-low);
   transform: none;
 }
 
@@ -176,8 +176,8 @@
 
 .room-chip__back-button:hover,
 .room-chip__back-button:focus-visible {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  background: var(--white-alpha-08);
+  color: var(--pure-white);
   box-shadow: none;
   transform: none;
 }
@@ -202,9 +202,9 @@
   .room-chip__code--button.u-touch-hover:focus-visible {
     filter: brightness(1.15) saturate(1.05);
     text-shadow:
-      0 0 6px rgba(255, 255, 255, 0.22),
+      0 0 6px var(--white-alpha-22),
       0 0 14px rgba(255, 188, 120, 0.24),
-      0 0 24px rgba(240, 140, 58, 0.16);
+      0 0 24px var(--amber-glow-low);
     transform: none;
   }
 
@@ -219,8 +219,8 @@
   .room-chip__back-button.u-touch-hover,
   .room-chip__back-button.u-touch-hover:hover,
   .room-chip__back-button.u-touch-hover:focus-visible {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
+    background: var(--white-alpha-08);
+    color: var(--pure-white);
     box-shadow: none;
     transform: none;
   }

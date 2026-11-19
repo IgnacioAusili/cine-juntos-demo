@@ -98,7 +98,7 @@
   box-sizing: border-box;
   background: transparent;
   border: 0;
-  color: var(--brand-active, #2fb8a4);
+  color: var(--brand-active, var(--teal-soft));
   height: 14px;
   margin: 0;
   padding: 0;
@@ -121,7 +121,7 @@
   padding: 0 3px;
   border: 1px solid rgba(47, 184, 164, 0.3);
   border-radius: 4px;
-  background: rgba(47, 184, 164, 0.12);
+  background: var(--teal-glow-faint);
   pointer-events: none;
   transition:
     background-color var(--message-video-ts-motion-duration) ease,
@@ -173,7 +173,7 @@
   user-select: text;
   background: none;
   padding-left: 0;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 2px var(--black-alpha-35);
 }
 
 .message__bubble {

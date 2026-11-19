@@ -81,8 +81,8 @@
   width: 4px;
   min-height: 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  background: var(--scrollbar-thumb-color);
+  box-shadow: 0 0 0 1px var(--white-alpha-04);
   transition: background-color 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
   pointer-events: auto;
 }
@@ -96,8 +96,8 @@
 .chat-message-list-shell[data-scrollbar-visible="true"] .chat-scrollbar:hover .chat-scrollbar__thumb,
 .chat-message-list-shell.u-dragging .chat-scrollbar__thumb,
 .chat-scrollbar.u-dragging .chat-scrollbar__thumb {
-  background: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 0 10px rgba(255, 255, 255, 0.12);
+  background: var(--white-alpha-28);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 0 10px var(--white-alpha-12);
   filter: brightness(1.06);
 }
 

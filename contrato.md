@@ -17,7 +17,7 @@
 
 1. **Cobertura (completa):** rutas BEM corregidas; los 10 archivos fueron revalidados y no presentan infracciones de nombres BEM.
 2. **JavaScript:** resolver primero los 4 hallazgos puntuales; después abordar los 205 `no-unused-vars` por feature, comprobando consumidores antes de retirar código y validando cada tanda con ESLint.
-3. **CSS, por área:** abordar números mágicos y colores usando los reportes de valores compartidos como candidatos a tokens; revisar una carpeta o dominio por tanda, sin deduplicar automáticamente.
+3. **CSS, por área:** abordar números mágicos y colores usando los reportes de valores compartidos como cdaidatos a tokens; revisar una carpeta o dominio por tanda, sin deduplicar automáticamente.
 4. **CSS, mantenimiento:** tratar `!important`, complejidad de selectores, orden de variables/componentes y las declaraciones puntuales por archivo/área, preservando cascada y overrides responsive.
 5. **HTML y cierre:** evaluar los 2 avisos según semántica; ejecutar las cuatro etapas al final. Markdown queda sin cambios mientras siga limpio.
 

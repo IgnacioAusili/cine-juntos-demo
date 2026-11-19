@@ -8,8 +8,8 @@
   left: var(--message-highlight-left, -10px);
   width: var(--message-highlight-width, calc(100% + 20px));
   border-radius: 0;
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  background: var(--white-alpha-10);
+  box-shadow: 0 0 0 1px var(--white-alpha-06) inset;
   content: "";
   pointer-events: none;
   z-index: 2;
@@ -57,8 +57,8 @@
   display: block;
   pointer-events: none;
   border-radius: 0.18em;
-  background: color-mix(in srgb, var(--participant-accent, #2fb8a4) 38%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--participant-accent, #2fb8a4) 52%, transparent);
+  background: color-mix(in srgb, var(--participant-accent, var(--teal-soft)) 38%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--participant-accent, var(--teal-soft)) 52%, transparent);
   animation: messageFragmentPulse 2.4s ease-in-out both;
 }
 

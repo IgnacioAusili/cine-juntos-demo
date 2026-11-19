@@ -4,13 +4,11 @@
   /* En pantallas chicas la entrada usa una sola columna real: el contenido
      no hereda el padding lateral del grid de escritorio ni el desplazamiento
      decorativo del boleto. */
-  /* En reposo el contenido entra completo; con el teclado el documento puede
-     crecer de forma natural para que Chrome desplace solo lo imprescindible. */
+  /* El lobby no habilita desplazamiento del documento, tampoco al abrir el teclado. */
   body.page-context--lobby {
     height: auto;
     min-height: 100dvh;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
   }
 
   body.page-context--lobby[data-lobby-browser-keyboard-open="true"][data-lobby-flow] {

@@ -7,20 +7,15 @@ import {
   setSyncStatus,
   showLobby,
 } from "../session/session-ui.js";
-import {
-  resetInsideUnread,
-  resetPageUnread,
-  renderReplyPreview,
-  setInsideChatVisible,
-  finishSystemMessageHydration,
-} from "../chat/index.js";
 import { removeActiveTabRecord } from "./room-access.js";
 import { invalidateRoomOperation, isRoomOperationCurrent, clearUrlRoom } from "./room-navigation.js";
 import { setInviteCopyFeedback } from "./room-invite.js";
+import { loadRoomFeatures } from "./room-features.js";
 
 export async function leaveRoom() {
+  const { chat } = await loadRoomFeatures();
   const operationId = invalidateRoomOperation();
-  finishSystemMessageHydration();
+  chat.finishSystemMessageHydration();
   const activeTransport = state.session.transport;
   const activeRoom = state.session.activeRoom;
 
@@ -39,7 +34,7 @@ export async function leaveRoom() {
   state.session.knownParticipants = new Set([state.session.clientId]);
   state.session.knownMembers = new Map([[state.session.clientId, getDisplayName()]]);
   state.chat.lastMessageIds = new Set();
-  resetPageUnread();
+  chat.resetPageUnread();
   state.chat.replyTarget = null;
   state.player.lastRemoteState = null;
   state.player.remoteStateActive = false;
@@ -51,9 +46,9 @@ export async function leaveRoom() {
   dom.overlayMessages.innerHTML = "";
   renderPresence();
   setHostBadge(false);
-  setInsideChatVisible(false, { source: "leave-room", skipScrollLock: true });
-  resetInsideUnread();
-  renderReplyPreview();
+  chat.setInsideChatVisible(false, { source: "leave-room", skipScrollLock: true });
+  chat.resetInsideUnread();
+  chat.renderReplyPreview();
   clearUrlRoom();
   setConnection("local", "Modo local");
   setSyncStatus("Listo");

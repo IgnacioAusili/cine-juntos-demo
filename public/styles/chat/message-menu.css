@@ -4,7 +4,7 @@
   display: grid;
   min-width: 118px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--white-alpha-12);
   border-radius: 7px;
   background: rgba(12, 15, 17, 0.98);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
@@ -39,5 +39,5 @@
 
 .message-menu button:hover,
 .message-menu button:focus-visible {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--white-alpha-08);
 }

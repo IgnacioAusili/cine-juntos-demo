@@ -63,9 +63,9 @@
   height: auto;
   aspect-ratio: 16 / 9;
   min-height: 0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--white-alpha-18);
   border-radius: 14px;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 18px 44px var(--black-alpha-42);
   animation: none;
   cursor: default;
 }
@@ -117,15 +117,15 @@
 
 .mini-player-surface [data-proxy-for="playerChatToggleButton"]:hover,
 .mini-player-surface [data-proxy-for="playerChatToggleButton"]:focus-visible {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--white-alpha-08);
   box-shadow: none;
-  color: #ffffff;
+  color: var(--pure-white);
   transform: none;
 }
 
 .mini-player-surface [data-proxy-for="playerChatToggleButton"].player-chat-toggle--active {
   background: rgba(47, 184, 164, 0.14);
-  color: #d8fff9;
+  color: var(--accent-soft);
 }
 
 .mini-player-surface .player-frame__bottom-actions {

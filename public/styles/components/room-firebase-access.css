@@ -41,7 +41,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: var(--scrollbar-thumb-color) transparent;
 }
 
 .room-firebase-access__body::-webkit-scrollbar {
@@ -55,13 +55,13 @@
 .room-firebase-access__body::-webkit-scrollbar-thumb {
   border: 3px solid transparent;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--scrollbar-thumb-color);
   background-clip: padding-box;
   transition: background-color 160ms ease;
 }
 
 .room-firebase-access__body::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.22);
+  background-color: var(--white-alpha-22);
 }
 
 .room-firebase-access__hero-icon {
@@ -108,7 +108,7 @@
 
 .room-firebase-access__intro {
   max-width: none;
-  margin: var(--rf-size-15px) 0 var(--rf-size-14px);
+  margin: 0 0 var(--rf-size-14px);
   color: var(--text-soft);
   font-size: var(--rf-intro-size);
   line-height: var(--rf-body-line-height);

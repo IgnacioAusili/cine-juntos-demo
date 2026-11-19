@@ -11,7 +11,7 @@ import {
   renderPresence,
 } from "../presence/index.js";
 import { setConnection } from "../icons-tooltips.js";
-import { syncComponentAspectLayoutNow } from "../chat/dock/component-aspect-layout.js";
+import { loadRoomFeatures } from "./room-features.js";
 import {
   getUserScrollIntentVersion,
   setHostBadge,
@@ -20,19 +20,6 @@ import {
   showSession,
   watchRoomEntryVideoFocus,
 } from "../session/session-ui.js";
-import { handleRemoteState } from "../player/index.js";
-import {
-  beginSystemMessageHydration,
-  finishSystemMessageHydration,
-  renderMessage,
-  updateRenderedMessage,
-  renderReplyPreview,
-  resetInsideUnread,
-  resetPageUnread,
-  resetChatHistoryPaging,
-  fillChatHistoryViewport,
-  setInsideChatVisible,
-} from "../chat/index.js";
 import {
   getRoomTabLimitConflictCount,
   writeActiveTabRecord,
@@ -49,7 +36,6 @@ import {
   updateUrlRoom,
 } from "./room-navigation.js";
 import { setInviteCopyFeedback } from "./room-invite.js";
-import { resetRoomPlayerState } from "./room-player-state.js";
 
 const ROOM_ENTRY_FEEDBACK_MIN_DURATION_MS = 250;
 
@@ -107,17 +93,19 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
 
   let roomEntryVideoFocus = null;
   let nextTransport = null;
+  let roomFeatures = null;
   let connectStarted = false;
   try {
-    resetChatHistoryPaging();
-    beginSystemMessageHydration();
+    roomFeatures = await loadRoomFeatures();
+    nextTransport = await createTransport(roomCode);
+    roomFeatures.chat.resetChatHistoryPaging();
+    roomFeatures.chat.beginSystemMessageHydration();
     const previousTransport = state.session.transport;
     dom.messages.innerHTML = "";
     dom.overlayMessages.innerHTML = "";
     state.chat.lastMessageIds = new Set();
-    resetPageUnread();
+    roomFeatures.chat.resetPageUnread();
     state.chat.replyTarget = null;
-    nextTransport = await createTransport(roomCode);
     if (!isRoomOperationCurrent(operationId)) {
       await closeTransport(nextTransport);
       return;
@@ -131,9 +119,9 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
       return undefined;
     };
     const connectionHandlers = {
-      onState: whenCurrent(handleRemoteState),
-      onMessage: whenCurrent(renderMessage),
-      onMessageUpdated: whenCurrent(updateRenderedMessage),
+      onState: whenCurrent(roomFeatures.player.handleRemoteState),
+      onMessage: whenCurrent(roomFeatures.chat.renderMessage),
+      onMessageUpdated: whenCurrent(roomFeatures.chat.updateRenderedMessage),
       onMembers: whenCurrent(renderMembers),
       onConnection: whenCurrent(setConnection),
       onStatus: whenCurrent(setSyncStatus),
@@ -146,7 +134,7 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
       return;
     }
     showSession();
-    syncComponentAspectLayoutNow();
+    roomFeatures.syncComponentAspectLayoutNow();
     roomEntryVideoFocus = watchRoomEntryVideoFocus(userScrollIntentAtEntry);
     connectStarted = true;
     await nextTransport.connect(connectionHandlers);
@@ -166,24 +154,24 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
     state.session.transport = nextTransport;
     writeActiveTabRecord(roomCode);
     state.session.activeRoom = roomCode;
-    finishSystemMessageHydration();
+    roomFeatures.chat.finishSystemMessageHydration();
     rememberLastRoom(roomCode);
     dom.roomInput.value = roomCode;
     syncJoinRoomButtonState();
     dom.roomBadge.textContent = roomCode;
     setInviteCopyFeedback(false);
     renderPresence();
-    resetRoomPlayerState();
+    roomFeatures.resetRoomPlayerState();
     updateUrlRoom(roomCode);
 
     showSession();
-    syncComponentAspectLayoutNow();
+    roomFeatures.syncComponentAspectLayoutNow();
     setHostBadge(state.session.hostRoomCode === roomCode);
-    setInsideChatVisible(false, { source: "room-entry", skipScrollLock: true });
-    resetInsideUnread();
-    renderReplyPreview();
+    roomFeatures.chat.setInsideChatVisible(false, { source: "room-entry", skipScrollLock: true });
+    roomFeatures.chat.resetInsideUnread();
+    roomFeatures.chat.renderReplyPreview();
     roomEntryVideoFocus.activate();
-    void fillChatHistoryViewport();
+    void roomFeatures.chat.fillChatHistoryViewport();
     setSyncStatus("Sala activa.");
     logEvent("room", "Sala " + roomCode + " activa.");
   } catch (error) {
@@ -193,7 +181,7 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
       return;
     }
     roomEntryVideoFocus?.cancel();
-    finishSystemMessageHydration();
+    roomFeatures?.chat.finishSystemMessageHydration();
     if (connectStarted) await closeTransport(nextTransport);
     await keepEntryFeedbackVisible(loadingStartedAt);
     if (!isRoomOperationCurrent(operationId)) return;

@@ -1,7 +1,86 @@
+.player-dialog,
+.player-inline-dialog {
+  --player-dialog-min-block-size: 340px;
+  --player-dialog-inline-inset: var(--dialog-default-inline-inset);
+  --player-inline-dialog-padding: 24px;
+  --player-inline-dialog-layer: var(--layer-player-inline-dialog);
+}
+
+.player-dialog__card,
+.player-inline-dialog__card {
+  --player-dialog-card-inline-size: 420px;
+  --player-dialog-card-max-inline-size: calc(100vw - var(--dialog-default-inline-inset));
+  --player-dialog-card-surface: #1c1c1e;
+  --player-dialog-card-radius: 12px;
+  --player-dialog-card-border: 0.5px solid var(--glass-border);
+  --player-dialog-card-padding: 1.75rem 1.75rem 1.25rem;
+  --player-dialog-card-shadow: 0 20px 40px var(--black-alpha-50);
+}
+
+.player-dialog__header {
+  --player-dialog-header-gap: 12px;
+  --player-dialog-header-block-end-gap: 16px;
+  --player-dialog-header-inline-end-padding: 36px;
+  --player-dialog-title-size: 18px;
+  --player-dialog-title-line-height: 1.35;
+  --player-dialog-title-weight: 500;
+  --player-dialog-title-color: #fff;
+}
+
+.player-dialog__message {
+  --player-dialog-message-block-end-gap: 24px;
+  --player-dialog-message-size: 15px;
+  --player-dialog-message-line-height: 1.6;
+  --player-dialog-message-color: rgba(255, 255, 255, 0.65);
+}
+
+.player-dialog__resume-time {
+  --player-dialog-resume-padding: 0.08rem 0.45rem;
+  --player-dialog-resume-margin: 0 0.12rem;
+  --player-dialog-resume-radius: 6px;
+  --player-dialog-resume-surface: rgba(56, 161, 105, 0.18);
+  --player-dialog-resume-border: 1px solid rgba(56, 161, 105, 0.42);
+  --player-dialog-resume-color: #7ee0a0;
+  --player-dialog-resume-weight: 600;
+  --player-dialog-resume-line-height: 1.2;
+}
+
+.o-dialog-title-icon {
+  --player-dialog-title-icon-color: #f0b429;
+}
+
+.o-dialog-checkbox {
+  --player-dialog-checkbox-gap: 10px;
+  --player-dialog-checkbox-font-size: 0.9rem;
+  --player-dialog-checkbox-size: 16px;
+}
+
+.player-dialog__confirm-checkbox {
+  --player-dialog-confirm-checkbox-margin: -8px 0 24px;
+}
+
+.player-dialog--error {
+  --player-dialog-error-icon-color: #ff7777;
+}
+
+.player-dialog--slow-load {
+  --player-dialog-slow-load-border: rgba(184, 145, 48, 0.5);
+  --player-dialog-slow-load-background: linear-gradient(180deg, #d9bd70, #b8943d);
+  --player-dialog-slow-load-shadow:
+    0 0 0 1px rgba(184, 145, 48, 0.16),
+    0 6px 16px rgba(142, 107, 34, 0.2),
+    inset 0 1px 0 var(--white-alpha-20);
+  --player-dialog-slow-load-hover-background: linear-gradient(180deg, #e1c985, #c3a452);
+  --player-dialog-slow-load-hover-shadow:
+    0 0 0 1px rgba(184, 145, 48, 0.24),
+    0 8px 20px rgba(142, 107, 34, 0.28),
+    inset 0 1px 0 var(--white-alpha-28);
+}
+
 .player-dialog {
   max-width: none;
-  width: calc(100% - 32px);
-  min-height: 340px;
+  width: calc(100% - var(--player-dialog-inline-inset));
+  min-height: var(--player-dialog-min-block-size);
   border: 0;
   padding: 0;
   background: transparent;
@@ -70,10 +149,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: var(--player-inline-dialog-padding);
   background: var(--player-dialog-overlay-color);
   backdrop-filter: blur(var(--player-dialog-overlay-blur));
-  z-index: 18;
+  z-index: var(--player-inline-dialog-layer);
   box-sizing: border-box;
 }
 
@@ -98,38 +177,38 @@
 }
 
 .app-dialog::backdrop {
-  background: rgba(4, 5, 6, 0.72);
-  backdrop-filter: blur(8px);
+  background: var(--app-dialog-backdrop-color);
+  backdrop-filter: blur(var(--app-dialog-backdrop-blur));
 }
 
 .o-dialog-close {
   position: absolute;
-  top: 12px;
-  right: 16px;
-  width: 40px;
-  height: 40px;
+  top: var(--dialog-close-top-inset);
+  right: var(--dialog-close-inline-inset);
+  width: var(--dialog-close-target-size);
+  height: var(--dialog-close-target-size);
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--dialog-close-icon-color);
   font-size: 0;
-  line-height: 1;
+  line-height: var(--dialog-close-line-height);
   cursor: pointer;
   display: grid;
   place-items: center;
-  z-index: 1;
-  transition: color 0.15s ease;
+  z-index: var(--dialog-close-layer);
+  transition: color var(--dialog-close-transition-duration) ease;
   transform: none;
 }
 
 .o-dialog-close svg {
   width: var(--dialog-close-icon-size);
   height: var(--dialog-close-icon-size);
-  stroke-width: 1.8;
+  stroke-width: var(--dialog-close-icon-stroke);
 }
 
 .o-dialog-close:hover {
-  color: #ff6b6b;
+  color: var(--dialog-close-hover-color);
   transform: none;
 }
 
@@ -143,49 +222,49 @@
 .player-dialog__card,
 .player-inline-dialog__card {
   position: relative;
-  width: 420px;
-  max-width: calc(100vw - 32px);
-  background: #1c1c1e;
-  border-radius: 12px;
-  border: 0.5px solid rgba(255, 255, 255, 0.08);
-  padding: 1.75rem 1.75rem 1.25rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  width: var(--player-dialog-card-inline-size);
+  max-width: var(--player-dialog-card-max-inline-size);
+  background: var(--player-dialog-card-surface);
+  border-radius: var(--player-dialog-card-radius);
+  border: var(--player-dialog-card-border);
+  padding: var(--player-dialog-card-padding);
+  box-shadow: var(--player-dialog-card-shadow);
 }
 
 .player-dialog__header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding-right: 36px;
+  gap: var(--player-dialog-header-gap);
+  margin-bottom: var(--player-dialog-header-block-end-gap);
+  padding-right: var(--player-dialog-header-inline-end-padding);
 }
 
 .player-dialog__header h2 {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.35;
-  font-weight: 500;
-  color: #fff;
+  font-size: var(--player-dialog-title-size);
+  line-height: var(--player-dialog-title-line-height);
+  font-weight: var(--player-dialog-title-weight);
+  color: var(--player-dialog-title-color);
 }
 
 .player-dialog__message {
-  margin: 0 0 24px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 var(--player-dialog-message-block-end-gap);
+  font-size: var(--player-dialog-message-size);
+  line-height: var(--player-dialog-message-line-height);
+  color: var(--player-dialog-message-color);
 }
 
 .player-dialog__resume-time {
   display: inline-flex;
   align-items: center;
-  padding: 0.08rem 0.45rem;
-  margin: 0 0.12rem;
-  border-radius: 6px;
-  background: rgba(56, 161, 105, 0.18);
-  border: 1px solid rgba(56, 161, 105, 0.42);
-  color: #7ee0a0;
-  font-weight: 600;
-  line-height: 1.2;
+  padding: var(--player-dialog-resume-padding);
+  margin: var(--player-dialog-resume-margin);
+  border-radius: var(--player-dialog-resume-radius);
+  background: var(--player-dialog-resume-surface);
+  border: var(--player-dialog-resume-border);
+  color: var(--player-dialog-resume-color);
+  font-weight: var(--player-dialog-resume-weight);
+  line-height: var(--player-dialog-resume-line-height);
   white-space: nowrap;
   vertical-align: baseline;
 }
@@ -194,62 +273,56 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #f0b429;
+  color: var(--player-dialog-title-icon-color);
   flex: 0 0 auto;
 }
 
 .player-dialog__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  gap: var(--dialog-actions-gap);
 }
 
 .player-dialog--slow-load .button.button--warning {
-  border-color: rgba(184, 145, 48, 0.5);
-  background: linear-gradient(180deg, #d9bd70, #b8943d);
-  box-shadow:
-    0 0 0 1px rgba(184, 145, 48, 0.16),
-    0 6px 16px rgba(142, 107, 34, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border-color: var(--player-dialog-slow-load-border);
+  background: var(--player-dialog-slow-load-background);
+  box-shadow: var(--player-dialog-slow-load-shadow);
 }
 
 .player-dialog--slow-load .button.button--warning:hover {
-  background: linear-gradient(180deg, #e1c985, #c3a452);
-  box-shadow:
-    0 0 0 1px rgba(184, 145, 48, 0.24),
-    0 8px 20px rgba(142, 107, 34, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  background: var(--player-dialog-slow-load-hover-background);
+  box-shadow: var(--player-dialog-slow-load-hover-shadow);
 }
 
 .player-dialog--error .o-dialog-title-icon {
-  color: #ff7777;
+  color: var(--player-dialog-error-icon-color);
 }
 
 .o-dialog-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  gap: var(--dialog-actions-gap);
   width: 100%;
 }
 
 .o-dialog-checkbox {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--player-dialog-checkbox-gap);
   width: 100%;
-  font-size: 0.9rem;
+  font-size: var(--player-dialog-checkbox-font-size);
   color: var(--text-soft);
   cursor: pointer;
   user-select: none;
 }
 
 .player-dialog__confirm-checkbox {
-  margin: -8px 0 24px;
+  margin: var(--player-dialog-confirm-checkbox-margin);
 }
 
 .o-dialog-checkbox input {
-  width: 16px;
-  height: 16px;
+  width: var(--player-dialog-checkbox-size);
+  height: var(--player-dialog-checkbox-size);
   margin: 0;
   accent-color: var(--accent);
 }

@@ -211,7 +211,7 @@
 .message__system-group-toggle:focus-visible,
 .message__system-group-toggle.u-transitioning {
   border-color: var(--accent-2);
-  background: rgba(47, 184, 164, 0.16);
+  background: var(--teal-glow-soft);
   color: var(--text);
   outline: none;
 }

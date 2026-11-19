@@ -9,8 +9,7 @@ import {
   showSlowLoadDialog,
   showSession,
 } from "./session/session-ui.js";
-import { setVideoStatus } from "./player/player-video-source.js";
-import { openLightboxForTest } from "./chat/messages/image-lightbox.js";
+import { loadRoomFeatures } from "./room/room-features.js";
 
 export const DIALOG_TEST_ROUTES = Object.freeze({
   about: "Sobre este proyecto",
@@ -36,21 +35,26 @@ function getPlayerTestName() {
   return match ? decodeURIComponent(match[1]).toLowerCase() : "";
 }
 
-export function openDialogTestRoute() {
+export async function openDialogTestRoute() {
   if (!isDebugMode()) return;
 
   const playerTestName = getPlayerTestName();
   if (playerTestName === "loading") {
+    const roomFeatures = await loadRoomFeatures();
     showSession();
     dom.emptyPlayer?.classList.add('u-hidden');
     dom.videoPlayer?.removeAttribute("src");
-    setVideoStatus("loading", "Cargando video");
+    roomFeatures.player.setVideoStatus("loading", "Cargando video");
     dom.playerFrame?.classList.add('player-frame--overlay-visible');
     return;
   }
 
   const name = getDialogTestName();
   if (!name || !Object.hasOwn(DIALOG_TEST_ROUTES, name)) return;
+  let roomFeatures = null;
+  if (["error", "slow-load", "confirm-load", "resume", "image-lightbox"].includes(name)) {
+    roomFeatures = await loadRoomFeatures();
+  }
 
   switch (name) {
     case "about":
@@ -79,7 +83,7 @@ export function openDialogTestRoute() {
       dom.debugPanelCloseButton?.focus();
       break;
     case "image-lightbox":
-      openLightboxForTest();
+      roomFeatures.chat.openLightboxForTest();
       break;
     default:
       break;

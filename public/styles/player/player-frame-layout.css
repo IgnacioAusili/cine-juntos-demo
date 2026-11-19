@@ -30,7 +30,7 @@
   overflow: hidden;
   border: 1px solid var(--glass-border-strong);
   border-radius: 0 0 0 var(--radius-md);
-  background: #050607;
+  background: var(--ink-deep);
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(16px);
   user-select: none;
@@ -49,7 +49,7 @@ video {
   display: block;
   width: 100%;
   height: 100%;
-  background: #050607;
+  background: var(--ink-deep);
   object-fit: contain;
 }
 
@@ -78,7 +78,7 @@ video::-webkit-media-controls-fullscreen-button {
 .player-frame__loading-spinner {
   width: clamp(38px, 6vw, 66px);
   height: clamp(38px, 6vw, 66px);
-  border: clamp(3px, 0.45vw, 5px) solid rgba(255, 255, 255, 0.2);
+  border: clamp(3px, 0.45vw, 5px) solid var(--white-alpha-20);
   border-top-color: var(--accent);
   border-right-color: rgba(240, 140, 58, 0.88);
   border-radius: 50%;
@@ -129,8 +129,8 @@ video::-webkit-media-controls-fullscreen-button {
   background: transparent;
   overflow: visible;
   text-overflow: clip;
-  color: rgba(255, 255, 255, 0.82);
-  text-shadow: 0 0 7px rgba(255, 255, 255, 0.16);
+  color: var(--white-alpha-82);
+  text-shadow: 0 0 7px var(--white-alpha-16);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -155,7 +155,7 @@ video::-webkit-media-controls-fullscreen-button {
 
 .player-status-badge .sync-status__dot {
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--pure-white);
   transition: background 180ms ease, box-shadow 180ms ease;
 }
 
@@ -184,7 +184,7 @@ video::-webkit-media-controls-fullscreen-button {
 }
 
 .player-status-badge.sync-status--video.sync-status--empty {
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--white-alpha-82);
 }
 
 .player-status-badge.sync-status--video.sync-status--empty .sync-status__dot::before {
@@ -192,11 +192,11 @@ video::-webkit-media-controls-fullscreen-button {
 }
 
 .player-status-badge.sync-status--video.sync-status--loaded {
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--white-alpha-82);
 }
 
 .player-status-badge.sync-status--video.sync-status--error {
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--white-alpha-82);
 }
 
 .player-frame.player-frame--overlay-visible .player-status-badge.sync-status--loaded,
@@ -212,7 +212,7 @@ video::-webkit-media-controls-fullscreen-button {
 }
 
 .player-status-badge.sync-status--video.sync-status--loading {
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--white-alpha-82);
 }
 
 .player-status-badge.sync-status--video.sync-status--loading .sync-status__dot,

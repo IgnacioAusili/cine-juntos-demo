@@ -209,12 +209,12 @@
     width: 26px;
     height: 26px;
     flex-basis: 26px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--white-alpha-20);
     border-radius: 999px;
-    background: rgba(20, 24, 28, 0.9);
+    background: var(--surface-dark-alpha-90);
     box-shadow:
-      0 4px 14px rgba(0, 0, 0, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      0 4px 14px var(--black-alpha-35),
+      inset 0 1px 0 var(--white-alpha-08);
   }
 
   body:not(.page-context--lobby) .session-view[data-chat-dock] .chat-area__collapse-handle svg {

@@ -74,7 +74,7 @@
   border: 0;
   overflow: hidden;
   overscroll-behavior: none;
-  color: #fff;
+  color: var(--pure-white);
   background: var(--image-lightbox-overlay-background);
 }
 
@@ -174,7 +174,7 @@
   height: 34px;
   border-radius: 50%;
   border: 0;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--white-alpha-82);
   background: rgba(255, 255, 255, 0.045);
   box-sizing: border-box;
   box-shadow: none;
@@ -199,7 +199,7 @@
   width: 100%;
   height: 100%;
   min-width: 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--white-alpha-78);
   font-size: 0.76rem;
   text-align: center;
   user-select: none;
@@ -241,15 +241,15 @@
 
 .image-lightbox__button:hover,
 .image-lightbox__button:focus-visible {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
+  color: var(--pure-white);
+  background: var(--white-alpha-06);
   transform: scale(0.94);
   outline: none;
 }
 
 .image-lightbox__zoom-controls .image-lightbox__button:hover,
 .image-lightbox__zoom-controls .image-lightbox__button:focus-visible {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--white-alpha-06);
   transform: none;
 }
 

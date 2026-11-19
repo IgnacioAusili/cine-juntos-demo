@@ -155,15 +155,6 @@ body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__descrip
     margin-top: 0;
   }
 
-  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] .lobby-screen__footer {
-    position: static;
-    inset: auto;
-    align-self: end;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    margin: 0;
-  }
 }
 
 body.page-context--lobby #lobbyScreen[data-lobby-marquee="pending"],
@@ -177,20 +168,6 @@ body.page-context--lobby #lobbyScreen[data-lobby-marquee="hidden"] {
 
 body.page-context--lobby #lobbyScreen[data-lobby-marquee="hidden"] .lobby-screen__marquee {
   display: none;
-}
-
-/* En escritorio, el boleto ocupa la pista entre la marquesina y el pie legal.
-   Mantener el pie en el flujo permite que la fila central tenga su altura real. */
-@media (min-width: 981px) {
-  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] .lobby-screen__footer {
-    position: static;
-    inset: auto;
-    align-self: end;
-    width: 100%;
-    height: var(--lobby-about-panel-size);
-    min-height: 0;
-    margin: 0;
-  }
 }
 
 @media (min-width: 681px) and (max-width: 980px) {

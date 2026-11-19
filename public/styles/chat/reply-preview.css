@@ -136,7 +136,7 @@
 }
 
 .reply-preview__close:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--white-alpha-08);
   color: var(--text);
 }
 

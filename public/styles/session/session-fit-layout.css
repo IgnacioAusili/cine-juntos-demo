@@ -1,5 +1,37 @@
 .session-view {
   --session-layout-mode: side-by-side;
+  --session-stacked-video-track: 58fr;
+  --session-stacked-chat-track: 42fr;
+  --session-viewport-edge-rounding-cover-size: 1px;
+}
+
+.session-view.session-view--layout-stacked {
+  --session-stacked-layout-min-height-inset: 84px;
+}
+
+.session-view[data-chat-dock="bottom"] {
+  --session-chat-tools-block-padding: 5px;
+  --session-bottom-chat-tools-compact-block-padding: 4px;
+  --session-bottom-chat-tools-min-block-size: 40px;
+  --session-bottom-chat-tools-actions-reservation: 120px;
+  --session-bottom-chat-tools-actions-track: 140px;
+  --session-bottom-chat-tools-collapse-nudge: 2px;
+  --session-bottom-collapse-handle-size: 28px;
+}
+
+.session-view.session-view--layout-component-stack[data-chat-dock="bottom"] {
+  --component-stack-composer-inline-inset: clamp(24px, 7%, 94px);
+}
+
+.session-view.session-view--chat-collapse-in-header {
+  --session-chat-collapse-in-header-inset: 38px;
+  --session-chat-collapse-handle-default-top: 19px;
+  --session-chat-collapse-handle-default-inline-start: 4px;
+}
+
+.session-view:not(.session-view--layout-stacked):not(.session-view--chat-collapsed)[data-chat-dock="right"] {
+  --session-right-collapse-hover-zone-inline-size: 30px;
+  --session-right-collapse-hover-zone-block-size: 40px;
 }
 
 .session-view[data-chat-dock="bottom"] {
@@ -43,7 +75,7 @@ body:not(.page-context--lobby)
 
 .session-view.session-view--layout-stacked {
   height: auto;
-  min-height: calc(var(--app-viewport-height) - 84px);
+  min-height: calc(var(--app-viewport-height) - var(--session-stacked-layout-min-height-inset));
 }
 
 /* En el stack inferior, el shell ya reserva el inset superior para el header;
@@ -83,7 +115,7 @@ body:not(.page-context--lobby)
 
 .session-view.session-view--viewport-edge-to-edge[data-chat-dock="right"] .o-workspace {
   /* Sin el borde exterior, 1px de cobertura evita que el fondo asome por redondeo. */
-  height: calc(var(--app-viewport-height) + 1px);
+  height: calc(var(--app-viewport-height) + var(--session-viewport-edge-rounding-cover-size));
 }
 
 .session-view[data-chat-dock="right"] .o-video-area {
@@ -93,7 +125,7 @@ body:not(.page-context--lobby)
 
 .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
   box-sizing: border-box;
-  padding-left: 38px;
+  padding-left: var(--session-chat-collapse-in-header-inset);
 }
 
 .session-view.session-view--layout-stacked[data-chat-dock="bottom"] .o-workspace {
@@ -101,8 +133,8 @@ body:not(.page-context--lobby)
   min-height: 0;
   grid-template-columns: 1fr;
   grid-template-rows:
-    minmax(var(--bottom-dock-video-min-block-size, 0px), 58fr)
-    minmax(var(--bottom-dock-chat-min-block-size, 0px), 42fr);
+    minmax(var(--bottom-dock-video-min-block-size, 0px), var(--session-stacked-video-track))
+    minmax(var(--bottom-dock-chat-min-block-size, 0px), var(--session-stacked-chat-track));
   grid-template-areas:
     "video"
     "chat";
@@ -112,7 +144,9 @@ body:not(.page-context--lobby)
   display: grid;
   min-height: 0;
   grid-template-columns: 1fr;
-  grid-template-rows: minmax(0, 58fr) minmax(0, 42fr);
+  grid-template-rows:
+    minmax(0, var(--session-stacked-video-track))
+    minmax(0, var(--session-stacked-chat-track));
   grid-template-areas:
     "video"
     "chat";
@@ -127,8 +161,8 @@ body:not(.page-context--lobby)
   height: auto;
   row-gap: 0;
   grid-template-rows:
-    minmax(var(--bottom-dock-video-min-block-size, 0px), 58fr)
-    minmax(var(--bottom-dock-chat-min-block-size, 0px), 42fr);
+    minmax(var(--bottom-dock-video-min-block-size, 0px), var(--session-stacked-video-track))
+    minmax(var(--bottom-dock-chat-min-block-size, 0px), var(--session-stacked-chat-track));
 }
 
 .session-view.session-view--layout-stacked.session-view--chat-collapsed[data-chat-dock="bottom"] .o-workspace {
@@ -147,14 +181,6 @@ body:not(.page-context--lobby)
     "chat";
 }
 
-.session-view.session-view--layout-stacked.session-view--chat-collapsed[data-chat-dock="bottom"] .o-workspace {
-  grid-template-rows: var(--app-viewport-height) 0px;
-}
-
-.session-view.session-view--layout-stacked.session-view--chat-collapsed[data-chat-dock="bottom"] .o-workspace {
-  grid-template-rows: minmax(0, 1fr) 0px;
-}
-
 body:not(.page-context--lobby)
   .session-view.session-view--layout-component-stack[data-chat-dock="bottom"] .chat-area {
   box-sizing: border-box;
@@ -163,18 +189,18 @@ body:not(.page-context--lobby)
 }
 
 .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-  top: var(--chat-right-collapse-handle-top, 19px);
+  top: var(--chat-right-collapse-handle-top, var(--session-chat-collapse-handle-default-top));
   right: auto;
   bottom: auto;
-  left: var(--chat-right-collapse-handle-left, 4px);
-  width: var(--chat-right-collapse-handle-size, 28px);
-  height: var(--chat-right-collapse-handle-size, 28px);
+  left: var(--chat-right-collapse-handle-left, var(--session-chat-collapse-handle-default-inline-start));
+  width: var(--chat-right-collapse-handle-size, var(--chat-collapse-icon-anchor-size));
+  height: var(--chat-right-collapse-handle-size, var(--chat-collapse-icon-anchor-size));
   transform: translateY(-50%);
 }
 
 .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-handle {
-  width: var(--chat-right-collapse-handle-size, 28px);
-  height: var(--chat-right-collapse-handle-size, 28px);
+  width: var(--chat-right-collapse-handle-size, var(--chat-collapse-icon-anchor-size));
+  height: var(--chat-right-collapse-handle-size, var(--chat-collapse-icon-anchor-size));
 }
 
 .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-icon-anchor {
@@ -187,14 +213,13 @@ body:not(.page-context--lobby)
 
 body:not(.page-context--lobby)
   .session-view.session-view--layout-component-stack[data-chat-dock="bottom"] .chat-tools {
-  padding-top: 5px;
-  padding-bottom: 5px;
+  padding-block: var(--session-chat-tools-block-padding);
 }
 
 body:not(.page-context--lobby)
   .session-view.session-view--layout-component-stack[data-chat-dock="bottom"] .chat-area > .message-form {
-  left: clamp(24px, 7%, 94px);
-  right: clamp(24px, 7%, 94px);
+  left: var(--component-stack-composer-inline-inset);
+  right: var(--component-stack-composer-inline-inset);
   bottom: var(--component-stack-chat-header-inset);
 }
 
@@ -225,6 +250,7 @@ body:not(.page-context--lobby)
 /* El reproductor reserva un gutter arriba y abajo en el viewport. En fullscreen
    se anula la reserva para ocupar toda la superficie. */
 @media (hover: hover) and (pointer: fine) {
+  /* stylelint-disable-next-line cine/selector-max-length -- Este estado compuesto excluye fullscreen, edge-to-edge y component-stack para limitar la reserva. */
   body:not(.page-context--lobby):not(.page-context--fullscreen)
     .app-shell:not(:fullscreen)
     .session-view.session-view--chat-collapsed:not(.session-view--layout-edge-to-edge):not(.session-view--layout-component-stack)[data-chat-dock="bottom"]

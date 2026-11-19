@@ -1,3 +1,7 @@
+import "./dock/switch-pointer-glow.js";
+import "./messages/image-lightbox.js";
+
+export { openLightboxForTest } from "./messages/image-lightbox.js";
 export {
   buildEmojiPicker,
   updateCharCounter,

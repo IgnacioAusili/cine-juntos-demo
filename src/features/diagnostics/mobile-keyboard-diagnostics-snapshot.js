@@ -92,11 +92,17 @@ function elementSnapshot(element) {
 
 function inputSnapshot(input) {
   if (!input) return null;
+  const valueLength = typeof input.value === "string"
+    ? input.value.length
+    : input.textContent?.length ?? 0;
+  const selection = typeof input.selectionStart === "number"
+    ? { start: input.selectionStart, end: input.selectionEnd }
+    : { start: null, end: null };
   return {
     id: input.id,
     focused: document.activeElement === input,
-    valueLength: input.value.length,
-    selection: { start: input.selectionStart, end: input.selectionEnd },
+    valueLength,
+    selection,
     disabled: input.disabled,
     readOnly: input.readOnly,
     element: elementSnapshot(input),

@@ -13,7 +13,7 @@
   background-repeat: no-repeat;
   background-position: right 6px center;
   background-size: 10px 10px;
-  color: #ffffff;
+  color: var(--pure-white);
   box-shadow: none;
   font-size: 0.72rem;
   font-weight: 700;
@@ -29,7 +29,7 @@
 }
 
 .player-select select:disabled {
-  color: rgba(255, 255, 255, 0.42);
+  color: var(--white-alpha-42);
   cursor: not-allowed;
 }
 
@@ -40,8 +40,8 @@
 }
 
 .player-select select option {
-  background: #14181c;
-  color: #ffffff;
+  background: var(--surface-dark);
+  color: var(--pure-white);
 }
 
 .chat-style-toggle {
@@ -73,9 +73,9 @@
 }
 
 .chat-style-toggle__button.chat-style-toggle__button--active {
-  color: #d8fff9;
+  color: var(--accent-soft);
   background: rgba(255, 255, 255, 0.13);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 1px var(--white-alpha-12);
 }
 
 .chat-style-toggle__button.chat-style-toggle__button--active::before {
@@ -84,7 +84,7 @@
   inset: 0;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.13);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 1px var(--white-alpha-12);
 }
 
 .chat-style-toggle__button.chat-style-toggle__button--active svg {
@@ -121,7 +121,7 @@
 
 .icon-button--bare:hover,
 .icon-button--bare:focus-visible {
-  color: #fff;
+  color: var(--pure-white);
 }
 
 .icon-button--bare svg {

@@ -1,8 +1,15 @@
 let lobbyCenterFrame = 0;
+const COLUMNS_HERO_VERTICAL_OFFSET_PX = -4;
 
 import { resetTitleFit, syncLobbyTitleFit, syncSingleColumnTitleGroup, resetSingleColumnTitleLift, resetSingleColumnTitleGroup, resetSingleColumnDescriptionWidth, syncLobbyTextDensity, syncLobbyTicketInlinePadding } from "./lobby-title-layout.js";
-import { syncSingleColumnDescriptionWidth, syncSingleColumnContentCenter, syncSingleColumnContentGap } from "./lobby-content-variants.js";
 import {
+  centerHeroInAvailableSpace,
+  syncSingleColumnDescriptionWidth,
+  syncSingleColumnContentCenter,
+  syncSingleColumnContentGap,
+} from "./lobby-content-variants.js";
+import {
+  getLobbyColumnsAvailableBounds,
   getLobbyColumnsAvailableHeight,
   resetLobbyTicketFit,
   syncColumnsTicketFit,
@@ -204,6 +211,16 @@ export function syncLobbyContentCenter() {
   syncLobbyTextDensity(hero, footer);
   syncLobbyTitleFit(screen, hero, ticket);
   syncLobbyTitlePlacement(screen, false);
+
+  const availableBounds = getLobbyColumnsAvailableBounds(screen, grid, marquee, footer);
+  if (availableBounds) {
+    centerHeroInAvailableSpace(
+      hero,
+      availableBounds.upperVisibleBoundary,
+      availableBounds.lowerVisibleBoundary,
+      COLUMNS_HERO_VERTICAL_OFFSET_PX,
+    );
+  }
 }
 
 export function scheduleLobbyContentCenter() {

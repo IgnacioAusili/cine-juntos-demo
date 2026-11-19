@@ -1,5 +1,86 @@
-body.page-context--lobby .lobby-app-install-dialog:not([open]) {
-  display: none;
+body.page-context--lobby .lobby-app-install-dialog {
+  --lobby-app-install-dialog-max-inline-size: 440px;
+  --lobby-app-install-dialog-viewport-inline-size: var(--app-viewport-width);
+  --lobby-app-install-dialog-inline-inset: 28px;
+  --lobby-app-install-dialog-block-inset: 24px;
+  --lobby-app-install-dialog-padding: 16px;
+  --lobby-app-install-dialog-border: 1px solid rgba(255, 239, 219, 0.16);
+  --lobby-app-install-dialog-radius: 18px;
+  --lobby-app-install-dialog-backdrop-color: rgba(3, 7, 8, 0.76);
+  --lobby-app-install-dialog-backdrop-blur: 5px;
+  --lobby-app-install-dialog-surface:
+    radial-gradient(ellipse at 8% 0%, var(--amber-glow-subtle), transparent 42%),
+    linear-gradient(145deg, #202425, #101516 72%);
+  --lobby-app-install-dialog-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 var(--glass-highlight);
+  --lobby-app-install-dialog-text-color: var(--text);
+  --lobby-app-install-dialog-muted-color: var(--muted-2);
+  --lobby-app-install-dialog-scrollbar-color: rgba(255, 207, 92, 0.45);
+  --lobby-app-install-dialog-header-gap: 12px;
+  --lobby-app-install-dialog-header-block-end-gap: 14px;
+  --lobby-app-install-dialog-heading-size: 1.08rem;
+  --lobby-app-install-dialog-heading-weight: 850;
+  --lobby-app-install-dialog-heading-line-height: 1.15;
+  --lobby-app-install-dialog-subtitle-block-start-gap: 6px;
+  --lobby-app-install-dialog-subtitle-size: 0.78rem;
+  --lobby-app-install-dialog-subtitle-line-height: 1.4;
+  --lobby-app-install-dialog-close-size: 40px;
+  --lobby-app-install-dialog-close-margin: -6px -6px 0 0;
+  --lobby-app-install-dialog-close-transition-duration: 140ms;
+  --lobby-app-install-dialog-close-active-scale: 0.92;
+  --lobby-app-install-dialog-close-hover-color: #ff5b5b;
+  --lobby-app-install-dialog-steps-gap: 12px;
+  --lobby-app-install-dialog-step-number-column-size: 24px;
+  --lobby-app-install-dialog-step-gap: 9px;
+  --lobby-app-install-dialog-step-number-border: 1px solid rgba(255, 174, 94, 0.42);
+  --lobby-app-install-dialog-step-number-radius: 50%;
+  --lobby-app-install-dialog-step-number-background: var(--amber-glow-subtle);
+  --lobby-app-install-dialog-step-number-color: #ffc17c;
+  --lobby-app-install-dialog-step-number-font-size: 0.72rem;
+  --lobby-app-install-dialog-step-number-font-weight: 800;
+  --lobby-app-install-dialog-step-number-line-height: 1;
+  --lobby-app-install-dialog-step-heading-block-start-inset: 1px;
+  --lobby-app-install-dialog-step-heading-size: 0.84rem;
+  --lobby-app-install-dialog-step-heading-weight: 800;
+  --lobby-app-install-dialog-step-heading-line-height: 1.2;
+  --lobby-app-install-dialog-step-copy-margin: 3px 0 7px;
+  --lobby-app-install-dialog-step-copy-size: 0.72rem;
+  --lobby-app-install-dialog-step-copy-line-height: 1.32;
+  --lobby-app-install-dialog-menu-instruction-min-block-size: 20px;
+  --lobby-app-install-dialog-menu-instruction-gap: 6px;
+  --lobby-app-install-dialog-menu-hint-size: 20px;
+  --lobby-app-install-dialog-menu-hint-border: 1px solid var(--white-alpha-18);
+  --lobby-app-install-dialog-menu-hint-radius: 50%;
+  --lobby-app-install-dialog-menu-hint-background: linear-gradient(145deg, #495050, #303636 72%);
+  --lobby-app-install-dialog-menu-hint-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 var(--glass-border-strong);
+  --lobby-app-install-dialog-menu-hint-icon-size: 18px;
+  --lobby-app-install-dialog-menu-hint-icon-fill: #f3f5f4;
+  --lobby-app-install-dialog-menu-hint-icon-shadow: drop-shadow(0 0 1px rgba(255, 255, 255, 0.24));
+  --lobby-app-install-dialog-browser-shot-block-start-gap: 2px;
+  --lobby-app-install-dialog-browser-shot-radius: 15px;
+  --lobby-app-install-dialog-browser-shot-background:
+    radial-gradient(ellipse at 50% 50%, rgba(66, 214, 194, 0.08), transparent 70%);
+  --lobby-app-install-dialog-illustration-shadow: drop-shadow(0 6px 12px var(--black-alpha-22));
+  --lobby-app-install-dialog-note-margin: 10px 0 0 33px;
+  --lobby-app-install-dialog-note-size: 0.64rem;
+  --lobby-app-install-dialog-note-line-height: 1.3;
+  --lobby-app-install-dialog-actions-block-start-gap: 12px;
+  --lobby-app-install-dialog-done-min-inline-size: 84px;
+  --lobby-app-install-dialog-done-min-block-size: 36px;
+  --lobby-app-install-dialog-done-padding: 7px 14px;
+  --lobby-app-install-dialog-done-border: 1px solid rgba(255, 174, 94, 0.5);
+  --lobby-app-install-dialog-done-radius: 6px;
+  --lobby-app-install-dialog-done-background: linear-gradient(145deg, #ffb15f, #f58b3e);
+  --lobby-app-install-dialog-done-color: #171413;
+  --lobby-app-install-dialog-done-size: 0.76rem;
+  --lobby-app-install-dialog-done-weight: 850;
+  --lobby-app-install-dialog-done-transition-duration: 0.2s;
+  --lobby-app-install-dialog-done-hover-background: #de7d31;
+  --lobby-app-install-dialog-done-hover-border-color: rgba(240, 140, 58, 0.38);
+  --lobby-app-install-dialog-done-hover-shadow: 0 8px 18px var(--black-alpha-22);
 }
 
 body.page-context--lobby .lobby-app-install-dialog {
@@ -7,44 +88,37 @@ body.page-context--lobby .lobby-app-install-dialog {
   inset: 0;
   display: block;
   box-sizing: border-box;
-  width: min(440px, calc(100vw - 28px));
+  width: min(
+    var(--lobby-app-install-dialog-max-inline-size),
+    calc(
+      var(--lobby-app-install-dialog-viewport-inline-size) - var(--lobby-app-install-dialog-inline-inset)
+    )
+  );
   max-width: none;
-  max-height: calc(100vh - 24px);
+  max-height: calc(var(--app-viewport-height) - var(--lobby-app-install-dialog-block-inset));
   margin: auto;
-  padding: 16px;
+  padding: var(--lobby-app-install-dialog-padding);
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid rgba(255, 239, 219, 0.16);
-  border-radius: 18px;
-  background:
-    radial-gradient(ellipse at 8% 0%, rgba(240, 140, 58, 0.12), transparent 42%),
-    linear-gradient(145deg, #202425, #101516 72%);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  color: var(--text, #f5f1eb);
-  scrollbar-color: rgba(255, 207, 92, 0.45) transparent;
-}
-
-@supports (height: 100dvh) {
-  body.page-context--lobby .lobby-app-install-dialog {
-    max-height: calc(100dvh - 24px);
-  }
-}
-
-body.page-context--lobby .lobby-app-install-dialog[open] {
-  display: block;
+  border: var(--lobby-app-install-dialog-border);
+  border-radius: var(--lobby-app-install-dialog-radius);
+  background: var(--lobby-app-install-dialog-surface);
+  box-shadow: var(--lobby-app-install-dialog-shadow);
+  color: var(--lobby-app-install-dialog-text-color);
+  scrollbar-color: var(--lobby-app-install-dialog-scrollbar-color) transparent;
 }
 
 body.page-context--lobby .lobby-app-install-dialog::backdrop {
-  background: rgba(3, 7, 8, 0.76);
-  backdrop-filter: blur(5px);
+  background: var(--lobby-app-install-dialog-backdrop-color);
+  backdrop-filter: blur(var(--lobby-app-install-dialog-backdrop-blur));
 }
 
 body.page-context--lobby .lobby-app-install-dialog__header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--lobby-app-install-dialog-header-gap);
+  margin-bottom: var(--lobby-app-install-dialog-header-block-end-gap);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__heading {
@@ -53,55 +127,56 @@ body.page-context--lobby .lobby-app-install-dialog__heading {
 
 body.page-context--lobby .lobby-app-install-dialog__heading h2 {
   margin: 0;
-  color: var(--text, #f5f1eb);
-  font-size: 1.08rem;
-  font-weight: 850;
-  line-height: 1.15;
+  color: var(--lobby-app-install-dialog-text-color);
+  font-size: var(--lobby-app-install-dialog-heading-size);
+  font-weight: var(--lobby-app-install-dialog-heading-weight);
+  line-height: var(--lobby-app-install-dialog-heading-line-height);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__heading p {
-  margin: 6px 0 0;
-  color: var(--muted-2, #b7b9b7);
-  font-size: 0.78rem;
-  line-height: 1.4;
+  margin: var(--lobby-app-install-dialog-subtitle-block-start-gap) 0 0;
+  color: var(--lobby-app-install-dialog-muted-color);
+  font-size: var(--lobby-app-install-dialog-subtitle-size);
+  line-height: var(--lobby-app-install-dialog-subtitle-line-height);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__close {
   display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+  width: var(--lobby-app-install-dialog-close-size);
+  height: var(--lobby-app-install-dialog-close-size);
+  flex: 0 0 var(--lobby-app-install-dialog-close-size);
   place-items: center;
-  margin: -6px -6px 0 0;
+  margin: var(--lobby-app-install-dialog-close-margin);
   padding: 0;
   border: 0;
   border-radius: 0;
   appearance: none;
   background: transparent;
-  color: var(--muted-2, #b7b9b7);
+  color: var(--lobby-app-install-dialog-muted-color);
   font: inherit;
   cursor: pointer;
-  transition: color 140ms ease, transform 140ms ease;
+  transition: color var(--lobby-app-install-dialog-close-transition-duration) ease,
+    transform var(--lobby-app-install-dialog-close-transition-duration) ease;
 }
 
 body.page-context--lobby .lobby-app-install-dialog__close svg {
   width: var(--dialog-close-icon-size);
   height: var(--dialog-close-icon-size);
-  stroke-width: 1.8;
+  stroke-width: var(--dialog-close-icon-stroke);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__close:hover,
 body.page-context--lobby .lobby-app-install-dialog__close:active {
-  color: #ff5b5b;
+  color: var(--lobby-app-install-dialog-close-hover-color);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__close:active {
-  transform: scale(0.92);
+  transform: scale(var(--lobby-app-install-dialog-close-active-scale));
 }
 
 body.page-context--lobby .lobby-app-install-dialog__steps {
   display: grid;
-  gap: 12px;
+  gap: var(--lobby-app-install-dialog-steps-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -109,115 +184,120 @@ body.page-context--lobby .lobby-app-install-dialog__steps {
 
 body.page-context--lobby .lobby-app-install-dialog__step {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-columns: var(--lobby-app-install-dialog-step-number-column-size) minmax(0, 1fr);
   align-items: start;
-  gap: 9px;
+  gap: var(--lobby-app-install-dialog-step-gap);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__number {
   display: grid;
-  width: 24px;
-  height: 24px;
+  width: var(--lobby-app-install-dialog-step-number-column-size);
+  height: var(--lobby-app-install-dialog-step-number-column-size);
   place-items: center;
-  border: 1px solid rgba(255, 174, 94, 0.42);
-  border-radius: 50%;
-  background: rgba(240, 140, 58, 0.12);
-  color: #ffc17c;
-  font-size: 0.72rem;
-  font-weight: 800;
-  line-height: 1;
+  border: var(--lobby-app-install-dialog-step-number-border);
+  border-radius: var(--lobby-app-install-dialog-step-number-radius);
+  background: var(--lobby-app-install-dialog-step-number-background);
+  color: var(--lobby-app-install-dialog-step-number-color);
+  font-size: var(--lobby-app-install-dialog-step-number-font-size);
+  font-weight: var(--lobby-app-install-dialog-step-number-font-weight);
+  line-height: var(--lobby-app-install-dialog-step-number-line-height);
   text-align: center;
 }
 
 body.page-context--lobby .lobby-app-install-dialog__step-content h3 {
-  margin: 1px 0 0;
-  color: var(--text, #f5f1eb);
-  font-size: 0.84rem;
-  font-weight: 800;
-  line-height: 1.2;
+  margin: var(--lobby-app-install-dialog-step-heading-block-start-inset) 0 0;
+  color: var(--lobby-app-install-dialog-text-color);
+  font-size: var(--lobby-app-install-dialog-step-heading-size);
+  font-weight: var(--lobby-app-install-dialog-step-heading-weight);
+  line-height: var(--lobby-app-install-dialog-step-heading-line-height);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__step-content p {
-  margin: 3px 0 7px;
-  color: var(--muted-2, #b7b9b7);
-  font-size: 0.72rem;
-  line-height: 1.32;
+  margin: var(--lobby-app-install-dialog-step-copy-margin);
+  color: var(--lobby-app-install-dialog-muted-color);
+  font-size: var(--lobby-app-install-dialog-step-copy-size);
+  line-height: var(--lobby-app-install-dialog-step-copy-line-height);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__menu-instruction {
   display: flex;
-  min-height: 20px;
+  min-height: var(--lobby-app-install-dialog-menu-instruction-min-block-size);
   align-items: center;
-  gap: 6px;
+  gap: var(--lobby-app-install-dialog-menu-instruction-gap);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__menu-hint {
   display: inline-grid;
   box-sizing: border-box;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
+  flex: 0 0 var(--lobby-app-install-dialog-menu-hint-size);
+  width: var(--lobby-app-install-dialog-menu-hint-size);
+  height: var(--lobby-app-install-dialog-menu-hint-size);
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 50%;
-  background: linear-gradient(145deg, #495050, #303636 72%);
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border: var(--lobby-app-install-dialog-menu-hint-border);
+  border-radius: var(--lobby-app-install-dialog-menu-hint-radius);
+  background: var(--lobby-app-install-dialog-menu-hint-background);
+  box-shadow: var(--lobby-app-install-dialog-menu-hint-shadow);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__menu-hint svg {
   display: block;
-  width: 18px;
-  height: 18px;
-  fill: #f3f5f4;
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.24));
+  width: var(--lobby-app-install-dialog-menu-hint-icon-size);
+  height: var(--lobby-app-install-dialog-menu-hint-icon-size);
+  fill: var(--lobby-app-install-dialog-menu-hint-icon-fill);
+  filter: var(--lobby-app-install-dialog-menu-hint-icon-shadow);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__browser-shot {
   overflow: hidden;
-  margin-top: 2px;
-  border-radius: 15px;
-  background: radial-gradient(ellipse at 50% 50%, rgba(66, 214, 194, 0.08), transparent 70%);
+  margin-top: var(--lobby-app-install-dialog-browser-shot-block-start-gap);
+  border-radius: var(--lobby-app-install-dialog-browser-shot-radius);
+  background: var(--lobby-app-install-dialog-browser-shot-background);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__illustration {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
+  filter: var(--lobby-app-install-dialog-illustration-shadow);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__note {
-  margin: 10px 0 0 33px;
-  color: var(--muted-2, #b7b9b7);
-  font-size: 0.64rem;
-  line-height: 1.3;
+  margin: var(--lobby-app-install-dialog-note-margin);
+  color: var(--lobby-app-install-dialog-muted-color);
+  font-size: var(--lobby-app-install-dialog-note-size);
+  line-height: var(--lobby-app-install-dialog-note-line-height);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__actions {
   display: flex;
   justify-content: flex-end;
-  margin-top: 12px;
+  margin-top: var(--lobby-app-install-dialog-actions-block-start-gap);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__done {
-  min-width: 84px;
-  min-height: 36px;
-  padding: 7px 14px;
-  border: 1px solid rgba(255, 174, 94, 0.5);
-  border-radius: 6px;
-  background: linear-gradient(145deg, #ffb15f, #f58b3e);
-  color: #171413;
+  min-width: var(--lobby-app-install-dialog-done-min-inline-size);
+  min-height: var(--lobby-app-install-dialog-done-min-block-size);
+  padding: var(--lobby-app-install-dialog-done-padding);
+  border: var(--lobby-app-install-dialog-done-border);
+  border-radius: var(--lobby-app-install-dialog-done-radius);
+  background: var(--lobby-app-install-dialog-done-background);
+  color: var(--lobby-app-install-dialog-done-color);
   font: inherit;
-  font-size: 0.76rem;
-  font-weight: 850;
+  font-size: var(--lobby-app-install-dialog-done-size);
+  font-weight: var(--lobby-app-install-dialog-done-weight);
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  transition:
+    background var(--lobby-app-install-dialog-done-transition-duration),
+    border-color var(--lobby-app-install-dialog-done-transition-duration),
+    box-shadow var(--lobby-app-install-dialog-done-transition-duration);
 }
 
 body.page-context--lobby .lobby-app-install-dialog__done:hover {
-  background: #de7d31;
-  border-color: rgba(240, 140, 58, 0.38);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  background: var(--lobby-app-install-dialog-done-hover-background);
+  border-color: var(--lobby-app-install-dialog-done-hover-border-color);
+  box-shadow: var(--lobby-app-install-dialog-done-hover-shadow);
+}
+
+body.page-context--lobby .lobby-app-install-dialog:not([open]) {
+  display: none;
 }

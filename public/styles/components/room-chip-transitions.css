@@ -124,8 +124,8 @@ body.page-context--lobby .host-badge {
   top: -2px;
   line-height: 1.2;
   padding-block: 0.04em;
-  color: #ffffff;
-  background: linear-gradient(180deg, #ffffff 0%, #ffc896 45%, #f08c3a 100%);
+  color: var(--pure-white);
+  background: linear-gradient(180deg, var(--pure-white) 0%, var(--amber-highlight) 45%, var(--accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

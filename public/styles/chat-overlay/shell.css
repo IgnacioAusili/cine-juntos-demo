@@ -74,7 +74,7 @@ body:not(.page-context--lobby)
   border: 0;
   border-radius: var(--radius-md);
   background: rgba(7, 10, 12, 0.86);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 28px var(--black-alpha-18);
 }
 
 .player-frame[data-chat-style="float"] .player-chat {

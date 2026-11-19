@@ -133,7 +133,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 16%);
+  background: linear-gradient(180deg, var(--white-alpha-07), transparent 16%);
   content: "";
   pointer-events: none;
 }
@@ -153,7 +153,7 @@
 .lobby-screen__description--highlight {
   color: var(--accent);
   font-weight: 700;
-  background: linear-gradient(110deg, var(--accent) 0%, #fff 45%, var(--accent) 70%);
+  background: linear-gradient(110deg, var(--accent) 0%, var(--pure-white) 45%, var(--accent) 70%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;

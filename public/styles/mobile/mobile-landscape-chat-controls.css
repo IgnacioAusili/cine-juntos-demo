@@ -37,22 +37,20 @@
 @media (hover: none) and (pointer: coarse) {
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area__collapse-icon-anchor {
-    width: 26px;
-    height: 26px;
-    flex-basis: 26px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: var(--mobile-landscape-collapse-anchor-size);
+    height: var(--mobile-landscape-collapse-anchor-size);
+    flex-basis: var(--mobile-landscape-collapse-anchor-size);
+    border: var(--mobile-landscape-collapse-anchor-border);
     border-radius: 999px;
-    background: rgba(20, 24, 28, 0.9);
-    box-shadow:
-      0 4px 14px rgba(0, 0, 0, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: var(--surface-dark-alpha-90);
+    box-shadow: var(--mobile-landscape-collapse-anchor-shadow);
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] #dockChatButton {
-    width: 24px;
-    min-height: 24px;
-    height: 24px;
-    flex-basis: 24px;
+    width: var(--mobile-landscape-chat-action-size);
+    min-height: var(--mobile-landscape-chat-action-size);
+    height: var(--mobile-landscape-chat-action-size);
+    flex-basis: var(--mobile-landscape-chat-action-size);
   }
 
   /* En un reproductor apaisado bajo el chat interno se alinea con el botón
@@ -61,108 +59,119 @@
      inferior. */
   html.page-context--viewport-landscape body:not(.page-context--lobby) .player-frame:not(.mini-player-surface) > .player-chat {
     top: var(--inside-chat-top-offset);
-    right: 42px;
+    right: var(--mobile-landscape-player-chat-right-inset);
     bottom: var(--player-chat-bottom-inset);
     left: auto;
-    width: min(250px, calc(100% - 52px));
+    width: min(var(--mobile-landscape-player-chat-max-width), calc(100% - var(--mobile-landscape-player-chat-inline-clearance)));
     max-height: calc(
       100% - var(--inside-chat-top-offset) - var(--player-chat-bottom-inset)
     );
-    z-index: 12;
+    z-index: var(--mobile-landscape-player-chat-layer);
   }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area > .message-form .message-form__input-wrapper {
-    min-height: 30px;
-    align-items: center;
-    border-radius: 16px;
-    padding-left: 4px;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area > .message-form .message-form__input-wrapper .message-form__rich-editor {
-    min-height: 30px;
-    max-height: 66px;
-    padding-block: 5px;
-    padding-inline: 8px;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area > .message-form .message-form__input-wrapper .icon-button--emoji-trigger {
-    align-self: flex-end;
-    flex: 0 0 24px;
-    width: 24px;
-    min-height: 30px;
-    height: 30px;
-    margin: 0;
-    padding: 0;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area > .message-form .message-form__input-wrapper .icon-button--send {
-    align-self: flex-end;
-    flex: 0 0 34px;
-    width: 34px;
-    min-height: 30px;
-    height: 30px;
-    margin: 0;
-    padding: 0;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--emoji-trigger,
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--send {
-    align-self: center;
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view[data-chat-dock="right"] {
+      .chat-area > .message-form .message-form__input-wrapper {
+        min-height: var(--mobile-landscape-composer-height);
+        align-items: center;
+        border-radius: var(--radius-lg);
+        padding-left: var(--mobile-landscape-composer-leading-padding);
+      }
+      .chat-area > .message-form .message-form__input-wrapper .message-form__rich-editor {
+        min-height: var(--mobile-landscape-composer-height);
+        max-height: var(--mobile-landscape-composer-max-height);
+        padding-block: var(--mobile-landscape-composer-padding-block);
+        padding-inline: var(--mobile-landscape-composer-padding-inline);
+      }
+      .chat-area > .message-form .message-form__input-wrapper .icon-button--emoji-trigger {
+        align-self: flex-end;
+        flex: 0 0 var(--mobile-landscape-chat-action-size);
+        width: var(--mobile-landscape-chat-action-size);
+        min-height: var(--mobile-landscape-composer-height);
+        height: var(--mobile-landscape-composer-height);
+        margin: 0;
+        padding: 0;
+      }
+      .chat-area > .message-form .message-form__input-wrapper .icon-button--send {
+        align-self: flex-end;
+        flex: 0 0 var(--mobile-landscape-composer-send-size);
+        width: var(--mobile-landscape-composer-send-size);
+        min-height: var(--mobile-landscape-composer-height);
+        height: var(--mobile-landscape-composer-height);
+        margin: 0;
+        padding: 0;
+      }
+      .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--emoji-trigger {
+        align-self: center;
+      }
+      .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--send {
+        align-self: center;
+      }
+    }
   }
 
   /* El chat interno conserva en landscape el mismo composer compacto que
      usa el reproductor en portrait, en lugar de heredar el tamaño del chat
      externo lateral. */
   html.page-context--viewport-landscape body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay {
-    padding-inline: 8px;
-    padding-bottom: 8px;
+    padding-inline: var(--mobile-landscape-composer-padding-inline);
+    padding-bottom: var(--mobile-landscape-player-composer-block-padding);
   }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay .message-form__input-wrapper {
-    width: 100%;
-    min-height: var(--player-chat-composer-field-height);
-    border-radius: 16px;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock] .player-frame .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {
-    height: var(--player-chat-composer-field-height);
-    min-height: var(--player-chat-composer-field-height);
-    max-height: 66px;
-    padding: var(--player-chat-composer-field-padding-block) 6px;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger {
-    align-self: flex-end;
-    width: 24px;
-    min-height: 30px;
-    height: 30px;
-    flex-basis: 24px;
-    margin: 0;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send {
-    align-self: flex-end;
-    width: 34px;
-    min-height: 30px;
-    height: 30px;
-    flex-basis: 34px;
-    margin: 0;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--emoji-trigger,
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--send {
-    align-self: center;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .message-form .message-form__input-wrapper .icon-button--emoji-trigger,
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .message-form .message-form__input-wrapper .icon-button--send {
-    margin-top: 0;
-    margin-bottom: 0;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view--chat-collapsed.session-view--chat-parallel[data-chat-dock="right"] .chat-area {
-    flex-basis: 0;
-    width: 0;
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .player-frame {
+      .message-form.message-form--overlay .message-form__input-wrapper {
+        width: 100%;
+        min-height: var(--player-chat-composer-field-height);
+        border-radius: var(--radius-lg);
+      }
+    }
+    .session-view[data-chat-dock] {
+      .player-frame .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {
+        height: var(--player-chat-composer-field-height);
+        min-height: var(--player-chat-composer-field-height);
+        max-height: var(--mobile-landscape-composer-max-height);
+        padding: var(--player-chat-composer-field-padding-block) var(--mobile-landscape-player-composer-inline-padding);
+      }
+    }
+    .player-frame {
+      .message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger {
+        align-self: flex-end;
+        width: var(--mobile-landscape-chat-action-size);
+        min-height: var(--mobile-landscape-composer-height);
+        height: var(--mobile-landscape-composer-height);
+        flex-basis: var(--mobile-landscape-chat-action-size);
+        margin: 0;
+      }
+      .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send {
+        align-self: flex-end;
+        width: var(--mobile-landscape-composer-send-size);
+        min-height: var(--mobile-landscape-composer-height);
+        height: var(--mobile-landscape-composer-height);
+        flex-basis: var(--mobile-landscape-composer-send-size);
+        margin: 0;
+      }
+      .message-form.message-form--overlay .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--emoji-trigger {
+        align-self: center;
+      }
+      .message-form.message-form--overlay .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--send {
+        align-self: center;
+      }
+    }
+    .session-view[data-chat-dock="right"] {
+      .message-form .message-form__input-wrapper .icon-button--emoji-trigger {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      .message-form .message-form__input-wrapper .icon-button--send {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+    }
+    .session-view--chat-collapsed.session-view--chat-parallel[data-chat-dock="right"] {
+      .chat-area {
+        flex-basis: 0;
+        width: 0;
+      }
+    }
   }
 
   /* La variante apaisada representa la composición paralela cuando la eligió
@@ -179,55 +188,40 @@
     width: var(--chat-panel-width);
     min-width: 0;
   }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view--chat-collapsed.session-view--chat-parallel[data-chat-dock="right"] .chat-area {
-    flex-basis: 0;
-    width: 0;
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view--chat-collapsed.session-view--chat-parallel[data-chat-dock="right"] {
+      .chat-area {
+        flex-basis: 0;
+        width: 0;
+      }
+    }
   }
 
   /* Al abrir el teclado en el chat lateral, el viewport de layout se reduce.
      Comprimir el workspace contra ese alto mantiene video y chat anclados a
      la misma posición de página; el scroll automático de Chrome ya no tiene
      que subir toda la sesión para encontrar el composer. */
-  html.page-context--viewport-landscape.page-context--right-chat-keyboard-open
-    body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .session-view[data-chat-dock="right"] .o-workspace {
-    height: var(--right-chat-visible-height, var(--app-viewport-height)) !important;
-    max-height: var(--right-chat-visible-height, var(--app-viewport-height)) !important;
-    min-height: 0 !important;
-  }
-
-  html.page-context--viewport-landscape.page-context--right-chat-keyboard-open
-    body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .session-view[data-chat-dock="right"] .o-video-area,
-  html.page-context--viewport-landscape.page-context--right-chat-keyboard-open
-    body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .session-view[data-chat-dock="right"] .chat-area {
-    height: 100% !important;
-    min-height: 0 !important;
+  html.page-context--viewport-landscape.page-context--right-chat-keyboard-open body:not(.page-context--lobby):not(.page-context--fullscreen) {
+    .session-view[data-chat-dock="right"] {
+      .o-workspace {
+        height: var(--right-chat-visible-height, var(--app-viewport-height));
+        max-height: var(--right-chat-visible-height, var(--app-viewport-height));
+        min-height: 0;
+      }
+      .o-video-area {
+        height: 100%;
+        min-height: 0;
+      }
+      .chat-area {
+        height: 100%;
+        min-height: 0;
+      }
+    }
   }
 
   /* El teclado puede abrirse mientras el overlay del reproductor está visible.
      La clase conserva la transición de la barra y no captura punteros, por lo
      que un toque sobre el video sigue llegando a fullscreen.js. */
-  body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .session-view[data-chat-dock="right"] .player-frame.player-controls-bar--keyboard-hidden
-    .player-frame__bottom-actions,
-  body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .session-view[data-chat-dock="right"] .player-frame.player-controls-bar--keyboard-hidden
-    .player-frame__center-actions {
-    opacity: 0;
-    pointer-events: none;
-    transition:
-      opacity 180ms ease,
-      transform 180ms ease;
-  }
-
-  body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .session-view[data-chat-dock="right"] .player-frame.player-controls-bar--keyboard-hidden
-    .player-frame__bottom-actions {
-    transform: translateY(6px);
-  }
 
   /* Solo el landscape full-bleed móvil elimina el gutter exterior. La
      variante de tablet conserva el marco separado y sus radios. */
@@ -239,15 +233,22 @@
     html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .player-frame:not(.mini-player-surface),
     html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area,
     html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area::before {
-      border-radius: 0 !important;
+      border-radius: 0;
     }
-
-    html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .player-frame:not(.mini-player-surface),
-    html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .player-frame:not(.mini-player-surface) video {
-      width: 100% !important;
-      max-width: 100%;
-      min-width: 0;
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view[data-chat-dock="right"] {
+      .player-frame:not(.mini-player-surface) {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .player-frame:not(.mini-player-surface) video {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
     }
+  }
 
   }
 
@@ -255,7 +256,7 @@
      la toolbar siguen disponibles fuera de fullscreen, pero no consumen alto
      del video cuando la pantalla apaisada queda limitada por el teclado. */
   html.page-context--viewport-landscape body.page-context--fullscreen {
-    width: var(--app-viewport-width, 100vw);
+    width: var(--app-viewport-width, var(--mobile-landscape-viewport-width-fallback));
     height: var(--app-viewport-height);
     min-height: 0;
     overflow: hidden;

@@ -47,7 +47,7 @@
   height: 1px;
   background: rgba(0, 0, 0, 0.64);
   border-radius: 999px;
-  box-shadow: 0 0 20px 8px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 0 20px 8px var(--black-alpha-22);
   filter: blur(6px);
   content: "";
   pointer-events: none;
@@ -60,7 +60,7 @@
   align-items: flex-end;
   width: 100%;
   min-width: 0;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--white-alpha-06);
   border-radius: 18px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)),
@@ -74,9 +74,9 @@
     box-shadow 0.2s ease,
     background 0.2s ease;
   box-shadow:
-    0 14px 24px -12px rgba(0, 0, 0, 0.42),
-    0 6px 12px -8px rgba(0, 0, 0, 0.22),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    0 14px 24px -12px var(--black-alpha-42),
+    0 6px 12px -8px var(--black-alpha-22),
+    0 0 0 1px var(--white-alpha-04) inset;
 }
 
 .message-form .message-form__textarea-shell {
@@ -96,8 +96,8 @@
   box-shadow:
     0 16px 26px -12px rgba(0, 0, 0, 0.48),
     0 7px 14px -8px rgba(0, 0, 0, 0.24),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 0 0 1px rgba(47, 184, 164, 0.12) inset;
+    0 0 0 1px var(--white-alpha-10),
+    0 0 0 1px var(--teal-glow-faint) inset;
 }
 
 /* Durante el despliegue de escritorio, el panel y la página suben juntos.
@@ -250,5 +250,5 @@
   width: 100%;
   min-height: 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--scrollbar-thumb-color);
 }

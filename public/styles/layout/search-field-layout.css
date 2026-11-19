@@ -102,8 +102,8 @@
 .chat-name-editor__edit-button:not(:disabled):hover,
 .chat-name-editor__edit-button:not(:disabled):focus-visible,
 .chat-name-editor__edit-button:not(:disabled).u-touch-hover {
-  color: #ffffff;
-  filter: brightness(1.08) drop-shadow(0 0 3px rgba(255, 255, 255, 0.82));
+  color: var(--pure-white);
+  filter: brightness(1.08) drop-shadow(0 0 3px var(--white-alpha-82));
 }
 
 @media (hover: none) {
@@ -121,8 +121,8 @@
 
   .chat-name-editor__edit-button:not(:disabled).u-touch-hover,
   .chat-name-editor__edit-button:not(:disabled).u-touch-hover:hover {
-    color: #ffffff;
-    filter: brightness(1.08) drop-shadow(0 0 3px rgba(255, 255, 255, 0.82));
+    color: var(--pure-white);
+    filter: brightness(1.08) drop-shadow(0 0 3px var(--white-alpha-82));
   }
 }
 

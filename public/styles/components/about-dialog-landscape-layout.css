@@ -1,39 +1,59 @@
 @media (min-width: 681px) and (max-width: 1023px) and (orientation: landscape) {
+  .about-dialog {
+    --about-dialog-copy-line-height: 1.5;
+    --about-dialog-content-block-end-padding: 18px;
+    --about-dialog-section-gap: 18px;
+    --about-dialog-content-inline-inset: 20px;
+    --about-dialog-details-list-gap: 12px;
+    --about-dialog-details-row-gap: 14px;
+    --about-dialog-details-row-block-end-padding: 10px;
+    --about-dialog-intro-size: clamp(1.1rem, 1.8vw, 1.18rem);
+    --about-dialog-detail-label-font-size: 0.84rem;
+    --about-dialog-details-value-size: clamp(1rem, 1.7vw, 1.05rem);
+    --about-dialog-disclaimer-size: clamp(0.94rem, 1.55vw, 1rem);
+    --about-dialog-details-label-column-size: 82px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1023px) and (orientation: landscape) {
   .about-dialog__content {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 0 20px 18px;
+    padding:
+      0
+      var(--about-dialog-content-inline-inset)
+      var(--about-dialog-content-block-end-padding);
   }
 
   .about-dialog__intro {
-    margin: 18px 0;
-    font-size: clamp(1.1rem, 1.8vw, 1.18rem);
-    line-height: 1.5;
+    margin: var(--about-dialog-section-gap) 0;
+    font-size: var(--about-dialog-intro-size);
+    line-height: var(--about-dialog-copy-line-height);
   }
 
   .about-dialog__details {
-    gap: 12px;
+    gap: var(--about-dialog-details-list-gap);
   }
 
   .about-dialog__details > div {
-    grid-template-columns: 82px minmax(0, 1fr);
-    gap: 14px;
-    padding-bottom: 10px;
+    grid-template-columns: var(--about-dialog-details-label-column-size) minmax(0, 1fr);
+    gap: var(--about-dialog-details-row-gap);
+    padding-bottom: var(--about-dialog-details-row-block-end-padding);
   }
 
   .about-dialog__details dt {
-    font-size: 0.84rem;
+    font-size: var(--about-dialog-detail-label-font-size);
   }
 
   .about-dialog__details dd {
-    font-size: clamp(1rem, 1.7vw, 1.05rem);
-    line-height: 1.5;
+    font-size: var(--about-dialog-details-value-size);
+    line-height: var(--about-dialog-copy-line-height);
   }
 
   .about-dialog__disclaimer {
-    margin: 18px 0 0;
-    font-size: clamp(0.94rem, 1.55vw, 1rem);
-    line-height: 1.5;
+    margin: var(--about-dialog-section-gap) 0 0;
+    font-size: var(--about-dialog-disclaimer-size);
+    line-height: var(--about-dialog-copy-line-height);
   }
 }

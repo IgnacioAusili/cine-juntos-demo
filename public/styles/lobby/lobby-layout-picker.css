@@ -5,8 +5,7 @@
 body.page-context--lobby[data-lobby-flow="single-column"] {
   height: auto;
   min-height: 100dvh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 body.page-context--lobby[data-lobby-flow="single-column"] .app-shell {
@@ -89,7 +88,7 @@ body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__title {
     gap: 4px;
     width: min(190px, calc(100vw - 28px));
     padding: 6px 8px 7px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid var(--white-alpha-14);
     border-radius: 10px;
     background: rgba(13, 16, 19, 0.88);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);

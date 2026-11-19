@@ -4,7 +4,7 @@
   --session-page-background:
     radial-gradient(circle at 18% -8%, rgba(240, 140, 58, 0.18), transparent 42%),
     radial-gradient(circle at 92% 8%, rgba(47, 184, 164, 0.13), transparent 44%),
-    radial-gradient(circle at 50% 108%, rgba(240, 140, 58, 0.08), transparent 50%),
+    radial-gradient(circle at 50% 108%, var(--amber-glow-faint), transparent 50%),
     linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
     var(--bg);
@@ -43,15 +43,14 @@ html {
   scrollbar-width: none;
 }
 
-/* El lobby puede crecer un poco más que el viewport en teléfonos bajos, pero
-   no debe activar el rebote visual del root al arrastrar desde sus extremos.
-   Ese rebote mueve temporalmente también las capas fijas del fondo. */
+/* El lobby queda contenido en el viewport y no desplaza el root al arrastrar. */
 html:has(body.page-context--lobby) {
+  overflow: hidden;
   overscroll-behavior-y: none;
   background:
     radial-gradient(circle at 18% -8%, rgba(240, 140, 58, 0.18), transparent 42%),
     radial-gradient(circle at 92% 8%, rgba(47, 184, 164, 0.13), transparent 44%),
-    radial-gradient(circle at 50% 108%, rgba(240, 140, 58, 0.08), transparent 50%),
+    radial-gradient(circle at 50% 108%, var(--amber-glow-faint), transparent 50%),
     linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
     linear-gradient(135deg, transparent 0 45%, rgba(255, 255, 255, 0.025) 45% 46%, transparent 46%),
@@ -95,8 +94,7 @@ body:not(.page-context--ready) {
 body.page-context--lobby {
   position: relative;
   isolation: isolate;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   overscroll-behavior-y: none;
   background: transparent;
   background-image: none;
@@ -206,7 +204,7 @@ select:focus {
 .message-form .message-form__rich-editor:focus,
 .message-form.message-form--overlay textarea:focus {
   border-color: var(--glass-border-strong);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px var(--white-alpha-06);
 }
 
 select {
@@ -229,5 +227,5 @@ textarea::-webkit-scrollbar {
 .chat-message-list::-webkit-scrollbar-thumb,
 textarea::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--scrollbar-thumb-color);
 }

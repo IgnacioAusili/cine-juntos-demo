@@ -1,6 +1,6 @@
 .tooltip-layer {
   --tooltip-border-width: 1px;
-  --tooltip-border-color: rgba(255, 255, 255, 0.16);
+  --tooltip-border-color: var(--white-alpha-16);
   --tooltip-radius: 12px;
   --tooltip-tail-width: 14px;
   --tooltip-tail-height: 7px;
@@ -31,7 +31,7 @@
 
 .tooltip-layer {
   position: fixed;
-  z-index: 10000;
+  z-index: var(--layer-tooltip);
   display: block;
   box-sizing: border-box;
   width: max-content;
@@ -116,7 +116,7 @@
 
 .tooltip-layer__svg path {
   fill: rgba(8, 10, 12, 0.97);
-  stroke: var(--tooltip-border-color, rgba(255, 255, 255, 0.16));
+  stroke: var(--tooltip-border-color, var(--white-alpha-16));
   stroke-width: var(--tooltip-border-width, 1px);
   stroke-linejoin: round;
 }

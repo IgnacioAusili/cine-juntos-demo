@@ -114,11 +114,35 @@ const unitlessMagicProperties = new Set([
   "z-index",
 ]);
 
+// Valores estructurales de CSS; no representan decisiones de diseño que requieran tokens.
+const structuralCssValues = new Map([
+  ["border-radius", new Set(["999px"])],
+  ["flex", new Set(["1"])],
+  ["grid-template", new Set(["1fr"])],
+  ["grid-template-columns", new Set(["1fr"])],
+  ["grid-template-rows", new Set(["1fr"])],
+  ["height", new Set(["100%"])],
+  ["max-height", new Set(["100%"])],
+  ["max-width", new Set(["100%"])],
+  ["min-height", new Set(["100%"])],
+  ["min-width", new Set(["100%"])],
+  ["opacity", new Set(["1"])],
+  ["left", new Set(["50%", "100%"])],
+  ["right", new Set(["50%", "100%"])],
+  ["top", new Set(["50%", "100%"])],
+  ["bottom", new Set(["50%", "100%"])],
+  ["transform", new Set(["-50%", "50%"])],
+  ["translate", new Set(["-50%", "50%"])],
+  ["width", new Set(["100%"])],
+]);
+
 const numberWithOptionalUnit = /^([+-]?(?:\d*\.\d+|\d+\.?\d*)(?:e[+-]?\d+)?)([a-zA-Z]+|%)?$/i;
 
 function isMagicNumber(token, property) {
   const match = token.match(numberWithOptionalUnit);
   if (!match) return false;
+
+  if (structuralCssValues.get(property)?.has(token.toLowerCase())) return false;
 
   const numericValue = Number(match[1]);
   const unit = match[2];

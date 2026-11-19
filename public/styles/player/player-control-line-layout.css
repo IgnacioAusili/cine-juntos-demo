@@ -60,7 +60,7 @@
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) {
   border: 0;
   background: transparent;
-  color: var(--accent-soft, #d8fff9);
+  color: var(--accent-soft);
   transform: none;
 }
 
@@ -78,7 +78,7 @@
   background: transparent;
   box-shadow: none;
   backdrop-filter: none;
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--white-alpha-74);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select:hover,
@@ -89,30 +89,30 @@
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):hover,
 .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):focus-within {
-  color: var(--accent-soft, #d8fff9);
+  color: var(--accent-soft);
   transform: none;
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):hover::after,
 .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):focus-within::after {
-  color: var(--accent-soft, #d8fff9);
-  border-right-color: var(--accent-soft, #d8fff9);
-  border-bottom-color: var(--accent-soft, #d8fff9);
+  color: var(--accent-soft);
+  border-right-color: var(--accent-soft);
+  border-bottom-color: var(--accent-soft);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing,
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:hover,
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:focus-within {
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--white-alpha-74);
   transform: none !important;
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing::after,
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:hover::after,
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:focus-within::after {
-  color: rgba(255, 255, 255, 0.74);
-  border-right-color: rgba(255, 255, 255, 0.74);
-  border-bottom-color: rgba(255, 255, 255, 0.74);
+  color: var(--white-alpha-74);
+  border-right-color: var(--white-alpha-74);
+  border-bottom-color: var(--white-alpha-74);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select::after {
@@ -155,8 +155,8 @@
       90deg,
       var(--amber) 0,
       var(--accent) var(--player-progress),
-      rgba(255, 255, 255, 0.22) var(--player-progress),
-      rgba(255, 255, 255, 0.22) 100%
+      var(--white-alpha-22) var(--player-progress),
+      var(--white-alpha-22) 100%
     );
   cursor: pointer;
   transition: height 150ms ease;
@@ -167,7 +167,7 @@
   border: 0;
   background: transparent;
   padding: 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--white-alpha-78);
   font-size: 0.68rem;
   font-variant-numeric: tabular-nums;
   font-family: inherit;
@@ -191,23 +191,23 @@
 }
 
 .player-progress-group__time--total {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--white-alpha-78);
   cursor: pointer;
   transition: color 180ms ease, opacity 180ms ease;
 }
 
 .player-progress-group__time--total[data-mode="remaining"] {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--white-alpha-78);
 }
 
 .player-progress-group__time[data-disabled="true"] {
-  color: rgba(255, 255, 255, 0.42);
+  color: var(--white-alpha-42);
   opacity: 0.7;
 }
 
 .player-progress-group__time--total:hover,
 .player-progress-group__time--total:focus-visible {
-  color: #ffffff;
+  color: var(--pure-white);
 }
 
 .player-progress-group__time--total:disabled {
@@ -216,5 +216,5 @@
 
 .player-progress-group__time--total[data-disabled="true"]:hover,
 .player-progress-group__time--total[data-disabled="true"]:focus-visible {
-  color: rgba(255, 255, 255, 0.42);
+  color: var(--white-alpha-42);
 }

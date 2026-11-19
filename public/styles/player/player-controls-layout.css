@@ -138,7 +138,7 @@
   appearance: none;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--white-alpha-20);
   cursor: ew-resize;
   opacity: 0.86;
   transition: opacity 150ms ease;
@@ -155,8 +155,8 @@
     90deg,
     var(--accent) 0,
     var(--accent) var(--scroll-position, 0%),
-    rgba(255, 255, 255, 0.22) var(--scroll-position, 0%),
-    rgba(255, 255, 255, 0.22) 100%
+    var(--white-alpha-22) var(--scroll-position, 0%),
+    var(--white-alpha-22) 100%
   );
 }
 
@@ -164,7 +164,7 @@
   height: 4px;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--white-alpha-22);
 }
 
 .player-controls-bar__scroll-indicator::-webkit-slider-thumb {
@@ -174,7 +174,7 @@
   appearance: none;
   border: 0;
   border-radius: 999px;
-  background: var(--accent-soft, #d8fff9);
+  background: var(--accent-soft);
   box-shadow: 0 0 0 2px rgba(8, 11, 13, 0.55);
 }
 
@@ -183,7 +183,7 @@
   height: 8px;
   border: 0;
   border-radius: 999px;
-  background: var(--accent-soft, #d8fff9);
+  background: var(--accent-soft);
   box-shadow: 0 0 0 2px rgba(8, 11, 13, 0.55);
 }
 

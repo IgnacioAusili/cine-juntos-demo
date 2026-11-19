@@ -66,7 +66,7 @@
   place-items: center;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--white-alpha-78);
   padding: 0;
   pointer-events: auto;
   cursor: pointer;
@@ -151,7 +151,7 @@
 .chat-area__collapse-handle.u-touch-hover,
 .chat-area__collapse-hover-zone.u-touch-hover .chat-area__collapse-handle,
 .chat-area__collapse-handle:focus-visible {
-  color: #fff;
+  color: var(--pure-white);
   background: transparent;
 }
 

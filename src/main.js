@@ -1,5 +1,6 @@
 // Punto de entrada: inicializa la app y conecta los modulos principales.
 import "../public/firebase-config.js";
+import "./features/tooltip/tooltip-page-lifecycle.js";
 
 import {
   dom,
@@ -33,26 +34,6 @@ import {
   showLobby,
   initializeAboutDialog,
 } from "./features/session/session-ui.js";
-import {
-  buildEmojiPicker,
-  getPersistedInsideChatStyle,
-  setInsideChatStyle,
-  setInsideChatVisible,
-  setChatDock,
-  restoreExternalChatCollapsed,
-  syncChatAutoExpandControls,
-  updateCollapseButton,
-  updateCharCounter,
-  wireChatEvents,
-} from "./features/chat/index.js";
-import {
-  initializePlayer,
-  wirePlayerEvents,
-} from "./features/player/index.js";
-import { wireMobileFullscreenOrientation } from "./features/player/fullscreen/mobile-fullscreen-orientation.js";
-import { wireMobileChatKeyboardControls } from "./features/player/mobile-chat-keyboard-controls.js";
-import { wireMobileBottomChatHeader } from "./features/chat/dock/mobile-chat-header.js";
-import { wireMobileLandscapeVideoSnap } from "./features/player/mobile-landscape-video-snap.js";
 import { joinRoom, wireRoomEvents } from "./features/room/index.js";
 import { requestRoomEntry } from "./features/room/room-firebase-access.js";
 import { wireTouchHover } from "./core/touch-interactions.js";
@@ -97,27 +78,8 @@ wireTouchHover(dom.aboutButton, {
 wireIdentityEvents();
 wireTouchHover(dom.editNameButton, { delay: 0 });
 wireTouchHover(dom.confirmNameButton, { delay: 0 });
-wireChatEvents();
-wirePlayerEvents();
-wireMobileChatKeyboardControls();
-wireMobileFullscreenOrientation();
-wireMobileLandscapeVideoSnap();
-buildEmojiPicker();
-initializePlayer();
-setInsideChatStyle(getPersistedInsideChatStyle());
-setInsideChatVisible(false);
-setChatDock(localStorage.getItem("cine-juntos-chat-dock") || "right", {
-  skipTransition: true,
-  preserveScroll: true,
-});
-restoreExternalChatCollapsed();
-wireMobileBottomChatHeader();
 wireDebugPanelTools();
 wireMobileKeyboardDiagnostics();
-syncChatAutoExpandControls();
-updateCollapseButton();
-updateCharCounter(dom.messageInput, false);
-updateCharCounter(dom.overlayMessageInput, true);
 window.addEventListener("load", hydrateIcons);
 window.addEventListener("load", openDialogTestRoute, { once: true });
 window.addEventListener("load", () => {

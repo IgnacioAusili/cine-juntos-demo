@@ -1,12 +1,12 @@
 :root {
-  background: #050607;
+  background: var(--ink-deep);
 }
 
 body.page-context--ready {
   min-width: 320px;
   min-height: 210px;
   overflow: hidden;
-  background: #050607;
+  background: var(--ink-deep);
 }
 
 .mini-player-surface {

@@ -23,7 +23,8 @@ export default defineConfig({
             {
               name: "app",
               test: (id) => /[\\/]src[\\/]/.test(id)
-                && !/[\\/]src[\\/]main\.js(?:\?|$)/.test(id),
+                && !/[\\/]src[\\/]main\.js(?:\?|$)/.test(id)
+                && !/[\\/]src[\\/]features[\\/](?:chat|player)(?:[\\/]|$)/.test(id),
               maxSize: 768 * 1024,
             },
           ],

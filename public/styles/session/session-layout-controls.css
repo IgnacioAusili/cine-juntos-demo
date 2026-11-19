@@ -1,27 +1,30 @@
-/* Los controles de panel lateral siguen el modo que quedó en una sola fila. */
-.session-view:not(.session-view--layout-stacked) .player-frame__actions {
-  top: 5px;
-  right: 8px;
+.session-view:not(.session-view--layout-stacked) {
+  --session-player-actions-block-inset: 5px;
+  --session-player-actions-inline-inset: 8px;
 }
 
 .session-view:not(.session-view--layout-stacked) #playerChatToggleButton {
-  width: 36px;
-  min-height: 36px;
-  flex-basis: 36px;
-  margin-top: 2px;
+  --session-player-chat-toggle-size: 36px;
+  --session-player-chat-toggle-icon-size: 20px;
+  --session-player-chat-toggle-block-offset: 2px;
+}
+
+/* Los controles de panel lateral siguen el modo que quedó en una sola fila. */
+.session-view:not(.session-view--layout-stacked) .player-frame__actions {
+  top: var(--session-player-actions-block-inset);
+  right: var(--session-player-actions-inline-inset);
+}
+
+.session-view:not(.session-view--layout-stacked) #playerChatToggleButton {
+  width: var(--session-player-chat-toggle-size);
+  min-height: var(--session-player-chat-toggle-size);
+  flex-basis: var(--session-player-chat-toggle-size);
+  margin-top: var(--session-player-chat-toggle-block-offset);
 }
 
 .session-view:not(.session-view--layout-stacked) #playerChatToggleButton > svg {
-  width: 20px;
-  height: 20px;
-}
-
-.session-view:not(.session-view--layout-stacked):not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-  top: 50%;
-  right: 24px;
-  bottom: auto;
-  height: 72px;
-  transform: translateY(-50%);
+  width: var(--session-player-chat-toggle-icon-size);
+  height: var(--session-player-chat-toggle-icon-size);
 }
 
 .session-view:not(.session-view--layout-stacked).session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
@@ -33,11 +36,10 @@
 }
 
 .session-view:not(.session-view--layout-stacked)[data-chat-dock="bottom"] .chat-tools {
-  min-height: 40px;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-right: 120px;
-  grid-template-columns: auto minmax(0, 1fr) 140px;
+  min-height: var(--session-bottom-chat-tools-min-block-size);
+  padding-block: var(--session-bottom-chat-tools-compact-block-padding);
+  padding-right: var(--session-bottom-chat-tools-actions-reservation);
+  grid-template-columns: auto minmax(0, 1fr) var(--session-bottom-chat-tools-actions-track);
 }
 
 .session-view:not(.session-view--layout-stacked)[data-chat-dock="bottom"] .chat-tools > * {
@@ -60,56 +62,56 @@
 .session-view:not(.session-view--layout-stacked)[data-chat-dock="bottom"] .chat-name-editor__edit-row input[type="text"],
 .session-view:not(.session-view--layout-stacked)[data-chat-dock="bottom"] .chat-name-editor__edit-row input[type="search"],
 .session-view:not(.session-view--layout-stacked)[data-chat-dock="bottom"] .chat-name-editor__confirm-button {
-  transition: none !important;
+  transition: none;
 }
 
 .session-view:not(.session-view--layout-stacked)[data-chat-dock="bottom"] .chat-area__collapse-handle {
-  width: 28px;
-  height: 28px;
+  width: var(--session-bottom-collapse-handle-size);
+  height: var(--session-bottom-collapse-handle-size);
 }
 
 .session-view:not(.session-view--layout-stacked):not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
-  transform: translate(-50%, calc(-50% - 2px));
+  transform: translate(-50%, calc(-50% - var(--session-bottom-chat-tools-collapse-nudge)));
 }
 
-.session-view:not(.session-view--layout-stacked).session-view--chat-dock-switching[data-chat-dock="right"]
+.session-view--chat-dock-switching:not(.session-view--layout-stacked)[data-chat-dock="right"]
   .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
   visibility: hidden;
-  opacity: 0 !important;
+  opacity: 0;
   pointer-events: none;
 }
 
 .session-view:not(.session-view--layout-stacked).session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-handle {
-  opacity: 1 !important;
+  opacity: 1;
   cursor: pointer;
 }
 
 .session-view:not(.session-view--layout-stacked):not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-  top: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: calc(100% - var(--chat-panel-width)) !important;
-  width: 30px !important;
-  height: 40px !important;
-  transform: translate(-50%, -50%) !important;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: calc(100% - var(--chat-panel-width));
+  width: var(--session-right-collapse-hover-zone-inline-size);
+  height: var(--session-right-collapse-hover-zone-block-size);
+  transform: translate(-50%, -50%);
 }
 
 .session-view:not(.session-view--layout-stacked):not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-handle {
-  width: 30px !important;
-  height: 40px !important;
+  width: var(--session-right-collapse-hover-zone-inline-size);
+  height: var(--session-right-collapse-hover-zone-block-size);
 }
 
-/* Cuando el layout ubica la flecha en el header, esta regla debe prevalecer
-   sobre el anclaje lateral anterior, que tiene !important en sus propiedades. */
+/* Al ubicar la flecha en el header, conservar el espacio reservado para los
+   controles del encabezado. El orden posterior resuelve este estado contra el lateral. */
 .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
-  box-sizing: border-box !important;
-  padding-inline-start: 38px !important;
+  box-sizing: border-box;
+  padding-inline-start: var(--session-chat-collapse-in-header-inset);
 }
 
 .session-view:not(.session-view--layout-stacked)[data-chat-dock="bottom"] .chat-tools__actions {
   position: absolute;
   top: 50%;
-  right: var(--chat-tools-inline-gutter, 8px);
+  right: var(--chat-tools-inline-gutter);
   transform: translateY(-50%);
 }
 
@@ -118,29 +120,28 @@
    cambio de proporción del reproductor compacte el chat antes de tiempo. */
 @media (min-width: 681px) {
   .session-view:not(.session-view--layout-stacked)[data-chat-dock="bottom"] .chat-tools {
-    padding-top: 5px;
-    padding-bottom: 5px;
+    padding-block: var(--session-chat-tools-block-padding);
   }
 }
 
 .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-  top: var(--chat-right-collapse-handle-top, 19px) !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: var(--chat-right-collapse-handle-left, 4px) !important;
-  width: var(--chat-right-collapse-handle-size, 28px) !important;
-  height: var(--chat-right-collapse-handle-size, 28px) !important;
-  transform: translateY(-50%) !important;
+  top: var(--chat-right-collapse-handle-top, var(--session-chat-collapse-handle-default-top));
+  right: auto;
+  bottom: auto;
+  left: var(--chat-right-collapse-handle-left, var(--session-chat-collapse-handle-default-inline-start));
+  width: var(--chat-right-collapse-handle-size, var(--chat-collapse-icon-anchor-size));
+  height: var(--chat-right-collapse-handle-size, var(--chat-collapse-icon-anchor-size));
+  transform: translateY(-50%);
 }
 
 .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-handle {
-  width: var(--chat-right-collapse-handle-size, 28px) !important;
-  height: var(--chat-right-collapse-handle-size, 28px) !important;
+  width: var(--chat-right-collapse-handle-size, var(--chat-collapse-icon-anchor-size));
+  height: var(--chat-right-collapse-handle-size, var(--chat-collapse-icon-anchor-size));
 }
 
 .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-icon-anchor {
-  position: absolute !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }

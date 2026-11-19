@@ -60,12 +60,12 @@
   overscroll-behavior: contain;
   user-select: none;
   padding: 6px 0;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--white-alpha-16);
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(43, 55, 59, 0.97), rgba(17, 23, 26, 0.97));
   backdrop-filter: blur(14px) saturate(1.08);
   -webkit-backdrop-filter: blur(14px) saturate(1.08);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(216, 255, 249, 0.05);
+  box-shadow: 0 10px 24px var(--black-alpha-42), 0 0 0 1px rgba(216, 255, 249, 0.05);
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
@@ -107,8 +107,8 @@
     90deg,
     var(--accent-2) 0,
     var(--accent-2) var(--volume-progress),
-    rgba(255, 255, 255, 0.18) var(--volume-progress),
-    rgba(255, 255, 255, 0.18) 100%
+    var(--white-alpha-18) var(--volume-progress),
+    var(--white-alpha-18) 100%
   );
   pointer-events: none;
   transform: translateY(-50%);
@@ -133,8 +133,8 @@
     0deg,
     var(--accent-2) 0,
     var(--accent-2) var(--volume-progress),
-    rgba(255, 255, 255, 0.18) var(--volume-progress),
-    rgba(255, 255, 255, 0.18) 100%
+    var(--white-alpha-18) var(--volume-progress),
+    var(--white-alpha-18) 100%
   );
   pointer-events: none;
   transform: translateX(-50%);

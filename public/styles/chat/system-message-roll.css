@@ -16,15 +16,15 @@
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    #000 12%,
-    #000 88%,
+    var(--pure-black) 12%,
+    var(--pure-black) 88%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    #000 12%,
-    #000 88%,
+    var(--pure-black) 12%,
+    var(--pure-black) 88%,
     transparent 100%
   );
 }

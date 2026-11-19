@@ -1,22 +1,24 @@
-.about-dialog {
-  --about-dialog-surface-start: rgba(27, 31, 35, 0.98);
-  --about-dialog-surface-end: rgba(11, 15, 18, 0.98);
-  --about-dialog-surface-gradient-angle: 145deg;
+.player-dialog--error {
+  --player-dialog-error-border: 1px solid rgba(233, 68, 68, 0.28);
+  --player-dialog-error-radius: 12px;
+  --player-dialog-error-surface: linear-gradient(180deg, #161213, #0d0909);
+  --player-dialog-error-padding: 24px;
+  --player-dialog-error-shadow: 0 20px 40px var(--black-alpha-50), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .app-dialog {
-  max-width: 400px;
-  width: calc(100% - 32px);
+  max-width: var(--dialog-default-max-inline-size);
+  width: calc(100% - var(--dialog-default-inline-inset));
   color: var(--text);
   outline: none;
 }
 
 .player-dialog--error {
-  border: 1px solid rgba(233, 68, 68, 0.28);
-  border-radius: 12px;
-  background: linear-gradient(180deg, #161213, #0d0909);
-  padding: 24px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: var(--player-dialog-error-border);
+  border-radius: var(--player-dialog-error-radius);
+  background: var(--player-dialog-error-surface);
+  padding: var(--player-dialog-error-padding);
+  box-shadow: var(--player-dialog-error-shadow);
 }
 
 .about-dialog {
@@ -26,29 +28,26 @@
   );
   max-width: none;
   height: calc(
-    100dvh - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+    var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
   );
   max-height: calc(
-    100dvh - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+    var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
   );
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--glass-border-strong);
-  border-radius: 16px;
-  background: linear-gradient(
-    var(--about-dialog-surface-gradient-angle),
-    var(--about-dialog-surface-start),
-    var(--about-dialog-surface-end)
-  );
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58), 0 0 36px rgba(240, 140, 58, 0.1);
+  border: var(--about-dialog-frame-border);
+  border-radius: var(--about-dialog-frame-radius);
+  background: var(--about-dialog-surface);
+  background-attachment: fixed;
+  box-shadow: var(--about-dialog-frame-shadow);
 }
 
 .about-dialog__card {
   position: relative;
-  max-height: calc(100dvh - 24px);
+  max-height: calc(var(--app-viewport-height) - var(--about-dialog-card-viewport-inset));
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 28px 30px 26px;
+  padding: var(--about-dialog-default-card-padding);
   scrollbar-gutter: auto;
   scrollbar-width: none;
   scrollbar-color: transparent transparent;
@@ -61,15 +60,14 @@
 }
 
 .about-dialog .o-dialog-close {
-  right: 16px;
   transform: none;
 }
 
 .about-dialog__header {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding-right: 26px;
+  gap: var(--about-dialog-default-header-gap);
+  padding-right: var(--about-dialog-default-header-inline-padding);
 }
 
 .about-dialog__icon {
@@ -78,41 +76,41 @@
 }
 
 .about-dialog__icon svg {
-  width: 27px;
-  height: 27px;
+  width: var(--about-dialog-brand-icon-size);
+  height: var(--about-dialog-brand-icon-size);
   transform: rotate(180deg);
 }
 
 .about-dialog__eyebrow {
-  margin: 0 0 2px;
+  margin: 0 0 var(--about-dialog-eyebrow-block-end-gap);
   color: var(--amber);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-size: var(--about-dialog-eyebrow-size);
+  font-weight: var(--about-dialog-eyebrow-weight);
+  letter-spacing: var(--about-dialog-eyebrow-letter-spacing);
   text-transform: uppercase;
 }
 
 .about-dialog h2 {
   margin: 0;
   color: var(--text);
-  font-size: 1.3rem;
+  font-size: var(--about-dialog-title-size);
 }
 
 .about-dialog__intro {
-  margin: 20px 0 18px;
+  margin: var(--about-dialog-intro-block-start-gap) 0 var(--about-dialog-intro-block-end-gap);
   color: var(--text-soft);
-  font-size: 0.86rem;
-  line-height: 1.55;
+  font-size: var(--about-dialog-intro-size);
+  line-height: var(--about-dialog-relaxed-copy-line-height);
 }
 
 .about-dialog__description-lead {
   margin: 0;
-  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 18px), transparent 100%);
-  mask-image: linear-gradient(180deg, #000 calc(100% - 18px), transparent 100%);
+  -webkit-mask-image: var(--about-dialog-description-mask);
+  mask-image: var(--about-dialog-description-mask);
 }
 
 .about-dialog__disclosure {
-  margin-top: -10px;
+  margin-top: var(--about-dialog-disclosure-block-start-offset);
 }
 
 .about-dialog__disclosure-toggle {
@@ -120,11 +118,11 @@
   isolation: isolate;
   display: flex;
   width: 100%;
-  min-height: 46px;
+  min-height: var(--about-dialog-disclosure-toggle-min-block-size);
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  padding: 10px 0 0;
+  padding: var(--about-dialog-disclosure-toggle-block-start-padding) 0 0;
   border: 0;
   background: transparent;
   font: inherit;
@@ -135,32 +133,34 @@
 
 .about-dialog__disclosure-control {
   position: relative;
-  z-index: 1;
+  z-index: var(--about-dialog-disclosure-control-layer);
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: var(--about-dialog-disclosure-control-size);
+  height: var(--about-dialog-disclosure-control-size);
   place-items: center;
   color: var(--text-soft);
-  transition: border-color 160ms ease, color 160ms ease, transform 180ms ease;
+  transition:
+    border-color var(--about-dialog-disclosure-control-transition-duration) ease,
+    color var(--about-dialog-disclosure-control-transition-duration) ease,
+    transform var(--about-dialog-disclosure-control-transform-duration) ease;
 }
 
 .about-dialog__disclosure-control svg {
-  width: 19px;
-  height: 19px;
+  width: var(--about-dialog-disclosure-icon-size);
+  height: var(--about-dialog-disclosure-icon-size);
   stroke: currentColor;
-  stroke-width: 2.2;
+  stroke-width: var(--about-dialog-disclosure-icon-stroke-width);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .about-dialog__disclosure-label {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: var(--about-dialog-hidden-label-size);
+  height: var(--about-dialog-hidden-label-size);
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  clip-path: inset(50%);
+  clip-path: var(--about-dialog-hidden-label-clip-path);
 }
 
 .about-dialog__disclosure-toggle[hidden],
@@ -169,8 +169,8 @@
 }
 
 .about-dialog__disclosure-content {
-  margin-top: 20px;
-  padding-top: 8px;
+  margin-top: var(--about-dialog-section-gap);
+  padding-top: var(--about-dialog-disclosure-content-block-start-padding);
 }
 
 .about-dialog__disclosure-content p {
@@ -178,12 +178,12 @@
 }
 
 .about-dialog__disclosure-content p + p {
-  margin-top: 14px;
+  margin-top: var(--about-dialog-paragraph-gap);
 }
 
 .about-dialog__details {
   display: grid;
-  gap: 13px;
+  gap: var(--about-dialog-default-details-list-gap);
   margin: 0;
 }
 
@@ -199,29 +199,29 @@
 
 .about-dialog__disclosure-toggle:focus-visible {
   border-radius: 999px;
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
+  outline: var(--about-dialog-focus-outline);
+  outline-offset: var(--about-dialog-focus-outline-offset);
 }
 
 .about-dialog__details > div {
   display: grid;
-  grid-template-columns: 70px minmax(0, 1fr);
-  gap: 14px;
-  padding-bottom: 11px;
-  border-bottom: 1px solid var(--glass-border);
+  grid-template-columns: var(--about-dialog-default-label-column-size) minmax(0, 1fr);
+  gap: var(--about-dialog-default-details-row-gap);
+  padding-bottom: var(--about-dialog-default-details-row-padding);
+  border-bottom: var(--about-dialog-details-divider);
 }
 
 .about-dialog__details dt {
   color: var(--muted-2);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: var(--about-dialog-detail-label-size);
+  font-weight: var(--about-dialog-detail-label-weight);
+  letter-spacing: var(--about-dialog-detail-label-letter-spacing);
   text-transform: uppercase;
 }
 
 .about-dialog__details > div:last-child dt {
-  width: 70px;
-  line-height: 1.2;
+  width: var(--about-dialog-default-label-column-size);
+  line-height: var(--about-dialog-detail-label-line-height);
   white-space: normal;
 }
 
@@ -230,6 +230,6 @@
   margin: 0;
   overflow-wrap: anywhere;
   color: var(--text-soft);
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: var(--about-dialog-default-detail-value-size);
+  line-height: var(--about-dialog-default-detail-value-line-height);
 }

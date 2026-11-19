@@ -1,9 +1,84 @@
 .video-hosting-dialog {
+  --video-hosting-dialog-max-inline-size: 820px;
+  --video-hosting-dialog-viewport-inline-size: 100vw;
+  --video-hosting-dialog-inline-inset: var(--dialog-default-inline-inset);
+  --video-hosting-dialog-block-inset: var(--dialog-default-inline-inset);
+  --video-hosting-dialog-primary-hover-background: linear-gradient(180deg, #f5a15f, var(--amber));
+  --video-hosting-dialog-primary-hover-shadow:
+    0 0 0 1px rgba(240, 140, 58, 0.24),
+    0 8px 20px var(--amber-glow-medium),
+    inset 0 1px 0 var(--white-alpha-28);
+  --video-hosting-dialog-header-layer: 2;
+  --video-hosting-dialog-header-gap: 12px;
+  --video-hosting-dialog-header-padding: 16px 24px;
+  --video-hosting-dialog-title-size: 1.35rem;
+  --video-hosting-dialog-title-weight: 700;
+  --video-hosting-dialog-title-line-height: 1.2;
+  --video-hosting-dialog-close-target-size: 40px;
+  --video-hosting-dialog-close-inline-end-offset: -6px;
+  --video-hosting-dialog-close-icon-size: 36px;
+  --video-hosting-dialog-content-padding: 12px 24px 8px;
+  --video-hosting-dialog-scrollbar-size: 12px;
+  --video-hosting-dialog-scrollbar-thumb-border: 3px solid transparent;
+  --video-hosting-dialog-scrollbar-thumb-radius: 999px;
+  --video-hosting-dialog-scrollbar-thumb-color: var(--scrollbar-thumb-color);
+  --video-hosting-dialog-scrollbar-thumb-hover-color: var(--white-alpha-22);
+  --video-hosting-dialog-scrollbar-transition-duration: 160ms;
+  --video-hosting-dialog-content-size: 0.9rem;
+  --video-hosting-dialog-content-line-height: 1.55;
+  --video-hosting-dialog-section-gap: 18px;
+  --video-hosting-dialog-section-title-gap: 8px;
+  --video-hosting-dialog-section-title-size: 0.8rem;
+  --video-hosting-dialog-section-title-weight: 800;
+  --video-hosting-dialog-section-title-letter-spacing: 0.06em;
+  --video-hosting-dialog-list-marker-weight: 700;
+  --video-hosting-dialog-list-gap: 7px;
+  --video-hosting-dialog-list-inline-inset: 22px;
+  --video-hosting-dialog-links-row-gap: 8px;
+  --video-hosting-dialog-links-column-gap: 16px;
+  --video-hosting-dialog-links-block-start-gap: 10px;
+  --video-hosting-dialog-links-size: 0.82rem;
+  --video-hosting-dialog-link-underline-offset: 3px;
+  --video-hosting-dialog-program-link-gap: 0.25em;
+  --video-hosting-dialog-program-icon-size: 1em;
+  --video-hosting-dialog-note-gap: 8px;
+  --video-hosting-dialog-note-margin: 18px 0 8px;
+  --video-hosting-dialog-note-padding: 10px 12px;
+  --video-hosting-dialog-note-border: 1px solid var(--amber-glow-soft);
+  --video-hosting-dialog-note-radius: 8px;
+  --video-hosting-dialog-note-icon-size: 18px;
+  --video-hosting-dialog-note-icon-block-offset: 2px;
+  --video-hosting-dialog-footer-layer: 1;
+  --video-hosting-dialog-footer-min-block-size: 68px;
+  --video-hosting-dialog-footer-padding: 6px 24px 0;
+  --video-hosting-dialog-footer-divider-block-inset: 6px;
+  --video-hosting-dialog-footer-divider-inline-inset: 24px;
+  --video-hosting-dialog-footer-divider: 1px solid var(--glass-border-strong);
+  --video-hosting-dialog-mobile-inline-inset: 16px;
+  --video-hosting-dialog-mobile-block-inset: 16px;
+}
+
+@media (max-width: 680px) {
+  .video-hosting-dialog {
+    --video-hosting-dialog-inline-inset: var(--video-hosting-dialog-mobile-inline-inset);
+    --video-hosting-dialog-block-inset: var(--video-hosting-dialog-mobile-block-inset);
+    --video-hosting-dialog-header-gap: 8px;
+    --video-hosting-dialog-header-padding: 12px 14px;
+    --video-hosting-dialog-title-size: 1.15rem;
+    --video-hosting-dialog-content-padding: 10px 14px 8px;
+    --video-hosting-dialog-footer-padding: 6px 14px 0;
+  }
+}
+
+.video-hosting-dialog {
   box-sizing: border-box;
-  width: min(820px, calc(100vw - 32px));
+  width: min(
+    var(--video-hosting-dialog-max-inline-size),
+    calc(var(--video-hosting-dialog-viewport-inline-size) - var(--video-hosting-dialog-inline-inset))
+  );
   max-width: none;
   min-height: 0;
-  max-height: calc(100dvh - 32px);
+  max-height: calc(var(--app-viewport-height) - var(--video-hosting-dialog-block-inset));
   margin: auto;
   padding: 0;
   border: 0;
@@ -19,12 +94,10 @@
   box-sizing: border-box;
   width: 100%;
   max-width: none;
-  max-height: calc(100dvh - 32px);
+  max-height: calc(var(--app-viewport-height) - var(--video-hosting-dialog-block-inset));
   overflow: hidden;
   padding: 0;
-  background:
-    radial-gradient(circle at 0 0, rgba(240, 140, 58, 0.12), transparent 38%),
-    linear-gradient(155deg, #20272d, #101417 78%);
+  background: var(--dialog-surface-warm);
 }
 
 .video-hosting-dialog .o-dialog-title-icon {
@@ -32,21 +105,18 @@
 }
 
 .video-hosting-dialog .player-dialog__actions .button.button--primary:hover {
-  background: linear-gradient(180deg, #f5a15f, var(--amber));
-  box-shadow:
-    0 0 0 1px rgba(240, 140, 58, 0.24),
-    0 8px 20px rgba(240, 140, 58, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  background: var(--video-hosting-dialog-primary-hover-background);
+  box-shadow: var(--video-hosting-dialog-primary-hover-shadow);
 }
 
 .video-hosting-dialog__fixed-header {
   position: static;
-  z-index: 2;
+  z-index: var(--video-hosting-dialog-header-layer);
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 12px;
-  padding: 16px 24px;
+  gap: var(--video-hosting-dialog-header-gap);
+  padding: var(--video-hosting-dialog-header-padding);
   border-bottom: 0;
   background: transparent;
 }
@@ -59,23 +129,23 @@
 }
 
 .video-hosting-dialog__fixed-header .player-dialog__header h2 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--video-hosting-dialog-title-size);
+  font-weight: var(--video-hosting-dialog-title-weight);
+  line-height: var(--video-hosting-dialog-title-line-height);
 }
 
 .video-hosting-dialog__fixed-header .o-dialog-close {
   position: static;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
+  flex: 0 0 var(--video-hosting-dialog-close-target-size);
+  width: var(--video-hosting-dialog-close-target-size);
+  height: var(--video-hosting-dialog-close-target-size);
   margin-inline-start: auto;
-  margin-inline-end: -6px;
+  margin-inline-end: var(--video-hosting-dialog-close-inline-end-offset);
 }
 
 .video-hosting-dialog__fixed-header .o-dialog-close svg {
-  width: 36px;
-  height: 36px;
+  width: var(--video-hosting-dialog-close-icon-size);
+  height: var(--video-hosting-dialog-close-icon-size);
 }
 
 .video-hosting-dialog__content {
@@ -84,9 +154,9 @@
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 12px 24px 8px;
+  padding: var(--video-hosting-dialog-content-padding);
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: var(--video-hosting-dialog-scrollbar-thumb-color) transparent;
 }
 
 .video-hosting-dialog__footer {
@@ -94,19 +164,19 @@
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  z-index: 1;
+  z-index: var(--video-hosting-dialog-footer-layer);
   flex: 0 0 auto;
-  min-height: 68px;
-  padding: 6px 24px 0;
+  min-height: var(--video-hosting-dialog-footer-min-block-size);
+  padding: var(--video-hosting-dialog-footer-padding);
   background: transparent;
 }
 
 .video-hosting-dialog__footer::before {
   position: absolute;
-  top: 6px;
-  right: 24px;
-  left: 24px;
-  border-top: 1px solid var(--glass-border-strong);
+  top: var(--video-hosting-dialog-footer-divider-block-inset);
+  right: var(--video-hosting-dialog-footer-divider-inline-inset);
+  left: var(--video-hosting-dialog-footer-divider-inline-inset);
+  border-top: var(--video-hosting-dialog-footer-divider);
   content: "";
 }
 
@@ -115,7 +185,7 @@
 }
 
 .video-hosting-dialog__content::-webkit-scrollbar {
-  width: 12px;
+  width: var(--video-hosting-dialog-scrollbar-size);
 }
 
 .video-hosting-dialog__content::-webkit-scrollbar-track {
@@ -123,53 +193,53 @@
 }
 
 .video-hosting-dialog__content::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  border: var(--video-hosting-dialog-scrollbar-thumb-border);
+  border-radius: var(--video-hosting-dialog-scrollbar-thumb-radius);
+  background: var(--scrollbar-thumb-color);
   background-clip: padding-box;
-  transition: background-color 160ms ease;
+  transition: background-color var(--video-hosting-dialog-scrollbar-transition-duration) ease;
 }
 
 .video-hosting-dialog__content::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.22);
+  background-color: var(--video-hosting-dialog-scrollbar-thumb-hover-color);
 }
 
 .video-hosting-dialog__intro,
 .video-hosting-dialog__section,
 .video-hosting-dialog__note {
   color: var(--text-soft);
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: var(--video-hosting-dialog-content-size);
+  line-height: var(--video-hosting-dialog-content-line-height);
 }
 
 .video-hosting-dialog__intro {
-  margin: 0 0 18px;
+  margin: 0 0 var(--video-hosting-dialog-section-gap);
 }
 
 .video-hosting-dialog__section + .video-hosting-dialog__section {
-  margin-top: 18px;
+  margin-top: var(--video-hosting-dialog-section-gap);
 }
 
 .video-hosting-dialog__section h3 {
-  margin: 0 0 8px;
+  margin: 0 0 var(--video-hosting-dialog-section-title-gap);
   color: var(--text);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: var(--video-hosting-dialog-section-title-size);
+  font-weight: var(--video-hosting-dialog-section-title-weight);
+  letter-spacing: var(--video-hosting-dialog-section-title-letter-spacing);
   text-transform: uppercase;
 }
 
 .video-hosting-dialog__section ol,
 .video-hosting-dialog__section ul {
   display: grid;
-  gap: 7px;
+  gap: var(--video-hosting-dialog-list-gap);
   margin: 0;
-  padding-inline-start: 22px;
+  padding-inline-start: var(--video-hosting-dialog-list-inline-inset);
 }
 
 .video-hosting-dialog__section li::marker {
   color: var(--amber);
-  font-weight: 700;
+  font-weight: var(--video-hosting-dialog-list-marker-weight);
 }
 
 .video-hosting-dialog__section strong {
@@ -179,14 +249,14 @@
 .video-hosting-dialog__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-top: 10px;
-  font-size: 0.82rem;
+  gap: var(--video-hosting-dialog-links-row-gap) var(--video-hosting-dialog-links-column-gap);
+  margin-top: var(--video-hosting-dialog-links-block-start-gap);
+  font-size: var(--video-hosting-dialog-links-size);
 }
 
 .video-hosting-dialog__links a {
   color: var(--teal);
-  text-underline-offset: 3px;
+  text-underline-offset: var(--video-hosting-dialog-link-underline-offset);
 }
 
 .video-hosting-dialog__links a:hover,
@@ -196,7 +266,7 @@
 
 .video-hosting-dialog__section li a {
   color: var(--teal);
-  text-underline-offset: 3px;
+  text-underline-offset: var(--video-hosting-dialog-link-underline-offset);
 }
 
 .video-hosting-dialog__section li a:hover,
@@ -207,70 +277,72 @@
 .video-hosting-dialog__program-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.25em;
+  gap: var(--video-hosting-dialog-program-link-gap);
   white-space: nowrap;
 }
 
 .video-hosting-dialog__program-link img {
-  flex: 0 0 1em;
-  width: 1em;
-  height: 1em;
+  flex: 0 0 var(--video-hosting-dialog-program-icon-size);
+  width: var(--video-hosting-dialog-program-icon-size);
+  height: var(--video-hosting-dialog-program-icon-size);
   object-fit: contain;
 }
 
 .video-hosting-dialog__note {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  margin: 18px 0 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--amber-glow-soft);
-  border-radius: 8px;
+  gap: var(--video-hosting-dialog-note-gap);
+  margin: var(--video-hosting-dialog-note-margin);
+  padding: var(--video-hosting-dialog-note-padding);
+  border: var(--video-hosting-dialog-note-border);
+  border-radius: var(--video-hosting-dialog-note-radius);
   background: var(--amber-glow-soft);
 }
 
 .video-hosting-dialog__note-icon {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
+  flex: 0 0 var(--video-hosting-dialog-note-icon-size);
+  width: var(--video-hosting-dialog-note-icon-size);
+  height: var(--video-hosting-dialog-note-icon-size);
+  margin-top: var(--video-hosting-dialog-note-icon-block-offset);
   color: var(--amber);
 }
 
 .video-hosting-dialog__note-icon svg {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: var(--video-hosting-dialog-note-icon-size);
+  height: var(--video-hosting-dialog-note-icon-size);
 }
 
 @media (max-width: 680px) {
   .video-hosting-dialog {
-    width: calc(100vw - 16px);
-    max-height: calc(100dvh - 16px);
+    width: calc(
+      var(--video-hosting-dialog-viewport-inline-size) - var(--video-hosting-dialog-inline-inset)
+    );
+    max-height: calc(var(--app-viewport-height) - var(--video-hosting-dialog-block-inset));
   }
 
   .video-hosting-dialog .player-dialog__card {
-    max-height: calc(100dvh - 16px);
+    max-height: calc(var(--app-viewport-height) - var(--video-hosting-dialog-block-inset));
     min-height: 0;
   }
 
   .video-hosting-dialog__fixed-header {
-    gap: 8px;
-    padding: 12px 14px;
+    gap: var(--video-hosting-dialog-header-gap);
+    padding: var(--video-hosting-dialog-header-padding);
   }
 
   .video-hosting-dialog__fixed-header .player-dialog__header h2 {
-    font-size: 1.15rem;
+    font-size: var(--video-hosting-dialog-title-size);
   }
 
   .video-hosting-dialog__content {
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
-    padding: 10px 14px 8px;
+    padding: var(--video-hosting-dialog-content-padding);
   }
 
   .video-hosting-dialog__footer {
-    padding: 6px 14px 0;
+    padding: var(--video-hosting-dialog-footer-padding);
   }
 }
 

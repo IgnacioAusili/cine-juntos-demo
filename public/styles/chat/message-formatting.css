@@ -43,7 +43,7 @@
   padding: var(--message-quote-panel-padding-block) var(--message-quote-panel-padding-inline);
   border-inline-start: 2px solid var(--participant-accent, var(--accent-2));
   border-radius: 0.35em;
-  background: color-mix(in srgb, var(--participant-accent, var(--accent-2)) 12%, rgba(255, 255, 255, 0.06));
+  background: color-mix(in srgb, var(--participant-accent, var(--accent-2)) 12%, var(--white-alpha-06));
   font-size: 0.86em;
   line-height: 1.2;
   font-style: italic;

@@ -1,5 +1,5 @@
 import { dom } from "../../core/dom.js";
-import { isDebugMode } from "../../core/debug-mode.js";
+import { isMobileKeyboardDiagnosticsEnabled } from "../../core/debug-mode.js";
 import { logEvent } from "../../core/state.js";
 import { collectMobileKeyboardSnapshot } from "./mobile-keyboard-diagnostics-snapshot.js";
 
@@ -39,7 +39,7 @@ function handleViewportEvent(reason) {
 }
 
 export function wireMobileKeyboardDiagnostics() {
-  if (!isDebugMode() || !dom.sessionView || !dom.messageInput) return;
+  if (!isMobileKeyboardDiagnosticsEnabled() || !dom.sessionView || !dom.messageInput) return;
 
   writeSnapshot("init");
   [dom.messageInput, dom.overlayMessageInput].filter(Boolean).forEach((input) => {

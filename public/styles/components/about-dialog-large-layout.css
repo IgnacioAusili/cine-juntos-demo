@@ -1,7 +1,87 @@
 @media (min-width: 681px) {
   .about-dialog {
+    --about-dialog-close-target-size: 36px;
+    --about-dialog-copy-line-height: 1.4;
+    --about-dialog-detail-label-font-size: 0.84rem;
+    --about-dialog-header-inline-inset: 12px;
+    --about-dialog-content-inline-inset: 12px;
+    --about-dialog-header-gap: 12px;
+    --about-dialog-section-gap: 14px;
+    --about-dialog-medium-header-block-start-padding: 12px;
+    --about-dialog-medium-header-block-end-padding: 8px;
+    --about-dialog-medium-content-block-end-padding: 12px;
+    --about-dialog-details-list-gap: 9px;
+    --about-dialog-details-row-gap: 12px;
+    --about-dialog-details-row-block-end-padding: 8px;
+    --about-dialog-medium-title-gap: 11px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-dialog {
+    --about-dialog-close-target-size: 42px;
+    --about-dialog-copy-line-height: 1.5;
+    --about-dialog-intro-line-height: 1.55;
+    --about-dialog-header-inline-inset: 24px;
+    --about-dialog-content-inline-inset: 24px;
+    --about-dialog-wide-header-block-start-padding: 18px;
+    --about-dialog-wide-header-block-end-padding: 12px;
+    --about-dialog-wide-header-content-gap: 14px;
+    --about-dialog-wide-content-block-end-padding: 20px;
+    --about-dialog-section-gap: 20px;
+    --about-dialog-intro-section-gap: 18px;
+    --about-dialog-details-list-gap: 12px;
+    --about-dialog-details-row-gap: 18px;
+    --about-dialog-details-row-block-end-padding: 8px;
+    --about-dialog-brand-icon-size: 30px;
+    --about-dialog-header-gap: 16px;
+    --about-dialog-disclosure-control-size: 42px;
+    --about-dialog-disclosure-control-icon-size: 22px;
+    --about-dialog-disclosure-toggle-min-block-size: 52px;
+    --about-dialog-details-label-column-size: 98px;
+    --about-dialog-eyebrow-size: 0.82rem;
+    --about-dialog-title-size: 1.65rem;
+    --about-dialog-intro-size: 1.06rem;
+    --about-dialog-details-value-size: 0.98rem;
+    --about-dialog-disclaimer-size: 0.9rem;
+    --about-dialog-title-line-height: 1.25;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1600px) and (orientation: landscape) and (max-aspect-ratio: 8 / 5) {
+  .about-dialog {
+    --about-dialog-section-gap: 22px;
+    --about-dialog-intro-size: clamp(1.12rem, 1.35vw, 1.24rem);
+    --about-dialog-detail-label-font-size: 0.88rem;
+    --about-dialog-details-value-size: clamp(1.02rem, 1.2vw, 1.12rem);
+    --about-dialog-disclaimer-size: clamp(0.94rem, 1.05vw, 1rem);
+  }
+}
+
+@media (min-width: 681px) and (orientation: portrait) {
+  .about-dialog {
+    --about-dialog-copy-line-height: 1.5;
+    --about-dialog-intro-line-height: 1.55;
+    --about-dialog-header-inline-inset: clamp(20px, 3vw, 32px);
+    --about-dialog-content-inline-inset: clamp(20px, 3vw, 32px);
+    --about-dialog-portrait-content-block-end-padding: 22px;
+    --about-dialog-section-gap: 20px;
+    --about-dialog-intro-section-gap: 18px;
+    --about-dialog-details-list-gap: 16px;
+    --about-dialog-details-row-gap: clamp(12px, 2vw, 18px);
+    --about-dialog-details-row-block-end-padding: 12px;
+    --about-dialog-details-label-column-size: clamp(76px, 11vw, 92px);
+    --about-dialog-detail-label-font-size: clamp(0.88rem, 1.15vw, 0.96rem);
+    --about-dialog-intro-size: clamp(1.16rem, 1.7vw, 1.3rem);
+    --about-dialog-details-value-size: clamp(1.02rem, 1.4vw, 1.1rem);
+    --about-dialog-disclaimer-size: clamp(0.94rem, 1.25vw, 1.02rem);
+  }
+}
+
+@media (min-width: 681px) {
+  .about-dialog {
     max-height: calc(
-      100dvh - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 
@@ -19,30 +99,33 @@
     top: auto;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--about-dialog-header-gap);
     flex: 0 0 auto;
-    padding: 12px 12px 8px;
+    padding:
+      var(--about-dialog-medium-header-block-start-padding)
+      var(--about-dialog-header-inline-inset)
+      var(--about-dialog-medium-header-block-end-padding);
   }
 
   .about-dialog__header {
     flex: 1 1 auto;
     min-width: 0;
-    gap: 11px;
+    gap: var(--about-dialog-medium-title-gap);
     padding-right: 0;
   }
 
   .about-dialog__fixed-header .o-dialog-close {
     position: static;
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
+    flex: 0 0 var(--about-dialog-close-target-size);
+    width: var(--about-dialog-close-target-size);
+    height: var(--about-dialog-close-target-size);
     margin-left: auto;
   }
 
   .about-dialog__fixed-header .o-dialog-close svg {
-    width: var(--dialog-close-icon-size);
-    height: var(--dialog-close-icon-size);
-    stroke-width: 1.8;
+    width: var(--about-dialog-close-icon-size);
+    height: var(--about-dialog-close-icon-size);
+    stroke-width: var(--about-dialog-close-icon-stroke-width);
   }
 
   .about-dialog__content {
@@ -51,7 +134,9 @@
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 0 12px 12px;
+    padding: 0
+      var(--about-dialog-content-inline-inset)
+      var(--about-dialog-medium-content-block-end-padding);
     scrollbar-width: none;
     scrollbar-color: transparent transparent;
   }
@@ -63,22 +148,22 @@
   }
 
   .about-dialog__intro {
-    margin: 0 0 14px;
-    line-height: 1.4;
+    margin: 0 0 var(--about-dialog-section-gap);
+    line-height: var(--about-dialog-copy-line-height);
   }
 
   .about-dialog__details {
-    gap: 9px;
+    gap: var(--about-dialog-details-list-gap);
   }
 
   .about-dialog__details > div {
-    gap: 12px;
-    padding-bottom: 8px;
+    gap: var(--about-dialog-details-row-gap);
+    padding-bottom: var(--about-dialog-details-row-block-end-padding);
   }
 
   .about-dialog__disclaimer {
-    margin-top: 14px;
-    line-height: 1.4;
+    margin-top: var(--about-dialog-section-gap);
+    line-height: var(--about-dialog-copy-line-height);
   }
 }
 
@@ -86,10 +171,10 @@
   .about-dialog {
     box-sizing: border-box;
     height: calc(
-      100dvh - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
     max-height: calc(
-      100dvh - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 
@@ -101,75 +186,80 @@
   }
 
   .about-dialog__fixed-header {
-    gap: 16px;
-    padding: 18px 24px 12px;
+    gap: var(--about-dialog-header-gap);
+    padding:
+      var(--about-dialog-wide-header-block-start-padding)
+      var(--about-dialog-header-inline-inset)
+      var(--about-dialog-wide-header-block-end-padding);
   }
 
   .about-dialog__header {
-    gap: 14px;
+    gap: var(--about-dialog-wide-header-content-gap);
   }
 
   .about-dialog__icon svg {
-    width: 30px;
-    height: 30px;
+    width: var(--about-dialog-brand-icon-size);
+    height: var(--about-dialog-brand-icon-size);
   }
 
   .about-dialog__fixed-header .o-dialog-close {
-    flex-basis: 42px;
-    width: 42px;
-    height: 42px;
+    flex-basis: var(--about-dialog-close-target-size);
+    width: var(--about-dialog-close-target-size);
+    height: var(--about-dialog-close-target-size);
   }
 
   .about-dialog__fixed-header .o-dialog-close svg {
-    width: var(--dialog-close-icon-size);
-    height: var(--dialog-close-icon-size);
+    width: var(--about-dialog-close-icon-size);
+    height: var(--about-dialog-close-icon-size);
   }
 
   .about-dialog__eyebrow {
-    font-size: 0.82rem;
+    font-size: var(--about-dialog-eyebrow-size);
   }
 
   .about-dialog h2 {
-    font-size: 1.65rem;
-    line-height: 1.25;
+    font-size: var(--about-dialog-title-size);
+    line-height: var(--about-dialog-title-line-height);
   }
 
   .about-dialog__content {
-    padding: 0 24px 20px;
+    padding: 0
+      var(--about-dialog-content-inline-inset)
+      var(--about-dialog-wide-content-block-end-padding);
   }
 
   .about-dialog__intro {
-    margin-bottom: 18px;
-    font-size: 1.06rem;
-    line-height: 1.55;
+    margin-bottom: var(--about-dialog-intro-section-gap);
+    font-size: var(--about-dialog-intro-size);
+    line-height: var(--about-dialog-intro-line-height);
   }
 
   .about-dialog__disclosure-toggle {
-    min-height: 52px;
+    min-height: var(--about-dialog-disclosure-toggle-min-block-size);
   }
 
   .about-dialog__disclosure-control {
-    width: 42px;
-    height: 42px;
+    width: var(--about-dialog-disclosure-control-size);
+    height: var(--about-dialog-disclosure-control-size);
   }
 
   .about-dialog__disclosure-control svg {
-    width: 22px;
-    height: 22px;
+    width: var(--about-dialog-disclosure-control-icon-size);
+    height: var(--about-dialog-disclosure-control-icon-size);
   }
 
   .about-dialog__details {
-    gap: 12px;
+    gap: var(--about-dialog-details-list-gap);
   }
 
   .about-dialog__details > div {
-    grid-template-columns: 98px minmax(0, 1fr);
-    gap: 18px;
-    padding-bottom: 8px;
+    grid-template-columns: var(--about-dialog-details-label-column-size) minmax(0, 1fr);
+    gap: var(--about-dialog-details-row-gap);
+    padding-bottom: var(--about-dialog-details-row-block-end-padding);
   }
 
   .about-dialog__details dt {
-    font-size: 0.84rem;
+    font-size: var(--about-dialog-detail-label-font-size);
   }
 
   .about-dialog__details > div:last-child dt {
@@ -177,24 +267,24 @@
   }
 
   .about-dialog__details dd {
-    font-size: 0.98rem;
-    line-height: 1.5;
+    font-size: var(--about-dialog-details-value-size);
+    line-height: var(--about-dialog-copy-line-height);
   }
 
   .about-dialog__disclaimer {
-    margin-top: 20px;
-    font-size: 0.9rem;
-    line-height: 1.5;
+    margin-top: var(--about-dialog-section-gap);
+    font-size: var(--about-dialog-disclaimer-size);
+    line-height: var(--about-dialog-copy-line-height);
   }
 }
 
 @media (min-width: 1024px) and (max-width: 1600px) and (orientation: landscape) and (max-aspect-ratio: 8 / 5) {
   .about-dialog {
     height: calc(
-      100dvh - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
     max-height: calc(
-      100dvh - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 
@@ -204,31 +294,32 @@
   }
 
   .about-dialog__intro {
-    font-size: clamp(1.12rem, 1.35vw, 1.24rem);
-    line-height: 1.5;
+    font-size: var(--about-dialog-intro-size);
+    line-height: var(--about-dialog-copy-line-height);
   }
 
   .about-dialog__details dt {
-    font-size: 0.88rem;
+    font-size: var(--about-dialog-detail-label-font-size);
   }
 
   .about-dialog__details dd {
-    font-size: clamp(1.02rem, 1.2vw, 1.12rem);
+    font-size: var(--about-dialog-details-value-size);
   }
 
   .about-dialog__disclaimer {
-    margin-top: 22px;
-    font-size: clamp(0.94rem, 1.05vw, 1rem);
+    margin-top: var(--about-dialog-section-gap);
+    font-size: var(--about-dialog-disclaimer-size);
+    line-height: var(--about-dialog-copy-line-height);
   }
 }
 
 @media (min-width: 681px) and (orientation: portrait) {
   .about-dialog {
     height: calc(
-      100dvh - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
     max-height: calc(
-      100dvh - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 
@@ -238,31 +329,36 @@
   }
 
   .about-dialog__fixed-header {
-    padding: 18px clamp(20px, 3vw, 32px) 12px;
+    padding:
+      var(--about-dialog-wide-header-block-start-padding)
+      var(--about-dialog-header-inline-inset)
+      var(--about-dialog-wide-header-block-end-padding);
   }
 
   .about-dialog__content {
-    padding: 0 clamp(20px, 3vw, 32px) 22px;
+    padding: 0
+      var(--about-dialog-content-inline-inset)
+      var(--about-dialog-portrait-content-block-end-padding);
   }
 
   .about-dialog__intro {
-    margin: 18px 0;
-    font-size: clamp(1.16rem, 1.7vw, 1.3rem);
-    line-height: 1.55;
+    margin: var(--about-dialog-intro-section-gap) 0;
+    font-size: var(--about-dialog-intro-size);
+    line-height: var(--about-dialog-intro-line-height);
   }
 
   .about-dialog__details {
-    gap: 16px;
+    gap: var(--about-dialog-details-list-gap);
   }
 
   .about-dialog__details > div {
-    grid-template-columns: clamp(76px, 11vw, 92px) minmax(0, 1fr);
-    gap: clamp(12px, 2vw, 18px);
-    padding-bottom: 12px;
+    grid-template-columns: var(--about-dialog-details-label-column-size) minmax(0, 1fr);
+    gap: var(--about-dialog-details-row-gap);
+    padding-bottom: var(--about-dialog-details-row-block-end-padding);
   }
 
   .about-dialog__details dt {
-    font-size: clamp(0.88rem, 1.15vw, 0.96rem);
+    font-size: var(--about-dialog-detail-label-font-size);
   }
 
   .about-dialog__details > div:last-child dt {
@@ -270,13 +366,13 @@
   }
 
   .about-dialog__details dd {
-    font-size: clamp(1.02rem, 1.4vw, 1.1rem);
-    line-height: 1.5;
+    font-size: var(--about-dialog-details-value-size);
+    line-height: var(--about-dialog-copy-line-height);
   }
 
   .about-dialog__disclaimer {
-    margin-top: 20px;
-    font-size: clamp(0.94rem, 1.25vw, 1.02rem);
-    line-height: 1.5;
+    margin-top: var(--about-dialog-section-gap);
+    font-size: var(--about-dialog-disclaimer-size);
+    line-height: var(--about-dialog-copy-line-height);
   }
 }

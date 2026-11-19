@@ -133,7 +133,7 @@
   .session-toolbar__body .button.button--primary:hover:not(:active):not(:disabled) {
     background: #d4762a;
     border-color: rgba(240, 140, 58, 0.3);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 6px 16px var(--black-alpha-18);
     transform: none;
   }
 
@@ -146,11 +146,11 @@
   .session-toolbar__body .button.button--primary:active,
   .session-toolbar__body .button.button--primary:active:hover {
     background: linear-gradient(180deg, #ffb070, var(--amber));
-    border-color: rgba(240, 140, 58, 0.32);
+    border-color: var(--amber-glow-high);
     box-shadow:
-      0 0 0 1px rgba(240, 140, 58, 0.32),
+      0 0 0 1px var(--amber-glow-high),
       0 12px 30px rgba(240, 140, 58, 0.42),
-      inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      inset 0 1px 0 var(--white-alpha-42);
     transform: none;
   }
 

@@ -2,92 +2,136 @@
    El modo vertical sigue usando la navegacion apilada definida en mobile.css. */
 @media (hover: none) and (pointer: coarse) {
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"]
-    .chat-area__collapse-handle,
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"]
-    .chat-area__collapse-icon-anchor {
-    opacity: 1 !important;
-    color: rgba(255, 255, 255, 0.78);
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    --mobile-landscape-chat-action-size: 24px;
+    --mobile-landscape-collapse-anchor-size: 26px;
+    --mobile-landscape-collapse-target-size: 30px;
+    --mobile-landscape-collapse-header-offset: 2px;
+    --mobile-landscape-collapse-handle-edge-inset: 6px;
+    --mobile-landscape-composer-height: 30px;
+    --mobile-landscape-composer-max-height: 66px;
+    --mobile-landscape-composer-leading-padding: 4px;
+    --mobile-landscape-composer-padding-block: 5px;
+    --mobile-landscape-composer-padding-inline: 8px;
+    --mobile-landscape-composer-send-size: 34px;
+    --mobile-landscape-composer-inline-inset: 32px;
+    --mobile-landscape-player-chat-right-inset: 42px;
+    --mobile-landscape-player-chat-max-width: 250px;
+    --mobile-landscape-player-chat-inline-clearance: 52px;
+    --mobile-landscape-player-chat-layer: 12;
+    --mobile-landscape-chat-area-layer: 14;
+    --mobile-landscape-chat-tools-layer: 4;
+    --mobile-landscape-chat-tools-height: 38px;
+    --mobile-landscape-chat-tools-leading-rail: 38px;
+    --mobile-landscape-chat-tools-gap: 4px;
+    --mobile-landscape-chat-tools-inline-padding: 4px;
+    --mobile-landscape-chat-area-row-gap: 3px;
+    --mobile-landscape-chat-tools-transition: 220ms;
+    --mobile-landscape-controls-fade-transition: 180ms;
+    --mobile-landscape-controls-hidden-offset: 6px;
+    --mobile-landscape-player-composer-inline-padding: 6px;
+    --mobile-landscape-player-composer-block-padding: 8px;
+    --mobile-landscape-viewport-width-fallback: 100vw;
+    --mobile-landscape-collapse-anchor-border: 1px solid var(--white-alpha-20);
+    --mobile-landscape-collapse-anchor-shadow:
+      0 4px 14px var(--black-alpha-35),
+      inset 0 1px 0 var(--white-alpha-08);
   }
+}
 
-  /* La fila visual del header termina después del gap de 3px del chat-area.
+@media (hover: none) and (pointer: coarse) {
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"] {
+      .chat-area__collapse-handle {
+        opacity: 1;
+        color: var(--white-alpha-78);
+      }
+      .chat-area__collapse-icon-anchor {
+        opacity: 1;
+        color: var(--white-alpha-78);
+      }
+    }
+    /* La fila visual del header termina después del gap de 3px del chat-area.
      La flecha conserva su anclaje geométrico; el resto del contenido baja
      lo necesario para quedar centrado respecto de la franja visible. */
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .chat-tools > .chat-tools__leading,
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .chat-tools > .chat-tools__actions {
-    transform: translateY(2px) !important;
+    .session-view[data-chat-dock="bottom"] {
+      .chat-tools > .chat-tools__leading {
+        transform: translateY(var(--mobile-landscape-collapse-header-offset));
+      }
+      .chat-tools > .chat-tools__actions {
+        transform: translateY(var(--mobile-landscape-collapse-header-offset));
+      }
+    }
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-tools__actions {
-    gap: 4px;
+    gap: var(--mobile-landscape-chat-tools-gap);
   }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-area > .message-form {
-    left: 32px;
-    right: 32px;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .message-form .message-form__input-wrapper {
-    min-height: 30px;
-    align-items: center;
-    border-radius: 16px;
-    padding-left: 4px;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .message-form .message-form__input-wrapper .message-form__rich-editor {
-    min-height: 30px;
-    max-height: 66px;
-    padding-block: 5px;
-    padding-inline: 8px;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-area > .message-form .message-form__input-wrapper .icon-button--emoji-trigger {
-    align-self: flex-end;
-    flex: 0 0 24px;
-    width: 24px;
-    min-height: 30px;
-    height: 30px;
-    margin: 0;
-    padding: 0;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-area > .message-form .message-form__input-wrapper .icon-button--send {
-    align-self: flex-end;
-    flex: 0 0 34px;
-    width: 34px;
-    min-height: 30px;
-    height: 30px;
-    margin: 0;
-    padding: 0;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--emoji-trigger,
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--send {
-    align-self: center;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .message-form .message-form__input-wrapper .icon-button--emoji-trigger,
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .message-form .message-form__input-wrapper .icon-button--send {
-    margin-top: 0;
-    margin-bottom: 0;
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view[data-chat-dock="bottom"] {
+      .chat-area > .message-form {
+        left: var(--mobile-landscape-composer-inline-inset);
+        right: var(--mobile-landscape-composer-inline-inset);
+      }
+      .message-form .message-form__input-wrapper {
+        min-height: var(--mobile-landscape-composer-height);
+        align-items: center;
+        border-radius: var(--radius-lg);
+        padding-left: var(--mobile-landscape-composer-leading-padding);
+      }
+      .message-form .message-form__input-wrapper .message-form__rich-editor {
+        min-height: var(--mobile-landscape-composer-height);
+        max-height: var(--mobile-landscape-composer-max-height);
+        padding-block: var(--mobile-landscape-composer-padding-block);
+        padding-inline: var(--mobile-landscape-composer-padding-inline);
+      }
+      .chat-area > .message-form .message-form__input-wrapper .icon-button--emoji-trigger {
+        align-self: flex-end;
+        flex: 0 0 var(--mobile-landscape-chat-action-size);
+        width: var(--mobile-landscape-chat-action-size);
+        min-height: var(--mobile-landscape-composer-height);
+        height: var(--mobile-landscape-composer-height);
+        margin: 0;
+        padding: 0;
+      }
+      .chat-area > .message-form .message-form__input-wrapper .icon-button--send {
+        align-self: flex-end;
+        flex: 0 0 var(--mobile-landscape-composer-send-size);
+        width: var(--mobile-landscape-composer-send-size);
+        min-height: var(--mobile-landscape-composer-height);
+        height: var(--mobile-landscape-composer-height);
+        margin: 0;
+        padding: 0;
+      }
+      .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--emoji-trigger {
+        align-self: center;
+      }
+      .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--send {
+        align-self: center;
+      }
+      .message-form .message-form__input-wrapper .icon-button--emoji-trigger {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      .message-form .message-form__input-wrapper .icon-button--send {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+    }
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools {
     position: relative;
-    z-index: 4;
-    height: 38px;
-    min-height: 38px;
-    max-height: 38px;
-    gap: 4px;
-    padding-left: 4px;
-    padding-right: 4px;
+    z-index: var(--mobile-landscape-chat-tools-layer);
+    height: var(--mobile-landscape-chat-tools-height);
+    min-height: var(--mobile-landscape-chat-tools-height);
+    max-height: var(--mobile-landscape-chat-tools-height);
+    gap: var(--mobile-landscape-chat-tools-gap);
+    padding-left: var(--mobile-landscape-chat-tools-inline-padding);
+    padding-right: var(--mobile-landscape-chat-tools-inline-padding);
     transition:
-      opacity 220ms ease,
-      padding 220ms ease;
+      opacity var(--mobile-landscape-chat-tools-transition) ease,
+      padding var(--mobile-landscape-chat-tools-transition) ease;
   }
 
   /* El header lateral comparte el ciclo táctil del chat inferior: una
@@ -95,32 +139,37 @@
      Los controles interactivos siguen conservando sus propios eventos. */
   html.page-context--viewport-landscape body:not(.page-context--lobby)
     .session-view[data-chat-dock="right"] .chat-area {
-    gap: 3px;
-    grid-template-rows: 38px minmax(0, 1fr);
+    gap: var(--mobile-landscape-chat-area-row-gap);
+    grid-template-rows: var(--mobile-landscape-chat-tools-height) minmax(0, 1fr);
     -webkit-tap-highlight-color: transparent;
     transition:
-      flex-basis 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      grid-template-rows 220ms ease;
+      flex-basis var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      width var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      grid-template-rows var(--mobile-landscape-chat-tools-transition) ease;
     will-change: flex-basis, width, grid-template-rows;
   }
 
   /* Chrome Android puede pintar el tap highlight sobre un ancestro de la
      superficie tocada durante la transición del dock. En ese momento el
      resaltado queda compuesto como un rectángulo sobre el panel. */
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="right"],
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="right"] .o-workspace,
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="right"] .chat-area,
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="right"] .chat-area *,
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="right"] .chat-area__collapse-hover-zone,
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="right"] .chat-area__collapse-hover-zone * {
-    -webkit-tap-highlight-color: transparent;
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view[data-chat-dock="right"] {
+      .o-workspace {
+        -webkit-tap-highlight-color: transparent;
+      }
+      .chat-area {
+        -webkit-tap-highlight-color: transparent;
+      }
+      .chat-area * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      .chat-area__collapse-hover-zone {
+        -webkit-tap-highlight-color: transparent;
+      }
+      .chat-area__collapse-hover-zone * {
+        -webkit-tap-highlight-color: transparent;
+      }
+    }
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby)
@@ -131,25 +180,28 @@
   /* Durante la cortina se desactiva el blur para evitar repintados costosos.
      El fondo glass semitransparente dejaría pasar el glow teal del body y
      produciría un rectángulo verdoso mientras cambia el ancho del panel. */
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-layout-transitioning[data-chat-dock="right"] .chat-area {
-    /* El log del dispositivo mostró que la franja aparece cuando el ancho
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view.session-view--chat-layout-transitioning[data-chat-dock="right"] {
+      .chat-area {
+        /* El log del dispositivo mostró que la franja aparece cuando el ancho
        todavía es visible pero la opacidad ya cayó a 0.15--0.45. Mantener la
        cortina opaca evita que se transparente el reproductor que queda debajo. */
-    background: rgb(20, 24, 28);
-    opacity: 1;
-    transition:
-      flex-basis 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      grid-template-rows 220ms ease;
+        background: var(--surface-dark);
+        opacity: 1;
+        transition:
+      flex-basis var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      width var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      grid-template-rows var(--mobile-landscape-chat-tools-transition) ease;
+      }
+    }
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby)
     .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area {
     transition:
-      flex-basis 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      grid-template-rows 220ms ease;
+      flex-basis var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      width var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      grid-template-rows var(--mobile-landscape-chat-tools-transition) ease;
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby)
@@ -164,41 +216,42 @@
     pointer-events: auto;
     transform: translateY(0);
   }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="right"]
-    .chat-tools > :not(.chat-area__collapse-hover-zone) {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="right"]
-    .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view.session-view--chat-header-collapsed[data-chat-dock="right"] {
+      .chat-tools > :not(.chat-area__collapse-hover-zone) {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+    }
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby)
     .session-view.session-view--chat-header-collapsed[data-chat-dock="right"] .chat-area {
-    gap: 3px;
+    gap: var(--mobile-landscape-chat-area-row-gap);
     grid-template-rows: 0px minmax(0, 1fr);
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools__actions {
-    gap: 4px;
+    gap: var(--mobile-landscape-chat-tools-gap);
   }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-    top: var(--chat-right-mobile-handle-top);
-    right: auto;
-    bottom: auto;
-    left: calc(100% - var(--chat-panel-width));
-    width: 30px;
-    height: 30px;
-    transform: translate(-50%, -50%);
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] {
+      .chat-area__collapse-hover-zone {
+        top: var(--chat-right-mobile-handle-top);
+        right: auto;
+        bottom: auto;
+        left: calc(100% - var(--chat-panel-width));
+        width: var(--mobile-landscape-collapse-target-size);
+        height: var(--mobile-landscape-collapse-target-size);
+        transform: translate(-50%, -50%);
+      }
+    }
   }
 
   /* El handle está anclado al borde entre video y chat. El panel lateral
@@ -206,37 +259,36 @@
      mitad del control que debe sobresalir sobre el video. */
   html.page-context--viewport-landscape body:not(.page-context--lobby)
     .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area {
-    z-index: 14;
+    z-index: var(--mobile-landscape-chat-area-layer);
     overflow: visible;
     contain: layout;
   }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-handle {
-    width: 30px;
-    height: 30px;
-  }
-
-  /* Si el chat ocupa una fila debajo del video o toda la superficie, la
+  html.page-context--viewport-landscape body:not(.page-context--lobby) {
+    .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] {
+      .chat-area__collapse-handle {
+        width: var(--mobile-landscape-collapse-target-size);
+        height: var(--mobile-landscape-collapse-target-size);
+      }
+    }
+    /* Si el chat ocupa una fila debajo del video o toda la superficie, la
      flecha acompaña al encabezado y el indicador conserva su propio espacio. */
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
-    box-sizing: border-box;
-    padding-left: 38px;
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-    top: var(--chat-right-collapse-handle-top, 19px);
-    right: auto;
-    bottom: auto;
-    left: var(--chat-right-collapse-handle-left, 6px);
-    width: var(--chat-right-collapse-handle-size, 26px);
-    height: var(--chat-right-collapse-handle-size, 26px);
-    transform: translateY(-50%);
-  }
-
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-handle {
-    width: var(--chat-right-collapse-handle-size, 26px);
-    height: var(--chat-right-collapse-handle-size, 26px);
+    .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] {
+      .chat-tools {
+        box-sizing: border-box;
+        padding-left: var(--mobile-landscape-chat-tools-leading-rail);
+      }
+      .chat-area__collapse-hover-zone {
+        top: var(--chat-right-collapse-handle-top, calc(var(--mobile-landscape-chat-tools-height) / 2));
+        right: auto;
+        bottom: auto;
+        left: var(--chat-right-collapse-handle-left, var(--mobile-landscape-collapse-handle-edge-inset));
+        width: var(--chat-right-collapse-handle-size, var(--mobile-landscape-collapse-anchor-size));
+        height: var(--chat-right-collapse-handle-size, var(--mobile-landscape-collapse-anchor-size));
+        transform: translateY(-50%);
+      }
+      .chat-area__collapse-handle {
+        width: var(--chat-right-collapse-handle-size, var(--mobile-landscape-collapse-anchor-size));
+        height: var(--chat-right-collapse-handle-size, var(--mobile-landscape-collapse-anchor-size));
+      }
+    }
   }}

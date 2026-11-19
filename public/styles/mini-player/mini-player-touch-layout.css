@@ -33,13 +33,13 @@
 }
 
 .mini-player-surface .player-volume-group .video-control-button {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--white-alpha-08);
+  border-color: var(--white-alpha-14);
 }
 
 .mini-player-surface .player-rate-select {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--white-alpha-08);
+  border-color: var(--white-alpha-14);
 }
 
 .mini-player-surface .player-progress-group {
@@ -78,7 +78,7 @@
   background: transparent;
   border-color: transparent;
   box-shadow: none;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--white-alpha-82);
 }
 
 /* La salida del mini reproductor sigue la barra Linea y conserva un area de

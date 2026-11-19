@@ -1,215 +1,300 @@
 body.page-context--lobby .lobby-screen__app-invite {
-  display: none;
-}
-
-body.page-context--lobby .lobby-screen__app-invite[hidden] {
-  display: none;
+  --lobby-app-invite-ticket-width-fallback: min(404px, 100%);
+  --lobby-app-invite-center-shift-fallback: 0px;
+  --lobby-app-invite-ticket-columns: 62px minmax(0, 1fr);
+  --lobby-app-invite-ticket-gap: 10px;
+  --lobby-app-invite-ticket-min-block-size: 112px;
+  --lobby-app-invite-ticket-margin: clamp(28px, 3.8vh, 34px) auto 8px;
+  --lobby-app-invite-ticket-padding: 8px;
+  --lobby-app-invite-ticket-border: 1px solid var(--white-alpha-10);
+  --lobby-app-invite-ticket-radius: 14px;
+  --lobby-app-invite-ticket-highlight: rgba(255, 255, 255, 0.045);
+  --lobby-app-invite-ticket-background:
+    radial-gradient(ellipse at 14% 55%, rgba(240, 140, 58, 0.11), transparent 37%),
+    linear-gradient(145deg, var(--lobby-app-invite-ticket-highlight), rgba(11, 17, 19, 0.88));
+  --lobby-app-invite-ticket-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.17),
+    inset 0 1px 0 var(--white-alpha-06);
+  --lobby-app-invite-art-width: 62px;
+  --lobby-app-invite-art-height: 94px;
+  --lobby-app-invite-glow-layer: -1;
+  --lobby-app-invite-glow-width: 55px;
+  --lobby-app-invite-glow-height: 70px;
+  --lobby-app-invite-glow-radius: 50%;
+  --lobby-app-invite-glow-background:
+    radial-gradient(ellipse, rgba(240, 140, 58, 0.22), rgba(38, 184, 164, 0.08) 49%, transparent 74%);
+  --lobby-app-invite-glow-blur: 6px;
+  --lobby-app-invite-phone-width: 48px;
+  --lobby-app-invite-phone-height: 86px;
+  --lobby-app-invite-phone-gap: 6px;
+  --lobby-app-invite-phone-border: 1px solid rgba(255, 239, 219, 0.48);
+  --lobby-app-invite-phone-radius: 11px;
+  --lobby-app-invite-phone-background: linear-gradient(160deg, rgba(37, 46, 47, 0.98), rgba(9, 14, 16, 0.98));
+  --lobby-app-invite-phone-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.035);
+  --lobby-app-invite-phone-chrome-color: rgba(255, 239, 219, 0.48);
+  --lobby-app-invite-phone-chrome-radius: 2px;
+  --lobby-app-invite-phone-chrome-transform: translateX(-50%);
+  --lobby-app-invite-phone-top-inset: 4px;
+  --lobby-app-invite-phone-bottom-inset: 4px;
+  --lobby-app-invite-phone-speaker-width: 12px;
+  --lobby-app-invite-phone-speaker-height: 2px;
+  --lobby-app-invite-phone-home-width: 13px;
+  --lobby-app-invite-phone-home-height: 2px;
+  --lobby-app-invite-phone-home-opacity: 0.65;
+  --lobby-app-invite-icon-size: 29px;
+  --lobby-app-invite-icon-radius: 8px;
+  --lobby-app-invite-icon-background: linear-gradient(145deg, #ffcf5c, #ff7a59 62%, #f24e1e);
+  --lobby-app-invite-icon-shadow: 0 0 15px var(--amber-glow-medium);
+  --lobby-app-invite-icon-svg-size: 14px;
+  --lobby-app-invite-icon-svg-color: #10131a;
+  --lobby-app-invite-icon-svg-stroke: 3;
+  --lobby-app-invite-line-width: 22px;
+  --lobby-app-invite-line-height: 2px;
+  --lobby-app-invite-line-radius: 2px;
+  --lobby-app-invite-line-color: rgba(255, 239, 219, 0.34);
+  --lobby-app-invite-short-line-size: 15px;
+  --lobby-app-invite-short-line-opacity: 0.65;
+  --lobby-app-invite-spark-top-inset: 8px;
+  --lobby-app-invite-spark-inline-inset: 2px;
+  --lobby-app-invite-spark-size: 7px;
+  --lobby-app-invite-spark-border: 1px solid rgba(255, 207, 92, 0.85);
+  --lobby-app-invite-spark-rotation: 45deg;
+  --lobby-app-invite-content-gap: 3px;
+  --lobby-app-invite-heading-size: 0.88rem;
+  --lobby-app-invite-heading-weight: 800;
+  --lobby-app-invite-heading-line-height: 1.12;
+  --lobby-app-invite-heading-shadow: 0 0 12px var(--teal-glow), 0 0 24px var(--teal-glow-soft);
+  --lobby-app-invite-description-max-inline-size: calc(100% - 88px);
+  --lobby-app-invite-description-margin: 4px 0 0;
+  --lobby-app-invite-description-size: 0.68rem;
+  --lobby-app-invite-description-line-height: 1.2;
+  --lobby-app-invite-button-min-block-size: 27px;
+  --lobby-app-invite-button-gap: 5px;
+  --lobby-app-invite-button-padding: 4px 10px;
+  --lobby-app-invite-button-border: 1px solid rgba(240, 140, 58, 0.38);
+  --lobby-app-invite-button-radius: 7px;
+  --lobby-app-invite-button-background: rgba(240, 140, 58, 0.14);
+  --lobby-app-invite-button-color: #ffd3a1;
+  --lobby-app-invite-button-size: 0.66rem;
+  --lobby-app-invite-button-weight: 750;
+  --lobby-app-invite-button-line-height: 1;
+  --lobby-app-invite-button-inline-inset: 8px;
+  --lobby-app-invite-button-block-inset: 10px;
+  --lobby-app-invite-button-transition-duration: 140ms;
+  --lobby-app-invite-button-icon-size: 13px;
+  --lobby-app-invite-button-hover-border-color: rgba(240, 140, 58, 0.72);
+  --lobby-app-invite-button-hover-background: var(--amber-glow-medium);
+  --lobby-app-invite-button-hover-shadow: 0 0 0 2px rgba(240, 140, 58, 0.1);
+  --lobby-app-invite-button-hover-color: #fff0dc;
 }
 
 body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__app-invite {
   --lobby-app-invite-compact-clearance: 18px;
-  display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-  width: var(--lobby-app-invite-ticket-width, min(404px, 100%));
-  min-height: 112px;
-  margin: clamp(28px, 3.8vh, 34px) auto 8px;
-  padding: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  background:
-    radial-gradient(ellipse at 14% 55%, rgba(240, 140, 58, 0.11), transparent 37%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(11, 17, 19, 0.88));
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-  position: relative;
-  translate: 0 var(--lobby-app-invite-center-shift, 0px);
 }
 
-body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__app-invite[hidden] {
+body.page-context--lobby .lobby-screen__app-invite {
   display: none;
 }
 
 body.page-context--lobby .lobby-screen__app-invite-art {
   position: relative;
   display: grid;
-  width: 62px;
-  height: 94px;
+  width: var(--lobby-app-invite-art-width);
+  height: var(--lobby-app-invite-art-height);
   place-items: center;
   isolation: isolate;
 }
 
 body.page-context--lobby .lobby-screen__app-invite-glow {
   position: absolute;
-  z-index: -1;
-  width: 55px;
-  height: 70px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(240, 140, 58, 0.22), rgba(38, 184, 164, 0.08) 49%, transparent 74%);
-  filter: blur(6px);
+  z-index: var(--lobby-app-invite-glow-layer);
+  width: var(--lobby-app-invite-glow-width);
+  height: var(--lobby-app-invite-glow-height);
+  border-radius: var(--lobby-app-invite-glow-radius);
+  background: var(--lobby-app-invite-glow-background);
+  filter: blur(var(--lobby-app-invite-glow-blur));
 }
 
 body.page-context--lobby .lobby-screen__app-invite-phone {
   position: relative;
   display: flex;
-  width: 48px;
-  height: 86px;
+  width: var(--lobby-app-invite-phone-width);
+  height: var(--lobby-app-invite-phone-height);
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  border: 1px solid rgba(255, 239, 219, 0.48);
-  border-radius: 11px;
-  background: linear-gradient(160deg, rgba(37, 46, 47, 0.98), rgba(9, 14, 16, 0.98));
-  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(255, 255, 255, 0.035);
+  gap: var(--lobby-app-invite-phone-gap);
+  border: var(--lobby-app-invite-phone-border);
+  border-radius: var(--lobby-app-invite-phone-radius);
+  background: var(--lobby-app-invite-phone-background);
+  box-shadow: var(--lobby-app-invite-phone-shadow);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-phone::before,
 body.page-context--lobby .lobby-screen__app-invite-phone::after {
   position: absolute;
   left: 50%;
-  border-radius: 2px;
-  background: rgba(255, 239, 219, 0.48);
+  border-radius: var(--lobby-app-invite-phone-chrome-radius);
+  background: var(--lobby-app-invite-phone-chrome-color);
   content: "";
-  transform: translateX(-50%);
+  transform: var(--lobby-app-invite-phone-chrome-transform);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-phone::before {
-  top: 4px;
-  width: 12px;
-  height: 2px;
+  top: var(--lobby-app-invite-phone-top-inset);
+  width: var(--lobby-app-invite-phone-speaker-width);
+  height: var(--lobby-app-invite-phone-speaker-height);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-phone::after {
-  bottom: 4px;
-  width: 13px;
-  height: 2px;
-  opacity: 0.65;
+  bottom: var(--lobby-app-invite-phone-bottom-inset);
+  width: var(--lobby-app-invite-phone-home-width);
+  height: var(--lobby-app-invite-phone-home-height);
+  opacity: var(--lobby-app-invite-phone-home-opacity);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-icon {
   position: relative;
   display: grid;
-  width: 29px;
-  height: 29px;
+  width: var(--lobby-app-invite-icon-size);
+  height: var(--lobby-app-invite-icon-size);
   place-items: center;
-  border-radius: 8px;
-  background: linear-gradient(145deg, #ffcf5c, #ff7a59 62%, #f24e1e);
-  box-shadow: 0 0 15px rgba(240, 140, 58, 0.28);
+  border-radius: var(--lobby-app-invite-icon-radius);
+  background: var(--lobby-app-invite-icon-background);
+  box-shadow: var(--lobby-app-invite-icon-shadow);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-icon svg {
-  width: 14px;
-  height: 14px;
+  width: var(--lobby-app-invite-icon-svg-size);
+  height: var(--lobby-app-invite-icon-svg-size);
   fill: none;
-  stroke: #10131a;
+  stroke: var(--lobby-app-invite-icon-svg-color);
   stroke-linecap: round;
-  stroke-width: 3;
+  stroke-width: var(--lobby-app-invite-icon-svg-stroke);
 }
 
-body.page-context--lobby .lobby-screen__app-invite-mark-compact {
+body.page-context--lobby .lobby-screen__app-invite-mark-compact,
+body.page-context--lobby .lobby-screen__app-invite-copy-compact,
+body.page-context--lobby .lobby-screen__app-invite-copy-minimal {
   display: none;
 }
 
 body.page-context--lobby .lobby-screen__app-invite-line {
-  width: 22px;
-  height: 2px;
-  border-radius: 2px;
-  background: rgba(255, 239, 219, 0.34);
-}
-
-body.page-context--lobby .lobby-screen__app-invite-line--short {
-  width: 15px;
-  opacity: 0.65;
+  width: var(--lobby-app-invite-line-width);
+  height: var(--lobby-app-invite-line-height);
+  border-radius: var(--lobby-app-invite-line-radius);
+  background: var(--lobby-app-invite-line-color);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-spark {
   position: absolute;
-  top: 8px;
-  right: 2px;
-  width: 7px;
-  height: 7px;
-  border: 1px solid rgba(255, 207, 92, 0.85);
-  transform: rotate(45deg);
+  top: var(--lobby-app-invite-spark-top-inset);
+  right: var(--lobby-app-invite-spark-inline-inset);
+  width: var(--lobby-app-invite-spark-size);
+  height: var(--lobby-app-invite-spark-size);
+  border: var(--lobby-app-invite-spark-border);
+  transform: rotate(var(--lobby-app-invite-spark-rotation));
 }
-
-
 
 body.page-context--lobby .lobby-screen__app-invite-content {
   display: grid;
   min-width: 0;
   align-content: center;
   justify-items: start;
-  gap: 3px;
+  gap: var(--lobby-app-invite-content-gap);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-content h2 {
   margin: 0;
   color: var(--teal);
-  font-size: 0.88rem;
-  font-weight: 800;
-  line-height: 1.12;
-  text-shadow: 0 0 12px var(--teal-glow), 0 0 24px var(--teal-glow-soft);
+  font-size: var(--lobby-app-invite-heading-size);
+  font-weight: var(--lobby-app-invite-heading-weight);
+  line-height: var(--lobby-app-invite-heading-line-height);
+  text-shadow: var(--lobby-app-invite-heading-shadow);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-description {
-  max-width: calc(100% - 88px);
-  margin: 4px 0 0;
+  max-width: var(--lobby-app-invite-description-max-inline-size);
+  margin: var(--lobby-app-invite-description-margin);
   color: var(--muted);
-  font-size: 0.68rem;
-  line-height: 1.2;
-}
-
-body.page-context--lobby .lobby-screen__app-invite-copy-compact,
-body.page-context--lobby .lobby-screen__app-invite-copy-minimal {
-  display: none;
+  font-size: var(--lobby-app-invite-description-size);
+  line-height: var(--lobby-app-invite-description-line-height);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-button {
   display: inline-flex;
-  min-height: 27px;
+  min-height: var(--lobby-app-invite-button-min-block-size);
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: var(--lobby-app-invite-button-gap);
   margin: 0;
-  padding: 4px 10px;
-  border: 1px solid rgba(240, 140, 58, 0.38);
-  border-radius: 7px;
-  background: rgba(240, 140, 58, 0.14);
-  color: #ffd3a1;
-  font-size: 0.66rem;
-  font-weight: 750;
-  line-height: 1;
+  padding: var(--lobby-app-invite-button-padding);
+  border: var(--lobby-app-invite-button-border);
+  border-radius: var(--lobby-app-invite-button-radius);
+  background: var(--lobby-app-invite-button-background);
+  color: var(--lobby-app-invite-button-color);
+  font-size: var(--lobby-app-invite-button-size);
+  font-weight: var(--lobby-app-invite-button-weight);
+  line-height: var(--lobby-app-invite-button-line-height);
   cursor: pointer;
   position: absolute;
-  right: 8px;
-  bottom: 10px;
+  right: var(--lobby-app-invite-button-inline-inset);
+  bottom: var(--lobby-app-invite-button-block-inset);
   touch-action: manipulation;
   transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    box-shadow 140ms ease,
-    color 140ms ease;
-}
-
-@media (hover: hover) {
-  body.page-context--lobby .lobby-screen__app-invite-button:not(:disabled):hover {
-    border-color: rgba(240, 140, 58, 0.72);
-    background: rgba(240, 140, 58, 0.28);
-    box-shadow: 0 0 0 2px rgba(240, 140, 58, 0.1);
-    color: #fff0dc;
-  }
+    background-color var(--lobby-app-invite-button-transition-duration) ease,
+    border-color var(--lobby-app-invite-button-transition-duration) ease,
+    box-shadow var(--lobby-app-invite-button-transition-duration) ease,
+    color var(--lobby-app-invite-button-transition-duration) ease;
 }
 
 body.page-context--lobby .lobby-screen__app-invite-button svg {
   display: block;
   flex: 0 0 auto;
-  width: 13px;
-  height: 13px;
+  width: var(--lobby-app-invite-button-icon-size);
+  height: var(--lobby-app-invite-button-icon-size);
 }
 
 body.page-context--lobby .lobby-screen__app-invite-button [data-lobby-install-label] {
   display: block;
-  line-height: 1;
+  line-height: var(--lobby-app-invite-button-line-height);
+}
+
+body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__app-invite {
+  display: grid;
+  grid-template-columns: var(--lobby-app-invite-ticket-columns);
+  align-items: center;
+  gap: var(--lobby-app-invite-ticket-gap);
+  width: var(--lobby-app-invite-ticket-width, var(--lobby-app-invite-ticket-width-fallback));
+  min-height: var(--lobby-app-invite-ticket-min-block-size);
+  margin: var(--lobby-app-invite-ticket-margin);
+  padding: var(--lobby-app-invite-ticket-padding);
+  border: var(--lobby-app-invite-ticket-border);
+  border-radius: var(--lobby-app-invite-ticket-radius);
+  background: var(--lobby-app-invite-ticket-background);
+  box-shadow: var(--lobby-app-invite-ticket-shadow);
+  overflow: hidden;
+  position: relative;
+  translate: 0 var(--lobby-app-invite-center-shift, var(--lobby-app-invite-center-shift-fallback));
+}
+
+body.page-context--lobby .lobby-screen__app-invite-line--short {
+  width: var(--lobby-app-invite-short-line-size);
+  opacity: var(--lobby-app-invite-short-line-opacity);
+}
+
+body.page-context--lobby .lobby-screen__app-invite[hidden],
+body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__app-invite[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  body.page-context--lobby .lobby-screen__app-invite-button:not(:disabled):hover {
+    border-color: var(--lobby-app-invite-button-hover-border-color);
+    background: var(--lobby-app-invite-button-hover-background);
+    box-shadow: var(--lobby-app-invite-button-hover-shadow);
+    color: var(--lobby-app-invite-button-hover-color);
+  }
 }
