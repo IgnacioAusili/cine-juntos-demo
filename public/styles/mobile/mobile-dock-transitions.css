@@ -10,7 +10,7 @@
 }
 @media (hover: none) and (pointer: coarse) {
   .session-view--chat-bottom-mobile-collapse-visual.session-view--chat-bottom-mobile-curtain-active .chat-area {
-    --mobile-mobile-dock-transitions-local-chat-area-clip-path-2: inset(0 0 100% 0);
+    --mobile-mobile-dock-transitions-local-chat-area-clip-path: inset(0 0 100% 0);
   }
 }
 @media (hover: none) and (pointer: coarse) {
@@ -39,7 +39,7 @@
   }
 
   .session-view--chat-bottom-mobile-collapse-visual.session-view--chat-bottom-mobile-curtain-active .chat-area {
-    clip-path: var(--mobile-mobile-dock-transitions-local-chat-area-clip-path-2);
+    clip-path: var(--mobile-mobile-dock-transitions-local-chat-area-clip-path);
     /* La cortina recorta el panel desde abajo; no debe convertirse en un
        desvanecido mientras la fila del chat todavía está visible. */
     opacity: 1;

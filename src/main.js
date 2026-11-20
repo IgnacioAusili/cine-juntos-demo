@@ -139,4 +139,4 @@ if (requestedRoom) {
   );
 }
 
-logEvent("app", "Interfaz lista. Video de ejemplo precargado.");
+logEvent("app", "Interfaz lista. Video de ejemplo cargado.");

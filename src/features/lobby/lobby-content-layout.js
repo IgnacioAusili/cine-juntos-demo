@@ -1,3 +1,5 @@
+import { dom } from "../../core/dom.js";
+
 let lobbyCenterFrame = 0;
 const COLUMNS_HERO_VERTICAL_OFFSET_PX = -4;
 
@@ -92,7 +94,7 @@ export function syncLobbyContentCenter() {
   // altura. Durante ese estado, el contenido vuelve al flujo natural en vez
   // de recentrarse contra el espacio que deja el teclado.
   if (document.body.dataset.lobbyKeyboardOpen === "true") {
-    const screen = document.querySelector("#lobbyScreen");
+    const screen = dom.lobbyScreen;
     screen?.querySelector(".lobby-screen__hero")?.style.removeProperty("translate");
     screen?.querySelector(".lobby-screen__ticket")?.style.removeProperty("translate");
     screen?.querySelector(".lobby-screen__app-invite")?.style.removeProperty(
@@ -108,7 +110,7 @@ export function syncLobbyContentCenter() {
   ) return;
 
   const isColumns = document.body.dataset.lobbyLayout === "columns";
-  const screen = document.querySelector("#lobbyScreen");
+  const screen = dom.lobbyScreen;
   const marquee = screen?.querySelector('.lobby-screen__marquee');
   const footer = screen?.querySelector('.lobby-screen__footer');
   const grid = screen?.querySelector('.lobby-screen__grid');

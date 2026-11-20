@@ -7,7 +7,7 @@
 }
 
 .session-view[data-chat-dock] .chat-area__collapse-handle svg {
-  --components-chat-collapse-handle-visual-local-chat-area-collapse-handle-stroke-width: 2.2px;
+  --components-chat-collapse-handle-visual-local-chat-area-stroke-width: 2.2px;
 }
 
 .session-view[data-chat-dock] .chat-area__collapse-handle.chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-icon-anchor,
@@ -31,7 +31,7 @@
 .session-view[data-chat-dock] .chat-area__collapse-handle svg {
   width: var(--chat-collapse-icon-size);
   height: var(--chat-collapse-icon-size);
-  stroke-width: var(--components-chat-collapse-handle-visual-local-chat-area-collapse-handle-stroke-width);
+  stroke-width: var(--components-chat-collapse-handle-visual-local-chat-area-stroke-width);
 }
 
 .session-view[data-chat-dock] .chat-area__collapse-handle [data-lucide]:empty::before {

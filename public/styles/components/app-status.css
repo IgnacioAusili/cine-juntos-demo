@@ -29,23 +29,23 @@
 }
 
 .app-status[data-state="online"] {
-  --components-app-status-app-status-border-color: rgba(56, 216, 121, 0.35);
-  --components-app-status-app-status-color: #d8ffe8;
+  --components-app-status-border-color: rgba(56, 216, 121, 0.35);
+  --components-app-status-color: #d8ffe8;
 }
 
 .app-status[data-state="local"] {
-  --components-app-status-app-status-border-color-2: rgba(240, 140, 58, 0.35);
-  --components-app-status-app-status-color-2: #ffd8b8;
+  --components-app-status-border-color-2: rgba(240, 140, 58, 0.35);
+  --components-app-status-color-2: #ffd8b8;
 }
 
 .app-status[data-state="error"] {
-  --components-app-status-app-status-border-color-3: rgba(232, 109, 109, 0.55);
-  --components-app-status-app-status-color-3: #ffb0b0;
+  --components-app-status-border-color-3: rgba(232, 109, 109, 0.55);
+  --components-app-status-color-3: #ffb0b0;
 }
 
 .app-status[data-state="starting"] .app-status__dot {
-  --components-app-status-app-status-dot-animation: statusPulse 1.4s ease-in-out infinite;
-  --components-app-status-local-app-status-dot-pulse-min-opacity: 0.45;
+  --components-app-status-dot-animation: statusPulse 1.4s ease-in-out infinite;
+  --components-app-status-local-dot-pulse-min-opacity: 0.45;
 }
 
 .u-status-dot {
@@ -85,18 +85,18 @@
 }
 
 .app-status[data-state="online"] {
-  border-color: var(--components-app-status-app-status-border-color);
-  color: var(--components-app-status-app-status-color);
+  border-color: var(--components-app-status-border-color);
+  color: var(--components-app-status-color);
 }
 
 .app-status[data-state="local"] {
-  border-color: var(--components-app-status-app-status-border-color-2);
-  color: var(--components-app-status-app-status-color-2);
+  border-color: var(--components-app-status-border-color-2);
+  color: var(--components-app-status-color-2);
 }
 
 .app-status[data-state="error"] {
-  border-color: var(--components-app-status-app-status-border-color-3);
-  color: var(--components-app-status-app-status-color-3);
+  border-color: var(--components-app-status-border-color-3);
+  color: var(--components-app-status-color-3);
 }
 
 .app-status__dot {
@@ -120,13 +120,13 @@
 }
 
 .app-status[data-state="starting"] .app-status__dot {
-  animation: var(--components-app-status-app-status-dot-animation);
+  animation: var(--components-app-status-dot-animation);
 }
 
 @keyframes statusPulse {
   0%,
   100% {
-    opacity: var(--components-app-status-local-app-status-dot-pulse-min-opacity);
+    opacity: var(--components-app-status-local-dot-pulse-min-opacity);
   }
 
   50% {

@@ -1,7 +1,7 @@
 import { dom } from "../../../core/dom.js";
 import { state } from "../../../core/state.js";
 import { hideTooltip } from "../../icons-tooltips.js";
-import { hasMediaForPlaybackControls } from "../player-media.js";
+import { hasMediaForPlaybackControls } from "../media/player-media.js";
 import { hideSeekTooltip, showSeekTooltip } from "./player-seek-tooltip-view.js";
 import { seekTooltipState } from "./player-seek-tooltip-state.js";
 

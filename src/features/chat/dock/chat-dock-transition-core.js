@@ -1,6 +1,6 @@
 import { dom } from "../../../core/dom.js";
-import { getPageScrollContainer, getPageScrollTop, isFullscreenPageActive, scrollPageTo } from "./chat-page-scroll.js";
-import { chatDockTransitionState } from "./chat-layout-transition-state.js";
+import { getPageScrollContainer, getPageScrollMax, getPageScrollTop, isFullscreenPageActive, scrollPageTo } from "./chat-page-scroll.js";
+import { chatDockTransitionState, getChatDockOperations } from "./chat-layout-transition-state.js";
 
 export function clearBottomChatTransitionVisuals() {
   dom.sessionView?.classList.remove(
@@ -53,6 +53,21 @@ export function restoreBottomChatScrollAnchoring(transition) {
     scrollContainer.style.removeProperty("overflow-anchor");
   }
   transition.scrollAnchorContainer = null;
+}
+
+export function completeBottomChatTransition(transition, beforeCleanup) {
+  if (chatDockTransitionState.bottomChatTransition !== transition) return;
+
+  const shouldPinExpandedChatToBottom = !transition.collapsed;
+  window.cancelAnimationFrame(transition.frameId);
+  window.clearTimeout(transition.timeoutId);
+  beforeCleanup?.(transition);
+  restoreBottomChatScrollAnchoring(transition);
+  chatDockTransitionState.bottomChatTransition = null;
+  clearBottomChatTransitionVisuals();
+  getChatDockOperations().setCollapseHandleTransitioning(false);
+  if (shouldPinExpandedChatToBottom) scrollPageTo(getPageScrollMax(), "auto");
+  getChatDockOperations().scheduleExternalChatCollapseHandleOffset();
 }
 
 export function cancelBottomChatTransition() {

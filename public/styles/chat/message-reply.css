@@ -1,20 +1,20 @@
 .message__reply {
-  --chat-message-reply-message-reply-gap: 1px;
-  --chat-message-reply-message-reply-margin-bottom: 5px;
-  --chat-message-reply-message-reply-border-left: 2px solid var(--white-alpha-28);
-  --chat-message-reply-message-reply-border-radius: 5px 5px 0 5px;
-  --chat-message-reply-message-reply-line-height: 1.25;
-  --chat-message-reply-message-reply-padding: 3px 7px;
-  --chat-message-reply-message-reply-transition: background 0.15s ease, border-color 0.15s ease;
+  --chat-message-reply-gap: 1px;
+  --chat-message-reply-margin-bottom: 5px;
+  --chat-message-reply-border-left: 2px solid var(--white-alpha-28);
+  --chat-message-reply-border-radius: 5px 5px 0 5px;
+  --chat-message-reply-line-height: 1.25;
+  --chat-message-reply-padding: 3px 7px;
+  --chat-message-reply-transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .message__reply-name {
-  --chat-message-reply-message-reply-name-font-size: 0.65rem;
-  --chat-message-reply-message-reply-name-font-weight: 700;
+  --chat-message-reply-name-font-size: 0.65rem;
+  --chat-message-reply-name-font-weight: 700;
 }
 
 .message__reply-body {
-  --chat-message-reply-message-reply-body-font-size: 0.74rem;
+  --chat-message-reply-body-font-size: 0.74rem;
 }
 
 .reply-quote-mark {
@@ -26,50 +26,50 @@
 }
 
 .message__reply-body--quote {
-  --chat-message-reply-message-reply-body-quote-gap: 0.16em;
+  --chat-message-reply-body-quote-gap: 0.16em;
 }
 
 .message.message--mine .message__reply {
-  --chat-message-reply-message-reply-border-left-2: 2px solid var(--white-alpha-28);
-  --chat-message-reply-message-reply-border-radius-2: 5px 5px 0 5px;
+  --chat-message-reply-border-left-2: 2px solid var(--white-alpha-28);
+  --chat-message-reply-border-radius-2: 5px 5px 0 5px;
 }
 
 .message__reply:hover {
-  --chat-message-reply-message-reply-background: rgba(255, 255, 255, 0.09);
+  --chat-message-reply-background: rgba(255, 255, 255, 0.09);
 }
 
 .message__reply {
   display: flex;
   flex-direction: column;
-  gap: var(--chat-message-reply-message-reply-gap);
+  gap: var(--chat-message-reply-gap);
   width: 100%;
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  margin-bottom: var(--chat-message-reply-message-reply-margin-bottom);
+  margin-bottom: var(--chat-message-reply-margin-bottom);
   border: 0;
-  border-left: var(--chat-message-reply-message-reply-border-left);
-  border-radius: var(--chat-message-reply-message-reply-border-radius);
+  border-left: var(--chat-message-reply-border-left);
+  border-radius: var(--chat-message-reply-border-radius);
   background: var(--white-alpha-04);
   color: inherit;
   font-family: inherit;
   font-size: inherit;
-  line-height: var(--chat-message-reply-message-reply-line-height);
-  padding: var(--chat-message-reply-message-reply-padding);
+  line-height: var(--chat-message-reply-line-height);
+  padding: var(--chat-message-reply-padding);
   text-align: left;
   cursor: pointer;
-  transition: var(--chat-message-reply-message-reply-transition);
+  transition: var(--chat-message-reply-transition);
 }
 
 .message__reply-name {
-  font-size: var(--chat-message-reply-message-reply-name-font-size);
-  font-weight: var(--chat-message-reply-message-reply-name-font-weight);
+  font-size: var(--chat-message-reply-name-font-size);
+  font-weight: var(--chat-message-reply-name-font-weight);
   color: var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
   display: block;
 }
 
 .message__reply-body {
-  font-size: var(--chat-message-reply-message-reply-body-font-size);
+  font-size: var(--chat-message-reply-body-font-size);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -101,7 +101,7 @@
 .message__reply-body--quote {
   display: flex;
   align-items: baseline;
-  gap: var(--chat-message-reply-message-reply-body-quote-gap);
+  gap: var(--chat-message-reply-body-quote-gap);
   align-self: flex-start;
   width: fit-content;
   max-width: 100%;
@@ -115,13 +115,13 @@
 
 /* La marca del reply permanece a la izquierda también en mensajes propios. */
 .message.message--mine .message__reply {
-  border-left: var(--chat-message-reply-message-reply-border-left-2);
-  border-radius: var(--chat-message-reply-message-reply-border-radius-2);
+  border-left: var(--chat-message-reply-border-left-2);
+  border-radius: var(--chat-message-reply-border-radius-2);
   text-align: left;
 }
 
 .message__reply:hover {
-  background: var(--chat-message-reply-message-reply-background);
+  background: var(--chat-message-reply-background);
   border-left-color: var(--accent-2);
 }
 

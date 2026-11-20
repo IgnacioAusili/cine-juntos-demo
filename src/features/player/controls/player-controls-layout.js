@@ -76,9 +76,6 @@ function wireControlBar(bar) {
         );
       }
 
-      // syncControlBar temporarily changes inline styles to measure candidate
-      // densities, then restores them. Ignore those net-zero mutations so the
-      // observer does not schedule the same measurement forever.
       if (hasRelevantMutation) schedule();
     });
     layoutObserver.observe(bar, {
@@ -117,8 +114,6 @@ function syncControlBar(bar, scrollZone, scrollWindow, indicator) {
     && volumeGroup.dataset.volumeSliderLayout === "vertical"
     && VOLUME_VERTICAL_DENSITIES.has(bar.dataset.controlDensity);
   if (isVerticalPopupOpen) {
-    // La apertura del popup cambia su propia caja durante la transicion. No
-    // usar ese cambio como motivo para recalcular la fila y cerrar el popup.
     syncScrollIndicator(scrollZone, scrollWindow, indicator);
     return;
   }

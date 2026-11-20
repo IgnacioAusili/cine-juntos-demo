@@ -1,30 +1,30 @@
 .image-preview-container {
-  --chat-image-preview-image-preview-container-border: 1px dashed rgba(255, 255, 255, 0.15);
-  --chat-image-preview-image-preview-container-border-radius: 6px;
-  --chat-image-preview-image-preview-container-margin-bottom: 3px;
+  --chat-image-preview-container-border: 1px dashed rgba(255, 255, 255, 0.15);
+  --chat-image-preview-container-border-radius: 6px;
+  --chat-image-preview-container-margin-bottom: 3px;
 }
 
 .image-preview-container__item {
-  --chat-image-preview-image-preview-container-item-height: 62px;
-  --chat-image-preview-image-preview-container-item-min-height: 62px;
-  --chat-image-preview-image-preview-container-item-border-radius: 5px;
-  --chat-image-preview-image-preview-container-item-border: 1px solid var(--glass-border-strong);
+  --chat-image-preview-container-item-height: 62px;
+  --chat-image-preview-container-item-min-height: 62px;
+  --chat-image-preview-container-item-border-radius: 5px;
+  --chat-image-preview-container-item-border: 1px solid var(--glass-border-strong);
 }
 
 .image-preview-container__remove-button {
-  --chat-image-preview-image-preview-container-remove-button-z-index: 1;
-  --chat-image-preview-image-preview-container-remove-button-top: 2px;
-  --chat-image-preview-image-preview-container-remove-button-right: 2px;
-  --chat-image-preview-image-preview-container-remove-button-width: 14px;
-  --chat-image-preview-image-preview-container-remove-button-height: 14px;
-  --chat-image-preview-image-preview-container-remove-button-min-height: 14px;
-  --chat-image-preview-image-preview-container-remove-button-background: rgba(0, 0, 0, 0.72);
+  --chat-image-preview-container-remove-button-z-index: 1;
+  --chat-image-preview-container-remove-button-top: 2px;
+  --chat-image-preview-container-remove-button-right: 2px;
+  --chat-image-preview-container-remove-button-width: 14px;
+  --chat-image-preview-container-remove-button-height: 14px;
+  --chat-image-preview-container-remove-button-min-height: 14px;
+  --chat-image-preview-container-remove-button-background: rgba(0, 0, 0, 0.72);
 }
 
 .image-preview-container__remove-button svg {
-  --chat-image-preview-image-preview-container-remove-button-width-2: 12px;
-  --chat-image-preview-image-preview-container-remove-button-height-2: 12px;
-  --chat-image-preview-image-preview-container-remove-button-stroke-width: 2.5;
+  --chat-image-preview-container-remove-button-width-2: 12px;
+  --chat-image-preview-container-remove-button-height-2: 12px;
+  --chat-image-preview-container-remove-button-stroke-width: 2.5;
 }
 
 .image-preview-container {
@@ -52,9 +52,9 @@
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   background: var(--white-alpha-03);
-  border: var(--chat-image-preview-image-preview-container-border);
-  border-radius: var(--chat-image-preview-image-preview-container-border-radius);
-  margin-bottom: var(--chat-image-preview-image-preview-container-margin-bottom);
+  border: var(--chat-image-preview-container-border);
+  border-radius: var(--chat-image-preview-container-border-radius);
+  margin-bottom: var(--chat-image-preview-container-margin-bottom);
 }
 
 .image-preview-container__item {
@@ -62,12 +62,12 @@
   display: inline-block;
   flex: 0 1 var(--image-preview-item-width);
   width: var(--image-preview-item-width);
-  height: var(--chat-image-preview-image-preview-container-item-height);
-  min-height: var(--chat-image-preview-image-preview-container-item-min-height);
+  height: var(--chat-image-preview-container-item-height);
+  min-height: var(--chat-image-preview-container-item-min-height);
   min-width: var(--image-preview-min-item-width);
-  border-radius: var(--chat-image-preview-image-preview-container-item-border-radius);
+  border-radius: var(--chat-image-preview-container-item-border-radius);
   overflow: hidden;
-  border: var(--chat-image-preview-image-preview-container-item-border);
+  border: var(--chat-image-preview-container-item-border);
   background: var(--bg-deep);
   box-shadow: var(--shadow-sm);
 }
@@ -90,15 +90,15 @@
 
 .image-preview-container__remove-button {
   position: absolute;
-  z-index: var(--chat-image-preview-image-preview-container-remove-button-z-index);
-  top: var(--chat-image-preview-image-preview-container-remove-button-top);
-  right: var(--chat-image-preview-image-preview-container-remove-button-right);
+  z-index: var(--chat-image-preview-container-remove-button-z-index);
+  top: var(--chat-image-preview-container-remove-button-top);
+  right: var(--chat-image-preview-container-remove-button-right);
   box-sizing: border-box;
-  width: var(--chat-image-preview-image-preview-container-remove-button-width);
-  height: var(--chat-image-preview-image-preview-container-remove-button-height);
-  min-height: var(--chat-image-preview-image-preview-container-remove-button-min-height);
+  width: var(--chat-image-preview-container-remove-button-width);
+  height: var(--chat-image-preview-container-remove-button-height);
+  min-height: var(--chat-image-preview-container-remove-button-min-height);
   border-radius: var(--radius-pill);
-  background: var(--chat-image-preview-image-preview-container-remove-button-background);
+  background: var(--chat-image-preview-container-remove-button-background);
   color: var(--pure-white);
   border: 0;
   display: grid;
@@ -112,9 +112,9 @@
 .image-preview-container__remove-button svg {
   display: block;
   flex: none;
-  width: var(--chat-image-preview-image-preview-container-remove-button-width-2);
-  height: var(--chat-image-preview-image-preview-container-remove-button-height-2);
-  stroke-width: var(--chat-image-preview-image-preview-container-remove-button-stroke-width);
+  width: var(--chat-image-preview-container-remove-button-width-2);
+  height: var(--chat-image-preview-container-remove-button-height-2);
+  stroke-width: var(--chat-image-preview-container-remove-button-stroke-width);
 }
 
 .image-preview-container__remove-button:hover {

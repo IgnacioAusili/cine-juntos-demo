@@ -58,9 +58,9 @@ select {
 }
 
 textarea {
-  --base-local-base-min-height-2: 38px;
+  --base-local-base-min-height: 38px;
   --base-local-base-max-height: 118px;
-  --base-local-base-line-height-2: 1.35;
+  --base-local-textarea-line-height: 1.35;
   --base-local-base-padding-block: 9px;
 }
 
@@ -70,7 +70,7 @@ input[type="search"]:focus,
 textarea:focus,
 select:focus {
   --base-local-base-box-shadow: 0 0 0 3px var(--teal-alpha-18);
-  --base-local-base-background-2: rgba(7, 9, 11, 0.85);
+  --base-local-focus-background: rgba(7, 9, 11, 0.85);
 }
 
 .message-form textarea:focus,
@@ -81,7 +81,7 @@ select:focus {
 
 select {
   --base-local-base-min-width: 128px;
-  --base-local-base-background-3: linear-gradient(45deg, transparent 50%, var(--muted) 50%) calc(100% - 16px) 18px / 6px 6px no-repeat,
+  --base-local-select-background: linear-gradient(45deg, transparent 50%, var(--muted) 50%) calc(100% - 16px) 18px / 6px 6px no-repeat,
     linear-gradient(135deg, var(--muted) 50%, transparent 50%) calc(100% - 10px) 18px / 6px 6px no-repeat,
     rgba(7, 9, 11, 0.6);
   --base-local-base-padding-right: 32px;
@@ -244,10 +244,10 @@ textarea,
 }
 
 textarea {
-  min-height: var(--base-local-base-min-height-2);
+  min-height: var(--base-local-base-min-height);
   max-height: var(--base-local-base-max-height);
   resize: none;
-  line-height: var(--base-local-base-line-height-2);
+  line-height: var(--base-local-textarea-line-height);
   overflow-y: auto;
   padding-block: var(--base-local-base-padding-block);
   scrollbar-gutter: stable;
@@ -261,7 +261,7 @@ textarea:focus,
 select:focus {
   border-color: var(--teal);
   box-shadow: var(--base-local-base-box-shadow);
-  background: var(--base-local-base-background-2);
+  background: var(--base-local-focus-background);
 }
 
 .message-form textarea:focus,
@@ -275,7 +275,7 @@ select {
   appearance: none;
   min-width: var(--base-local-base-min-width);
   background:
-    var(--base-local-base-background-3);
+    var(--base-local-select-background);
   padding-right: var(--base-local-base-padding-right);
 }
 

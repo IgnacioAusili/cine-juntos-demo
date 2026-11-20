@@ -1,8 +1,8 @@
-import { dom } from "../../core/dom.js";
-import { focusDialogLabel } from "../../core/dialog-focus.js";
-import { hideTooltip } from "../icons-tooltips.js";
-import { tooltipState } from "../tooltip/tooltip-state.js";
-import { RESTORED_POINTEROVER_SUPPRESSION_MS } from "../tooltip/tooltip-constants.js";
+import { dom } from "../../../core/dom.js";
+import { focusDialogLabel } from "../../../core/dialog-focus.js";
+import { hideTooltip } from "../../icons-tooltips.js";
+import { tooltipState } from "../../tooltip/tooltip-state.js";
+import { RESTORED_POINTEROVER_SUPPRESSION_MS } from "../../tooltip/tooltip-constants.js";
 
 const PAGE_SCROLL_LOCK_CLASS = "video-hosting-dialog-open";
 let pageScrollTop = 0;

@@ -24,11 +24,11 @@
 }
 
 .message:not(.message--mine) .message__bubble {
-  --chat-message-bubble-variants-message-bubble-border-bottom-left-radius: 4px;
+  --chat-message-bubble-variants-border-bottom-left-radius: 4px;
 }
 
 .message.message--mine .message__bubble {
-  --chat-message-bubble-variants-message-bubble-border-bottom-right-radius: 4px;
+  --chat-message-bubble-variants-border-bottom-right-radius: 4px;
 }
 
 .message--media-only {
@@ -136,11 +136,11 @@
 }
 
 .message:not(.message--mine) .message__bubble {
-  border-bottom-left-radius: var(--chat-message-bubble-variants-message-bubble-border-bottom-left-radius);
+  border-bottom-left-radius: var(--chat-message-bubble-variants-border-bottom-left-radius);
 }
 
 .message.message--mine .message__bubble {
-  border-bottom-right-radius: var(--chat-message-bubble-variants-message-bubble-border-bottom-right-radius);
+  border-bottom-right-radius: var(--chat-message-bubble-variants-border-bottom-right-radius);
 }
 
 .message:not(.message--mine) .message__media-row .message__swipe-reply-hint-wrapper {

@@ -1,4 +1,4 @@
-import { dom } from "../../core/dom.js";
+import { dom } from "../../../core/dom.js";
 
 const isRightChatKeyboardOpen = () => Boolean(
   document.documentElement.classList.contains('page-context--right-chat-keyboard-open')

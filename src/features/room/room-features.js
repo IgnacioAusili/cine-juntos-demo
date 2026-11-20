@@ -34,9 +34,9 @@ export function loadRoomFeatures() {
       import("../chat/dock/chat-responsive-layout.js"),
       import("../chat/dock/component-aspect-layout.js"),
       import("../player/fullscreen/mobile-fullscreen-orientation.js"),
-      import("../player/mobile-chat-keyboard-controls.js"),
+      import("../player/mobile/mobile-chat-keyboard-controls.js"),
       import("../chat/dock/mobile-chat-header.js"),
-      import("../player/mobile-landscape-video-snap.js"),
+      import("../player/mobile/mobile-landscape-video-snap.js"),
       import("./room-player-state.js"),
       loadRoomStyles(),
     ]).then(([chat, player, responsiveChat, componentAspect, fullscreen, keyboard, bottomChatHeader, videoSnap, roomPlayerState]) => {

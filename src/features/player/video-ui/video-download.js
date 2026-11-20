@@ -1,5 +1,5 @@
-import { logEvent } from "../../core/state.js";
-import { showErrorDialog, showVideoDownloadDialog } from "../session/session-dialogs.js";
+import { logEvent } from "../../../core/state.js";
+import { showErrorDialog, showVideoDownloadDialog } from "../../session/session-dialogs.js";
 
 const DOWNLOAD_COOLDOWN_MS = 30_000;
 const DOWNLOAD_COOLDOWN_KEY = "cine-juntos-video-download-next-at";

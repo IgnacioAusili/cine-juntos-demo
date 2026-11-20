@@ -1,8 +1,8 @@
-import { dom, replaceActiveVideoPlayer } from "../../core/dom.js";
-import { state, logEvent } from "../../core/state.js";
-import { showErrorDialog } from "../session/session-dialogs.js";
-import { clearPlaybackRecoveryTracking, publishState } from "./player-sync-logic.js";
-import { playerRuntimeState } from "./player-runtime-state.js";
+import { dom, replaceActiveVideoPlayer } from "../../../core/dom.js";
+import { state, logEvent } from "../../../core/state.js";
+import { showErrorDialog } from "../../session/session-dialogs.js";
+import { clearPlaybackRecoveryTracking, publishState } from "../sync/player-sync-logic.js";
+import { playerRuntimeState } from "../runtime/player-runtime-state.js";
 import {
   armSlowLoadPrompt,
   clearPlaybackErrorTracking,

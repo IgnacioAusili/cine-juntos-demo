@@ -1,3 +1,5 @@
+import { dom } from "../core/dom.js";
+
 const TRACK_SELECTOR = '.about-dialog__scrollbar';
 const THUMB_SELECTOR = '.about-dialog__scrollbar-thumb';
 const HEADER_SELECTOR = '.about-dialog__fixed-header';
@@ -60,7 +62,7 @@ function syncScrollbar(dialog, card, content, header, track, thumb) {
 }
 
 export function wireAboutDialogScrollbar() {
-  const dialog = document.querySelector("#aboutDialog");
+  const dialog = dom.aboutDialog;
   const card = dialog?.querySelector('.about-dialog__card');
   const content = dialog?.querySelector(CONTENT_SELECTOR);
   const header = dialog?.querySelector(HEADER_SELECTOR);

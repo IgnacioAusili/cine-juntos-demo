@@ -5,7 +5,7 @@ import {
   logEvent,
 } from "../../core/state.js";
 import { MAX_ROOM_PARTICIPANTS } from "../../core/utils.js";
-import { createTransport } from "../../services/transport.js";
+import { createTransport } from "../../services/transportFactory.js";
 import {
   renderMembers,
   renderPresence,

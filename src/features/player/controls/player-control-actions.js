@@ -3,10 +3,10 @@ import { state, logEvent } from "../../../core/state.js";
 import { formatSeconds } from "../../../core/utils.js";
 import { setInsideChatVisible } from "../../chat/index.js";
 import { togglePageFullscreen } from "../fullscreen/fullscreen.js";
-import { getFiniteDuration, hasMediaForPlaybackControls } from "../player-media.js";
+import { getFiniteDuration, hasMediaForPlaybackControls } from "../media/player-media.js";
 import { updateSeekTooltipForValue } from "./player-seek-tooltip-view.js";
 import { renderPlayerControls, showPlaybackGestureIndicator, updateSeekVisuals } from "./player-control-display.js";
-import { playerRuntimeState } from "../player-runtime-state.js";
+import { playerRuntimeState } from "../runtime/player-runtime-state.js";
 import { traceMiniPlayer } from "../mini-player/mini-player-debug.js";
 
 const PLAYER_VOLUME_STORAGE_KEY = "cine-juntos-player-volume";

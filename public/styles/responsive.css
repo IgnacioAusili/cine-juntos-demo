@@ -73,8 +73,8 @@
 @media (max-width: 680px){
 
   body.page-context--fullscreen .player-chat{
-    --responsive-local-player-chat-right-2: 18px;
-    --responsive-local-player-chat-width-2: min(250px, calc(100% - 10px));
+    --responsive-local-player-chat-right: 18px;
+    --responsive-local-player-chat-width: min(250px, calc(100% - 10px));
   }
 }
 
@@ -182,8 +182,8 @@
   }
 
   body.page-context--fullscreen .player-chat {
-    right: var(--responsive-local-player-chat-right-2);
+    right: var(--responsive-local-player-chat-right);
     left: auto;
-    width: var(--responsive-local-player-chat-width-2);
+    width: var(--responsive-local-player-chat-width);
   }
 }

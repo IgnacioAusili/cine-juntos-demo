@@ -1,8 +1,8 @@
-import { dom } from "../../core/dom.js";
-import { formatClockTime } from "../../core/utils.js";
-import { focusChatInput } from "../chat/composer/chat-input-focus.js";
-import { getRichEditorSelection, insertRichEditorText, setRichEditorSelection } from "../chat/composer/chat-rich-editor.js";
-import { scrollToChatPosition, setExternalChatCollapsed } from "../chat/index.js";
+import { dom } from "../../../core/dom.js";
+import { formatClockTime } from "../../../core/utils.js";
+import { focusChatInput } from "../../chat/composer/chat-input-focus.js";
+import { getRichEditorSelection, insertRichEditorText, setRichEditorSelection } from "../../chat/composer/chat-rich-editor.js";
+import { scrollToChatPosition, setExternalChatCollapsed } from "../../chat/index.js";
 import { requestVideoDownload } from "./video-download.js";
 import { closeVideoLoadPopover, openVideoLoadPopover } from "./video-load-popover.js";
 import { appendToPlayerOverlayHost } from "./player-overlay-host.js";

@@ -1,8 +1,9 @@
 import { focusDialogLabel } from "../../core/dialog-focus.js";
+import { dom } from "../../core/dom.js";
 
 export function wireLobbyAppInstall() {
   const card = document.querySelector("#lobbyAppInvite");
-  const button = document.querySelector("#lobbyAppInstallButton");
+  const button = dom.lobbyAppInstallButton;
   const dialog = document.querySelector("#lobbyAppInstallDialog");
 
   if (!card || !button || !dialog) return;

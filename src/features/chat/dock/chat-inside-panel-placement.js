@@ -1,4 +1,4 @@
-import { dom } from "../../core/dom.js";
+import { dom } from "../../../core/dom.js";
 
 const MOBILE_NARROW_VIEWPORT_QUERY = "(max-width: 680px)";
 const MOBILE_FULLSCREEN_PORTRAIT_QUERY = "(max-width: 680px) and (orientation: portrait)";

@@ -9,7 +9,7 @@
   "scripts": {
     "lint": "npm run lint:js && npm run lint:css && npm run lint:html && npm run lint:md",
     "lint:js": "eslint \"src/**/*.js\" \"public/**/*.js\" \"console/**/*.js\" \"scripts/**/*.js\" \"scripts/**/*.mjs\" \"*.config.mjs\"",
-    "lint:css": "stylelint \"public/**/*.css\" && node scripts/lint-css-shared-values.mjs && node scripts/lint-css-component-order.mjs",
+    "lint:css": "stylelint \"public/**/*.css\" && node scripts/lint-css-shared-values.mjs && node scripts/lint-css-custom-property-names.mjs && node scripts/lint-css-component-order.mjs",
     "build:html": "node scripts/build-html.js",
     "build": "npm run build:html && vite build && node scripts/copy-deployment-files.js",
     "preview": "vite preview",

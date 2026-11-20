@@ -1,23 +1,23 @@
 .host-badge {
-  --components-host-badge-host-badge-min-height: 36px;
-  --components-host-badge-host-badge-gap: 9px;
-  --components-host-badge-host-badge-border: 1px solid rgba(240, 140, 58, 0.34);
-  --components-host-badge-host-badge-border-radius: 8px;
-  --components-host-badge-host-badge-background: linear-gradient(135deg, rgba(240, 140, 58, 0.2), var(--amber-glow-faint)),
+  --components-host-badge-min-height: 36px;
+  --components-host-badge-gap: 9px;
+  --components-host-badge-border: 1px solid rgba(240, 140, 58, 0.34);
+  --components-host-badge-border-radius: 8px;
+  --components-host-badge-background: linear-gradient(135deg, rgba(240, 140, 58, 0.2), var(--amber-glow-faint)),
     rgba(18, 22, 26, 0.86);
-  --components-host-badge-host-badge-box-shadow: inset 0 1px 0 var(--white-alpha-05),
+  --components-host-badge-box-shadow: inset 0 1px 0 var(--white-alpha-05),
     0 8px 22px var(--amber-glow-subtle);
-  --components-host-badge-host-badge-padding: 0 13px 0 11px;
-  --components-host-badge-host-badge-font-size: 0.72rem;
-  --components-host-badge-host-badge-font-weight: 800;
-  --components-host-badge-host-badge-letter-spacing: 0.08em;
+  --components-host-badge-padding: 0 13px 0 11px;
+  --components-host-badge-font-size: 0.72rem;
+  --components-host-badge-font-weight: 800;
+  --components-host-badge-letter-spacing: 0.08em;
 }
 
 .host-badge__dot {
-  --components-host-badge-host-badge-dot-width: 8px;
-  --components-host-badge-host-badge-dot-height: 8px;
-  --components-host-badge-host-badge-dot-flex: 0 0 8px;
-  --components-host-badge-host-badge-dot-box-shadow: 0 0 0 3px var(--amber-glow-soft);
+  --components-host-badge-dot-width: 8px;
+  --components-host-badge-dot-height: 8px;
+  --components-host-badge-dot-flex: 0 0 8px;
+  --components-host-badge-dot-box-shadow: 0 0 0 3px var(--amber-glow-soft);
 }
 
 .help-button {
@@ -33,33 +33,33 @@
 
 .host-badge {
   display: inline-flex;
-  min-height: var(--components-host-badge-host-badge-min-height);
+  min-height: var(--components-host-badge-min-height);
   align-items: center;
-  gap: var(--components-host-badge-host-badge-gap);
+  gap: var(--components-host-badge-gap);
   margin-left: auto;
-  border: var(--components-host-badge-host-badge-border);
-  border-radius: var(--components-host-badge-host-badge-border-radius);
+  border: var(--components-host-badge-border);
+  border-radius: var(--components-host-badge-border-radius);
   background:
-    var(--components-host-badge-host-badge-background);
+    var(--components-host-badge-background);
   box-shadow:
-    var(--components-host-badge-host-badge-box-shadow);
+    var(--components-host-badge-box-shadow);
   color: var(--text-bright);
   text-shadow: var(--text-shadow-soft-glow);
-  padding: var(--components-host-badge-host-badge-padding);
-  font-size: var(--components-host-badge-host-badge-font-size);
-  font-weight: var(--components-host-badge-host-badge-font-weight);
-  letter-spacing: var(--components-host-badge-host-badge-letter-spacing);
+  padding: var(--components-host-badge-padding);
+  font-size: var(--components-host-badge-font-size);
+  font-weight: var(--components-host-badge-font-weight);
+  letter-spacing: var(--components-host-badge-letter-spacing);
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .host-badge__dot {
-  width: var(--components-host-badge-host-badge-dot-width);
-  height: var(--components-host-badge-host-badge-dot-height);
-  flex: var(--components-host-badge-host-badge-dot-flex);
+  width: var(--components-host-badge-dot-width);
+  height: var(--components-host-badge-dot-height);
+  flex: var(--components-host-badge-dot-flex);
   border-radius: var(--radius-pill);
   background: var(--accent);
-  box-shadow: var(--components-host-badge-host-badge-dot-box-shadow);
+  box-shadow: var(--components-host-badge-dot-box-shadow);
 }
 
 .help-button {

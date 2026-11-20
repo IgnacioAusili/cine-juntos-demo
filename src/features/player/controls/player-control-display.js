@@ -6,8 +6,8 @@ import { syncMiniPlayerButton } from "../mini-player/mini-player.js";
 import { closeRateSelectMenu, syncRateSelectMenu, syncRateSelectWidth } from "./player-rate-menu.js";
 import { hideSeekTooltip } from "./player-seek-tooltip-view.js";
 import { seekTooltipState } from "./player-seek-tooltip-state.js";
-import { getFiniteDuration, hasMediaForPlaybackControls } from "../player-media.js";
-import { playerRuntimeState } from "../player-runtime-state.js";
+import { getFiniteDuration, hasMediaForPlaybackControls } from "../media/player-media.js";
+import { playerRuntimeState } from "../runtime/player-runtime-state.js";
 
 const MOBILE_CENTER_BUTTON_LABELS = Object.freeze({
   playerBackButton: "Retroceder 10 segundos",

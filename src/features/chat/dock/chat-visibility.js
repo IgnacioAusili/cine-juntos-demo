@@ -4,7 +4,7 @@ import { withShortcutHint } from "../../../core/utils.js";
 import { refreshTooltipForTarget } from "../../icons-tooltips.js";
 import { resetInsideUnread, resetPageUnread, syncUnreadBadgesWithVisibility } from "../messages/unread-counters.js";
 import { focusChatInput } from "../composer/chat-input-focus.js";
-import { wireInsideChatPanelPlacement, syncInsideChatPanelPlacement, preserveInsideChatPanelPlacementWhileClosing } from "../../player/inside-chat-layout.js";
+import { wireInsideChatPanelPlacement, syncInsideChatPanelPlacement, preserveInsideChatPanelPlacementWhileClosing } from "./chat-inside-panel-placement.js";
 import { isMobileLandscapeFullscreenBottomDock } from "./chat-layout-breakpoints.js";
 import { cancelIdentityEditing } from "../../presence/index.js";
 import { syncInsideChatPanelOffset } from "./chat-collapse-handles.js";

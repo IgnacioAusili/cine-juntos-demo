@@ -1,4 +1,5 @@
 import { focusDialogLabel } from "../../core/dialog-focus.js";
+import { dom } from "../../core/dom.js";
 import { firebaseConfig } from "../../core/state.js";
 import { FIREBASE_VERSION, hasFirebaseConfig } from "../../core/utils.js";
 import { hideTooltip } from "../icons-tooltips.js";
@@ -14,14 +15,14 @@ const VERIFY_DEBOUNCE_MS = 900;
 const MIN_CONFIG_LENGTH = 20;
 const CONFIG_INPUT_HINT = "La conexión se comprobará automáticamente.";
 const dialog = document.querySelector("#firebaseAccessDialog");
-const tooltipLayer = document.querySelector("#tooltipLayer");
+const tooltipLayer = dom.tooltipLayer;
 const tooltipLayerHome = tooltipLayer?.parentElement;
 let tooltipChromeHome = null;
 const input = document.querySelector("#firebaseAccessInput");
 const status = document.querySelector("#firebaseAccessStatus");
 const statusText = document.querySelector("#firebaseAccessStatusText");
-const submitButton = document.querySelector("#firebaseAccessSubmit");
-const localButton = document.querySelector("#firebaseAccessLocal");
+const submitButton = dom.firebaseAccessSubmitButton;
+const localButton = dom.firebaseAccessLocalButton;
 const scrollBody = dialog?.querySelector("#firebaseAccessBody");
 const baseConfig = window.CINE_JUNTOS_FIREBASE_CONFIG || {};
 let pendingEntry = null;
@@ -396,7 +397,7 @@ export async function requestRoomEntry(rawRoomCode, sourceButton, joinRoom) {
 input?.addEventListener("input", () => scheduleConfigVerification());
 submitButton?.addEventListener("click", () => { void submitFirebaseAccess(); });
 localButton?.addEventListener("click", () => { void runEntry(null, "local"); });
-document.querySelector("#firebaseAccessClose")?.addEventListener("click", () => dialog.close());
+dom.firebaseAccessCloseButton?.addEventListener("click", () => dialog.close());
 dialog?.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });

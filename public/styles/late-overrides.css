@@ -26,7 +26,7 @@
 }
 
 .session-view.session-view--layout-stacked.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
-  --late-overrides-local-chat-tools-padding-inline-start-2: 4px;
+  --late-overrides-local-chat-tools-padding-inline-start: 4px;
 }
 
 .chat-name-editor__field .chat-name-editor__edit-row #nameInput {
@@ -44,7 +44,7 @@
     --late-overrides-local-player-progress-group-right: 8px;
     --late-overrides-local-player-progress-group-bottom: -9px;
     --late-overrides-local-player-progress-group-left: 8px;
-    --late-overrides-local-player-progress-group-z-index-2: 42;
+    --late-overrides-local-player-progress-group-z-index: 42;
   }
 }
 
@@ -73,7 +73,7 @@
 
   body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools,
   body:not(.page-context--lobby) .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
-    --late-overrides-local-chat-tools-padding-inline-start-3: 4px;
+    --late-overrides-local-chat-tools-padding-inline-start: 4px;
   }
 }
 
@@ -93,7 +93,7 @@
 }
 
 .session-view.session-view--layout-stacked.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
-  padding-inline-start: var(--late-overrides-local-chat-tools-padding-inline-start-2);
+  padding-inline-start: var(--late-overrides-local-chat-tools-padding-inline-start);
 }
 
 .session-view.session-view--layout-stacked[data-chat-dock="right"] .chat-tools > .chat-area__collapse-header-slot {
@@ -196,7 +196,7 @@
     right: var(--late-overrides-local-player-progress-group-right);
     bottom: var(--late-overrides-local-player-progress-group-bottom);
     left: var(--late-overrides-local-player-progress-group-left);
-    z-index: var(--late-overrides-local-player-progress-group-z-index-2);
+    z-index: var(--late-overrides-local-player-progress-group-z-index);
   }
 }
 
@@ -317,7 +317,7 @@ body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[
   body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools,
   body:not(.page-context--lobby) .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
     grid-template-columns: var(--chat-collapse-header-slot-width) auto minmax(0, 1fr) auto;
-    padding-inline-start: var(--late-overrides-local-chat-tools-padding-inline-start-3);
+    padding-inline-start: var(--late-overrides-local-chat-tools-padding-inline-start);
   }
 
   body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools > .chat-area__collapse-header-slot {

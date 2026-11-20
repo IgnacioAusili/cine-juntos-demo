@@ -1,5 +1,5 @@
 import { state } from "../../core/state.js";
-import { playerRuntimeState } from "../player/player-runtime-state.js";
+import { playerRuntimeState } from "../player/runtime/player-runtime-state.js";
 
 export function resetRoomPlayerState() {
   const pendingSourceReplacement = playerRuntimeState.pendingSourceReplacement;

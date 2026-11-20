@@ -1,53 +1,53 @@
 .message-menu {
-  --chat-message-menu-message-menu-z-index: 9500;
-  --chat-message-menu-message-menu-min-width: 118px;
-  --chat-message-menu-message-menu-border: 1px solid var(--white-alpha-12);
-  --chat-message-menu-message-menu-border-radius: 7px;
-  --chat-message-menu-message-menu-background: rgba(12, 15, 17, 0.98);
-  --chat-message-menu-message-menu-box-shadow: 0 18px 44px var(--black-alpha-34);
-  --chat-message-menu-message-menu-padding: 3px;
+  --chat-message-menu-z-index: 9500;
+  --chat-message-menu-min-width: 118px;
+  --chat-message-menu-border: 1px solid var(--white-alpha-12);
+  --chat-message-menu-border-radius: 7px;
+  --chat-message-menu-background: rgba(12, 15, 17, 0.98);
+  --chat-message-menu-box-shadow: 0 18px 44px var(--black-alpha-34);
+  --chat-message-menu-padding: 3px;
 }
 
 .message-menu button {
-  --chat-message-menu-message-menu-min-height: 28px;
-  --chat-message-menu-message-menu-gap: 7px;
-  --chat-message-menu-message-menu-border-radius-2: 4px;
-  --chat-message-menu-message-menu-padding-2: 0 8px;
-  --chat-message-menu-message-menu-font-size: 0.82rem;
+  --chat-message-menu-min-height: 28px;
+  --chat-message-menu-gap: 7px;
+  --chat-message-menu-border-radius-2: 4px;
+  --chat-message-menu-padding-2: 0 8px;
+  --chat-message-menu-font-size: 0.82rem;
 }
 
 .message-menu button svg {
-  --chat-message-menu-message-menu-width: 15px;
-  --chat-message-menu-message-menu-height: 15px;
-  --chat-message-menu-message-menu-flex: 0 0 15px;
-  --chat-message-menu-message-menu-stroke-width: 2.1;
+  --chat-message-menu-width: 15px;
+  --chat-message-menu-height: 15px;
+  --chat-message-menu-flex: 0 0 15px;
+  --chat-message-menu-stroke-width: 2.1;
 }
 
 .message-menu {
   position: fixed;
-  z-index: var(--chat-message-menu-message-menu-z-index);
+  z-index: var(--chat-message-menu-z-index);
   display: grid;
-  min-width: var(--chat-message-menu-message-menu-min-width);
+  min-width: var(--chat-message-menu-min-width);
   overflow: hidden;
-  border: var(--chat-message-menu-message-menu-border);
-  border-radius: var(--chat-message-menu-message-menu-border-radius);
-  background: var(--chat-message-menu-message-menu-background);
-  box-shadow: var(--chat-message-menu-message-menu-box-shadow);
-  padding: var(--chat-message-menu-message-menu-padding);
+  border: var(--chat-message-menu-border);
+  border-radius: var(--chat-message-menu-border-radius);
+  background: var(--chat-message-menu-background);
+  box-shadow: var(--chat-message-menu-box-shadow);
+  padding: var(--chat-message-menu-padding);
 }
 
 .message-menu button {
   display: flex;
-  min-height: var(--chat-message-menu-message-menu-min-height);
+  min-height: var(--chat-message-menu-min-height);
   align-items: center;
-  gap: var(--chat-message-menu-message-menu-gap);
+  gap: var(--chat-message-menu-gap);
   justify-content: flex-start;
   border: 0;
-  border-radius: var(--chat-message-menu-message-menu-border-radius-2);
+  border-radius: var(--chat-message-menu-border-radius-2);
   background: transparent;
   color: var(--text);
-  padding: var(--chat-message-menu-message-menu-padding-2);
-  font-size: var(--chat-message-menu-message-menu-font-size);
+  padding: var(--chat-message-menu-padding-2);
+  font-size: var(--chat-message-menu-font-size);
   text-align: left;
 }
 
@@ -56,10 +56,10 @@
 }
 
 .message-menu button svg {
-  width: var(--chat-message-menu-message-menu-width);
-  height: var(--chat-message-menu-message-menu-height);
-  flex: var(--chat-message-menu-message-menu-flex);
-  stroke-width: var(--chat-message-menu-message-menu-stroke-width);
+  width: var(--chat-message-menu-width);
+  height: var(--chat-message-menu-height);
+  flex: var(--chat-message-menu-flex);
+  stroke-width: var(--chat-message-menu-stroke-width);
 }
 
 .message-menu button:hover,

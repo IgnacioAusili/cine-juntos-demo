@@ -3,7 +3,7 @@ import { getPageScrollMax, getPageScrollTop, scrollPageTo } from "./chat-page-sc
 import { chatDockTransitionState, getChatDockOperations } from "./chat-layout-transition-state.js";
 import { easeBottomChatCurtainProgress, easeBottomChatRevealProgress, getWorkspaceRowHeights, getWorkspaceContentHeight } from "./chat-dock-transition-measurements.js";
 import { BOTTOM_CHAT_CURTAIN_MS, BOTTOM_CHAT_SCROLL_TIMEOUT_MS } from "./chat-layout-timing.js";
-import { clearBottomChatTransitionVisuals, lockBottomChatScrollAnchoring, restoreBottomChatScrollAnchoring } from "./chat-dock-transition-core.js";
+import { completeBottomChatTransition, lockBottomChatScrollAnchoring } from "./chat-dock-transition-core.js";
 
 export function setMobileBottomTransitionProgress(transition, progress) {
   const easedProgress = transition.collapsed
@@ -30,17 +30,7 @@ export function setMobileBottomTransitionProgress(transition, progress) {
 }
 
 export function completeMobileBottomChatTransition(transition) {
-  if (chatDockTransitionState.bottomChatTransition !== transition) return;
-
-  const shouldPinExpandedChatToBottom = !transition.collapsed;
-  window.cancelAnimationFrame(transition.frameId);
-  window.clearTimeout(transition.timeoutId);
-  restoreBottomChatScrollAnchoring(transition);
-  chatDockTransitionState.bottomChatTransition = null;
-  clearBottomChatTransitionVisuals();
-  getChatDockOperations().setCollapseHandleTransitioning(false);
-  if (shouldPinExpandedChatToBottom) scrollPageTo(getPageScrollMax(), "auto");
-  getChatDockOperations().scheduleExternalChatCollapseHandleOffset();
+  completeBottomChatTransition(transition);
 }
 
 export function stepMobileBottomChatTransition(transition, force = false) {

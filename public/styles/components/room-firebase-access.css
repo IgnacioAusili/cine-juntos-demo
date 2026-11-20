@@ -1,10 +1,10 @@
 .room-firebase-access__body::-webkit-scrollbar {
-  --components-room-firebase-access-local-room-firebase-access-body-width: 12px;
+  --components-room-firebase-access-local-body-width: 12px;
 }
 
 .room-firebase-access__body::-webkit-scrollbar-thumb {
-  --components-room-firebase-access-local-room-firebase-access-body-border: 3px solid transparent;
-  --components-room-firebase-access-local-room-firebase-access-body-transition: background-color 160ms ease;
+  --components-room-firebase-access-local-body-border: 3px solid transparent;
+  --components-room-firebase-access-local-body-transition: background-color 160ms ease;
 }
 
 .room-firebase-access {
@@ -54,7 +54,7 @@
 }
 
 .room-firebase-access__body::-webkit-scrollbar {
-  width: var(--components-room-firebase-access-local-room-firebase-access-body-width);
+  width: var(--components-room-firebase-access-local-body-width);
 }
 
 .room-firebase-access__body::-webkit-scrollbar-track {
@@ -62,11 +62,11 @@
 }
 
 .room-firebase-access__body::-webkit-scrollbar-thumb {
-  border: var(--components-room-firebase-access-local-room-firebase-access-body-border);
+  border: var(--components-room-firebase-access-local-body-border);
   border-radius: var(--radius-pill);
   background: var(--scrollbar-thumb-color);
   background-clip: padding-box;
-  transition: var(--components-room-firebase-access-local-room-firebase-access-body-transition);
+  transition: var(--components-room-firebase-access-local-body-transition);
 }
 
 .room-firebase-access__hero-icon {

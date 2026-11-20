@@ -7,8 +7,8 @@
 }
 
 .session-toolbar {
-  --layout-session-layout-session-toolbar-z-index: 10;
-  --layout-session-layout-session-toolbar-transition: box-shadow 0.2s ease;
+  --layout-session-toolbar-z-index: 10;
+  --layout-session-toolbar-transition: box-shadow 0.2s ease;
 }
 
 .o-workspace {
@@ -80,12 +80,12 @@
    encima del viewport cuando se llega al final de la pagina. */
 .session-toolbar {
   position: absolute;
-  z-index: var(--layout-session-layout-session-toolbar-z-index);
+  z-index: var(--layout-session-toolbar-z-index);
   bottom: 100%;
   left: 0;
   width: 100%;
   margin-bottom: 0;
-  transition: var(--layout-session-layout-session-toolbar-transition);
+  transition: var(--layout-session-toolbar-transition);
 }
 
 .o-workspace {

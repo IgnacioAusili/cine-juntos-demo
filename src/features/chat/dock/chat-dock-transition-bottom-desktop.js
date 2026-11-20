@@ -4,9 +4,66 @@ import { syncComponentAspectLayoutNow } from "./component-aspect-layout.js";
 import { chatDockTransitionState, getChatDockOperations } from "./chat-layout-transition-state.js";
 import { easeBottomChatCurtainProgress, easeBottomChatRevealProgress, getWorkspaceRowHeights, getCollapsedWorkspaceContentHeight } from "./chat-dock-transition-measurements.js";
 import { BOTTOM_CHAT_CURTAIN_MS, BOTTOM_CHAT_SCROLL_TIMEOUT_MS } from "./chat-layout-timing.js";
-import { clearBottomChatTransitionVisuals, lockBottomChatScrollAnchoring, restoreBottomChatScrollAnchoring } from "./chat-dock-transition-core.js";
-import { captureBottomControlsBounds, animateBottomControlsLayout, settleBottomControlsLayout } from "./chat-dock-transition-controls.js";
+import { clearBottomChatTransitionVisuals, completeBottomChatTransition, lockBottomChatScrollAnchoring, restoreBottomChatScrollAnchoring } from "./chat-dock-transition-core.js";
 import { animateFullscreenBottomChatExpand, createFullscreenBottomChatTransition, isFullscreenBottomDock, restoreFullscreenBottomChatScrollSpace, scrollFullscreenBottomChat } from "./chat-dock-transition-fullscreen-scroll.js";
+
+function captureBottomControlsBounds() {
+  const progress = dom.playerFrame?.querySelector(".player-progress-group");
+  const controls = dom.playerFrame?.querySelector(".player-controls-bar");
+  const elements = [
+    ...(progress ? [{ element: progress, stretchX: true }] : []),
+    ...Array.from(controls?.children || [])
+      .filter((element) => !element.matches(".player-progress-group"))
+      .map((element) => ({ element, stretchX: false })),
+  ];
+
+  return elements.flatMap(({ element, stretchX }) => {
+    const bounds = element.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return [];
+    return [{ element, stretchX, x: bounds.x, y: bounds.y, width: bounds.width }];
+  });
+}
+
+function animateBottomControlsLayout(transition) {
+  const starts = transition.controlsBounds;
+  if (!transition.animateRows || !starts?.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const easing = transition.collapsed
+    ? "cubic-bezier(0.22, 1, 0.36, 1)"
+    : "cubic-bezier(0.42, 0, 0.58, 1)";
+  transition.controlsAnimations = starts.flatMap((start) => {
+    if (typeof start.element.animate !== "function") return [];
+    const end = start.element.getBoundingClientRect();
+    if (!end.width || !end.height) return [];
+
+    const translateX = start.x - end.x;
+    const translateY = start.y - end.y;
+    const scaleX = start.stretchX ? start.width / end.width : 1;
+    if (
+      Math.abs(translateX) < 0.5
+      && Math.abs(translateY) < 0.5
+      && Math.abs(scaleX - 1) < 0.005
+    ) return [];
+
+    const initialTransform = `translate(${translateX}px, ${translateY}px) scale(${scaleX}, 1)`;
+    return [start.element.animate(
+      [
+        { transformOrigin: "0 50%", transform: initialTransform },
+        { transformOrigin: "0 50%", transform: "none" },
+      ],
+      { duration: BOTTOM_CHAT_CURTAIN_MS, easing },
+    )];
+  });
+}
+
+function settleBottomControlsLayout(transition) {
+  for (const animation of transition?.controlsAnimations || []) {
+    if (animation.playState === "running") animation.finish();
+    animation.cancel();
+  }
+  if (transition) transition.controlsAnimations = [];
+}
 
 function shouldAnimateBottomChatRows() {
   const isEdgeToEdgeBottomDock = dom.sessionView?.classList.contains('session-view--layout-edge-to-edge')
@@ -70,18 +127,7 @@ function animateFullscreenBottomChatCollapse(targetScrollTop) {
 }
 
 export function completeDesktopBottomChatTransition(transition) {
-  if (chatDockTransitionState.bottomChatTransition !== transition) return;
-
-  const shouldPinExpandedChatToBottom = !transition.collapsed;
-  window.cancelAnimationFrame(transition.frameId);
-  window.clearTimeout(transition.timeoutId);
-  settleBottomControlsLayout(transition);
-  restoreBottomChatScrollAnchoring(transition);
-  chatDockTransitionState.bottomChatTransition = null;
-  clearBottomChatTransitionVisuals();
-  getChatDockOperations().setCollapseHandleTransitioning(false);
-  if (shouldPinExpandedChatToBottom) scrollPageTo(getPageScrollMax(), "auto");
-  getChatDockOperations().scheduleExternalChatCollapseHandleOffset();
+  completeBottomChatTransition(transition, settleBottomControlsLayout);
 }
 
 export function setDesktopBottomChatCurtainProgress(progress) {

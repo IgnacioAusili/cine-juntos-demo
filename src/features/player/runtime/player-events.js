@@ -1,15 +1,15 @@
-import { dom } from "../../core/dom.js";
-import { state, logEvent } from "../../core/state.js";
-import { formatSeconds } from "../../core/utils.js";
-import { shouldToggleMuteFromVolumeButton } from "./controls/player-volume-layout.js";
-import { configurePlayerMedia, handleManualLoadRequest, setVideoStatus, announceVideoActivity, announceVideoLoadCompletion } from "./player-video-source.js";
-import { hasLoadedMediaSource, hasMediaForPlaybackControls, getFiniteDuration, rememberPlaybackPosition, clearSlowLoadPromptTracking, schedulePlaybackErrorConfirmation, clearPlaybackErrorTracking, persistPlaybackPosition, prepareVideoFingerprintAndPrompt, updateLoadButtonState } from "./player-media.js";
-import { attemptPlaybackRecovery, cancelPendingPlaybackIssueDetection, clearPlaybackRecoveryTracking, pauseRoomForPlaybackIssue, publishState } from "./player-sync-logic.js";
-import { wireSeekTooltipEvents } from "./controls/player-seek-tooltip-events.js";
+import { dom } from "../../../core/dom.js";
+import { state, logEvent } from "../../../core/state.js";
+import { formatSeconds } from "../../../core/utils.js";
+import { shouldToggleMuteFromVolumeButton } from "../controls/player-volume-layout.js";
+import { configurePlayerMedia, handleManualLoadRequest, setVideoStatus, announceVideoActivity, announceVideoLoadCompletion } from "../media/player-video-source.js";
+import { hasLoadedMediaSource, hasMediaForPlaybackControls, getFiniteDuration, rememberPlaybackPosition, clearSlowLoadPromptTracking, schedulePlaybackErrorConfirmation, clearPlaybackErrorTracking, persistPlaybackPosition, prepareVideoFingerprintAndPrompt, updateLoadButtonState } from "../media/player-media.js";
+import { attemptPlaybackRecovery, cancelPendingPlaybackIssueDetection, clearPlaybackRecoveryTracking, pauseRoomForPlaybackIssue, publishState } from "../sync/player-sync-logic.js";
+import { wireSeekTooltipEvents } from "../controls/player-seek-tooltip-events.js";
 import { playerRuntimeState } from "./player-runtime-state.js";
-import { wireMobilePlayerControlPlacement } from "./player.js";
-import { handleGlobalPlayerKeydown, togglePlaybackFromControls, seekVideoBy, previewSeekPosition, commitSeekPosition, isSyncControlCoolingDown, registerSyncControlPress, syncPlayerControls, persistVolume } from "./controls/player-control-actions.js";
-import { wireVideoContextMenu } from "./video-context-menu.js";
+import { wireMobilePlayerControlPlacement } from "../mobile/player-control-placement.js";
+import { handleGlobalPlayerKeydown, togglePlaybackFromControls, seekVideoBy, previewSeekPosition, commitSeekPosition, isSyncControlCoolingDown, registerSyncControlPress, syncPlayerControls, persistVolume } from "../controls/player-control-actions.js";
+import { wireVideoContextMenu } from "../video-ui/video-context-menu.js";
 
 export function wirePlayerCoreEvents() {
   configurePlayerMedia({ syncPlayerControls });

@@ -1,3 +1,4 @@
+import { dom } from "../../core/dom.js";
 import { scheduleLobbyContentCenter } from "./lobby-content-layout.js";
 import { wireLobbyMarqueeContent } from "./lobby-marquee.js";
 
@@ -49,7 +50,7 @@ export function wireLobbyLayoutVariants() {
   applyVariant(select, getSavedVariant());
   syncLobbyViewportOrientation();
 
-  const screen = document.querySelector("#lobbyScreen");
+  const screen = dom.lobbyScreen;
   if (screen) {
     wireLobbyMarqueeContent(screen);
     window.addEventListener("resize", () => {

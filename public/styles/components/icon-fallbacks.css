@@ -7,22 +7,22 @@
 }
 
 [data-lucide]:empty::before {
-  --components-icon-fallbacks-local-components-icon-fallbacks-min-width: 1em;
-  --components-icon-fallbacks-local-components-icon-fallbacks-font-weight: 800;
-  --components-icon-fallbacks-local-components-icon-fallbacks-line-height: 1;
+  --components-icon-fallbacks-local-min-width: 1em;
+  --components-icon-fallbacks-local-font-weight: 800;
+  --components-icon-fallbacks-local-line-height: 1;
 }
 
 [data-lucide="clapperboard"]:empty::before {
-  --components-icon-fallbacks-local-components-icon-fallbacks-font-size: 0.72rem;
+  --components-icon-fallbacks-local-font-size: 0.72rem;
 }
 
 [data-lucide="smile-plus"]:empty::before {
-  --components-icon-fallbacks-local-components-icon-fallbacks-font-size-2: 0.78rem;
+  --components-icon-fallbacks-local-font-size: 0.78rem;
 }
 
 [data-lucide="film"]:empty::before {
-  --components-icon-fallbacks-local-components-icon-fallbacks-color: #59636d;
-  --components-icon-fallbacks-local-components-icon-fallbacks-font-size-3: 0.85rem;
+  --components-icon-fallbacks-local-color: #59636d;
+  --components-icon-fallbacks-local-font-size: 0.85rem;
 }
 
 .button svg:not(.icon-button__progress-ring),
@@ -35,9 +35,9 @@
 
 [data-lucide]:empty::before {
   display: inline-block;
-  min-width: var(--components-icon-fallbacks-local-components-icon-fallbacks-min-width);
-  font-weight: var(--components-icon-fallbacks-local-components-icon-fallbacks-font-weight);
-  line-height: var(--components-icon-fallbacks-local-components-icon-fallbacks-line-height);
+  min-width: var(--components-icon-fallbacks-local-min-width);
+  font-weight: var(--components-icon-fallbacks-local-font-weight);
+  line-height: var(--components-icon-fallbacks-local-line-height);
   text-align: center;
 }
 
@@ -59,7 +59,7 @@
 
 [data-lucide="clapperboard"]:empty::before {
   content: "MP4";
-  font-size: var(--components-icon-fallbacks-local-components-icon-fallbacks-font-size);
+  font-size: var(--components-icon-fallbacks-local-font-size);
 }
 
 [data-lucide="refresh-cw"]:empty::before {
@@ -104,7 +104,7 @@
 
 [data-lucide="smile-plus"]:empty::before {
   content: ":)";
-  font-size: var(--components-icon-fallbacks-local-components-icon-fallbacks-font-size-2);
+  font-size: var(--components-icon-fallbacks-local-font-size);
 }
 
 [data-lucide="maximize"]:empty::before {
@@ -145,7 +145,7 @@
 
 [data-lucide="film"]:empty::before {
   content: "VIDEO";
-  color: var(--components-icon-fallbacks-local-components-icon-fallbacks-color);
-  font-size: var(--components-icon-fallbacks-local-components-icon-fallbacks-font-size-3);
+  color: var(--components-icon-fallbacks-local-color);
+  font-size: var(--components-icon-fallbacks-local-font-size);
   letter-spacing: 0;
 }

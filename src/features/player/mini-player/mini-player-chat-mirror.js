@@ -1,5 +1,6 @@
 import { extendMessageHitArea } from "../../chat/messages/chat-message-interactions.js";
 import { setInsideChatAutoExpandEnabled } from "../../chat/chat-layout.js";
+import { dom } from "../../../core/dom.js";
 import { state } from "../../../core/state.js";
 import { traceMiniPlayer } from "./mini-player-debug.js";
 import { wireMiniMessageReplies } from "./mini-player-chat-replies.js";
@@ -211,7 +212,7 @@ export function handleMiniChatInteraction(element, eventTarget) {
     element.querySelectorAll("[data-chat-style]").forEach((button) => {
       button.classList.toggle("chat-style-toggle__button--active", button === styleButton);
     });
-    document.querySelector("#playerChat")?.querySelectorAll("[data-chat-style]").forEach((button) => {
+    dom.playerChat?.querySelectorAll("[data-chat-style]").forEach((button) => {
       button.classList.toggle(
         "chat-style-toggle__button--active",
         button.dataset.chatStyle === styleButton.dataset.chatStyle,
@@ -223,7 +224,7 @@ export function handleMiniChatInteraction(element, eventTarget) {
   const groupToggle = eventTarget.closest?.('.message__system-group-toggle');
   if (groupToggle) {
     const toggleIndex = [...element.querySelectorAll('.message__system-group-toggle')].indexOf(groupToggle);
-    document.querySelector("#playerChat")?.querySelectorAll('.message__system-group-toggle')?.[toggleIndex]?.click();
+    dom.playerChat?.querySelectorAll('.message__system-group-toggle')?.[toggleIndex]?.click();
     return;
   }
 

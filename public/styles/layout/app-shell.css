@@ -1,6 +1,6 @@
 .app-shell {
-  --layout-app-shell-local-app-shell-width: min(1680px, 100%);
-  --layout-app-shell-local-app-shell-gap: 20px;
+  --layout-app-shell-local-width: min(1680px, 100%);
+  --layout-app-shell-local-gap: 20px;
 }
 
 .site-header {
@@ -26,9 +26,9 @@ body.page-context--lobby .site-header__actions {
 
 .app-shell {
   display: grid;
-  width: var(--layout-app-shell-local-app-shell-width);
+  width: var(--layout-app-shell-local-width);
   min-height: var(--app-viewport-height);
-  gap: var(--layout-app-shell-local-app-shell-gap);
+  gap: var(--layout-app-shell-local-gap);
   margin: 0 auto;
   padding: var(--app-shell-gutter);
   grid-template-rows: auto minmax(0, 1fr);

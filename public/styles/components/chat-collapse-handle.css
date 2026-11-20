@@ -20,7 +20,7 @@
   --components-chat-collapse-handle-player-frame-z-index: 13;
 }
 .chat-area__collapse-handle {
-  --components-chat-collapse-handle-chat-area-collapse-handle-transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
+  --components-chat-collapse-handle-chat-area-transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
 }
 .chat-area__collapse-icon-anchor {
   --components-chat-collapse-handle-chat-area-collapse-icon-anchor-width: 24px;
@@ -28,10 +28,10 @@
   --components-chat-collapse-handle-chat-area-collapse-icon-anchor-flex: 0 0 24px;
 }
 .chat-area__collapse-handle svg {
-  --components-chat-collapse-handle-chat-area-collapse-handle-width: 22px;
-  --components-chat-collapse-handle-chat-area-collapse-handle-height: 22px;
-  --components-chat-collapse-handle-chat-area-collapse-handle-stroke-width: 2.2px;
-  --components-chat-collapse-handle-chat-area-collapse-handle-transition-2: color 0.2s ease;
+  --components-chat-collapse-handle-chat-area-width: 22px;
+  --components-chat-collapse-handle-chat-area-height: 22px;
+  --components-chat-collapse-handle-chat-area-stroke-width: 2.2px;
+  --components-chat-collapse-handle-chat-area-transition-2: color 0.2s ease;
 }
 .session-view:not(.session-view--chat-collapsed) .chat-area {
   z-index: var(--components-chat-collapse-handle-chat-area-z-index);
@@ -100,7 +100,7 @@
   pointer-events: auto;
   cursor: pointer;
   outline: none;
-  transition: var(--components-chat-collapse-handle-chat-area-collapse-handle-transition);
+  transition: var(--components-chat-collapse-handle-chat-area-transition);
 }
 
 .chat-area__collapse-icon-anchor {
@@ -113,10 +113,10 @@
 }
 
 .chat-area__collapse-handle svg {
-  width: var(--components-chat-collapse-handle-chat-area-collapse-handle-width);
-  height: var(--components-chat-collapse-handle-chat-area-collapse-handle-height);
-  stroke-width: var(--components-chat-collapse-handle-chat-area-collapse-handle-stroke-width);
-  transition: var(--components-chat-collapse-handle-chat-area-collapse-handle-transition-2);
+  width: var(--components-chat-collapse-handle-chat-area-width);
+  height: var(--components-chat-collapse-handle-chat-area-height);
+  stroke-width: var(--components-chat-collapse-handle-chat-area-stroke-width);
+  transition: var(--components-chat-collapse-handle-chat-area-transition-2);
 }
 
 .chat-area__collapse-handle.u-transitioning .chat-area__collapse-icon-anchor {

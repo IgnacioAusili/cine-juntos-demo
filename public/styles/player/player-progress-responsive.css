@@ -1,9 +1,8 @@
 /* En la vista normal, la pista sigue alineada con la fila de controles. */
 @media (max-width: 680px) {
   .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-progress-group::before {
-    --player-player-progress-responsive-local-player-progress-group-top: calc(50% - 1px);
-    --player-player-progress-responsive-local-player-progress-group-height: 1px;
-    --player-player-progress-responsive-local-player-progress-group-top-2: calc(50% - 1px);
+    --player-player-progress-responsive-local-group-top: calc(50% - 1px);
+    --player-player-progress-responsive-local-group-height: 1px;
   }
 }
 @media (max-width: 680px) {
@@ -18,8 +17,8 @@
   }
 
   .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-progress-group::before {
-    top: var(--player-player-progress-responsive-local-player-progress-group-top);
-    height: var(--player-player-progress-responsive-local-player-progress-group-height);
+    top: var(--player-player-progress-responsive-local-group-top);
+    height: var(--player-player-progress-responsive-local-group-height);
     transform: translateY(-50%);
   }
 
@@ -29,7 +28,4 @@
     position: static;
   }
 
-  .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-progress-group::before {
-    top: var(--player-player-progress-responsive-local-player-progress-group-top-2);
-  }
 }

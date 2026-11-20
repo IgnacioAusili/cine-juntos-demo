@@ -1,6 +1,7 @@
 import { clearReplyTarget, setReplyTarget } from "../../chat/messages/chat-reply.js";
 import { wireMessageInteractions } from "../../chat/messages/chat-message-interactions.js";
 import { setMiniSystemGroupVisibility, animateMiniSystemGroupTransition } from "./mini-player-chat-groups.js";
+import { dom } from "../../../core/dom.js";
 import { state } from "../../../core/state.js";
 
 export function wireMiniMessageReplies(sourceMessages, mirrorMessages, surfaceElement) {
@@ -47,7 +48,7 @@ export function wireMiniMessageReplies(sourceMessages, mirrorMessages, surfaceEl
 
 function syncMiniReplyPreview(sourceMessages, mirrorMessages, surfaceElement) {
   const sourcePreview = sourceMessages.closest(".player-chat")?.querySelector("#overlayReplyPreview")
-    || document.querySelector("#overlayReplyPreview");
+    || dom.overlayReplyPreview;
   const mirrorPreview = surfaceElement.querySelector("#overlayReplyPreview, [data-proxy-for=\"overlayReplyPreview\"]");
   if (!sourcePreview || !mirrorPreview) return;
   mirrorPreview.className = sourcePreview.className;

@@ -1,9 +1,9 @@
-import { dom } from "../../core/dom.js";
-import { state, logEvent } from "../../core/state.js";
-import { formatSeconds, formatClockTime, PLAYBACK_ERROR_CONFIRMATION_MS } from "../../core/utils.js";
-import { showErrorDialog, showResumeVideoDialog, showSlowLoadDialog } from "../session/session-ui.js";
-import { pauseRoomForPlaybackIssue } from "./player-sync-logic.js";
-import { playerRuntimeState } from "./player-runtime-state.js";
+import { dom } from "../../../core/dom.js";
+import { state, logEvent } from "../../../core/state.js";
+import { formatSeconds, formatClockTime, PLAYBACK_ERROR_CONFIRMATION_MS } from "../../../core/utils.js";
+import { showErrorDialog, showResumeVideoDialog, showSlowLoadDialog } from "../../session/session-ui.js";
+import { pauseRoomForPlaybackIssue } from "../sync/player-sync-logic.js";
+import { playerRuntimeState } from "../runtime/player-runtime-state.js";
 import { getVideoUrlValidationMessage } from "./video-url-validation.js";
 
 export const SKIP_LOAD_REPLACE_DIALOG_KEY = "cine-juntos-skip-load-replace-dialog";

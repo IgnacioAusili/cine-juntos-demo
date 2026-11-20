@@ -7,11 +7,11 @@
 }
 
 .char-counter--shake {
-  --chat-char-counter-local-char-counter-shake-animation: counterShake 0.45s ease;
-  --chat-char-counter-local-char-counter-shake-offset-left-large: -4px;
-  --chat-char-counter-local-char-counter-shake-offset-right-large: 4px;
-  --chat-char-counter-local-char-counter-shake-offset-left-small: -3px;
-  --chat-char-counter-local-char-counter-shake-offset-right-small: 3px;
+  --chat-char-counter-local-shake-animation: counterShake 0.45s ease;
+  --chat-char-counter-local-shake-offset-left-large: -4px;
+  --chat-char-counter-local-shake-offset-right-large: 4px;
+  --chat-char-counter-local-shake-offset-left-small: -3px;
+  --chat-char-counter-local-shake-offset-right-small: 3px;
 }
 
 .char-counter {
@@ -44,7 +44,7 @@
 }
 
 .char-counter--shake {
-  animation: var(--chat-char-counter-local-char-counter-shake-animation);
+  animation: var(--chat-char-counter-local-shake-animation);
 }
 
 @keyframes counterShake {
@@ -54,18 +54,18 @@
   }
 
   20% {
-    transform: translateX(var(--chat-char-counter-local-char-counter-shake-offset-left-large));
+    transform: translateX(var(--chat-char-counter-local-shake-offset-left-large));
   }
 
   40% {
-    transform: translateX(var(--chat-char-counter-local-char-counter-shake-offset-right-large));
+    transform: translateX(var(--chat-char-counter-local-shake-offset-right-large));
   }
 
   60% {
-    transform: translateX(var(--chat-char-counter-local-char-counter-shake-offset-left-small));
+    transform: translateX(var(--chat-char-counter-local-shake-offset-left-small));
   }
 
   80% {
-    transform: translateX(var(--chat-char-counter-local-char-counter-shake-offset-right-small));
+    transform: translateX(var(--chat-char-counter-local-shake-offset-right-small));
   }
 }

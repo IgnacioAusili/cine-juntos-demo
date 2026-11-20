@@ -2,47 +2,40 @@
    externo; el shell termina antes de ellos y el scrollbar queda junto a ese
    borde. */
 .message-form.message-form--overlay .composer-scrollbar {
-  --chat-overlay-composer-scrollbar-local-composer-scrollbar-right: 1px;
-  --chat-overlay-composer-scrollbar-local-composer-scrollbar-z-index: 2;
+  --overlay-composer-scrollbar-right: 1px;
+  --overlay-composer-scrollbar-z-index: 2;
 }
 .message-form:not(.message-form.message-form--overlay) .composer-scrollbar {
-  --chat-overlay-composer-scrollbar-local-composer-scrollbar-right-2: 1px;
+  --overlay-composer-scrollbar-right: 1px;
 }
 #overlayMessageInput {
-  --chat-overlay-composer-scrollbar-local-chat-overlay-composer-scrollbar-max-height: calc(3lh + 14px);
+  --overlay-message-max-height: calc(3lh + 14px);
 }
 @media (max-width: 980px) {
   .message-form.message-form--overlay .message-form__input-wrapper[data-expanded="true"] .message-form__rich-editor {
-    --chat-overlay-composer-scrollbar-local-message-form-rich-editor-padding-block: 5px;
+    --overlay-composer-editor-padding-block: 5px;
   }
-}
-@media (max-width: 980px) {
   #overlayMessageInput {
-    --chat-overlay-composer-scrollbar-local-chat-overlay-composer-scrollbar-max-height-2: calc(3lh + 10px);
-  }
-}
-@media (max-width: 980px) {
-  .message-form.message-form--overlay .composer-scrollbar {
-    --chat-overlay-composer-scrollbar-local-composer-scrollbar-right-3: 1px;
+    --overlay-message-max-height: calc(3lh + 10px);
   }
 }
 @media (min-width: 681px) {
   .message-form.message-form--overlay .message-form__input-wrapper[data-expanded="true"] .message-form__rich-editor {
-    --chat-overlay-composer-scrollbar-local-message-form-rich-editor-padding-block-2: 3px;
+    --overlay-composer-editor-padding-block: 3px;
   }
 }
 .mini-player-surface .message-form.message-form--overlay .composer-scrollbar {
-  --chat-overlay-composer-scrollbar-local-composer-scrollbar-right-4: 54px;
+  --overlay-composer-scrollbar-right: 54px;
 }
 .message-form.message-form--overlay .composer-scrollbar {
-  right: var(--chat-overlay-composer-scrollbar-local-composer-scrollbar-right);
-  z-index: var(--chat-overlay-composer-scrollbar-local-composer-scrollbar-z-index);
+  right: var(--overlay-composer-scrollbar-right);
+  z-index: var(--overlay-composer-scrollbar-z-index);
 }
 
 /* En el chat normal el shell termina justo antes de los botones que siguen
    en el flujo; acercar la barra a ese borde deja más aire junto al texto. */
 .message-form:not(.message-form.message-form--overlay) .composer-scrollbar {
-  right: var(--chat-overlay-composer-scrollbar-local-composer-scrollbar-right-2);
+  right: var(--overlay-composer-scrollbar-right);
 }
 
 /* El padding simétrico centra la línea en el campo compacto. */
@@ -53,7 +46,7 @@
 /* El editor conserva tres renglones visibles; desde ahí usa su scroll
    interno y mantiene el cursor a la vista al escribir. */
 #overlayMessageInput {
-  max-height: var(--chat-overlay-composer-scrollbar-local-chat-overlay-composer-scrollbar-max-height);
+  max-height: var(--overlay-message-max-height);
   overflow-y: auto;
 }
 
@@ -63,15 +56,11 @@
   }
 
   .message-form.message-form--overlay .message-form__input-wrapper[data-expanded="true"] .message-form__rich-editor {
-    padding-block: var(--chat-overlay-composer-scrollbar-local-message-form-rich-editor-padding-block);
+    padding-block: var(--overlay-composer-editor-padding-block);
   }
 
   #overlayMessageInput {
-    max-height: var(--chat-overlay-composer-scrollbar-local-chat-overlay-composer-scrollbar-max-height-2);
-  }
-
-  .message-form.message-form--overlay .composer-scrollbar {
-    right: var(--chat-overlay-composer-scrollbar-local-composer-scrollbar-right-3);
+    max-height: var(--overlay-message-max-height);
   }
 }
 
@@ -79,12 +68,12 @@
    el último renglón; el ajuste compacto se conserva para una sola línea. */
 @media (min-width: 681px) {
   .message-form.message-form--overlay .message-form__input-wrapper[data-expanded="true"] .message-form__rich-editor {
-    padding-block: var(--chat-overlay-composer-scrollbar-local-message-form-rich-editor-padding-block-2);
+    padding-block: var(--overlay-composer-editor-padding-block);
   }
 }
 
 /* En el mini reproductor los controles son más angostos y están más cerca
    del borde derecho. */
 .mini-player-surface .message-form.message-form--overlay .composer-scrollbar {
-  right: var(--chat-overlay-composer-scrollbar-local-composer-scrollbar-right-4);
+  right: var(--overlay-composer-scrollbar-right);
 }

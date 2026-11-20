@@ -1,22 +1,22 @@
 // Sincronizacion del player con la sala: estado remoto, aplicacion y publicacion.
-import { dom } from "../../core/dom.js";
+import { dom } from "../../../core/dom.js";
 import {
   state,
   getDisplayName,
   getTransportNow,
   logEvent,
-} from "../../core/state.js";
+} from "../../../core/state.js";
 import {
   MAX_DRIFT_SECONDS,
   HARD_DRIFT_SECONDS,
   SEND_THROTTLE_MS,
   formatSeconds,
-} from "../../core/utils.js";
-import { markParticipantActive, rememberParticipant } from "../presence/index.js";
-import { sendVideoEventMessage } from "../chat/index.js";
-import { setSyncStatus } from "../session/session-ui.js";
+} from "../../../core/utils.js";
+import { markParticipantActive, rememberParticipant } from "../../presence/index.js";
+import { sendVideoEventMessage } from "../../chat/index.js";
+import { setSyncStatus } from "../../session/session-ui.js";
 import { configurePlaybackRecoveryPort, describePlaybackIssue } from "./player-sync-recovery.js";
-import { playerRuntimeState } from "./player-runtime-state.js";
+import { playerRuntimeState } from "../runtime/player-runtime-state.js";
 export { cancelPendingPlaybackIssueDetection, pauseRoomForPlaybackIssue, clearPlaybackRecoveryTracking, attemptPlaybackRecovery } from "./player-sync-recovery.js";
 let playerMediaPort = null;
 

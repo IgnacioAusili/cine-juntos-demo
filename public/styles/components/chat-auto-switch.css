@@ -1,7 +1,7 @@
 .chat-auto-switch {
-  --components-chat-auto-switch-chat-auto-switch-min-height: 20px;
-  --components-chat-auto-switch-chat-auto-switch-line-height: 1;
-  --components-chat-auto-switch-chat-auto-switch-transition: border-color 160ms ease,
+  --components-chat-auto-switch-min-height: 20px;
+  --components-chat-auto-switch-line-height: 1;
+  --components-chat-auto-switch-transition: border-color 160ms ease,
     background 160ms ease,
     color 160ms ease,
     transform 160ms ease,
@@ -9,39 +9,39 @@
 }
 
 .chat-auto-switch__track {
-  --components-chat-auto-switch-chat-auto-switch-track-width: 32px;
-  --components-chat-auto-switch-chat-auto-switch-track-height: 16px;
-  --components-chat-auto-switch-chat-auto-switch-track-flex: 0 0 32px;
-  --components-chat-auto-switch-chat-auto-switch-track-box-shadow: inset 0 0 0 1px var(--white-alpha-06);
-  --components-chat-auto-switch-chat-auto-switch-track-transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+  --components-chat-auto-switch-track-width: 32px;
+  --components-chat-auto-switch-track-height: 16px;
+  --components-chat-auto-switch-track-flex: 0 0 32px;
+  --components-chat-auto-switch-track-box-shadow: inset 0 0 0 1px var(--white-alpha-06);
+  --components-chat-auto-switch-track-transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .chat-auto-switch__thumb {
-  --components-chat-auto-switch-chat-auto-switch-thumb-top: 2px;
-  --components-chat-auto-switch-chat-auto-switch-thumb-left: 2px;
-  --components-chat-auto-switch-chat-auto-switch-thumb-width: 12px;
-  --components-chat-auto-switch-chat-auto-switch-thumb-height: 12px;
-  --components-chat-auto-switch-chat-auto-switch-thumb-border-radius: 50%;
-  --components-chat-auto-switch-chat-auto-switch-thumb-background: linear-gradient(180deg, var(--pure-white), #d7dde2);
-  --components-chat-auto-switch-chat-auto-switch-thumb-box-shadow: 0 1px 2px var(--black-alpha-35);
-  --components-chat-auto-switch-chat-auto-switch-thumb-transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+  --components-chat-auto-switch-thumb-top: 2px;
+  --components-chat-auto-switch-thumb-left: 2px;
+  --components-chat-auto-switch-thumb-width: 12px;
+  --components-chat-auto-switch-thumb-height: 12px;
+  --components-chat-auto-switch-thumb-border-radius: 50%;
+  --components-chat-auto-switch-thumb-background: linear-gradient(180deg, var(--pure-white), #d7dde2);
+  --components-chat-auto-switch-thumb-box-shadow: 0 1px 2px var(--black-alpha-35);
+  --components-chat-auto-switch-thumb-transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     filter 160ms ease,
     box-shadow 160ms ease;
 }
 
 .chat-auto-switch:focus-visible {
-  --components-chat-auto-switch-chat-auto-switch-outline: 2px solid rgba(47, 184, 164, 0.45);
-  --components-chat-auto-switch-chat-auto-switch-outline-offset: 2px;
+  --components-chat-auto-switch-outline: 2px solid rgba(47, 184, 164, 0.45);
+  --components-chat-auto-switch-outline-offset: 2px;
 }
 
 .chat-auto-switch--active .chat-auto-switch__track {
-  --components-chat-auto-switch-chat-auto-switch-track-background: rgba(47, 184, 164, 0.28);
-  --components-chat-auto-switch-chat-auto-switch-track-box-shadow-2: inset 0 0 0 1px var(--teal-glow-medium);
+  --components-chat-auto-switch-track-background: rgba(47, 184, 164, 0.28);
+  --components-chat-auto-switch-track-box-shadow-2: inset 0 0 0 1px var(--teal-glow-medium);
 }
 
 .chat-auto-switch--active .chat-auto-switch__thumb {
-  --components-chat-auto-switch-chat-auto-switch-thumb-transform: translate3d(14px, 0, 0);
+  --components-chat-auto-switch-thumb-transform: translate3d(14px, 0, 0);
 }
 
 .chat-auto-switch__track:hover .chat-auto-switch__thumb,
@@ -50,8 +50,8 @@
 .chat-auto-switch[data-pointer-glow="true"] .chat-auto-switch__thumb,
 .chat-auto-switch:active .chat-auto-switch__thumb,
 .chat-auto-switch:focus-visible .chat-auto-switch__thumb {
-  --components-chat-auto-switch-chat-auto-switch-thumb-filter: brightness(1.05);
-  --components-chat-auto-switch-chat-auto-switch-thumb-box-shadow-2: 0 1px 2px var(--black-alpha-35),
+  --components-chat-auto-switch-thumb-filter: brightness(1.05);
+  --components-chat-auto-switch-thumb-box-shadow-2: 0 1px 2px var(--black-alpha-35),
     0 0 4px rgba(255, 255, 255, 0.4),
     0 0 5px var(--teal-alpha-22);
 }
@@ -59,13 +59,13 @@
 @media (hover: none) {
 
   .chat-auto-switch:hover:not(.u-touch-hover):not(:focus-visible) .chat-auto-switch__track .chat-auto-switch__thumb {
-    --components-chat-auto-switch-chat-auto-switch-thumb-box-shadow-3: 0 1px 2px var(--black-alpha-35);
+    --components-chat-auto-switch-thumb-box-shadow-3: 0 1px 2px var(--black-alpha-35);
   }
 }
 
 .chat-auto-switch {
   display: inline-flex;
-  min-height: var(--components-chat-auto-switch-chat-auto-switch-min-height);
+  min-height: var(--components-chat-auto-switch-min-height);
   align-items: center;
   justify-content: center;
   gap: 0;
@@ -75,38 +75,38 @@
   color: inherit;
   font-size: 0;
   letter-spacing: 0;
-  line-height: var(--components-chat-auto-switch-chat-auto-switch-line-height);
+  line-height: var(--components-chat-auto-switch-line-height);
   padding: 0;
   text-transform: uppercase;
   transition:
-    var(--components-chat-auto-switch-chat-auto-switch-transition);
+    var(--components-chat-auto-switch-transition);
 }
 
 .chat-auto-switch__track {
   position: relative;
-  width: var(--components-chat-auto-switch-chat-auto-switch-track-width);
-  height: var(--components-chat-auto-switch-chat-auto-switch-track-height);
-  flex: var(--components-chat-auto-switch-chat-auto-switch-track-flex);
+  width: var(--components-chat-auto-switch-track-width);
+  height: var(--components-chat-auto-switch-track-height);
+  flex: var(--components-chat-auto-switch-track-flex);
   border-radius: var(--radius-pill);
   background: var(--white-alpha-12);
-  box-shadow: var(--components-chat-auto-switch-chat-auto-switch-track-box-shadow);
+  box-shadow: var(--components-chat-auto-switch-track-box-shadow);
   transition:
-    var(--components-chat-auto-switch-chat-auto-switch-track-transition);
+    var(--components-chat-auto-switch-track-transition);
 }
 
 .chat-auto-switch__thumb {
   position: absolute;
-  top: var(--components-chat-auto-switch-chat-auto-switch-thumb-top);
-  left: var(--components-chat-auto-switch-chat-auto-switch-thumb-left);
-  width: var(--components-chat-auto-switch-chat-auto-switch-thumb-width);
-  height: var(--components-chat-auto-switch-chat-auto-switch-thumb-height);
-  border-radius: var(--components-chat-auto-switch-chat-auto-switch-thumb-border-radius);
-  background: var(--components-chat-auto-switch-chat-auto-switch-thumb-background);
-  box-shadow: var(--components-chat-auto-switch-chat-auto-switch-thumb-box-shadow);
+  top: var(--components-chat-auto-switch-thumb-top);
+  left: var(--components-chat-auto-switch-thumb-left);
+  width: var(--components-chat-auto-switch-thumb-width);
+  height: var(--components-chat-auto-switch-thumb-height);
+  border-radius: var(--components-chat-auto-switch-thumb-border-radius);
+  background: var(--components-chat-auto-switch-thumb-background);
+  box-shadow: var(--components-chat-auto-switch-thumb-box-shadow);
   transform: translate3d(0, 0, 0);
   will-change: transform;
   transition:
-    var(--components-chat-auto-switch-chat-auto-switch-thumb-transition);
+    var(--components-chat-auto-switch-thumb-transition);
 }
 
 .chat-auto-switch:hover,
@@ -118,8 +118,8 @@
 }
 
 .chat-auto-switch:focus-visible {
-  outline: var(--components-chat-auto-switch-chat-auto-switch-outline);
-  outline-offset: var(--components-chat-auto-switch-chat-auto-switch-outline-offset);
+  outline: var(--components-chat-auto-switch-outline);
+  outline-offset: var(--components-chat-auto-switch-outline-offset);
 }
 
 .chat-auto-switch:active {
@@ -132,12 +132,12 @@
 }
 
 .chat-auto-switch--active .chat-auto-switch__track {
-  background: var(--components-chat-auto-switch-chat-auto-switch-track-background);
-  box-shadow: var(--components-chat-auto-switch-chat-auto-switch-track-box-shadow-2);
+  background: var(--components-chat-auto-switch-track-background);
+  box-shadow: var(--components-chat-auto-switch-track-box-shadow-2);
 }
 
 .chat-auto-switch--active .chat-auto-switch__thumb {
-  transform: var(--components-chat-auto-switch-chat-auto-switch-thumb-transform);
+  transform: var(--components-chat-auto-switch-thumb-transform);
 }
 
 .chat-auto-switch__track:hover .chat-auto-switch__thumb,
@@ -146,14 +146,14 @@
 .chat-auto-switch[data-pointer-glow="true"] .chat-auto-switch__thumb,
 .chat-auto-switch:active .chat-auto-switch__thumb,
 .chat-auto-switch:focus-visible .chat-auto-switch__thumb {
-  filter: var(--components-chat-auto-switch-chat-auto-switch-thumb-filter);
+  filter: var(--components-chat-auto-switch-thumb-filter);
   box-shadow:
-    var(--components-chat-auto-switch-chat-auto-switch-thumb-box-shadow-2);
+    var(--components-chat-auto-switch-thumb-box-shadow-2);
 }
 
 @media (hover: none) {
   .chat-auto-switch:hover:not(.u-touch-hover):not(:focus-visible) .chat-auto-switch__track .chat-auto-switch__thumb {
     filter: none;
-    box-shadow: var(--components-chat-auto-switch-chat-auto-switch-thumb-box-shadow-3);
+    box-shadow: var(--components-chat-auto-switch-thumb-box-shadow-3);
   }
 }

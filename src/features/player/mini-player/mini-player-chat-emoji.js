@@ -1,3 +1,4 @@
+import { dom } from "../../../core/dom.js";
 import { focusChatInput } from "../../chat/composer/chat-input-focus.js";
 import { getRichEditorSelection, insertRichEditorText } from "../../chat/composer/chat-rich-editor.js";
 import { traceMiniPlayer } from "./mini-player-debug.js";
@@ -119,7 +120,7 @@ function getMiniEmojiPopover(surface) {
   fog.className = 'emoji-popover__fog';
   fog.setAttribute("aria-hidden", "true");
   popover.append(fog);
-  const sourcePopover = document.querySelector("#emojiPopover");
+  const sourcePopover = dom.emojiPopover;
   const sourceTrack = sourcePopover?.querySelector(".emoji-popover__track");
   if (sourceTrack) {
     popover.classList.toggle(

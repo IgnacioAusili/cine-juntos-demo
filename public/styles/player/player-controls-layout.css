@@ -39,26 +39,26 @@
   --player-player-controls-layout-video-control-button-min-width-2: var(--player-control-button-size, 27px);
 }
 .player-controls-bar__scroll-zone {
-  --player-player-controls-layout-player-controls-bar-scroll-zone-min-width: 32px;
-  --player-player-controls-layout-player-controls-bar-scroll-zone-min-height: 34px;
+  --player-player-controls-layout-bar-scroll-zone-min-width: 32px;
+  --player-player-controls-layout-bar-scroll-zone-min-height: 34px;
 }
 .player-controls-bar__scroll-window {
-  --player-player-controls-layout-player-controls-bar-scroll-window-height: 34px;
+  --player-player-controls-layout-bar-scroll-window-height: 34px;
 }
 .player-controls-bar__scroll-window:has(.player-rate-select.player-rate-select--open) {
   --player-player-controls-layout-player-rate-select-open-z-index: 4;
 }
 .player-controls-bar__scroll-indicator {
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-right: 1px;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-z-index: 3;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-width: clamp(24px, 42%, 44px);
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-height: 7px;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-opacity: 0.86;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-transition: opacity 150ms ease;
+  --player-player-controls-layout-bar-scroll-indicator-right: 1px;
+  --player-player-controls-layout-bar-scroll-indicator-z-index: 3;
+  --player-player-controls-layout-bar-scroll-indicator-width: clamp(24px, 42%, 44px);
+  --player-player-controls-layout-bar-scroll-indicator-height: 7px;
+  --player-player-controls-layout-bar-scroll-indicator-opacity: 0.86;
+  --player-player-controls-layout-bar-scroll-indicator-transition: opacity 150ms ease;
 }
 .player-controls-bar__scroll-indicator::-webkit-slider-runnable-track {
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-height-2: 4px;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-background: linear-gradient(
+  --player-player-controls-layout-bar-scroll-indicator-height-2: 4px;
+  --player-player-controls-layout-bar-scroll-indicator-background: linear-gradient(
     90deg,
     var(--accent) 0,
     var(--accent) var(--scroll-position, 0%),
@@ -67,25 +67,25 @@
   );
 }
 .player-controls-bar__scroll-indicator::-moz-range-track {
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-height-3: 4px;
+  --player-player-controls-layout-bar-scroll-indicator-height-3: 4px;
 }
 .player-controls-bar__scroll-indicator::-webkit-slider-thumb {
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-width-2: 8px;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-height-4: 8px;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-margin-top: -2px;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-box-shadow: 0 0 0 2px rgba(8, 11, 13, 0.55);
+  --player-player-controls-layout-bar-scroll-indicator-width-2: 8px;
+  --player-player-controls-layout-bar-scroll-indicator-height-4: 8px;
+  --player-player-controls-layout-bar-scroll-indicator-margin-top: -2px;
+  --player-player-controls-layout-bar-scroll-indicator-box-shadow: 0 0 0 2px rgba(8, 11, 13, 0.55);
 }
 .player-controls-bar__scroll-indicator::-moz-range-thumb {
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-width-3: 8px;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-height-5: 8px;
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-box-shadow-2: 0 0 0 2px rgba(8, 11, 13, 0.55);
+  --player-player-controls-layout-bar-scroll-indicator-width-3: 8px;
+  --player-player-controls-layout-bar-scroll-indicator-height-5: 8px;
+  --player-player-controls-layout-bar-scroll-indicator-box-shadow-2: 0 0 0 2px rgba(8, 11, 13, 0.55);
 }
 .player-controls-bar__scroll-window:focus-visible {
-  --player-player-controls-layout-player-controls-bar-scroll-window-box-shadow: 0 0 0 2px rgba(216, 255, 249, 0.25);
+  --player-player-controls-layout-bar-scroll-window-box-shadow: 0 0 0 2px rgba(216, 255, 249, 0.25);
 }
 .player-controls-bar__scroll-indicator:focus-visible {
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-outline: 2px solid rgba(216, 255, 249, 0.62);
-  --player-player-controls-layout-player-controls-bar-scroll-indicator-outline-offset: 2px;
+  --player-player-controls-layout-bar-scroll-indicator-outline: 2px solid rgba(216, 255, 249, 0.62);
+  --player-player-controls-layout-bar-scroll-indicator-outline-offset: 2px;
 }
 .player-controls-bar {
   position: relative;
@@ -140,15 +140,15 @@
 
 .player-controls-bar__scroll-zone {
   position: relative;
-  min-width: var(--player-player-controls-layout-player-controls-bar-scroll-zone-min-width);
-  min-height: var(--player-player-controls-layout-player-controls-bar-scroll-zone-min-height);
+  min-width: var(--player-player-controls-layout-bar-scroll-zone-min-width);
+  min-height: var(--player-player-controls-layout-bar-scroll-zone-min-height);
   flex: 1 1 auto;
   overflow: visible;
 }
 
 .player-controls-bar__scroll-window {
   width: 100%;
-  height: var(--player-player-controls-layout-player-controls-bar-scroll-window-height);
+  height: var(--player-player-controls-layout-bar-scroll-window-height);
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -188,20 +188,20 @@
 
 .player-controls-bar__scroll-indicator {
   position: absolute;
-  right: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-right);
+  right: var(--player-player-controls-layout-bar-scroll-indicator-right);
   bottom: 0;
-  z-index: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-z-index);
+  z-index: var(--player-player-controls-layout-bar-scroll-indicator-z-index);
   display: block;
-  width: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-width);
-  height: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-height);
+  width: var(--player-player-controls-layout-bar-scroll-indicator-width);
+  height: var(--player-player-controls-layout-bar-scroll-indicator-height);
   margin: 0;
   appearance: none;
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--white-alpha-20);
   cursor: ew-resize;
-  opacity: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-opacity);
-  transition: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-transition);
+  opacity: var(--player-player-controls-layout-bar-scroll-indicator-opacity);
+  transition: var(--player-player-controls-layout-bar-scroll-indicator-transition);
 }
 
 .player-controls-bar__scroll-indicator[hidden] {
@@ -209,44 +209,44 @@
 }
 
 .player-controls-bar__scroll-indicator::-webkit-slider-runnable-track {
-  height: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-height-2);
+  height: var(--player-player-controls-layout-bar-scroll-indicator-height-2);
   border-radius: var(--radius-pill);
-  background: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-background);
+  background: var(--player-player-controls-layout-bar-scroll-indicator-background);
 }
 
 .player-controls-bar__scroll-indicator::-moz-range-track {
-  height: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-height-3);
+  height: var(--player-player-controls-layout-bar-scroll-indicator-height-3);
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--white-alpha-22);
 }
 
 .player-controls-bar__scroll-indicator::-webkit-slider-thumb {
-  width: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-width-2);
-  height: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-height-4);
-  margin-top: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-margin-top);
+  width: var(--player-player-controls-layout-bar-scroll-indicator-width-2);
+  height: var(--player-player-controls-layout-bar-scroll-indicator-height-4);
+  margin-top: var(--player-player-controls-layout-bar-scroll-indicator-margin-top);
   appearance: none;
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  box-shadow: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-box-shadow);
+  box-shadow: var(--player-player-controls-layout-bar-scroll-indicator-box-shadow);
 }
 
 .player-controls-bar__scroll-indicator::-moz-range-thumb {
-  width: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-width-3);
-  height: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-height-5);
+  width: var(--player-player-controls-layout-bar-scroll-indicator-width-3);
+  height: var(--player-player-controls-layout-bar-scroll-indicator-height-5);
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  box-shadow: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-box-shadow-2);
+  box-shadow: var(--player-player-controls-layout-bar-scroll-indicator-box-shadow-2);
 }
 
 .player-controls-bar__scroll-window:focus-visible {
   border-radius: var(--radius-pill);
-  box-shadow: var(--player-player-controls-layout-player-controls-bar-scroll-window-box-shadow);
+  box-shadow: var(--player-player-controls-layout-bar-scroll-window-box-shadow);
 }
 
 .player-controls-bar__scroll-indicator:focus-visible {
-  outline: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-outline);
-  outline-offset: var(--player-player-controls-layout-player-controls-bar-scroll-indicator-outline-offset);
+  outline: var(--player-player-controls-layout-bar-scroll-indicator-outline);
+  outline-offset: var(--player-player-controls-layout-bar-scroll-indicator-outline-offset);
 }

@@ -1,10 +1,10 @@
-import { dom } from "../../core/dom.js";
-import { state, getDisplayName, logEvent } from "../../core/state.js";
-import { sendVideoEventMessage, scrollToVideoPosition } from "../chat/index.js";
-import { showLoadReplaceDialog } from "../session/session-ui.js";
-import { showErrorDialog } from "../session/session-dialogs.js";
-import { clearPlaybackRecoveryTracking, publishState } from "./player-sync-logic.js";
-import { playerRuntimeState } from "./player-runtime-state.js";
+import { dom } from "../../../core/dom.js";
+import { state, getDisplayName, logEvent } from "../../../core/state.js";
+import { sendVideoEventMessage, scrollToVideoPosition } from "../../chat/index.js";
+import { showLoadReplaceDialog } from "../../session/session-ui.js";
+import { showErrorDialog } from "../../session/session-dialogs.js";
+import { clearPlaybackRecoveryTracking, publishState } from "../sync/player-sync-logic.js";
+import { playerRuntimeState } from "../runtime/player-runtime-state.js";
 import { configurePlayerMediaSourcePort, SKIP_LOAD_REPLACE_DIALOG_KEY, getLoadedVideoSourceKey, getVideoSourceKey, updateLoadButtonState, clearSlowLoadPromptTracking, clearPlaybackErrorTracking, armSlowLoadPrompt, hasLoadedMediaSource, isVideoLoadCoolingDown, shouldConfirmLoadReplacement } from "./player-media.js";
 import { getVideoUrlValidationMessage } from "./video-url-validation.js";
 import { createPlayerSourceReplacementController } from "./player-source-replacement.js";

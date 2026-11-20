@@ -13,19 +13,19 @@
 @media (prefers-reduced-motion: reduce) {
 
   .room-chip__back-button svg {
-    --components-room-chip-transitions-room-chip-back-button-transition-duration: 0.01ms;
+    --components-room-chip-transitions-back-button-transition-duration: 0.01ms;
   }
 }
 
 .room-chip__copy svg {
-  --components-room-chip-transitions-room-chip-copy-width: 15px;
-  --components-room-chip-transitions-room-chip-copy-height: 15px;
+  --components-room-chip-transitions-copy-width: 15px;
+  --components-room-chip-transitions-copy-height: 15px;
 }
 
 .room-chip__copy-confirm svg {
-  --components-room-chip-transitions-room-chip-copy-confirm-width: 18px;
-  --components-room-chip-transitions-room-chip-copy-confirm-height: 18px;
-  --components-room-chip-transitions-room-chip-copy-confirm-stroke-width: 3;
+  --components-room-chip-transitions-copy-confirm-width: 18px;
+  --components-room-chip-transitions-copy-confirm-height: 18px;
+  --components-room-chip-transitions-copy-confirm-stroke-width: 3;
 }
 
 .room-chip .app-status {
@@ -40,41 +40,41 @@
 }
 
 .room-chip__copy-main {
-  --components-room-chip-transitions-room-chip-copy-main-transition: top 160ms ease;
+  --components-room-chip-transitions-copy-main-transition: top 160ms ease;
 }
 
 .room-chip__copy-motion {
-  --components-room-chip-transitions-room-chip-copy-motion-gap: 6px;
-  --components-room-chip-transitions-room-chip-copy-motion-padding-right: 24px;
+  --components-room-chip-transitions-copy-motion-gap: 6px;
+  --components-room-chip-transitions-copy-motion-padding-right: 24px;
 }
 
 .room-chip__copy-confirm {
-  --components-room-chip-transitions-room-chip-copy-confirm-width-2: 22px;
-  --components-room-chip-transitions-room-chip-copy-confirm-height-2: 22px;
-  --components-room-chip-transitions-room-chip-copy-confirm-transition: opacity 420ms ease,
+  --components-room-chip-transitions-copy-confirm-width-2: 22px;
+  --components-room-chip-transitions-copy-confirm-height-2: 22px;
+  --components-room-chip-transitions-copy-confirm-transition: opacity 420ms ease,
     transform 420ms ease;
-  --components-room-chip-transitions-room-chip-copy-confirm-transform: translate(-6px, -50%);
+  --components-room-chip-transitions-copy-confirm-transform: translate(-6px, -50%);
 }
 
 .room-chip__copy[data-copied="false"] .room-chip__copy-confirm {
-  --components-room-chip-transitions-room-chip-copy-confirm-transition-2: opacity 420ms ease,
+  --components-room-chip-transitions-copy-confirm-transition-2: opacity 420ms ease,
     transform 0ms linear 420ms;
-  --components-room-chip-transitions-room-chip-copy-confirm-transform-2: translate(-6px, -50%);
+  --components-room-chip-transitions-copy-confirm-transform-2: translate(-6px, -50%);
 }
 
 .room-chip__code-text {
-  --components-room-chip-transitions-room-chip-code-text-font-size: 0.95em;
-  --components-room-chip-transitions-room-chip-code-text-font-weight: 800;
-  --components-room-chip-transitions-room-chip-code-text-letter-spacing: 0.1em;
-  --components-room-chip-transitions-room-chip-code-text-top: -2px;
-  --components-room-chip-transitions-room-chip-code-text-line-height: 1.2;
-  --components-room-chip-transitions-room-chip-code-text-padding-block: 0.04em;
-  --components-room-chip-transitions-room-chip-code-text-background: linear-gradient(180deg, var(--pure-white) 0%, var(--amber-highlight) 45%, var(--accent) 100%);
-  --components-room-chip-transitions-room-chip-code-text-text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  --components-room-chip-transitions-code-text-font-size: 0.95em;
+  --components-room-chip-transitions-code-text-font-weight: 800;
+  --components-room-chip-transitions-code-text-letter-spacing: 0.1em;
+  --components-room-chip-transitions-code-text-top: -2px;
+  --components-room-chip-transitions-code-text-line-height: 1.2;
+  --components-room-chip-transitions-code-text-padding-block: 0.04em;
+  --components-room-chip-transitions-code-text-background: linear-gradient(180deg, var(--pure-white) 0%, var(--amber-highlight) 45%, var(--accent) 100%);
+  --components-room-chip-transitions-code-text-text-shadow: 0 0 0 rgba(0, 0, 0, 0);
 }
 
 .room-chip__copy.room-chip__copy--animating .room-chip__copy-motion {
-  --components-room-chip-transitions-room-chip-copy-motion-animation: roomChipCopyLift 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  --components-room-chip-transitions-copy-motion-animation: roomChipCopyLift 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
   --components-room-chip-transitions-local-copy-motion-lift-offset: -4px;
 }
 
@@ -84,7 +84,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .room-chip__back-button svg {
-    transition-duration: var(--components-room-chip-transitions-room-chip-back-button-transition-duration);
+    transition-duration: var(--components-room-chip-transitions-back-button-transition-duration);
   }
 
   .room-chip__back-button.page-context--leaving svg {
@@ -93,15 +93,15 @@
 }
 
 .room-chip__copy svg {
-  width: var(--components-room-chip-transitions-room-chip-copy-width);
-  height: var(--components-room-chip-transitions-room-chip-copy-height);
+  width: var(--components-room-chip-transitions-copy-width);
+  height: var(--components-room-chip-transitions-copy-height);
   flex: 0 0 auto;
 }
 
 .room-chip__copy-confirm svg {
-  width: var(--components-room-chip-transitions-room-chip-copy-confirm-width);
-  height: var(--components-room-chip-transitions-room-chip-copy-confirm-height);
-  stroke-width: var(--components-room-chip-transitions-room-chip-copy-confirm-stroke-width);
+  width: var(--components-room-chip-transitions-copy-confirm-width);
+  height: var(--components-room-chip-transitions-copy-confirm-height);
+  stroke-width: var(--components-room-chip-transitions-copy-confirm-stroke-width);
   color: var(--copy-confirm-color);
 }
 
@@ -138,7 +138,7 @@ body.page-context--lobby .host-badge {
   pointer-events: none;
   white-space: nowrap;
   transform: none;
-  transition: var(--components-room-chip-transitions-room-chip-copy-main-transition);
+  transition: var(--components-room-chip-transitions-copy-main-transition);
 }
 
 .room-chip__copy {
@@ -154,8 +154,8 @@ body.page-context--lobby .host-badge {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--components-room-chip-transitions-room-chip-copy-motion-gap);
-  padding-right: var(--components-room-chip-transitions-room-chip-copy-motion-padding-right);
+  gap: var(--components-room-chip-transitions-copy-motion-gap);
+  padding-right: var(--components-room-chip-transitions-copy-motion-padding-right);
   white-space: nowrap;
 }
 
@@ -167,12 +167,12 @@ body.page-context--lobby .host-badge {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  width: var(--components-room-chip-transitions-room-chip-copy-confirm-width-2);
-  height: var(--components-room-chip-transitions-room-chip-copy-confirm-height-2);
+  width: var(--components-room-chip-transitions-copy-confirm-width-2);
+  height: var(--components-room-chip-transitions-copy-confirm-height-2);
   overflow: hidden;
   transition:
-    var(--components-room-chip-transitions-room-chip-copy-confirm-transition);
-  transform: var(--components-room-chip-transitions-room-chip-copy-confirm-transform);
+    var(--components-room-chip-transitions-copy-confirm-transition);
+  transform: var(--components-room-chip-transitions-copy-confirm-transform);
   visibility: hidden;
 }
 
@@ -184,28 +184,28 @@ body.page-context--lobby .host-badge {
 
 .room-chip__copy[data-copied="false"] .room-chip__copy-confirm {
   transition:
-    var(--components-room-chip-transitions-room-chip-copy-confirm-transition-2);
-  transform: var(--components-room-chip-transitions-room-chip-copy-confirm-transform-2);
+    var(--components-room-chip-transitions-copy-confirm-transition-2);
+  transform: var(--components-room-chip-transitions-copy-confirm-transform-2);
 }
 
 .room-chip__code-text {
-  font-size: var(--components-room-chip-transitions-room-chip-code-text-font-size);
-  font-weight: var(--components-room-chip-transitions-room-chip-code-text-font-weight);
-  letter-spacing: var(--components-room-chip-transitions-room-chip-code-text-letter-spacing);
+  font-size: var(--components-room-chip-transitions-code-text-font-size);
+  font-weight: var(--components-room-chip-transitions-code-text-font-weight);
+  letter-spacing: var(--components-room-chip-transitions-code-text-letter-spacing);
   position: relative;
-  top: var(--components-room-chip-transitions-room-chip-code-text-top);
-  line-height: var(--components-room-chip-transitions-room-chip-code-text-line-height);
-  padding-block: var(--components-room-chip-transitions-room-chip-code-text-padding-block);
+  top: var(--components-room-chip-transitions-code-text-top);
+  line-height: var(--components-room-chip-transitions-code-text-line-height);
+  padding-block: var(--components-room-chip-transitions-code-text-padding-block);
   color: var(--pure-white);
-  background: var(--components-room-chip-transitions-room-chip-code-text-background);
+  background: var(--components-room-chip-transitions-code-text-background);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: var(--components-room-chip-transitions-room-chip-code-text-text-shadow);
+  text-shadow: var(--components-room-chip-transitions-code-text-text-shadow);
 }
 
 .room-chip__copy.room-chip__copy--animating .room-chip__copy-motion {
-  animation: var(--components-room-chip-transitions-room-chip-copy-motion-animation);
+  animation: var(--components-room-chip-transitions-copy-motion-animation);
   will-change: top;
 }
 

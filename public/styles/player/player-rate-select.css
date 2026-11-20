@@ -9,7 +9,7 @@
 }
 
 .player-controls-bar .player-rate-select select {
-  --player-player-rate-select-player-rate-select-font-size: 0.86rem;
+  --player-player-rate-select-font-size: 0.86rem;
 }
 
 .chat-style-toggle {
@@ -87,7 +87,7 @@
 }
 
 .player-controls-bar .player-rate-select select {
-  font-size: var(--player-player-rate-select-player-rate-select-font-size);
+  font-size: var(--player-player-rate-select-font-size);
 }
 
 .player-select select:disabled {

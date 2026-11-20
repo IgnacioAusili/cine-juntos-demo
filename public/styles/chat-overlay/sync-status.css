@@ -7,31 +7,31 @@
 }
 
 .sync-status {
-  --chat-overlay-sync-status-sync-status-gap: 8px;
-  --chat-overlay-sync-status-sync-status-margin: 5px 0 0;
-  --chat-overlay-sync-status-sync-status-font-size: 0.78rem;
+  --chat-overlay-sync-status-gap: 8px;
+  --chat-overlay-sync-status-margin: 5px 0 0;
+  --chat-overlay-sync-status-font-size: 0.78rem;
 }
 
 .sync-status__icon svg,
 .sync-status__icon {
-  --chat-overlay-sync-status-sync-status-icon-width: 13px;
-  --chat-overlay-sync-status-sync-status-icon-height: 13px;
+  --chat-overlay-sync-status-icon-width: 13px;
+  --chat-overlay-sync-status-icon-height: 13px;
 }
 
 .sync-status--video.sync-status--loaded {
-  --chat-overlay-sync-status-sync-status-loaded-color: #9ee9dd;
+  --chat-overlay-sync-status-loaded-color: #9ee9dd;
 }
 
 .sync-status--video.sync-status--error {
-  --chat-overlay-sync-status-sync-status-error-color: #ffb0b0;
+  --chat-overlay-sync-status-error-color: #ffb0b0;
 }
 
 .sync-status--video.sync-status--loading {
-  --chat-overlay-sync-status-sync-status-loading-color: #ffc08b;
+  --chat-overlay-sync-status-loading-color: #ffc08b;
 }
 
 .sync-status--video.sync-status--loading .sync-status__icon {
-  --chat-overlay-sync-status-sync-status-icon-animation: spin 900ms linear infinite;
+  --chat-overlay-sync-status-icon-animation: spin 900ms linear infinite;
 }
 
 .o-toggle {
@@ -59,10 +59,10 @@
   min-width: 0;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--chat-overlay-sync-status-sync-status-gap);
-  margin: var(--chat-overlay-sync-status-sync-status-margin);
+  gap: var(--chat-overlay-sync-status-gap);
+  margin: var(--chat-overlay-sync-status-margin);
   color: var(--muted-2);
-  font-size: var(--chat-overlay-sync-status-sync-status-font-size);
+  font-size: var(--chat-overlay-sync-status-font-size);
   overflow: hidden;
   text-align: left;
   text-overflow: ellipsis;
@@ -71,8 +71,8 @@
 
 .sync-status__icon svg,
 .sync-status__icon {
-  width: var(--chat-overlay-sync-status-sync-status-icon-width);
-  height: var(--chat-overlay-sync-status-sync-status-icon-height);
+  width: var(--chat-overlay-sync-status-icon-width);
+  height: var(--chat-overlay-sync-status-icon-height);
 }
 
 .sync-status--video {
@@ -84,19 +84,19 @@
 }
 
 .sync-status--video.sync-status--loaded {
-  color: var(--chat-overlay-sync-status-sync-status-loaded-color);
+  color: var(--chat-overlay-sync-status-loaded-color);
 }
 
 .sync-status--video.sync-status--error {
-  color: var(--chat-overlay-sync-status-sync-status-error-color);
+  color: var(--chat-overlay-sync-status-error-color);
 }
 
 .sync-status--video.sync-status--loading {
-  color: var(--chat-overlay-sync-status-sync-status-loading-color);
+  color: var(--chat-overlay-sync-status-loading-color);
 }
 
 .sync-status--video.sync-status--loading .sync-status__icon {
-  animation: var(--chat-overlay-sync-status-sync-status-icon-animation);
+  animation: var(--chat-overlay-sync-status-icon-animation);
 }
 
 .o-toggle {

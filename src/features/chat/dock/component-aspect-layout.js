@@ -1,13 +1,14 @@
 import { syncComponentStackChatHandle } from "./component-stack-controls.js";
 import { syncComponentStackShellInsets } from "./component-stack-insets.js";
 import { wireComponentAspectObservers } from "./component-aspect-observers.js";
+import { dom } from "../../../core/dom.js";
 import {
   hasLoadedVideo,
   resolveBottomDockLayout,
 } from "./component-aspect-measurement.js";
 import { chatDockTransitionState } from "./chat-layout-transition-state.js";
 
-const sessionView = document.querySelector("#sessionView");
+const sessionView = dom.sessionView;
 const appShell = document.querySelector(".app-shell");
 const workspace = sessionView?.querySelector('.o-workspace');
 const videoArea = sessionView?.querySelector('.o-video-area');

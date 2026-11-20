@@ -2,11 +2,10 @@
    recorrido para que el ajuste siga siendo preciso cuando la fila no entra. */
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
   .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"] .player-volume-group__slider {
-    --player-player-volume-mobile-local-player-volume-group-slider-width: 48px;
-    --player-player-volume-mobile-local-player-volume-group-slider-min-width: 48px;
-    --player-player-volume-mobile-local-player-volume-group-slider-flex: 0 0 48px;
-    --player-player-volume-mobile-local-player-volume-group-slider-max-width: 48px;
-    --player-player-volume-mobile-local-player-volume-group-slider-max-width-3: 48px;
+    --player-player-volume-mobile-local-group-slider-width: 48px;
+    --player-player-volume-mobile-local-group-slider-min-width: 48px;
+    --player-player-volume-mobile-local-group-slider-flex: 0 0 48px;
+    --player-player-volume-mobile-local-group-slider-max-width: 48px;
   }
 }
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
@@ -14,21 +13,21 @@
   .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"]:focus-within .player-volume-group__slider,
   .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"].u-touch-hover .player-volume-group__slider,
   .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"].player-volume-group--hovered .player-volume-group__slider {
-    --player-player-volume-mobile-local-player-volume-group-slider-max-width-2: 48px;
+    --player-player-volume-mobile-local-group-slider-max-width: 48px;
   }
 }
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
   .player-frame .player-controls-bar .player-volume-group .player-volume-group__input {
-    --player-player-volume-mobile-local-player-volume-group-input-width: 48px;
-    --player-player-volume-mobile-local-player-volume-group-input-min-width: 48px;
+    --player-player-volume-mobile-local-group-input-width: 48px;
+    --player-player-volume-mobile-local-group-input-min-width: 48px;
   }
 }
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
   .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"] .player-volume-group__slider {
-    width: var(--player-player-volume-mobile-local-player-volume-group-slider-width);
-    min-width: var(--player-player-volume-mobile-local-player-volume-group-slider-min-width);
-    flex: var(--player-player-volume-mobile-local-player-volume-group-slider-flex);
-    max-width: var(--player-player-volume-mobile-local-player-volume-group-slider-max-width);
+    width: var(--player-player-volume-mobile-local-group-slider-width);
+    min-width: var(--player-player-volume-mobile-local-group-slider-min-width);
+    flex: var(--player-player-volume-mobile-local-group-slider-flex);
+    max-width: var(--player-player-volume-mobile-local-group-slider-max-width);
     overflow: visible;
   }
 
@@ -36,12 +35,12 @@
   .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"]:focus-within .player-volume-group__slider,
   .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"].u-touch-hover .player-volume-group__slider,
   .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"].player-volume-group--hovered .player-volume-group__slider {
-    max-width: var(--player-player-volume-mobile-local-player-volume-group-slider-max-width-2);
+    max-width: var(--player-player-volume-mobile-local-group-slider-max-width);
   }
 
   .player-frame .player-controls-bar .player-volume-group .player-volume-group__input {
-    width: var(--player-player-volume-mobile-local-player-volume-group-input-width);
-    min-width: var(--player-player-volume-mobile-local-player-volume-group-input-min-width);
+    width: var(--player-player-volume-mobile-local-group-input-width);
+    min-width: var(--player-player-volume-mobile-local-group-input-min-width);
     /* El slider vive dentro de una pista con pan-x. Sin aislar su gesto, Chrome
        móvil entrega el arrastre al scroll de controles y el volumen queda
        trabado al intentar invertir la dirección. */
@@ -57,7 +56,7 @@
   }
 
   .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"] .player-volume-group__slider {
-    max-width: var(--player-player-volume-mobile-local-player-volume-group-slider-max-width-3);
+    max-width: var(--player-player-volume-mobile-local-group-slider-max-width);
     transition: none;
   }
 }
