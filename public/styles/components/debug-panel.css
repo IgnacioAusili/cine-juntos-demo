@@ -162,20 +162,6 @@ body.debug-panel-open {
   stroke-width: var(--debug-panel-trigger-icon-stroke);
 }
 
-.debug-panel__button:hover,
-.debug-panel__button:focus-visible {
-  border-color: var(--debug-panel-trigger-hover-border);
-  background: var(--debug-panel-trigger-hover-background);
-  color: var(--debug-panel-trigger-hover-color);
-  box-shadow: var(--debug-panel-trigger-hover-shadow);
-  transform: var(--debug-panel-trigger-hover-transform);
-}
-
-.debug-panel__button:focus-visible {
-  outline: var(--debug-panel-trigger-focus-outline);
-  outline-offset: var(--debug-panel-trigger-focus-outline-offset);
-}
-
 .debug-panel__card {
   position: relative;
   display: flex;
@@ -347,12 +333,8 @@ body.debug-panel-open {
 }
 
 .debug-panel__log::-webkit-scrollbar-thumb {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--debug-panel-log-scrollbar-color);
-}
-
-.debug-panel__log::-webkit-scrollbar-thumb:hover {
-  background: var(--debug-panel-log-scrollbar-hover-color);
 }
 
 .debug-panel__card .o-dialog-actions {
@@ -365,13 +347,6 @@ body.debug-panel-open {
 
 .debug-panel__clear-button {
   color: var(--debug-panel-clear-button-color);
-}
-
-.debug-panel__clear-button:hover,
-.debug-panel__clear-button:focus-visible {
-  border-color: var(--debug-panel-clear-button-hover-border);
-  background: var(--debug-panel-clear-button-hover-background);
-  color: var(--debug-panel-clear-button-hover-color);
 }
 
 .button.button--primary.debug-panel__copy-button {
@@ -427,6 +402,31 @@ body.debug-panel-open {
 .debug-panel__copy-button[data-copy-state="error"] .debug-panel__copy-error {
   opacity: 1;
   transform: var(--debug-panel-copy-status-visible-transform);
+}
+
+.debug-panel__button:hover,
+.debug-panel__button:focus-visible {
+  border-color: var(--debug-panel-trigger-hover-border);
+  background: var(--debug-panel-trigger-hover-background);
+  color: var(--debug-panel-trigger-hover-color);
+  box-shadow: var(--debug-panel-trigger-hover-shadow);
+  transform: var(--debug-panel-trigger-hover-transform);
+}
+
+.debug-panel__button:focus-visible {
+  outline: var(--debug-panel-trigger-focus-outline);
+  outline-offset: var(--debug-panel-trigger-focus-outline-offset);
+}
+
+.debug-panel__log::-webkit-scrollbar-thumb:hover {
+  background: var(--debug-panel-log-scrollbar-hover-color);
+}
+
+.debug-panel__clear-button:hover,
+.debug-panel__clear-button:focus-visible {
+  border-color: var(--debug-panel-clear-button-hover-border);
+  background: var(--debug-panel-clear-button-hover-background);
+  color: var(--debug-panel-clear-button-hover-color);
 }
 
 .debug-panel__filter-clear:hover,

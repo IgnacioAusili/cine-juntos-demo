@@ -35,6 +35,7 @@
 .player-rate-select {
   --player-rate-select-width: 48px;
   --player-rate-select-width-transition-duration: 320ms;
+  --player-rate-select-font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
 }
 
 .player-frame__tool {
@@ -50,7 +51,7 @@
 .player-volume-group__input::-moz-range-track {
   height: var(--volume-track-height);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
 }
 
@@ -60,7 +61,7 @@
   margin-top: calc((var(--volume-track-height) - var(--volume-thumb-size)) / 2);
   appearance: none;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--pure-white);
 }
 
@@ -68,7 +69,7 @@
   width: var(--volume-thumb-size);
   height: var(--volume-thumb-size);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--pure-white);
 }
 
@@ -91,7 +92,7 @@
   align-items: center;
   gap: 0;
   border: var(--border-width-thin) solid var(--white-alpha-14);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--white-alpha-08);
   color: var(--pure-white);
   padding: 0;
@@ -152,7 +153,7 @@
   color: inherit;
   padding: 0 var(--player-rate-trigger-padding-right) 0 var(--player-rate-trigger-padding-left);
   font: inherit;
-  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  font-family: var(--player-rate-select-font-family);
   font-size: var(--player-select-trigger-font-size);
   font-weight: var(--player-select-trigger-font-weight);
   font-variant-numeric: tabular-nums;
@@ -192,7 +193,7 @@
   color: var(--pure-white);
   padding: var(--player-select-option-padding);
   font: inherit;
-  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  font-family: var(--player-rate-select-font-family);
   font-size: var(--player-select-option-font-size);
   font-weight: var(--player-select-option-font-weight);
   font-variant-numeric: tabular-nums;

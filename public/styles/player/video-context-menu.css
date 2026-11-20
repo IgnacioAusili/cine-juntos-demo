@@ -33,6 +33,10 @@
   --video-context-accept-icon-size: 13px;
   --video-context-accept-background: var(--teal-soft);
   --video-context-accept-hover-brightness: 1.06;
+}
+
+.video-context-menu,
+.video-load-popover {
 
   position: fixed;
   z-index: var(--video-context-layer);

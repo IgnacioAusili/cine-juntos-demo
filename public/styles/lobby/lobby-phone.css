@@ -1,17 +1,80 @@
+@media (max-width: 680px) {
 
+  .lobby-screen__title {
+    --lobby-lobby-phone-local-lobby-screen-title-font-size: clamp(2.85rem, 12vw, 4.2rem);
+
+  }
+
+}
+
+@media (max-width: 680px) {
+
+  .lobby-screen__title-line {
+    --lobby-lobby-phone-local-lobby-screen-title-line-line-height: 1.02;
+
+  }
+
+}
+
+@media (max-width: 680px) {
+
+  .lobby-screen__title-icon {
+    --lobby-lobby-phone-local-lobby-screen-title-icon-width: clamp(72px, 22vw, 106px);
+    --lobby-lobby-phone-local-lobby-screen-title-icon-height: clamp(72px, 22vw, 106px);
+
+  }
+
+}
+
+@media (max-width: 680px) {
+
+  .lobby-screen__ticket {
+    --lobby-lobby-phone-local-lobby-screen-ticket-grid-template-columns: 26px 1fr;
+
+  }
+
+}
+
+@media (max-width: 680px) {
+
+  .lobby-screen__ticket-body {
+    --lobby-lobby-phone-local-lobby-screen-ticket-body-padding: 18px 16px;
+
+  }
+
+}
+
+@media (max-width: 680px) {
+
+  .lobby-screen__footer {
+    --lobby-lobby-phone-local-lobby-screen-footer-width: min(440px, calc(100% - 32px));
+    --lobby-lobby-phone-local-lobby-screen-footer-padding: 4px 8px;
+
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .lobby-screen__grid {
+    --lobby-lobby-phone-local-lobby-screen-grid-gap: 26px;
+
+  }
+
+}
 
 @media (max-width: 680px) {
   .lobby-screen__title {
-    font-size: clamp(2.85rem, 12vw, 4.2rem);
+    font-size: var(--lobby-lobby-phone-local-lobby-screen-title-font-size);
   }
 
   .lobby-screen__title-line {
-    line-height: 1.02;
+    line-height: var(--lobby-lobby-phone-local-lobby-screen-title-line-line-height);
   }
 
   .lobby-screen__title-icon {
-    width: clamp(72px, 22vw, 106px);
-    height: clamp(72px, 22vw, 106px);
+    width: var(--lobby-lobby-phone-local-lobby-screen-title-icon-width);
+    height: var(--lobby-lobby-phone-local-lobby-screen-title-icon-height);
   }
 
   .lobby-screen__feature {
@@ -19,22 +82,22 @@
   }
 
   .lobby-screen__ticket {
-    grid-template-columns: 26px 1fr;
+    grid-template-columns: var(--lobby-lobby-phone-local-lobby-screen-ticket-grid-template-columns);
   }
 
   .lobby-screen__ticket-body {
-    padding: 18px 16px;
+    padding: var(--lobby-lobby-phone-local-lobby-screen-ticket-body-padding);
   }
 
   .lobby-screen__footer {
-    width: min(440px, calc(100% - 32px));
-    padding: 4px 8px;
+    width: var(--lobby-lobby-phone-local-lobby-screen-footer-width);
+    padding: var(--lobby-lobby-phone-local-lobby-screen-footer-padding);
   }
 
 }
 
 @media (max-width: 480px) {
   .lobby-screen__grid {
-    gap: 26px;
+    gap: var(--lobby-lobby-phone-local-lobby-screen-grid-gap);
   }
 }

@@ -245,7 +245,7 @@
 }
 
 .about-dialog__disclosure-toggle:focus-visible {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   outline: var(--about-dialog-focus-outline);
   outline-offset: var(--about-dialog-focus-outline-offset);
 }

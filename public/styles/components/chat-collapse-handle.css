@@ -5,11 +5,40 @@
    del video en móvil, tablet ni PC. En el dock lateral también debe poder
    sobresalir del borde del panel. */
 .session-view:not(.session-view--chat-collapsed) .chat-area {
-  z-index: 14;
+  --components-chat-collapse-handle-chat-area-z-index: 14;
+}
+.session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area {
+  --components-chat-collapse-handle-chat-area-z-index-2: 40;
+}
+.chat-area__collapse-hover-zone {
+  --components-chat-collapse-handle-chat-area-collapse-hover-zone-z-index: 12;
+}
+.session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
+  --components-chat-collapse-handle-chat-tools-z-index: 2;
+}
+.session-view:has(.player-inline-dialog:not([hidden])) .player-frame {
+  --components-chat-collapse-handle-player-frame-z-index: 13;
+}
+.chat-area__collapse-handle {
+  --components-chat-collapse-handle-chat-area-collapse-handle-transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
+}
+.chat-area__collapse-icon-anchor {
+  --components-chat-collapse-handle-chat-area-collapse-icon-anchor-width: 24px;
+  --components-chat-collapse-handle-chat-area-collapse-icon-anchor-height: 24px;
+  --components-chat-collapse-handle-chat-area-collapse-icon-anchor-flex: 0 0 24px;
+}
+.chat-area__collapse-handle svg {
+  --components-chat-collapse-handle-chat-area-collapse-handle-width: 22px;
+  --components-chat-collapse-handle-chat-area-collapse-handle-height: 22px;
+  --components-chat-collapse-handle-chat-area-collapse-handle-stroke-width: 2.2px;
+  --components-chat-collapse-handle-chat-area-collapse-handle-transition-2: color 0.2s ease;
+}
+.session-view:not(.session-view--chat-collapsed) .chat-area {
+  z-index: var(--components-chat-collapse-handle-chat-area-z-index);
 }
 
 .session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area {
-  z-index: 40;
+  z-index: var(--components-chat-collapse-handle-chat-area-z-index-2);
   overflow: visible;
   contain: layout;
 }
@@ -21,7 +50,7 @@
 
 .chat-area__collapse-hover-zone {
   position: absolute;
-  z-index: 12;
+  z-index: var(--components-chat-collapse-handle-chat-area-collapse-hover-zone-z-index);
   display: grid;
   place-items: center;
   pointer-events: auto;
@@ -31,7 +60,7 @@
 /* The seam handle extends into the message viewport. Keep its header above
    positioned message content so the visible half remains clickable. */
 .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
-  z-index: 2;
+  z-index: var(--components-chat-collapse-handle-chat-tools-z-index);
 }
 
 /* Cada estado tiene su propio control: el botón de contraer vive en el
@@ -54,7 +83,7 @@
 
 /* Elevar el frame mantiene el diálogo inline en la capa superior del layout. */
 .session-view:has(.player-inline-dialog:not([hidden])) .player-frame {
-  z-index: 13;
+  z-index: var(--components-chat-collapse-handle-player-frame-z-index);
 }
 
 .chat-area__collapse-handle {
@@ -71,23 +100,23 @@
   pointer-events: auto;
   cursor: pointer;
   outline: none;
-  transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
+  transition: var(--components-chat-collapse-handle-chat-area-collapse-handle-transition);
 }
 
 .chat-area__collapse-icon-anchor {
   display: inline-flex;
-  width: 24px;
-  height: 24px;
+  width: var(--components-chat-collapse-handle-chat-area-collapse-icon-anchor-width);
+  height: var(--components-chat-collapse-handle-chat-area-collapse-icon-anchor-height);
   align-items: center;
   justify-content: center;
-  flex: 0 0 24px;
+  flex: var(--components-chat-collapse-handle-chat-area-collapse-icon-anchor-flex);
 }
 
 .chat-area__collapse-handle svg {
-  width: 22px;
-  height: 22px;
-  stroke-width: 2.2px;
-  transition: color 0.2s ease;
+  width: var(--components-chat-collapse-handle-chat-area-collapse-handle-width);
+  height: var(--components-chat-collapse-handle-chat-area-collapse-handle-height);
+  stroke-width: var(--components-chat-collapse-handle-chat-area-collapse-handle-stroke-width);
+  transition: var(--components-chat-collapse-handle-chat-area-collapse-handle-transition-2);
 }
 
 .chat-area__collapse-handle.u-transitioning .chat-area__collapse-icon-anchor {
@@ -105,10 +134,10 @@
   pointer-events: none;
 }
 
-.chat-area__collapse-hover-zone.u-transitioning .chat-area__collapse-handle,
-.chat-area__collapse-hover-zone.u-transitioning .chat-area__collapse-icon-anchor {
+#sessionView .chat-area__collapse-hover-zone.u-transitioning .chat-area__collapse-handle,
+#sessionView .chat-area__collapse-hover-zone.u-transitioning .chat-area__collapse-icon-anchor {
   visibility: hidden;
-  opacity: 0 !important;
+  opacity: 0;
   transform: none;
   transition: none;
 }
@@ -116,13 +145,13 @@
 /* Durante un cambio de dock ninguna flecha pertenece a la vista activa.
    Este bloqueo cubre también el instante posterior al colapso nativo, cuando
    el chat desmontado volvería a mostrar su control de expansión. */
-.session-view.session-view--chat-dock-handle-switching .chat-area__collapse-hover-zone,
-.session-view.session-view--chat-dock-handle-switching .chat-area__collapse-handle,
-.session-view.session-view--chat-dock-handle-switching .chat-area__collapse-icon-anchor {
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transition: none !important;
+#sessionView.session-view--chat-dock-handle-switching .chat-area__collapse-hover-zone,
+#sessionView.session-view--chat-dock-handle-switching .chat-area__collapse-handle,
+#sessionView.session-view--chat-dock-handle-switching .chat-area__collapse-icon-anchor {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
 }
 
 .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-handle {
@@ -142,7 +171,7 @@
   opacity: 1;
 }
 
-.session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone.chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-handle {
+.session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-handle {
   opacity: 1;
 }
 

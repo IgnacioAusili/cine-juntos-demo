@@ -189,7 +189,7 @@ body.page-context--lobby .lobby-screen[data-lobby-marquee="pending"] .lobby-scre
   display: inline-block;
   width: var(--lobby-marquee-status-dot-size);
   height: var(--lobby-marquee-status-dot-size);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--teal);
   box-shadow: var(--lobby-marquee-status-shadow);
   flex-shrink: 0;

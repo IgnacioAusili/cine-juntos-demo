@@ -6,11 +6,43 @@
 }
 
 .message.message--system .message__system-bubble {
+  --chat-system-message-exit-message-system-bubble-max-width: min(100%, 560px);
+}
+
+.message.message--system .message__bubble {
+  --chat-system-message-exit-message-bubble-max-width: min(100%, 560px);
+  --chat-system-message-exit-message-bubble-font-size: 0.8rem;
+  --chat-system-message-exit-message-bubble-line-height: 1.25;
+  --chat-system-message-exit-message-bubble-padding: 2px 0;
+}
+
+.message.message--system .message__system-line {
+  --chat-system-message-exit-message-system-line-height: 1px;
+  --chat-system-message-exit-message-system-line-background: linear-gradient(90deg, transparent, rgba(120, 131, 145, 0.55), transparent);
+}
+
+.message.message--system .message__system-name {
+  --chat-system-message-exit-message-system-name-font-weight: 700;
+}
+
+.message.message--system.message--system-exit-expanded .message__system-bubble {
+  --chat-system-message-exit-local-expanded-bubble-x-offset: 28px;
+}
+
+.message.message--mine .message__bubble--emoji-only .message__time-anchor {
+  --chat-system-message-exit-message-time-anchor-border-radius: 14px;
+}
+
+.message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
+  --chat-system-message-exit-message-time-anchor-border-radius-2: 14px;
+}
+
+.message.message--system .message__system-bubble {
   display: inline-flex;
   align-items: center;
   gap: var(--system-line-gap);
   width: fit-content;
-  max-width: min(100%, 560px);
+  max-width: var(--chat-system-message-exit-message-system-bubble-max-width);
 }
 
 .message.message--system .message__meta {
@@ -19,14 +51,14 @@
 
 .message.message--system .message__bubble {
   width: fit-content;
-  max-width: min(100%, 560px);
+  max-width: var(--chat-system-message-exit-message-bubble-max-width);
   margin-inline: auto;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.25;
-  padding: 2px 0;
+  font-size: var(--chat-system-message-exit-message-bubble-font-size);
+  line-height: var(--chat-system-message-exit-message-bubble-line-height);
+  padding: var(--chat-system-message-exit-message-bubble-padding);
   text-align: center;
 }
 
@@ -34,8 +66,8 @@
   display: block;
   flex: 0 0 var(--system-line-reserve);
   width: var(--system-line-reserve);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(120, 131, 145, 0.55), transparent);
+  height: var(--chat-system-message-exit-message-system-line-height);
+  background: var(--chat-system-message-exit-message-system-line-background);
   pointer-events: none;
 }
 
@@ -49,7 +81,7 @@
 
 .message.message--system .message__system-name {
   color: var(--participant-accent, var(--muted));
-  font-weight: 700;
+  font-weight: var(--chat-system-message-exit-message-system-name-font-weight);
 }
 
 /* Los mensajes compuestos solo por emojis no usan la burbuja de texto. */
@@ -65,13 +97,13 @@
 .message.message--mine .message__bubble--emoji-only .message__time-anchor {
   border-color: var(--teal-glow-bright);
   background: var(--teal-glow-soft);
-  border-radius: 14px;
+  border-radius: var(--chat-system-message-exit-message-time-anchor-border-radius);
 }
 
 .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
   border-color: var(--amber-glow-medium);
   background: var(--amber-glow-subtle);
-  border-radius: 14px;
+  border-radius: var(--chat-system-message-exit-message-time-anchor-border-radius-2);
 }
 
 @keyframes systemMessageExitExpandedBubble {
@@ -82,6 +114,6 @@
 
   to {
     opacity: 0;
-    transform: translate3d(28px, 0, 0) rotate(1.5deg);
+    transform: translate3d(var(--chat-system-message-exit-local-expanded-bubble-x-offset), 0, 0) rotate(1.5deg);
   }
 }

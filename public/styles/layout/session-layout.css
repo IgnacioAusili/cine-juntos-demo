@@ -6,6 +6,63 @@
   --chat-bottom-collapsed-handle-control-gap: 48px;
 }
 
+.session-toolbar {
+  --layout-session-layout-session-toolbar-z-index: 10;
+  --layout-session-layout-session-toolbar-transition: box-shadow 0.2s ease;
+}
+
+.o-workspace {
+  --layout-session-layout-o-workspace-min-height: 560px;
+  --layout-session-layout-o-workspace-transition: grid-template-columns 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    grid-template-rows 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.session-view.session-view--chat-layout-visual-motion .o-video-area {
+  --layout-session-layout-o-video-area-transform: scale(
+    var(--chat-layout-video-scale-x, 1),
+    var(--chat-layout-video-scale-y, 1)
+  );
+  --layout-session-layout-o-video-area-transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.session-view[data-chat-dock="right"] .chat-area {
+  --layout-session-layout-chat-area-transition: flex-basis 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms ease;
+}
+
+.session-view.session-view--chat-dock-switching .o-workspace {
+  --layout-session-layout-o-workspace-transition-2: grid-template-columns 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.session-view.session-view--chat-dock-switching .chat-area {
+  --layout-session-layout-chat-area-transform: translateX(18px) scale(0.985);
+  --layout-session-layout-chat-area-filter: blur(2px);
+}
+
+.session-view.session-view--chat-dock-switching.session-view--chat-dock-switching-entered .chat-area {
+  --layout-session-layout-chat-area-transform-2: translateX(0) scale(1);
+  --layout-session-layout-chat-area-transition-2: opacity 220ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+.session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area {
+  --layout-session-layout-chat-area-transition-3: flex-basis 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms ease;
+}
+
+.session-view.session-view--chat-collapsed[data-chat-dock="right"] .player-frame {
+  --layout-session-layout-player-frame-width: calc(100% + 2px);
+}
+
+.session-view.session-view--chat-dock-switching.session-view--chat-dock-switching-entered[data-chat-dock="right"] .chat-area {
+  --layout-session-layout-chat-area-transition-4: flex-basis 400ms ease-in-out,
+    opacity 400ms ease-in-out;
+}
+
 .session-view[data-chat-dock="bottom"] {
   padding-bottom: 0;
 }
@@ -23,25 +80,24 @@
    encima del viewport cuando se llega al final de la pagina. */
 .session-toolbar {
   position: absolute;
-  z-index: 10;
+  z-index: var(--layout-session-layout-session-toolbar-z-index);
   bottom: 100%;
   left: 0;
   width: 100%;
   margin-bottom: 0;
-  transition: box-shadow 0.2s ease;
+  transition: var(--layout-session-layout-session-toolbar-transition);
 }
 
 .o-workspace {
   position: relative;
   display: grid;
   height: calc(var(--app-viewport-height) - (var(--app-shell-gutter) * 2));
-  min-height: 560px;
+  min-height: var(--layout-session-layout-o-workspace-min-height);
   margin-top: var(--session-toolbar-height);
   gap: var(--workspace-gap);
   align-items: stretch;
   transition:
-    grid-template-columns 190ms cubic-bezier(0.22, 1, 0.36, 1),
-    grid-template-rows 190ms cubic-bezier(0.22, 1, 0.36, 1);
+    var(--layout-session-layout-o-workspace-transition);
 }
 
 /* El ancho/alto real cambia en un único paso. El movimiento visible se hace
@@ -51,12 +107,9 @@
 }
 
 .session-view.session-view--chat-layout-visual-motion .o-video-area {
-  transform: scale(
-    var(--chat-layout-video-scale-x, 1),
-    var(--chat-layout-video-scale-y, 1)
-  );
+  transform: var(--layout-session-layout-o-video-area-transform);
   transform-origin: left top;
-  transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: var(--layout-session-layout-o-video-area-transition);
   will-change: transform;
 }
 
@@ -87,9 +140,7 @@
   flex: 0 0 var(--chat-panel-width);
   width: var(--chat-panel-width);
   transition:
-    flex-basis 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 250ms ease;
+    var(--layout-session-layout-chat-area-transition);
 }
 
 /* El toolbar absoluto ya ocupa el espacio sobre la primera fila; no sumar otro inset arriba. */
@@ -112,24 +163,21 @@
    y no aparece de golpe junto con el cambio de grilla. */
 .session-view.session-view--chat-dock-switching .o-workspace {
   transition:
-    grid-template-columns 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    var(--layout-session-layout-o-workspace-transition-2);
 }
 
 .session-view.session-view--chat-dock-switching .chat-area {
   opacity: 0;
-  transform: translateX(18px) scale(0.985);
-  filter: blur(2px);
+  transform: var(--layout-session-layout-chat-area-transform);
+  filter: var(--layout-session-layout-chat-area-filter);
 }
 
 .session-view.session-view--chat-dock-switching.session-view--chat-dock-switching-entered .chat-area {
   opacity: 1;
-  transform: translateX(0) scale(1);
+  transform: var(--layout-session-layout-chat-area-transform-2);
   filter: blur(0);
   transition:
-    opacity 220ms ease,
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 220ms ease;
+    var(--layout-session-layout-chat-area-transition-2);
 }
 
 .session-view.session-view--chat-collapsed[data-chat-dock="right"] .o-workspace {
@@ -143,16 +191,14 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    flex-basis 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 250ms ease;
+    var(--layout-session-layout-chat-area-transition-3);
 }
 
 /* El borde derecho del reproductor queda visualmente más abierto cuando el
    chat lateral está colapsado. Extendemos solo el frame unos píxeles para
    equilibrar ambos márgenes sin mover el borde izquierdo. */
 .session-view.session-view--chat-collapsed[data-chat-dock="right"] .player-frame {
-  width: calc(100% + 2px);
+  width: var(--layout-session-layout-player-frame-width);
 }
 
 /* Al cerrar el chat, el reproductor recupera sus dos esquinas derechas.
@@ -179,8 +225,7 @@ body:not(.page-context--fullscreen) .app-shell:not(:fullscreen)
   transform: none;
   filter: none;
   transition:
-    flex-basis 400ms ease-in-out,
-    opacity 400ms ease-in-out;
+    var(--layout-session-layout-chat-area-transition-4);
 }
 
 .session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .o-workspace {

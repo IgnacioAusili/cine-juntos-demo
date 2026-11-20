@@ -3,17 +3,58 @@
 /* En cualquier landscape con chat lateral, la toolbar superior acompaña todo
    el conjunto video + chat, tanto abierto como colapsado. El ajuste es
    independiente de los radios, que solo cambian en el full-bleed móvil. */
+@media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  :root.page-context--viewport-landscape
+    body:not(.page-context--lobby):not(.page-context--fullscreen) .app-shell {
+    --mobile-mobile-landscape-toolbar-local-app-shell-width: 100vw;
+
+  }
+
+}
+@media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  :root.page-context--viewport-landscape
+    body:not(.page-context--lobby):not(.page-context--fullscreen) .site-header #roomChip {
+    --mobile-mobile-landscape-toolbar-local-site-header-padding-block: 5px;
+
+  }
+
+}
+@media (hover: none) and (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+  html.page-context--viewport-landscape body.page-context--fullscreen
+    .session-view[data-chat-dock="right"] .chat-area {
+    --mobile-mobile-landscape-toolbar-local-chat-area-grid-template-rows: 34px minmax(0, 1fr);
+
+  }
+
+}
+@media (hover: none) and (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+  html.page-context--viewport-landscape body.page-context--fullscreen
+    .session-view[data-chat-dock="right"] .chat-tools {
+    --mobile-mobile-landscape-toolbar-local-chat-tools-height: 34px;
+    --mobile-mobile-landscape-toolbar-local-chat-tools-min-height: 34px;
+    --mobile-mobile-landscape-toolbar-local-chat-tools-max-height: 34px;
+
+  }
+
+}
+@media (hover: none) and (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+  html.page-context--viewport-landscape body:not(.page-context--lobby) .player-volume-group__slider,
+  html.page-context--viewport-landscape body:not(.page-context--lobby) .player-volume-group__input {
+    --mobile-mobile-landscape-toolbar-local-player-volume-group-input-width: 68px;
+    --mobile-mobile-landscape-toolbar-local-player-volume-group-input-max-width: 68px;
+
+  }
+
+}
 @media (orientation: landscape) {
   /* La toolbar no debe depender del ancho animado del video. Al convertir el
      video-area en un contenedor estático, el workspace pasa a ser su bloque
      de referencia y la toolbar conserva su posición durante toda la cortina. */
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-  .app-shell .session-view[data-chat-dock="right"] .o-video-area {
+  html.page-context--viewport-landscape #sessionView[data-chat-dock="right"] .o-video-area {
     position: static;
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-  .app-shell .session-view[data-chat-dock="right"] .session-toolbar {
+  html.page-context--viewport-landscape #sessionView[data-chat-dock="right"] .session-toolbar {
     top: calc(var(--session-toolbar-height) * -1);
     right: auto;
     bottom: auto;
@@ -23,8 +64,7 @@
     margin: 0;
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-  .app-shell .session-view[data-chat-dock="right"] .chat-area {
+  html.page-context--viewport-landscape #sessionView[data-chat-dock="right"] .chat-area {
     border-top-right-radius: 0;
   }
 
@@ -36,7 +76,7 @@
    móvil simulada, que puede informar un puntero fino aunque use perfil táctil. */
 @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
   html.page-context--viewport-landscape:not(.page-context--bottom-chat-keyboard-open):has(
-    body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"]
+    #sessionView[data-chat-dock="bottom"]
   ) {
     scroll-snap-type: none;
   }
@@ -57,7 +97,7 @@
 
   html.page-context--viewport-landscape
     body:not(.page-context--lobby):not(.page-context--fullscreen) .app-shell {
-    width: 100vw;
+    width: var(--mobile-mobile-landscape-toolbar-local-app-shell-width);
     max-width: none;
     box-sizing: border-box;
     min-height: var(--app-viewport-height);
@@ -76,7 +116,7 @@
      el espacio visual no pese más hacia la sesión. */
   html.page-context--viewport-landscape
     body:not(.page-context--lobby):not(.page-context--fullscreen) .site-header #roomChip {
-    padding-block: 5px;
+    padding-block: var(--mobile-mobile-landscape-toolbar-local-site-header-padding-block);
   }
 
   html.page-context--viewport-landscape
@@ -86,21 +126,21 @@
     margin-inline: 0;
   }
 
-  html.page-context--viewport-landscape
+  :root.page-context--viewport-landscape
     body:not(.page-context--lobby) .session-view[data-chat-dock] .player-frame:not(.mini-player-surface),
-  html.page-context--viewport-landscape
+  :root.page-context--viewport-landscape
     body:not(.page-context--lobby) .session-view[data-chat-dock] .chat-area,
-  html.page-context--viewport-landscape
+  :root.page-context--viewport-landscape
     body:not(.page-context--lobby) .session-view[data-chat-dock] .chat-area::before {
-    border: 0 !important;
-    border-radius: 0 !important;
+    border: 0;
+    border-radius: 0;
   }
 
-  html.page-context--viewport-landscape
+  :root.page-context--viewport-landscape
     body:not(.page-context--lobby) .session-view[data-chat-dock] .player-frame:not(.mini-player-surface),
-  html.page-context--viewport-landscape
+  :root.page-context--viewport-landscape
     body:not(.page-context--lobby) .session-view[data-chat-dock] .chat-area {
-    box-shadow: none !important;
+    box-shadow: none;
   }
 }
 
@@ -109,52 +149,52 @@
    de fullscreen puede ganar durante el cambio de viewport y dejar el panel
    sin la misma cortina horizontal. */
 @media (hover: none) and (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
-  html.page-context--viewport-landscape body.page-context--fullscreen
+  :root.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="right"] .o-workspace {
-    display: flex !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    gap: 0 !important;
-    grid-template-columns: none !important;
-    grid-template-rows: none !important;
-    grid-template-areas: none !important;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    gap: 0;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    grid-template-areas: none;
   }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
+  :root.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="right"] .o-video-area {
     flex: 1 1 auto;
     width: auto;
-    height: 100% !important;
+    height: 100%;
     min-width: 0;
     min-height: 0;
   }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
+  :root.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="right"] .chat-area {
     flex: 0 0 var(--chat-panel-width);
     width: var(--chat-panel-width);
-    height: 100% !important;
+    height: 100%;
     /* states.css agrega 8px de padding al dock lateral de fullscreen para la
        variante de escritorio. En móvil apaisado ese padding desplaza el
        header hacia abajo y hace que la línea de colapso parezca más alta. */
-    padding: 0 !important;
+    padding: 0;
     min-width: 0;
     min-height: 0;
-    grid-template-rows: 34px minmax(0, 1fr);
+    grid-template-rows: var(--mobile-mobile-landscape-toolbar-local-chat-area-grid-template-rows);
   }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
+  :root.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="right"] .chat-tools {
-    height: 34px;
-    min-height: 34px;
-    max-height: 34px;
+    height: var(--mobile-mobile-landscape-toolbar-local-chat-tools-height);
+    min-height: var(--mobile-mobile-landscape-toolbar-local-chat-tools-min-height);
+    max-height: var(--mobile-mobile-landscape-toolbar-local-chat-tools-max-height);
     padding-top: 0;
     padding-bottom: 0;
   }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
+  :root.page-context--viewport-landscape body.page-context--fullscreen
     .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area {
     flex-basis: 0;
     width: 0;
@@ -162,9 +202,9 @@
 
   /* Un poco más de recorrido para el volumen sin agrandar la barra de
      controles ni cambiar el tamaño del thumb. */
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .player-volume-group__slider,
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .player-volume-group__input {
-    width: 68px;
-    max-width: 68px;
+  :root.page-context--viewport-landscape body:not(.page-context--lobby) .player-volume-group__slider,
+  :root.page-context--viewport-landscape body:not(.page-context--lobby) .player-volume-group__input {
+    width: var(--mobile-mobile-landscape-toolbar-local-player-volume-group-input-width);
+    max-width: var(--mobile-mobile-landscape-toolbar-local-player-volume-group-input-max-width);
   }
 }

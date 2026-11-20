@@ -188,8 +188,9 @@ export function syncNameInputWidth() {
   const maxWidth = availableWidth;
   const targetWidth = Math.min(textWidth, maxWidth);
 
-  input.style.width = `${targetWidth}px`;
-  input.style.maxWidth = `${maxWidth}px`;
+  input.style.removeProperty("width");
+  input.style.removeProperty("max-width");
+  input.style.setProperty("--chat-name-input-target-width", `${targetWidth}px`);
 
   if (textWidth > maxWidth) {
     input.scrollLeft = input.scrollWidth;

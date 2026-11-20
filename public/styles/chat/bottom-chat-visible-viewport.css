@@ -11,14 +11,17 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .app-shell:not(:fullscreen)
-    .session-view.session-view--chat-collapsed:not(.session-view--layout-component-stack):not(.session-view--layout-edge-to-edge)[data-chat-dock="bottom"]
-    .o-workspace {
-    height: calc(
-      var(--chat-bottom-viewport-height, var(--app-viewport-height))
-      - var(--component-stack-viewport-top-inset, var(--app-shell-gutter))
-      - var(--component-stack-viewport-bottom-inset, var(--app-shell-gutter))
-    );
+  body:not(.page-context--lobby):not(.page-context--fullscreen) {
+    .app-shell:not(:fullscreen) {
+      .session-view--chat-collapsed:not(.session-view--layout-component-stack, .session-view--layout-edge-to-edge)[data-chat-dock="bottom"] {
+        .o-workspace {
+          height: calc(
+            var(--chat-bottom-viewport-height, var(--app-viewport-height))
+            - var(--component-stack-viewport-top-inset, var(--app-shell-gutter))
+            - var(--component-stack-viewport-bottom-inset, var(--app-shell-gutter))
+          );
+        }
+      }
+    }
   }
 }

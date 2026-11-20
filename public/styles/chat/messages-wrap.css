@@ -7,11 +7,42 @@
 }
 
 .session-view[data-chat-dock="bottom"] .chat-message-list-shell {
-  min-block-size: calc(
+  --chat-messages-wrap-chat-message-list-shell-min-block-size: calc(
     1lh
     + var(--chat-message-padding-block-start)
     + var(--chat-message-bottom-reserve, var(--chat-message-bottom-reserve-default))
   );
+}
+
+.chat-scrollbar {
+  --chat-messages-wrap-chat-scrollbar-z-index: 3;
+  --chat-messages-wrap-chat-scrollbar-width: 6px;
+  --chat-messages-wrap-chat-scrollbar-transition: opacity 0.12s ease, filter 0.12s ease;
+}
+
+.chat-scrollbar__thumb {
+  --chat-messages-wrap-chat-scrollbar-thumb-left: 1px;
+  --chat-messages-wrap-chat-scrollbar-thumb-width: 4px;
+  --chat-messages-wrap-chat-scrollbar-thumb-min-height: 12px;
+  --chat-messages-wrap-chat-scrollbar-thumb-box-shadow: 0 0 0 1px var(--white-alpha-04);
+  --chat-messages-wrap-chat-scrollbar-thumb-transition: background-color 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.chat-message-list-shell[data-scrollbar-visible="true"] .chat-scrollbar:hover,
+.chat-message-list-shell.u-dragging .chat-scrollbar,
+.chat-scrollbar.u-dragging {
+  --chat-messages-wrap-u-dragging-filter: brightness(1.08);
+}
+
+.chat-message-list-shell[data-scrollbar-visible="true"] .chat-scrollbar:hover .chat-scrollbar__thumb,
+.chat-message-list-shell.u-dragging .chat-scrollbar__thumb,
+.chat-scrollbar.u-dragging .chat-scrollbar__thumb {
+  --chat-messages-wrap-chat-scrollbar-thumb-box-shadow-2: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 0 10px var(--white-alpha-12);
+  --chat-messages-wrap-chat-scrollbar-thumb-filter: brightness(1.06);
+}
+
+.session-view[data-chat-dock="bottom"] .chat-message-list-shell {
+  min-block-size: var(--chat-messages-wrap-chat-message-list-shell-min-block-size);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -51,10 +82,10 @@
   top: var(--chat-scrollbar-visual-inset);
   right: 0;
   height: max(0px, calc(var(--chat-scrollbar-visual-end) - var(--chat-scrollbar-visual-gap) - (var(--chat-scrollbar-visual-inset) * 2)));
-  z-index: 3;
-  width: 6px;
+  z-index: var(--chat-messages-wrap-chat-scrollbar-z-index);
+  width: var(--chat-messages-wrap-chat-scrollbar-width);
   opacity: 0;
-  transition: opacity 0.12s ease, filter 0.12s ease;
+  transition: var(--chat-messages-wrap-chat-scrollbar-transition);
   pointer-events: auto;
   touch-action: none;
   cursor: default;
@@ -78,28 +109,28 @@
 .chat-scrollbar__thumb {
   position: absolute;
   top: 0;
-  left: 1px;
-  width: 4px;
-  min-height: 12px;
-  border-radius: 999px;
+  left: var(--chat-messages-wrap-chat-scrollbar-thumb-left);
+  width: var(--chat-messages-wrap-chat-scrollbar-thumb-width);
+  min-height: var(--chat-messages-wrap-chat-scrollbar-thumb-min-height);
+  border-radius: var(--radius-pill);
   background: var(--scrollbar-thumb-color);
-  box-shadow: 0 0 0 1px var(--white-alpha-04);
-  transition: background-color 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  box-shadow: var(--chat-messages-wrap-chat-scrollbar-thumb-box-shadow);
+  transition: var(--chat-messages-wrap-chat-scrollbar-thumb-transition);
   pointer-events: auto;
 }
 
 .chat-message-list-shell[data-scrollbar-visible="true"] .chat-scrollbar:hover,
 .chat-message-list-shell.u-dragging .chat-scrollbar,
 .chat-scrollbar.u-dragging {
-  filter: brightness(1.08);
+  filter: var(--chat-messages-wrap-u-dragging-filter);
 }
 
 .chat-message-list-shell[data-scrollbar-visible="true"] .chat-scrollbar:hover .chat-scrollbar__thumb,
 .chat-message-list-shell.u-dragging .chat-scrollbar__thumb,
 .chat-scrollbar.u-dragging .chat-scrollbar__thumb {
   background: var(--white-alpha-28);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 0 10px var(--white-alpha-12);
-  filter: brightness(1.06);
+  box-shadow: var(--chat-messages-wrap-chat-scrollbar-thumb-box-shadow-2);
+  filter: var(--chat-messages-wrap-chat-scrollbar-thumb-filter);
 }
 
 .chat-message-list-shell .chat-message-list,

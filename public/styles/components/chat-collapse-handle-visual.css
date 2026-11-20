@@ -6,12 +6,24 @@
   --chat-collapse-icon-size: 20px;
 }
 
+.session-view[data-chat-dock] .chat-area__collapse-handle svg {
+  --components-chat-collapse-handle-visual-local-chat-area-collapse-handle-stroke-width: 2.2px;
+}
+
+.session-view[data-chat-dock] .chat-area__collapse-handle.chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-icon-anchor,
+.session-view[data-chat-dock] .chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-handle .chat-area__collapse-icon-anchor,
+.session-view[data-chat-dock] .chat-area__collapse-handle.u-touch-hover .chat-area__collapse-icon-anchor,
+.session-view[data-chat-dock] .chat-area__collapse-hover-zone.u-touch-hover .chat-area__collapse-icon-anchor,
+.session-view[data-chat-dock] .chat-area__collapse-handle:focus-visible .chat-area__collapse-icon-anchor {
+  --components-chat-collapse-handle-visual-local-chat-area-collapse-icon-anchor-background: rgba(32, 38, 43, 0.98);
+}
+
 .session-view[data-chat-dock] .chat-area__collapse-handle .chat-area__collapse-icon-anchor {
   width: var(--chat-collapse-icon-anchor-size);
   height: var(--chat-collapse-icon-anchor-size);
   flex-basis: var(--chat-collapse-icon-anchor-size);
   border: var(--border-width-thin) solid var(--white-alpha-20);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-dark-alpha-90);
   box-shadow: var(--shadow-floating-control);
 }
@@ -19,14 +31,7 @@
 .session-view[data-chat-dock] .chat-area__collapse-handle svg {
   width: var(--chat-collapse-icon-size);
   height: var(--chat-collapse-icon-size);
-  stroke-width: 2.2px;
-}
-
-/* La flecha de expandir aparece sobre el video y necesita menos intensidad
-   para igualar el contraste de la flecha de contraer sobre la cabecera. */
-:where(.session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone--expand)
-  .chat-area__collapse-handle {
-  color: color-mix(in srgb, var(--text) 72%, transparent);
+  stroke-width: var(--components-chat-collapse-handle-visual-local-chat-area-collapse-handle-stroke-width);
 }
 
 .session-view[data-chat-dock] .chat-area__collapse-handle [data-lucide]:empty::before {
@@ -44,11 +49,18 @@
   transform: translate(-50%, -50%);
 }
 
+/* La flecha de expandir aparece sobre el video y necesita menos intensidad
+   para igualar el contraste de la flecha de contraer sobre la cabecera. */
+:where(.session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone--expand)
+  .chat-area__collapse-handle {
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+}
+
 .session-view[data-chat-dock] .chat-area__collapse-handle.chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-icon-anchor,
-.session-view[data-chat-dock] .chat-area__collapse-hover-zone.chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-handle .chat-area__collapse-icon-anchor,
+.session-view[data-chat-dock] .chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-handle .chat-area__collapse-icon-anchor,
 .session-view[data-chat-dock] .chat-area__collapse-handle.u-touch-hover .chat-area__collapse-icon-anchor,
 .session-view[data-chat-dock] .chat-area__collapse-hover-zone.u-touch-hover .chat-area__collapse-icon-anchor,
 .session-view[data-chat-dock] .chat-area__collapse-handle:focus-visible .chat-area__collapse-icon-anchor {
-  border-color: rgba(255, 255, 255, 0.38);
-  background: rgba(32, 38, 43, 0.98);
+  border-color: var(--white-alpha-38);
+  background: var(--components-chat-collapse-handle-visual-local-chat-area-collapse-icon-anchor-background);
 }

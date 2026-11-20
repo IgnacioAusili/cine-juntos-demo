@@ -9,6 +9,11 @@
   --reaction-time-row-order: 2;
 }
 
+.message--reaction-near-time .message__bubble--emoji-only .message__reaction-tools,
+.message--reaction-near-time .message__bubble--quote-only .message__reaction-tools {
+  --reaction-row-size: var(--reaction-time-row-compact-size);
+}
+
 .message--reaction-near-time .message__time-row {
   position: relative;
   display: flex;
@@ -106,24 +111,21 @@
   min-height: var(--reaction-time-row-compact-size);
 }
 
-.message--reaction-near-time .message__bubble--emoji-only .message__reaction-tools,
-.message--reaction-near-time .message__bubble--quote-only .message__reaction-tools {
-  --reaction-row-size: var(--reaction-time-row-compact-size);
-}
-
 .message--reaction-near-time .message__time-row .message__reaction-picker,
 .message--reaction-near-time .message__time-row .message__reaction-list {
   z-index: var(--reaction-layer);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .message--media-only:not(.message--reaction-button-dismissed):not(.message--text-selected) .message__media-strip-shell:hover ~ .message__time-row .message__reaction-picker {
-    visibility: visible;
-    opacity: var(--reaction-visible-opacity);
-    filter: blur(var(--reaction-clear-blur));
-    pointer-events: auto;
-    transform: none;
-    transition-delay: var(--reaction-reveal-delay);
+  .message--media-only:not(.message--reaction-button-dismissed, .message--text-selected) {
+    .message__media-strip-shell:hover ~ .message__time-row .message__reaction-picker {
+      visibility: visible;
+      opacity: var(--reaction-visible-opacity);
+      filter: blur(var(--reaction-clear-blur));
+      pointer-events: auto;
+      transform: none;
+      transition-delay: var(--reaction-reveal-delay);
+    }
   }
 
   .message--reaction-near-time .message__reaction-tools:hover .message__reaction-picker {

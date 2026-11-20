@@ -1,11 +1,61 @@
+.player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button {
+  --chat-overlay-overlay-composer-actions-icon-button-margin: 0 0 1px;
+}
 
+.player-frame .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {
+  --chat-overlay-overlay-composer-actions-message-form-rich-editor-padding-right: 6px;
+}
+
+.message-form.message-form--overlay .message-form__input-wrapper .icon-button__progress-track,.message-form.message-form--overlay .message-form__input-wrapper .icon-button__progress-value {
+  --chat-overlay-overlay-composer-actions-icon-button-progress-value-stroke-width: 2;
+}
+
+.message-form.message-form--overlay .message-form__input-wrapper .icon-button__progress-value {
+  --chat-overlay-overlay-composer-actions-icon-button-progress-value-stroke: var(--composer-progress-color, rgba(47, 184, 164, 1));
+  --chat-overlay-overlay-composer-actions-icon-button-progress-value-transition: stroke-dasharray 220ms ease, stroke 180ms ease;
+}
+
+.message-form.message-form--overlay .icon-button__send-cooldown {
+  --chat-overlay-overlay-composer-actions-icon-button-send-cooldown-font-size: 0.8rem;
+  --chat-overlay-overlay-composer-actions-icon-button-send-cooldown-font-weight: 650;
+  --chat-overlay-overlay-composer-actions-icon-button-send-cooldown-line-height: 1;
+  --chat-overlay-overlay-composer-actions-icon-button-send-cooldown-text-shadow: 0 1px 2px var(--black-alpha-55);
+  --chat-overlay-overlay-composer-actions-icon-button-send-cooldown-filter: grayscale(0.7);
+}
+
+.player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send {
+  --chat-overlay-overlay-composer-actions-icon-button-send-margin: 0 6px 1px 0;
+}
+
+.message-form.message-form--overlay .message-form__input-wrapper .icon-button--send > svg.icon-button__progress-ring {
+  --chat-overlay-overlay-composer-actions-icon-button-progress-ring-left: calc(50% + 1px);
+  --chat-overlay-overlay-composer-actions-icon-button-progress-ring-top: calc(50% - 1px);
+  --chat-overlay-overlay-composer-actions-icon-button-progress-ring-width: 30px;
+  --chat-overlay-overlay-composer-actions-icon-button-progress-ring-height: 30px;
+  --chat-overlay-overlay-composer-actions-icon-button-progress-ring-transform: translate(-50%, -50%) scale(var(--composer-progress-scale, 0.78));
+  --chat-overlay-overlay-composer-actions-icon-button-progress-ring-transition: opacity 360ms ease,
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.message-form.message-form--overlay .message-form__input-wrapper .icon-button--send > * {
+  --chat-overlay-overlay-composer-actions-icon-button-send-z-index: 1;
+}
+
+.message-form.message-form--overlay .message-form__input-wrapper .icon-button--send > svg:not(.icon-button__progress-ring) {
+  --chat-overlay-overlay-composer-actions-icon-button-progress-ring-width-2: 18px;
+  --chat-overlay-overlay-composer-actions-icon-button-progress-ring-height-2: 18px;
+}
+
+.message-form.message-form--overlay .message-form__input-wrapper .icon-button--send:disabled {
+  --chat-overlay-overlay-composer-actions-icon-button-send-opacity: 0.9;
+}
 
 .player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button {
   position: static;
   right: auto;
   bottom: auto;
   align-self: flex-end;
-  margin: 0 0 1px;
+  margin: var(--chat-overlay-overlay-composer-actions-icon-button-margin);
   transform: none;
 }
 
@@ -17,22 +67,22 @@
   min-height: var(--player-chat-composer-field-height);
 }
 
+.message-form.message-form--overlay .message-form__input-wrapper .message-form__actions > .icon-button {
+  align-self: center;
+  margin-block: 0;
+}
+
+.player-frame .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {
+  padding-right: var(--chat-overlay-overlay-composer-actions-message-form-rich-editor-padding-right);
+}
+
 .message-form.message-form--overlay .message-form__input-wrapper[data-expanded="true"] .message-form__actions {
   align-self: flex-end;
 }
 
-.message-form.message-form--overlay .message-form__input-wrapper .message-form__actions > .icon-button {
-  align-self: center !important;
-  margin-block: 0 !important;
-}
-
-.player-frame .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {
-  padding-right: 6px;
-}
-
 .message-form.message-form--overlay .message-form__input-wrapper .icon-button__progress-track,.message-form.message-form--overlay .message-form__input-wrapper .icon-button__progress-value {
   fill: none;
-  stroke-width: 2;
+  stroke-width: var(--chat-overlay-overlay-composer-actions-icon-button-progress-value-stroke-width);
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .icon-button__progress-track {
@@ -40,14 +90,14 @@
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .icon-button__progress-value {
-  stroke: var(--composer-progress-color, rgba(47, 184, 164, 1));
+  stroke: var(--chat-overlay-overlay-composer-actions-icon-button-progress-value-stroke);
   stroke-linecap: round;
   stroke-dasharray: var(--composer-progress-length, 0) 100;
   stroke-dashoffset: 0;
   transform: rotate(-90deg);
   transform-box: fill-box;
   transform-origin: center;
-  transition: stroke-dasharray 220ms ease, stroke 180ms ease;
+  transition: var(--chat-overlay-overlay-composer-actions-icon-button-progress-value-transition);
 }
 
 .message-form.message-form--overlay .icon-button__send-cooldown {
@@ -56,36 +106,36 @@
   height: 100%;
   place-items: center;
   color: var(--white-alpha-48);
-  font-size: 0.8rem;
+  font-size: var(--chat-overlay-overlay-composer-actions-icon-button-send-cooldown-font-size);
   font-variant-numeric: tabular-nums;
-  font-weight: 650;
-  line-height: 1;
-  text-shadow: 0 1px 2px var(--black-alpha-55);
-  filter: grayscale(0.7);
+  font-weight: var(--chat-overlay-overlay-composer-actions-icon-button-send-cooldown-font-weight);
+  line-height: var(--chat-overlay-overlay-composer-actions-icon-button-send-cooldown-line-height);
+  text-shadow: var(--chat-overlay-overlay-composer-actions-icon-button-send-cooldown-text-shadow);
+  filter: var(--chat-overlay-overlay-composer-actions-icon-button-send-cooldown-filter);
 }
 
 .player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send {
   position: relative;
   right: auto;
   bottom: auto;
-  align-self: flex-end;
-  margin: 0 6px 1px 0;
+  align-self: center;
+  margin: var(--chat-overlay-overlay-composer-actions-icon-button-send-margin);
+  margin-block: 0;
   transform: none;
   transition: filter var(--chat-send-hover-duration) ease;
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send > svg.icon-button__progress-ring {
   position: absolute;
-  left: calc(50% + 1px);
-  top: calc(50% - 1px);
-  width: 30px;
-  height: 30px;
+  left: var(--chat-overlay-overlay-composer-actions-icon-button-progress-ring-left);
+  top: var(--chat-overlay-overlay-composer-actions-icon-button-progress-ring-top);
+  width: var(--chat-overlay-overlay-composer-actions-icon-button-progress-ring-width);
+  height: var(--chat-overlay-overlay-composer-actions-icon-button-progress-ring-height);
   opacity: var(--composer-progress-visible, 0);
-  transform: translate(-50%, -50%) scale(var(--composer-progress-scale, 0.78));
+  transform: var(--chat-overlay-overlay-composer-actions-icon-button-progress-ring-transform);
   pointer-events: none;
   transition:
-    opacity 360ms ease,
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    var(--chat-overlay-overlay-composer-actions-icon-button-progress-ring-transition);
 }
 
 .message-form.message-form--overlay .icon-button--send[data-spam-cooldown="true"] {
@@ -97,12 +147,12 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  z-index: 1;
+  z-index: var(--chat-overlay-overlay-composer-actions-icon-button-send-z-index);
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send > svg:not(.icon-button__progress-ring) {
-  width: 18px;
-  height: 18px;
+  width: var(--chat-overlay-overlay-composer-actions-icon-button-progress-ring-width-2);
+  height: var(--chat-overlay-overlay-composer-actions-icon-button-progress-ring-height-2);
   display: block;
 }
 
@@ -113,14 +163,14 @@
   filter: var(--chat-send-hover-filter);
 }
 
+.message-form.message-form--overlay .message-form__input-wrapper .icon-button--send:disabled {
+  opacity: var(--chat-overlay-overlay-composer-actions-icon-button-send-opacity);
+}
+
 @media (hover: none) {
   .session-view .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send:hover:not(.u-touch-hover):not(:focus-visible):not(:disabled) {
     filter: none;
   }
-}
-
-.message-form.message-form--overlay .message-form__input-wrapper .icon-button--send:disabled {
-  opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: reduce) {

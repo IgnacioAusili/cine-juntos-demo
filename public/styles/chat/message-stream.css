@@ -103,10 +103,6 @@
   margin-bottom: 0;
 }
 
-.message.message--system:has(+ .message.message--system) {
-  margin-bottom: var(--chat-message-system-group-spacing);
-}
-
 .message__meta {
   color: var(--muted-2);
   font-size: var(--chat-message-meta-font-size);
@@ -245,6 +241,10 @@
   min-width: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.message.message--system:has(+ .message.message--system) {
+  margin-bottom: var(--chat-message-system-group-spacing);
 }
 
 .message__bubble.message__bubble--with-reply {

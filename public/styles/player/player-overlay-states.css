@@ -72,7 +72,7 @@
   align-items: center;
   gap: var(--player-controls-bar-gap);
   border: var(--player-controls-bar-border-width) solid var(--glass-border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background:
     var(--player-control-fade-bg),
     var(--glass-bg);
@@ -150,7 +150,7 @@
   height: var(--player-gesture-indicator-size);
   place-items: center;
   border: var(--player-gesture-indicator-border-width) solid var(--white-alpha-22);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--player-gesture-indicator-background);
   box-shadow: var(--player-gesture-indicator-shadow);
   color: var(--player-gesture-indicator-color);
@@ -233,7 +233,7 @@ body:not(.page-context--lobby) .player-frame:has(.player-volume-group__input:act
   left: 0;
   z-index: 0;
   height: var(--player-line-progress-track-block-size);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--player-line-progress-track-background);
   content: "";
   pointer-events: none;

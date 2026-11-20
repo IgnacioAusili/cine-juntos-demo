@@ -3,7 +3,6 @@ import path from "node:path";
 import postcss from "postcss";
 import {
   findLiteralColors,
-  findVariableReferences,
   isColorProperty,
   normalizeColor,
 } from "./css-color-utils.mjs";
@@ -55,7 +54,17 @@ const sharedValueProperties = new Set([
 ]);
 const occurrencesByDeclaration = new Map();
 const occurrencesByColor = new Map();
-const variableValues = new Map();
+const structuralValueParts = new Set([
+  "0",
+  "auto",
+  "inherit",
+  "initial",
+  "none",
+  "normal",
+  "revert",
+  "transparent",
+  "unset",
+]);
 
 async function findCssFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -88,21 +97,17 @@ function normalizeValue(value) {
   return value.trim().replace(/\s+/g, " ");
 }
 
-function collectColors(value, visiting = new Set()) {
-  const colors = new Set(findLiteralColors(value));
-  for (const variable of findVariableReferences(value)) {
-    if (visiting.has(variable)) continue;
+function isSharedTokenCandidate(property, value) {
+  if (/\bvar\s*\(/i.test(value)) return false;
 
-    const nextVisiting = new Set(visiting).add(variable);
-    const candidates = new Set();
-    for (const variableValue of variableValues.get(variable) ?? []) {
-      for (const color of collectColors(variableValue, nextVisiting)) candidates.add(color);
-    }
+  const normalized = value.toLowerCase();
+  const parts = normalized.split(/\s+/);
+  const isStructuralReset = parts.every((part) => structuralValueParts.has(part));
+  const isZeroGeometry = parts.every((part) => /^0(?:[a-z]+|%)?$/i.test(part));
+  if (isStructuralReset || isZeroGeometry) return false;
+  if (property === "opacity" && (normalized === "0" || normalized === "1")) return false;
 
-    // Solo resolvemos una variable si todas sus definiciones apuntan al mismo color.
-    if (candidates.size === 1) colors.add([...candidates][0]);
-  }
-  return colors;
+  return true;
 }
 
 function addOccurrence(map, key, occurrence) {
@@ -119,14 +124,6 @@ const parsedFiles = await Promise.all(
   })),
 );
 
-for (const { root } of parsedFiles) {
-  root.walkDecls(/^--/, (declaration) => {
-    const values = variableValues.get(declaration.prop) ?? [];
-    values.push(declaration.value);
-    variableValues.set(declaration.prop, values);
-  });
-}
-
 for (const { file, root } of parsedFiles) {
   root.walkDecls((declaration) => {
     if (declaration.prop.startsWith("--")) return;
@@ -142,12 +139,14 @@ for (const { file, root } of parsedFiles) {
       value,
     };
 
-    if (sharedValueProperties.has(property) && value) {
+    if (sharedValueProperties.has(property) && value && isSharedTokenCandidate(property, value)) {
       addOccurrence(occurrencesByDeclaration, `${property}:${value.toLowerCase()}`, location);
     }
 
     if (!isColorProperty(property)) return;
-    for (const color of collectColors(declaration.value)) {
+    // Las referencias var() ya son tokens compartidos. Resolverlas aquí las
+    // vuelve a marcar como duplicados, aunque los estilos ya usen la paleta.
+    for (const color of new Set(findLiteralColors(declaration.value))) {
       addOccurrence(occurrencesByColor, normalizeColor(color), location);
     }
   });

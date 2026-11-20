@@ -41,7 +41,7 @@
     height: var(--mobile-landscape-collapse-anchor-size);
     flex-basis: var(--mobile-landscape-collapse-anchor-size);
     border: var(--mobile-landscape-collapse-anchor-border);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--surface-dark-alpha-90);
     box-shadow: var(--mobile-landscape-collapse-anchor-shadow);
   }

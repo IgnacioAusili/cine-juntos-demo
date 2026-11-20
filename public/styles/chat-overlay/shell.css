@@ -10,25 +10,44 @@
 }
 
 .player-chat {
-  position: absolute;
-  z-index: var(--player-chat-layer);
-  top: var(--inside-chat-top-offset, 48px);
-  right: 24px;
-  bottom: var(--player-chat-bottom-inset);
-  display: grid;
-  width: min(280px, calc(100% - 10px));
-  height: var(--player-chat-max-height);
-  max-height: calc(
+  --chat-overlay-shell-local-player-chat-top: var(--inside-chat-top-offset, 48px);
+  --chat-overlay-shell-local-player-chat-right: 24px;
+  --chat-overlay-shell-local-player-chat-width: min(280px, calc(100% - 10px));
+  --chat-overlay-shell-local-player-chat-max-height: calc(
     100% - var(--inside-chat-top-offset, 48px) - var(--player-chat-bottom-inset)
   );
+  --chat-overlay-shell-local-player-chat-transition: opacity 160ms ease;
+  --chat-overlay-shell-local-player-chat-padding-inline: 2px;
+}
+
+.player-frame[data-chat-style="panel"] .player-chat {
+  --chat-overlay-shell-local-player-chat-background: rgba(7, 10, 12, 0.86);
+  --chat-overlay-shell-local-player-chat-box-shadow: 0 10px 28px var(--black-alpha-18);
+}
+
+.player-frame[data-chat-style="float"] .player-chat {
+  --chat-overlay-shell-local-player-chat-background-2: rgba(7, 10, 12, 0.42);
+  --chat-overlay-shell-local-player-chat-box-shadow-2: 0 10px 28px var(--black-alpha-16);
+}
+
+.player-chat {
+  position: absolute;
+  z-index: var(--player-chat-layer);
+  top: var(--chat-overlay-shell-local-player-chat-top);
+  right: var(--chat-overlay-shell-local-player-chat-right);
+  bottom: var(--player-chat-bottom-inset);
+  display: grid;
+  width: var(--chat-overlay-shell-local-player-chat-width);
+  height: var(--player-chat-max-height);
+  max-height: var(--chat-overlay-shell-local-player-chat-max-height);
   grid-template-rows: auto minmax(0, 1fr);
   border-bottom-right-radius: var(--radius-md);
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
   filter: none;
-  transition: opacity 160ms ease;
-  padding-inline: 2px;
+  transition: var(--chat-overlay-shell-local-player-chat-transition);
+  padding-inline: var(--chat-overlay-shell-local-player-chat-padding-inline);
 }
 
 .player-frame.u-chat-inside-open .player-chat {
@@ -55,14 +74,14 @@ body:not(.page-context--lobby)
    cuando el alto completo no entra dentro del reproductor. Las variables se
    calculan con los rectángulos reales, por lo que no dependen de un teléfono
    o una altura fija. */
-.player-chat[data-inside-chat-placement="side"] {
-  top: var(--inside-chat-placement-top) !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: var(--inside-chat-placement-left) !important;
-  width: var(--inside-chat-placement-width) !important;
-  height: var(--inside-chat-placement-height) !important;
-  max-height: var(--inside-chat-placement-max-height) !important;
+.player-frame .player-chat[data-inside-chat-placement="side"] {
+  top: var(--inside-chat-placement-top);
+  right: auto;
+  bottom: auto;
+  left: var(--inside-chat-placement-left);
+  width: var(--inside-chat-placement-width);
+  height: var(--inside-chat-placement-height);
+  max-height: var(--inside-chat-placement-max-height);
 }
 
 .player-frame:not(.u-chat-inside-open) .player-chat,
@@ -73,13 +92,13 @@ body:not(.page-context--lobby)
 .player-frame[data-chat-style="panel"] .player-chat {
   border: 0;
   border-radius: var(--radius-md);
-  background: rgba(7, 10, 12, 0.86);
-  box-shadow: 0 10px 28px var(--black-alpha-18);
+  background: var(--chat-overlay-shell-local-player-chat-background);
+  box-shadow: var(--chat-overlay-shell-local-player-chat-box-shadow);
 }
 
 .player-frame[data-chat-style="float"] .player-chat {
   border: 0;
   border-radius: var(--radius-md);
-  background: rgba(7, 10, 12, 0.42);
-  box-shadow: 0 10px 28px var(--black-alpha-16);
+  background: var(--chat-overlay-shell-local-player-chat-background-2);
+  box-shadow: var(--chat-overlay-shell-local-player-chat-box-shadow-2);
 }

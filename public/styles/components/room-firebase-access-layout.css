@@ -125,12 +125,12 @@
   flex: 0 0 auto;
 }
 
-.room-firebase-access__submit-hint:has(> .button:disabled) {
-  cursor: not-allowed;
-}
-
 .room-firebase-access__actions .button {
   white-space: nowrap;
+}
+
+.room-firebase-access__submit-hint:has(> .button:disabled) {
+  cursor: not-allowed;
 }
 
 .room-firebase-access__actions .button:disabled {
@@ -152,11 +152,6 @@
     background: var(--surface-hover);
     transform: translateY(var(--rf-touch-hover-offset));
   }
-}
-
-@keyframes room-firebase-status-pulse {
-  from { transform: scale(var(--rf-scale-small)); }
-  to { transform: scale(var(--rf-unit-one)); }
 }
 
 @media (max-width: 680px) {
@@ -228,4 +223,9 @@
   .room-firebase-access__actions {
     grid-template-columns: minmax(0, var(--rf-grid-unit));
   }
+}
+
+@keyframes room-firebase-status-pulse {
+  from { transform: scale(var(--rf-scale-small)); }
+  to { transform: scale(var(--rf-unit-one)); }
 }

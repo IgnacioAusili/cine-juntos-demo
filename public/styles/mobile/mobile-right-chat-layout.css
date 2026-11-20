@@ -177,7 +177,7 @@
         height: var(--mobile-right-chat-collapse-anchor-size);
         flex-basis: var(--mobile-right-chat-collapse-anchor-size);
         border: var(--border-width-thin) solid var(--white-alpha-20);
-        border-radius: 999px;
+        border-radius: var(--radius-pill);
         background: var(--glass-bg);
         box-shadow: var(--shadow-floating-control);
       }

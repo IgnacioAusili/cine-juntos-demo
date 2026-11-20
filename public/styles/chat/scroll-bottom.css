@@ -1,56 +1,101 @@
 .scroll-bottom-btn {
-  position: absolute;
-  bottom: calc(var(--chat-message-bottom-reserve, var(--chat-message-bottom-reserve-default)) - 2px);
-  left: 50%;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  min-height: 26px;
-  padding: 0;
-  border: 1px solid var(--white-alpha-22);
-  border-radius: 999px;
-  background: rgba(25, 29, 32, 0.56);
-  color: var(--text-soft);
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  opacity: 0;
-  transform: translateX(-50%) translateY(10px);
-  transition:
-    opacity 0.25s ease,
+  --chat-scroll-bottom-scroll-bottom-btn-bottom: calc(var(--chat-message-bottom-reserve, var(--chat-message-bottom-reserve-default)) - 2px);
+  --chat-scroll-bottom-scroll-bottom-btn-z-index: 20;
+  --chat-scroll-bottom-scroll-bottom-btn-width: 26px;
+  --chat-scroll-bottom-scroll-bottom-btn-height: 26px;
+  --chat-scroll-bottom-scroll-bottom-btn-min-height: 26px;
+  --chat-scroll-bottom-scroll-bottom-btn-border: 1px solid var(--white-alpha-22);
+  --chat-scroll-bottom-scroll-bottom-btn-background: rgba(25, 29, 32, 0.56);
+  --chat-scroll-bottom-scroll-bottom-btn-backdrop-filter: blur(10px);
+  --chat-scroll-bottom-scroll-bottom-btn-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --chat-scroll-bottom-scroll-bottom-btn-transform: translateX(-50%) translateY(10px);
+  --chat-scroll-bottom-scroll-bottom-btn-transition: opacity 0.25s ease,
     transform 0.25s ease,
     background 0.18s ease,
     border-color 0.18s ease;
+}
+
+.scroll-bottom-btn svg {
+  --chat-scroll-bottom-scroll-bottom-btn-width-2: 12px;
+  --chat-scroll-bottom-scroll-bottom-btn-height-2: 12px;
+  --chat-scroll-bottom-scroll-bottom-btn-stroke-width: 2.1;
+}
+
+.scroll-bottom-btn__badge {
+  --chat-scroll-bottom-scroll-bottom-btn-badge-top: -5px;
+  --chat-scroll-bottom-scroll-bottom-btn-badge-right: -6px;
+  --chat-scroll-bottom-scroll-bottom-btn-badge-width: 16px;
+  --chat-scroll-bottom-scroll-bottom-btn-badge-height: 16px;
+  --chat-scroll-bottom-scroll-bottom-btn-badge-min-width: 16px;
+  --chat-scroll-bottom-scroll-bottom-btn-badge-border: 1px solid rgba(25, 29, 32, 0.95);
+  --chat-scroll-bottom-scroll-bottom-btn-badge-font-size: 0.58rem;
+  --chat-scroll-bottom-scroll-bottom-btn-badge-font-weight: 800;
+  --chat-scroll-bottom-scroll-bottom-btn-badge-line-height: 1;
+}
+
+.scroll-bottom-btn:hover,
+.scroll-bottom-btn.u-touch-hover,
+.scroll-bottom-btn.u-touch-hover:hover {
+  --chat-scroll-bottom-u-touch-hover-background: rgba(35, 43, 44, 0.84);
+}
+
+@media (hover: none) {
+
+  .session-view .scroll-bottom-btn:hover:not(.u-touch-hover):not(:focus-visible) {
+    --chat-scroll-bottom-u-touch-hover-background-2: rgba(25, 29, 32, 0.56);
+  }
+}
+
+.scroll-bottom-btn {
+  position: absolute;
+  bottom: var(--chat-scroll-bottom-scroll-bottom-btn-bottom);
+  left: 50%;
+  z-index: var(--chat-scroll-bottom-scroll-bottom-btn-z-index);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--chat-scroll-bottom-scroll-bottom-btn-width);
+  height: var(--chat-scroll-bottom-scroll-bottom-btn-height);
+  min-height: var(--chat-scroll-bottom-scroll-bottom-btn-min-height);
+  padding: 0;
+  border: var(--chat-scroll-bottom-scroll-bottom-btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--chat-scroll-bottom-scroll-bottom-btn-background);
+  color: var(--text-soft);
+  cursor: pointer;
+  backdrop-filter: var(--chat-scroll-bottom-scroll-bottom-btn-backdrop-filter);
+  box-shadow: var(--chat-scroll-bottom-scroll-bottom-btn-box-shadow);
+  opacity: 0;
+  transform: var(--chat-scroll-bottom-scroll-bottom-btn-transform);
+  transition:
+    var(--chat-scroll-bottom-scroll-bottom-btn-transition);
   pointer-events: none;
 }
 
 .scroll-bottom-btn svg {
-  width: 12px;
-  height: 12px;
-  stroke-width: 2.1;
+  width: var(--chat-scroll-bottom-scroll-bottom-btn-width-2);
+  height: var(--chat-scroll-bottom-scroll-bottom-btn-height-2);
+  stroke-width: var(--chat-scroll-bottom-scroll-bottom-btn-stroke-width);
 }
 
 .scroll-bottom-btn__badge {
   position: absolute;
-  top: -5px;
-  right: -6px;
+  top: var(--chat-scroll-bottom-scroll-bottom-btn-badge-top);
+  right: var(--chat-scroll-bottom-scroll-bottom-btn-badge-right);
   display: grid;
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
+  width: var(--chat-scroll-bottom-scroll-bottom-btn-badge-width);
+  height: var(--chat-scroll-bottom-scroll-bottom-btn-badge-height);
+  min-width: var(--chat-scroll-bottom-scroll-bottom-btn-badge-min-width);
   box-sizing: border-box;
   padding: 0;
   place-items: center;
-  border: 1px solid rgba(25, 29, 32, 0.95);
-  border-radius: 999px;
+  border: var(--chat-scroll-bottom-scroll-bottom-btn-badge-border);
+  border-radius: var(--radius-pill);
   background: var(--danger);
   color: var(--pure-white);
-  font-size: 0.58rem;
-  font-weight: 800;
-  line-height: 1;
+  font-size: var(--chat-scroll-bottom-scroll-bottom-btn-badge-font-size);
+  font-weight: var(--chat-scroll-bottom-scroll-bottom-btn-badge-font-weight);
+  line-height: var(--chat-scroll-bottom-scroll-bottom-btn-badge-line-height);
   text-align: center;
   -webkit-text-stroke: 0;
 }
@@ -64,14 +109,14 @@
 .scroll-bottom-btn:hover,
 .scroll-bottom-btn.u-touch-hover,
 .scroll-bottom-btn.u-touch-hover:hover {
-  background: rgba(35, 43, 44, 0.84);
+  background: var(--chat-scroll-bottom-u-touch-hover-background);
   border-color: var(--teal-alpha-50);
   color: var(--teal);
 }
 
 @media (hover: none) {
   .session-view .scroll-bottom-btn:hover:not(.u-touch-hover):not(:focus-visible) {
-    background: rgba(25, 29, 32, 0.56);
+    background: var(--chat-scroll-bottom-u-touch-hover-background-2);
     border-color: var(--white-alpha-22);
     color: var(--text-soft);
   }

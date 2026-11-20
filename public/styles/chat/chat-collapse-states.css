@@ -1,10 +1,77 @@
+body.page-context--fullscreen .player-chat {
+  --chat-chat-collapse-states-player-chat-top: var(--inside-chat-top-offset, 56px);
+  --chat-chat-collapse-states-player-chat-right: 24px;
+  --chat-chat-collapse-states-player-chat-bottom: 14px;
+  --chat-chat-collapse-states-player-chat-max-height: min(58vh, 380px);
+}
 
+body.page-context--fullscreen .app-shell {
+  --chat-chat-collapse-states-app-shell-width: min(1680px, 100%);
+  --chat-chat-collapse-states-app-shell-gap: 20px;
+  --chat-chat-collapse-states-app-shell-background: radial-gradient(circle at 18% -8%, var(--amber-glow-soft), transparent 42%),
+    radial-gradient(circle at 92% 8%, rgba(47, 184, 164, 0.13), transparent 44%),
+    radial-gradient(circle at 50% 108%, var(--amber-glow-faint), transparent 50%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    var(--bg);
+  --chat-chat-collapse-states-app-shell-background-size: var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
+    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
+    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
+    56px 56px,
+    56px 56px,
+    auto;
+}
+
+body.page-context--fullscreen .site-header {
+  --chat-chat-collapse-states-site-header-margin-bottom: 6px;
+}
+
+body.page-context--fullscreen .session-view[data-chat-dock="right"] .o-workspace,
+body.page-context--fullscreen .app-shell:fullscreen .session-view[data-chat-dock="right"] .o-workspace {
+  --chat-chat-collapse-states-o-workspace-min-height: 560px;
+  --chat-chat-collapse-states-o-workspace-margin-top: 68px;
+}
+
+body.page-context--fullscreen .session-view[data-chat-dock="right"] .session-toolbar,
+body.page-context--fullscreen .session-view[data-chat-dock="bottom"] .session-toolbar {
+  --chat-chat-collapse-states-session-toolbar-z-index: 10;
+  --chat-chat-collapse-states-session-toolbar-left: 16px;
+  --chat-chat-collapse-states-session-toolbar-width: calc(100% - 32px);
+}
+
+body.page-context--fullscreen .session-view[data-chat-dock="right"] .chat-area {
+  --chat-chat-collapse-states-chat-area-backdrop-filter: blur(16px);
+}
+
+body.page-context--fullscreen
+  .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"]
+  .chat-area__collapse-hover-zone {
+  --chat-chat-collapse-states-chat-area-collapse-hover-zone-left: calc(100% - var(--chat-panel-width) - 12px);
+  --chat-chat-collapse-states-chat-area-collapse-hover-zone-width: 24px;
+  --chat-chat-collapse-states-chat-area-collapse-hover-zone-height: 52px;
+}
+
+.session-view[data-chat-dock="right"] .chat-name-editor__field {
+  --chat-chat-collapse-states-chat-name-editor-field-transform: translateY(-1px);
+}
+
+body.page-context--fullscreen .session-view[data-chat-dock="right"] .player-frame__actions {
+  --chat-chat-collapse-states-player-frame-actions-top: 2px;
+  --chat-chat-collapse-states-player-frame-actions-right: 4px;
+}
+
+body.page-context--fullscreen .session-view[data-chat-dock="right"] .player-chat {
+  --chat-chat-collapse-states-player-chat-top-2: var(--inside-chat-top-offset, 48px);
+  --chat-chat-collapse-states-player-chat-right-2: 24px;
+  --chat-chat-collapse-states-player-chat-bottom-2: 8px;
+  --chat-chat-collapse-states-player-chat-max-height-2: min(62%, 330px);
+}
 
 body.page-context--fullscreen .player-chat {
-  top: var(--inside-chat-top-offset, 56px);
-  right: 24px;
-  bottom: 14px;
-  max-height: min(58vh, 380px);
+  top: var(--chat-chat-collapse-states-player-chat-top);
+  right: var(--chat-chat-collapse-states-player-chat-right);
+  bottom: var(--chat-chat-collapse-states-player-chat-bottom);
+  max-height: var(--chat-chat-collapse-states-player-chat-max-height);
 }
 
 /* El fullscreen lateral conserva la misma pagina desplazable que se ve fuera
@@ -14,27 +81,17 @@ body.page-context--fullscreen .app-shell {
   position: static;
   inset: auto;
   display: grid;
-  width: min(1680px, 100%);
+  width: var(--chat-chat-collapse-states-app-shell-width);
   height: 100%;
   min-height: 100%;
   margin: 0 auto;
   padding: var(--app-shell-gutter);
-  gap: 20px;
+  gap: var(--chat-chat-collapse-states-app-shell-gap);
   grid-template-rows: auto minmax(0, 1fr);
   background:
-    radial-gradient(circle at 18% -8%, rgba(240, 140, 58, 0.18), transparent 42%),
-    radial-gradient(circle at 92% 8%, rgba(47, 184, 164, 0.13), transparent 44%),
-    radial-gradient(circle at 50% 108%, var(--amber-glow-faint), transparent 50%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    var(--bg);
+    var(--chat-chat-collapse-states-app-shell-background);
   background-size:
-    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
-    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
-    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
-    56px 56px,
-    56px 56px,
-    auto;
+    var(--chat-chat-collapse-states-app-shell-background-size);
   background-attachment: fixed;
   overflow-x: hidden;
   overflow-y: auto;
@@ -51,7 +108,7 @@ body.page-context--fullscreen .site-header {
   z-index: auto;
   display: flex;
   min-height: 0;
-  margin-bottom: 6px;
+  margin-bottom: var(--chat-chat-collapse-states-site-header-margin-bottom);
   padding: 0;
 }
 
@@ -79,9 +136,9 @@ body.page-context--fullscreen .app-shell:fullscreen .session-view[data-chat-dock
   display: grid;
   width: 100%;
   height: var(--app-viewport-height);
-  min-height: 560px;
+  min-height: var(--chat-chat-collapse-states-o-workspace-min-height);
   flex: 0 0 auto;
-  margin-top: 68px;
+  margin-top: var(--chat-chat-collapse-states-o-workspace-margin-top);
   gap: 0;
   grid-template-columns: minmax(0, 1fr) var(--chat-panel-width);
   grid-template-rows: none;
@@ -105,10 +162,10 @@ body.page-context--fullscreen .session-view[data-chat-dock="right"] .session-too
 body.page-context--fullscreen .session-view[data-chat-dock="bottom"] .session-toolbar {
   position: absolute;
   inset: auto;
-  z-index: 10;
+  z-index: var(--chat-chat-collapse-states-session-toolbar-z-index);
   bottom: 100%;
-  left: 16px;
-  width: calc(100% - 32px);
+  left: var(--chat-chat-collapse-states-session-toolbar-left);
+  width: var(--chat-chat-collapse-states-session-toolbar-width);
   margin: 0;
   transform: none;
 }
@@ -129,7 +186,7 @@ body.page-context--fullscreen .session-view[data-chat-dock="right"] .chat-area {
   border-radius: 0;
   background: var(--glass-bg);
   box-shadow: none;
-  backdrop-filter: blur(16px);
+  backdrop-filter: var(--chat-chat-collapse-states-chat-area-backdrop-filter);
 }
 
 body.page-context--fullscreen
@@ -140,9 +197,9 @@ body.page-context--fullscreen
   top: 50%;
   right: auto;
   bottom: auto;
-  left: calc(100% - var(--chat-panel-width) - 12px);
-  width: 24px;
-  height: 52px;
+  left: var(--chat-chat-collapse-states-chat-area-collapse-hover-zone-left);
+  width: var(--chat-chat-collapse-states-chat-area-collapse-hover-zone-width);
+  height: var(--chat-chat-collapse-states-chat-area-collapse-hover-zone-height);
   min-width: 0;
   transform: translateY(-50%);
 }
@@ -175,21 +232,21 @@ body.page-context--fullscreen .session-view[data-chat-dock="right"] .chat-messag
 /* El nombre queda alineado 1px por encima del centro matemático de la fila,
    tanto en el dock lateral normal como en pantalla completa. */
 .session-view[data-chat-dock="right"] .chat-name-editor__field {
-  transform: translateY(-1px);
+  transform: var(--chat-chat-collapse-states-chat-name-editor-field-transform);
 }
 
 body.page-context--fullscreen .session-view[data-chat-dock="right"] .player-frame__actions {
-  top: 2px;
-  right: 4px;
+  top: var(--chat-chat-collapse-states-player-frame-actions-top);
+  right: var(--chat-chat-collapse-states-player-frame-actions-right);
   flex-direction: row;
   align-items: center;
 }
 
 body.page-context--fullscreen .session-view[data-chat-dock="right"] .player-chat {
-  top: var(--inside-chat-top-offset, 48px);
-  right: 24px;
-  bottom: 8px;
-  max-height: min(62%, 330px);
+  top: var(--chat-chat-collapse-states-player-chat-top-2);
+  right: var(--chat-chat-collapse-states-player-chat-right-2);
+  bottom: var(--chat-chat-collapse-states-player-chat-bottom-2);
+  max-height: var(--chat-chat-collapse-states-player-chat-max-height-2);
 }
 
 /* El dock inferior en fullscreen conserva el scroll del shell, pero su

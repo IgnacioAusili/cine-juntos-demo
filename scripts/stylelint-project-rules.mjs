@@ -308,23 +308,23 @@ const cssVariablesFirst = createPlugin(variableOrderRuleName, (primary) => {
 
       if (node.type !== "rule") continue;
 
+      let hasDeclarations = false;
       let ordinaryDeclarationSeen = false;
-      for (const child of node.nodes ?? []) {
-        if (child.type !== "decl") continue;
+      node.walkDecls((declaration) => {
+        hasDeclarations = true;
 
-        if (child.prop.startsWith("--")) {
+        if (declaration.prop.startsWith("--")) {
           if (!leadingVariableSection || ordinaryDeclarationSeen) {
-            reportLateVariable(result, child);
+            reportLateVariable(result, declaration);
           }
         } else {
           ordinaryDeclarationSeen = true;
         }
-      }
+      });
 
-      const hasCustomProperties = (node.nodes ?? []).some(
-        (child) => child.type === "decl" && child.prop.startsWith("--"),
-      );
-      if (!hasCustomProperties) leadingVariableSection = false;
+      // Las variables anidadas siguen en la sección inicial si no hubo una
+      // declaración normal antes ni dentro del bloque.
+      if (ordinaryDeclarationSeen || !hasDeclarations) leadingVariableSection = false;
     }
   };
 });

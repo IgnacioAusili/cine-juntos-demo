@@ -89,7 +89,7 @@ button {
 .button__spinner {
   border: var(--button-spinner-border-width) solid var(--button-spinner-border-color);
   border-top-color: var(--pure-white);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .button.button--primary {
@@ -127,7 +127,7 @@ button {
 
 .icon-button--dock {
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-soft);
   box-shadow: none;
@@ -187,6 +187,13 @@ button {
   border-color: var(--button-active-border-color);
   background: var(--button-active-background);
   color: var(--button-active-color);
+}
+
+.icon-button--dock:hover,
+.icon-button--dock:focus-visible {
+  background: transparent;
+  color: var(--pure-white);
+  box-shadow: none;
 }
 
 /* En pantallas táctiles el navegador puede conservar :hover después de
@@ -315,11 +322,4 @@ button {
     background: var(--button-primary-hover-background);
     box-shadow: var(--button-primary-hover-shadow);
   }
-}
-
-.icon-button--dock:hover,
-.icon-button--dock:focus-visible {
-  background: transparent;
-  color: var(--pure-white);
-  box-shadow: none;
 }

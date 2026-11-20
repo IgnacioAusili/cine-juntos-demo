@@ -1,4 +1,90 @@
+.chat-name-editor__edit-button svg,
+.chat-name-editor__confirm-button svg {
+  --layout-search-field-layout-chat-name-editor-confirm-button-width: 14px;
+  --layout-search-field-layout-chat-name-editor-confirm-button-height: 14px;
+}
 
+.chat-name-editor__edit-button svg {
+  --layout-search-field-layout-chat-name-editor-edit-button-width: 16px;
+  --layout-search-field-layout-chat-name-editor-edit-button-height: 16px;
+}
+
+.chat-name-editor__confirm-button svg {
+  --layout-search-field-layout-chat-name-editor-confirm-button-width-2: 16px;
+  --layout-search-field-layout-chat-name-editor-confirm-button-height-2: 16px;
+}
+
+.chat-name-editor__confirm-button.chat-name-confirm-button--valid svg {
+  --layout-search-field-layout-chat-name-confirm-button-valid-width: 18px;
+  --layout-search-field-layout-chat-name-confirm-button-valid-height: 18px;
+}
+
+.chat-name-editor[data-editing="true"] .chat-name-editor__confirm-button.chat-name-confirm-button--valid svg {
+  --layout-search-field-layout-chat-name-confirm-button-valid-animation: chat-name-confirm-check-appear 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --layout-search-field-local-check-scale-start: 0.7;
+  --layout-search-field-local-check-scale-overshoot: 1.12;
+  --layout-search-field-local-check-scale-end: 1;
+}
+
+.chat-name-editor[data-editing="true"] .chat-name-editor__confirm-button.chat-name-confirm-button--invalid svg {
+  --layout-search-field-layout-chat-name-confirm-button-invalid-animation: chat-name-confirm-invalid-appear 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --layout-search-field-local-invalid-scale-start: 0.7;
+  --layout-search-field-local-invalid-scale-overshoot: 1.12;
+  --layout-search-field-local-invalid-scale-end: 1;
+}
+
+.chat-name-editor:not([data-editing="true"]) .chat-name-editor__edit-row,
+.chat-name-editor[data-editing="true"] .chat-name-editor__display-row {
+  --layout-search-field-layout-chat-name-editor-display-row-transition-delay: 0s, 140ms;
+}
+
+.chat-name-editor.chat-name-editor--commit-reveal:not([data-editing="true"]) .chat-name-editor__display {
+  --layout-search-field-layout-chat-name-editor-display-animation: chat-name-curtain-reveal 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --layout-search-field-local-curtain-reveal-start-inset: 100%;
+}
+
+.chat-name-editor.chat-name-editor--commit-reveal:not([data-editing="true"]) .chat-name-editor__edit-button {
+  --layout-search-field-layout-chat-name-editor-edit-button-animation: chat-name-control-appear 140ms ease both;
+}
+
+.chat-name-editor__confirm-button:hover,
+.chat-name-editor__confirm-button:focus-visible,
+.chat-name-editor__confirm-button.u-touch-hover {
+  --layout-search-field-layout-u-touch-hover-filter: brightness(1.18);
+}
+
+.chat-name-editor__edit-button:not(:disabled):hover,
+.chat-name-editor__edit-button:not(:disabled):focus-visible,
+.chat-name-editor__edit-button:not(:disabled).u-touch-hover {
+  --layout-search-field-layout-u-touch-hover-filter-2: brightness(1.08) drop-shadow(0 0 3px var(--white-alpha-82));
+}
+
+@media (hover: none) {
+
+  .chat-name-editor__edit-button:not(:disabled).u-touch-hover,
+  .chat-name-editor__edit-button:not(:disabled).u-touch-hover:hover,
+  .chat-name-editor__confirm-button.u-touch-hover,
+  .chat-name-editor__confirm-button.u-touch-hover:hover {
+    --layout-search-field-layout-u-touch-hover-filter-3: brightness(1.18);
+  }
+}
+
+@media (hover: none) {
+
+  .chat-name-editor__edit-button:not(:disabled).u-touch-hover,
+  .chat-name-editor__edit-button:not(:disabled).u-touch-hover:hover {
+    --layout-search-field-layout-u-touch-hover-filter-4: brightness(1.08) drop-shadow(0 0 3px var(--white-alpha-82));
+  }
+}
+
+.image-preview-container__source-strip {
+  --layout-search-field-layout-image-preview-container-source-strip-grid-template-columns: minmax(0, 1fr) minmax(150px, 188px);
+  --layout-search-field-layout-image-preview-container-source-strip-gap: 12px;
+}
+
+.o-input-group {
+  --layout-search-field-layout-o-input-group-gap: 8px;
+}
 
 .chat-name-editor__edit-row input[type="search"]::-webkit-search-cancel-button {
   appearance: none;
@@ -7,31 +93,31 @@
 
 .chat-name-editor__edit-button svg,
 .chat-name-editor__confirm-button svg {
-  width: 14px;
-  height: 14px;
+  width: var(--layout-search-field-layout-chat-name-editor-confirm-button-width);
+  height: var(--layout-search-field-layout-chat-name-editor-confirm-button-height);
 }
 
 .chat-name-editor__edit-button svg {
-  width: 16px;
-  height: 16px;
+  width: var(--layout-search-field-layout-chat-name-editor-edit-button-width);
+  height: var(--layout-search-field-layout-chat-name-editor-edit-button-height);
 }
 
 .chat-name-editor__confirm-button svg {
-  width: 16px;
-  height: 16px;
+  width: var(--layout-search-field-layout-chat-name-editor-confirm-button-width-2);
+  height: var(--layout-search-field-layout-chat-name-editor-confirm-button-height-2);
 }
 
 .chat-name-editor__confirm-button.chat-name-confirm-button--valid svg {
-  width: 18px;
-  height: 18px;
+  width: var(--layout-search-field-layout-chat-name-confirm-button-valid-width);
+  height: var(--layout-search-field-layout-chat-name-confirm-button-valid-height);
 }
 
 .chat-name-editor[data-editing="true"] .chat-name-editor__confirm-button.chat-name-confirm-button--valid svg {
-  animation: chat-name-confirm-check-appear 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: var(--layout-search-field-layout-chat-name-confirm-button-valid-animation);
 }
 
 .chat-name-editor[data-editing="true"] .chat-name-editor__confirm-button.chat-name-confirm-button--invalid svg {
-  animation: chat-name-confirm-invalid-appear 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: var(--layout-search-field-layout-chat-name-confirm-button-invalid-animation);
 }
 
 .chat-name-editor[data-editing="true"] .chat-name-editor__display-row {
@@ -50,7 +136,7 @@
 
 .chat-name-editor:not([data-editing="true"]) .chat-name-editor__edit-row,
 .chat-name-editor[data-editing="true"] .chat-name-editor__display-row {
-  transition-delay: 0s, 140ms;
+  transition-delay: var(--layout-search-field-layout-chat-name-editor-display-row-transition-delay);
 }
 
 .chat-name-editor[data-editing="true"] .chat-name-editor__edit-row,
@@ -74,11 +160,11 @@
 }
 
 .chat-name-editor.chat-name-editor--commit-reveal:not([data-editing="true"]) .chat-name-editor__display {
-  animation: chat-name-curtain-reveal 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: var(--layout-search-field-layout-chat-name-editor-display-animation);
 }
 
 .chat-name-editor.chat-name-editor--commit-reveal:not([data-editing="true"]) .chat-name-editor__edit-button {
-  animation: chat-name-control-appear 140ms ease both;
+  animation: var(--layout-search-field-layout-chat-name-editor-edit-button-animation);
 }
 
 .chat-name-editor__confirm-button.chat-name-confirm-button--valid,
@@ -96,14 +182,14 @@
 .chat-name-editor__confirm-button:hover,
 .chat-name-editor__confirm-button:focus-visible,
 .chat-name-editor__confirm-button.u-touch-hover {
-  filter: brightness(1.18);
+  filter: var(--layout-search-field-layout-u-touch-hover-filter);
 }
 
 .chat-name-editor__edit-button:not(:disabled):hover,
 .chat-name-editor__edit-button:not(:disabled):focus-visible,
 .chat-name-editor__edit-button:not(:disabled).u-touch-hover {
   color: var(--pure-white);
-  filter: brightness(1.08) drop-shadow(0 0 3px var(--white-alpha-82));
+  filter: var(--layout-search-field-layout-u-touch-hover-filter-2);
 }
 
 @media (hover: none) {
@@ -116,13 +202,13 @@
   .chat-name-editor__edit-button:not(:disabled).u-touch-hover:hover,
   .chat-name-editor__confirm-button.u-touch-hover,
   .chat-name-editor__confirm-button.u-touch-hover:hover {
-    filter: brightness(1.18);
+    filter: var(--layout-search-field-layout-u-touch-hover-filter-3);
   }
 
   .chat-name-editor__edit-button:not(:disabled).u-touch-hover,
   .chat-name-editor__edit-button:not(:disabled).u-touch-hover:hover {
     color: var(--pure-white);
-    filter: brightness(1.08) drop-shadow(0 0 3px var(--white-alpha-82));
+    filter: var(--layout-search-field-layout-u-touch-hover-filter-4);
   }
 }
 
@@ -132,8 +218,8 @@
     transition: none;
   }
 
-  .chat-name-editor__confirm-button svg {
-    animation: none !important;
+  :root .chat-name-editor__confirm-button svg {
+    animation: none;
   }
 
   .chat-name-editor.chat-name-editor--commit-reveal:not([data-editing="true"]) .chat-name-editor__display {
@@ -147,15 +233,15 @@
 
 .image-preview-container__source-strip {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(150px, 188px);
+  grid-template-columns: var(--layout-search-field-layout-image-preview-container-source-strip-grid-template-columns);
   align-items: end;
-  gap: 12px;
+  gap: var(--layout-search-field-layout-image-preview-container-source-strip-gap);
   width: 100%;
 }
 
 .o-input-group {
   display: flex;
-  gap: 8px;
+  gap: var(--layout-search-field-layout-o-input-group-gap);
   width: 100%;
   align-items: center;
 }
@@ -172,40 +258,40 @@
 @keyframes chat-name-confirm-check-appear {
   from {
     opacity: 0;
-    transform: scale(0.7) rotate(-22deg);
+    transform: scale(var(--layout-search-field-local-check-scale-start)) rotate(-22deg);
   }
 
   72% {
     opacity: 1;
-    transform: scale(1.12) rotate(3deg);
+    transform: scale(var(--layout-search-field-local-check-scale-overshoot)) rotate(3deg);
   }
 
   to {
     opacity: 1;
-    transform: scale(1) rotate(0);
+    transform: scale(var(--layout-search-field-local-check-scale-end)) rotate(0);
   }
 }
 
 @keyframes chat-name-confirm-invalid-appear {
   from {
     opacity: 0;
-    transform: scale(0.7) rotate(22deg);
+    transform: scale(var(--layout-search-field-local-invalid-scale-start)) rotate(22deg);
   }
 
   72% {
     opacity: 1;
-    transform: scale(1.12) rotate(-3deg);
+    transform: scale(var(--layout-search-field-local-invalid-scale-overshoot)) rotate(-3deg);
   }
 
   to {
     opacity: 1;
-    transform: scale(1) rotate(0);
+    transform: scale(var(--layout-search-field-local-invalid-scale-end)) rotate(0);
   }
 }
 
 @keyframes chat-name-curtain-reveal {
   from {
-    clip-path: inset(100% 0 0);
+    clip-path: inset(var(--layout-search-field-local-curtain-reveal-start-inset) 0 0);
   }
 
   to {

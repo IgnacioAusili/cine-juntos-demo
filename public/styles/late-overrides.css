@@ -22,8 +22,68 @@
 }
 
 .session-view.session-view--layout-stacked[data-chat-dock="right"] .chat-tools {
+  --late-overrides-local-chat-tools-padding-inline-start: 4px;
+}
+
+.session-view.session-view--layout-stacked.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
+  --late-overrides-local-chat-tools-padding-inline-start-2: 4px;
+}
+
+.chat-name-editor__field .chat-name-editor__edit-row #nameInput {
+  --late-overrides-local-chat-name-editor-edit-row-width: 20ch;
+  --late-overrides-local-chat-name-editor-edit-row-min-width: 24px;
+}
+
+  .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-progress-group {
+  --late-overrides-local-player-progress-group-z-index: 2;
+}
+
+@media (max-width: 680px) {
+
+  .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-progress-group {
+    --late-overrides-local-player-progress-group-right: 8px;
+    --late-overrides-local-player-progress-group-bottom: -9px;
+    --late-overrides-local-player-progress-group-left: 8px;
+    --late-overrides-local-player-progress-group-z-index-2: 42;
+  }
+}
+
+#sessionView:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-tools {
+  --late-overrides-local-chat-tools-grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+  --late-overrides-local-chat-tools-padding-inline-end: var(--chat-tools-inline-gutter, 8px);
+}
+
+#sessionView:not(.session-view--chat-collapsed):not(.session-view--chat-header-collapsed)[data-chat-dock="bottom"] {
+  .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+    --late-overrides-local-chat-area-collapse-hover-zone-width: 48px;
+  }
+
+  .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] .chat-area__collapse-icon-anchor {
+    --late-overrides-local-chat-area-collapse-icon-anchor-width: 28px;
+    --late-overrides-local-chat-area-collapse-icon-anchor-height: 28px;
+    --late-overrides-local-chat-area-collapse-icon-anchor-flex-basis: 28px;
+  }
+}
+
+.session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-tools__leading {
+  --late-overrides-local-chat-tools-leading-gap: 4px;
+}
+
+@media (max-width: 680px) {
+
+  body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools,
+  body:not(.page-context--lobby) .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
+    --late-overrides-local-chat-tools-padding-inline-start-3: 4px;
+  }
+}
+
+.message-form .message-form__textarea-shell,.message-form.message-form--overlay .message-form__textarea-shell {
+  --late-overrides-local-message-form-textarea-shell-padding-inline-start: 3px;
+}
+
+.session-view.session-view--layout-stacked[data-chat-dock="right"] .chat-tools {
   grid-template-columns: var(--chat-collapse-header-slot-width) auto minmax(0, 1fr) auto;
-  padding-inline-start: 4px !important;
+  padding-inline-start: var(--late-overrides-local-chat-tools-padding-inline-start);
 }
 
 /* En layouts apilados, el primer carril del header queda reservado aunque la
@@ -33,7 +93,7 @@
 }
 
 .session-view.session-view--layout-stacked.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
-  padding-inline-start: 4px !important;
+  padding-inline-start: var(--late-overrides-local-chat-tools-padding-inline-start-2);
 }
 
 .session-view.session-view--layout-stacked[data-chat-dock="right"] .chat-tools > .chat-area__collapse-header-slot {
@@ -76,7 +136,7 @@
 
 .chat-name-editor__field .chat-name-editor__display-row,
 .chat-name-editor__field .chat-name-editor__edit-row {
-  display: flex !important;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--chat-name-control-gap);
@@ -104,113 +164,107 @@
 
 .chat-name-editor__field .chat-name-editor__edit-row #nameInput {
   flex: 0 1 auto;
-  width: 20ch !important;
-  min-width: 24px !important;
-  max-width: calc(100% - var(--chat-name-control-width) - var(--chat-name-control-gap)) !important;
+  width: var(--chat-name-input-target-width, var(--late-overrides-local-chat-name-editor-edit-row-width));
+  min-width: var(--late-overrides-local-chat-name-editor-edit-row-min-width);
+  max-width: calc(100% - var(--chat-name-control-width) - var(--chat-name-control-gap));
 }
 
 @supports (field-sizing: content) {
   .chat-name-editor__field .chat-name-editor__edit-row #nameInput {
-    field-sizing: content !important;
-    width: auto !important;
+    field-sizing: content;
+    width: auto;
   }
 }
 
 /* Cuando ambos paneles caben, quitar la reserva extra del riel mantiene su
    alineación con el borde del reproductor. */
-body:not(.page-context--lobby)
-  .session-view.session-view--bottom-dock-panels-fit-viewport:not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-  .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-frame__bottom-actions {
+  .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-frame__bottom-actions {
   min-height: 0;
 }
 
-body:not(.page-context--lobby)
-  .session-view.session-view--bottom-dock-panels-fit-viewport:not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-  .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
+  .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-progress-group {
   right: 0;
   bottom: 100%;
   left: 0;
-  z-index: 2;
+  z-index: var(--late-overrides-local-player-progress-group-z-index);
 }
 
 /* En vertical móvil con ambos paneles visibles, alinear la pista con el borde
    inferior del reproductor. */
 @media (max-width: 680px) {
-  body:not(.page-context--lobby)
-    .session-view.session-view--bottom-dock-panels-fit-viewport:not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-  .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
-    right: 8px;
-    bottom: -9px;
-    left: 8px;
-    z-index: 42;
+    .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-progress-group {
+    right: var(--late-overrides-local-player-progress-group-right);
+    bottom: var(--late-overrides-local-player-progress-group-bottom);
+    left: var(--late-overrides-local-player-progress-group-left);
+    z-index: var(--late-overrides-local-player-progress-group-z-index-2);
   }
 }
 
-.session-view.session-view--layout-measuring,
-.session-view.session-view--layout-measuring *,
-.session-view.session-view--layout-measuring::before,
-.session-view.session-view--layout-measuring::after,
-.session-view.session-view--layout-measuring *::before,
-.session-view.session-view--layout-measuring *::after {
-  transition: none !important;
+#sessionView.session-view--layout-measuring,
+#sessionView.session-view--layout-measuring *,
+#sessionView.session-view--layout-measuring::before,
+#sessionView.session-view--layout-measuring::after,
+#sessionView.session-view--layout-measuring *::before,
+#sessionView.session-view--layout-measuring *::after {
+  transition: none;
 }
 
 /* El dock inferior reparte el header en tres zonas iguales a los lados de la
    flecha. La zona izquierda pone presencia y nombre en flujo. */
-body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-tools {
+#sessionView:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-tools {
   position: relative;
-  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+  grid-template-columns: var(--late-overrides-local-chat-tools-grid-template-columns);
   grid-template-rows: minmax(0, 1fr);
-  padding-inline-end: var(--chat-tools-inline-gutter, 8px);
+  padding-inline-end: var(--late-overrides-local-chat-tools-padding-inline-end);
 }
 
-.session-view:not(.session-view--chat-collapsed):not(.session-view--chat-header-collapsed)[data-chat-dock="bottom"]
+#sessionView:not(.session-view--chat-collapsed):not(.session-view--chat-header-collapsed)[data-chat-dock="bottom"] {
   .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
-  position: static;
-  grid-column: 2;
-  grid-row: 1;
-  top: auto;
-  right: auto;
-  bottom: auto;
-  left: auto;
-  width: 48px;
-  height: 100%;
-  min-height: 0;
-  justify-self: center;
-  transform: none;
-}
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: var(--late-overrides-local-chat-area-collapse-hover-zone-width);
+    height: 100%;
+    min-height: 0;
+    justify-self: center;
+    transform: none;
+  }
 
-.session-view:not(.session-view--chat-collapsed):not(.session-view--chat-header-collapsed)[data-chat-dock="bottom"]
   .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] .chat-area__collapse-handle {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  grid-template-rows: minmax(0, 1fr);
-}
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
 
-.session-view:not(.session-view--chat-collapsed):not(.session-view--chat-header-collapsed)[data-chat-dock="bottom"]
   .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] .chat-area__collapse-icon-anchor {
-  width: 28px;
-  height: 28px;
-  flex-basis: 28px;
+    width: var(--late-overrides-local-chat-area-collapse-icon-anchor-width);
+    height: var(--late-overrides-local-chat-area-collapse-icon-anchor-height);
+    flex-basis: var(--late-overrides-local-chat-area-collapse-icon-anchor-flex-basis);
+  }
 }
 
 /* Cuando el header se pliega en móvil, la flecha sigue accesible en el borde
    superior del panel; en el estado normal su alineación la da el flujo. */
-.session-view.session-view--chat-header-collapsed:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-tools {
+#sessionView.session-view--chat-header-collapsed:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-tools {
   overflow: visible;
 }
 
-.session-view.session-view--chat-header-collapsed:not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
+#sessionView.session-view--chat-header-collapsed:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] {
   .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
-  position: absolute;
-  top: 0;
-  right: auto;
-  bottom: auto;
-  left: 50%;
-  grid-column: auto;
-  /* El area táctil empieza en la union y queda completa debajo del video. */
-  transform: translateX(-50%);
+    position: absolute;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    grid-column: auto;
+    /* El area táctil empieza en la union y queda completa debajo del video. */
+    transform: translateX(-50%);
+  }
 }
 
 /* En el dock lateral el anclaje medido sigue siendo relativo al panel; al
@@ -221,8 +275,7 @@ body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[
 
 /* En el dock lateral con los paneles lado a lado, el header no debe ser el
    marco de la flecha: el handle se alinea con la unión usando el chat-area. */
-body:not(.page-context--lobby) .app-shell
-  .session-view:not(.session-view--layout-stacked):not(.session-view--chat-collapse-in-header):not(.session-view--chat-collapsed)[data-chat-dock="right"]
+#sessionView:not(.session-view--layout-stacked, .session-view--chat-collapse-in-header, .session-view--chat-collapsed)[data-chat-dock="right"]
   .chat-tools {
   position: static;
   contain: inline-size;
@@ -243,7 +296,7 @@ body:not(.page-context--lobby) .app-shell
   min-width: 0;
   width: 100%;
   align-items: center;
-  gap: 4px;
+  gap: var(--late-overrides-local-chat-tools-leading-gap);
 }
 
 body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
@@ -255,7 +308,7 @@ body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[
   right: auto;
   align-self: center;
   justify-self: end;
-  transform: none !important;
+  transform: none;
 }
 
 /* En viewports angostos el dock derecho ocupa el viewport aunque el cálculo
@@ -264,7 +317,7 @@ body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[
   body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools,
   body:not(.page-context--lobby) .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
     grid-template-columns: var(--chat-collapse-header-slot-width) auto minmax(0, 1fr) auto;
-    padding-inline-start: 4px !important;
+    padding-inline-start: var(--late-overrides-local-chat-tools-padding-inline-start-3);
   }
 
   body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools > .chat-area__collapse-header-slot {
@@ -294,7 +347,7 @@ body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[
    mantengan intactas su posición y su zona táctil. */
 .message-form .message-form__textarea-shell,.message-form.message-form--overlay .message-form__textarea-shell {
   box-sizing: border-box;
-  padding-inline-start: 3px;
+  padding-inline-start: var(--late-overrides-local-message-form-textarea-shell-padding-inline-start);
 }
 
 #lobbyNameInput::-webkit-search-cancel-button,

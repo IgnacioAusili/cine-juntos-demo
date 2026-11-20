@@ -30,6 +30,9 @@
   --reply-preview-close-button-size: 22px;
   --reply-preview-visible-block-padding: 6px;
   --reply-preview-close-icon-size: 16px;
+}
+
+.reply-preview {
   display: flex;
   align-items: center;
   gap: var(--reply-preview-item-gap);
@@ -130,7 +133,7 @@
   width: var(--reply-preview-close-button-size);
   min-height: var(--reply-preview-close-button-size);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--muted-2);
   padding: 0;

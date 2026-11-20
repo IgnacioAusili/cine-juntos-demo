@@ -200,10 +200,6 @@
   transition: background-color var(--video-hosting-dialog-scrollbar-transition-duration) ease;
 }
 
-.video-hosting-dialog__content::-webkit-scrollbar-thumb:hover {
-  background-color: var(--video-hosting-dialog-scrollbar-thumb-hover-color);
-}
-
 .video-hosting-dialog__intro,
 .video-hosting-dialog__section,
 .video-hosting-dialog__note {
@@ -305,6 +301,10 @@
   height: var(--video-hosting-dialog-note-icon-size);
   margin-top: var(--video-hosting-dialog-note-icon-block-offset);
   color: var(--amber);
+}
+
+.video-hosting-dialog__content::-webkit-scrollbar-thumb:hover {
+  background-color: var(--video-hosting-dialog-scrollbar-thumb-hover-color);
 }
 
 .video-hosting-dialog__note-icon svg {

@@ -1,10 +1,39 @@
 .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-right: calc(var(--chat-panel-width) - 6px);
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-width: 18px;
+}
+
+.session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-hover-zone {
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-right-2: var(--chat-handle-gap-collapsed, 8px);
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-width-2: 44px;
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-height: 44px;
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.session-view[data-chat-dock="bottom"] .chat-area__collapse-handle {
+  --components-chat-collapse-handle-layout-chat-area-collapse-handle-width: 34px;
+  --components-chat-collapse-handle-layout-chat-area-collapse-handle-height: 22px;
+}
+
+.session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-z-index: 40;
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-width-3: 48px;
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-height-2: 34px;
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition-2: opacity 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-top: var(--chat-bottom-dock-collapsed-handle-top, calc(100dvh - 16px));
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-border-radius: 6px 6px 0 0;
+}
+
+.session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
   position: absolute;
   top: 0;
-  right: calc(var(--chat-panel-width) - 6px);
+  right: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-right);
   bottom: 0;
   left: auto;
-  width: 18px;
+  width: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-width);
   height: 100%;
   min-width: 0;
   transform: none;
@@ -13,15 +42,15 @@
 .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-hover-zone {
   position: absolute;
   top: var(--chat-right-mobile-collapsed-handle-top, 50%);
-  right: var(--chat-handle-gap-collapsed, 8px);
+  right: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-right-2);
   bottom: auto;
   left: auto;
-  width: 44px;
-  height: 44px;
+  width: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-width-2);
+  height: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-height);
   min-width: 0;
   transform: translateY(-50%);
   border-radius: 0;
-  transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
+  transition: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition);
 }
 
 .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-handle {
@@ -53,8 +82,8 @@
 }
 
 .session-view[data-chat-dock="bottom"] .chat-area__collapse-handle {
-  width: 34px;
-  height: 22px;
+  width: var(--components-chat-collapse-handle-layout-chat-area-collapse-handle-width);
+  height: var(--components-chat-collapse-handle-layout-chat-area-collapse-handle-height);
   opacity: 1;
   transform: none;
   cursor: pointer;
@@ -70,20 +99,20 @@
 }
 
 .session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
-  z-index: 40;
+  z-index: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-z-index);
   top: 0;
   left: 50%;
   right: auto;
   bottom: auto;
-  width: 48px;
-  height: 34px;
+  width: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-width-3);
+  height: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-height-2);
   transform: translate(-50%, -50%);
-  transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
+  transition: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition-2);
 }
 
 .session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
-  top: var(--chat-bottom-dock-collapsed-handle-top, calc(100dvh - 16px));
-  border-radius: 6px 6px 0 0;
+  top: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-top);
+  border-radius: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-border-radius);
 }
 
 /* Al expandir, la flecha sigue el mismo estado de visibilidad que los controles del video. */
@@ -100,12 +129,12 @@
   opacity: 0;
 }
 
-.session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-hover-zone.chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-handle {
-  opacity: 0;
-}
-
 .session-view.session-view--chat-collapsed[data-chat-dock="bottom"]:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-handle {
   opacity: 1;
   cursor: pointer;
+}
+
+.session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-handle {
+  opacity: 0;
 }
 

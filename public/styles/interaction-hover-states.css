@@ -3,7 +3,47 @@
 /* El snap acompaña los paneles inferiores solo cuando, por su tamaño real,
    no entran juntos en el viewport. El dock lateral y móvil quedan libres. */
 @media (hover: hover) and (pointer: fine) {
-  body.page-context--fullscreen .app-shell:has(
+  body.page-context--fullscreen .session-view[data-chat-dock="bottom"].session-view--chat-bottom-pc-expand-visual .chat-area {
+    --interaction-hover-states-local-chat-area-clip-path: inset(var(--chat-bottom-curtain-clip, 100%) 0 0 0);
+  }
+}
+body.page-context--fullscreen .session-view[data-chat-dock="bottom"] .o-workspace {
+  --interaction-hover-states-local-o-workspace-margin-top: 68px;
+}
+@media (min-width: 981px) {
+  body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="right"] .chat-area {
+    --interaction-hover-states-local-chat-area-transform: translateX(100%);
+    --interaction-hover-states-local-chat-area-transition: transform 260ms ease, opacity 220ms ease;
+  }
+}
+@media (min-width: 981px) {
+  body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="bottom"] .chat-area {
+    --interaction-hover-states-local-chat-area-transform-2: translateY(100%);
+    --interaction-hover-states-local-chat-area-transition-2: transform 260ms ease, opacity 220ms ease;
+  }
+}
+@media (min-width: 981px) {
+  body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="right"] .chat-area {
+    --interaction-hover-states-local-chat-area-transform-3: translateX(100%);
+  }
+}
+@media (min-width: 981px) {
+  body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-in-active[data-chat-dock="right"] .chat-area {
+    --interaction-hover-states-local-chat-area-transition-3: transform 320ms ease, opacity 260ms ease;
+  }
+}
+@media (min-width: 981px) {
+  body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="bottom"] .chat-area {
+    --interaction-hover-states-local-chat-area-transform-4: translateY(100%);
+  }
+}
+@media (min-width: 981px) {
+  body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-in-active[data-chat-dock="bottom"] .chat-area {
+    --interaction-hover-states-local-chat-area-transition-4: transform 320ms ease, opacity 260ms ease;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  body.page-context--fullscreen:has(
     .session-view.session-view--chat-bottom-snap-enabled[data-chat-dock="bottom"]
   ) {
     scroll-snap-type: y proximity;
@@ -12,7 +52,7 @@
   /* Durante la cortina el scroll intermedio es parte de la animación. Si el
      shell conserva el snap de proximidad, Chrome salta a la siguiente sección
      antes de que termine el frame y el video parece parpadear. */
-  body.page-context--fullscreen .app-shell:has(
+  body.page-context--fullscreen:has(
     .session-view.session-view--chat-scroll-snap-locked.session-view--chat-bottom-snap-enabled[data-chat-dock="bottom"]
   ) {
     scroll-snap-type: none;
@@ -26,7 +66,7 @@
   }
 
   body.page-context--fullscreen .session-view[data-chat-dock="bottom"].session-view--chat-bottom-pc-expand-visual .chat-area {
-    clip-path: inset(var(--chat-bottom-curtain-clip, 100%) 0 0 0);
+    clip-path: var(--interaction-hover-states-local-chat-area-clip-path);
   }
 
   body.page-context--fullscreen .session-view.session-view--chat-bottom-snap-enabled[data-chat-dock="bottom"] .o-video-area {
@@ -51,7 +91,7 @@ body.page-context--fullscreen .session-view[data-chat-dock="bottom"] .o-workspac
   height: auto;
   min-height: var(--app-viewport-height);
   flex: 0 0 auto;
-  margin-top: 68px;
+  margin-top: var(--interaction-hover-states-local-o-workspace-margin-top);
   gap: 0;
   padding-top: 0;
   grid-template-rows: var(--app-viewport-height) minmax(0, var(--app-viewport-height));
@@ -142,21 +182,21 @@ body.page-context--fullscreen .session-view.session-view--chat-collapsed[data-ch
 
   body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="right"] .chat-area {
     opacity: 0;
-    transform: translateX(100%);
-    transition: transform 260ms ease, opacity 220ms ease;
+    transform: var(--interaction-hover-states-local-chat-area-transform);
+    transition: var(--interaction-hover-states-local-chat-area-transition);
     pointer-events: none;
   }
 
   body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="bottom"] .chat-area {
     opacity: 0;
-    transform: translateY(100%);
-    transition: transform 260ms ease, opacity 220ms ease;
+    transform: var(--interaction-hover-states-local-chat-area-transform-2);
+    transition: var(--interaction-hover-states-local-chat-area-transition-2);
     pointer-events: none;
   }
 
   body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="right"] .chat-area {
     opacity: 0;
-    transform: translateX(100%);
+    transform: var(--interaction-hover-states-local-chat-area-transform-3);
     transition: none;
     pointer-events: none;
     will-change: transform, opacity;
@@ -165,13 +205,13 @@ body.page-context--fullscreen .session-view.session-view--chat-collapsed[data-ch
   body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-in-active[data-chat-dock="right"] .chat-area {
     opacity: 1;
     transform: translateX(0);
-    transition: transform 320ms ease, opacity 260ms ease;
+    transition: var(--interaction-hover-states-local-chat-area-transition-3);
     pointer-events: auto;
   }
 
   body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="bottom"] .chat-area {
     opacity: 0;
-    transform: translateY(100%);
+    transform: var(--interaction-hover-states-local-chat-area-transform-4);
     transition: none;
     pointer-events: none;
     will-change: transform, opacity;
@@ -180,7 +220,7 @@ body.page-context--fullscreen .session-view.session-view--chat-collapsed[data-ch
   body.page-context--fullscreen .session-view.session-view--chat-dock-mobile-transition-in-active[data-chat-dock="bottom"] .chat-area {
     opacity: 1;
     transform: translateY(0);
-    transition: transform 320ms ease, opacity 260ms ease;
+    transition: var(--interaction-hover-states-local-chat-area-transition-4);
     pointer-events: auto;
   }
 }

@@ -24,9 +24,33 @@ body.page-context--lobby {
 /* En tabletas verticales, el flujo apilado evita mantener las dos columnas
    solo porque el boleto alcanza a entrar por unos pocos píxeles. La grilla de
    una pista también deja que el cálculo del lobby active sus estilos apilados. */
-@media (min-width: 681px) and (orientation: portrait) {
-  body.page-context--lobby[data-lobby-layout="columns"] .lobby-screen__grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 680px) {
+  body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__grid {
+    --lobby-lobby-mobile-composition-overrides-local-lobby-screen-grid-gap: clamp(12px, 1.8vh, 18px);
+    --lobby-lobby-mobile-composition-overrides-local-lobby-screen-grid-margin-top: clamp(16px, 2vh, 24px);
+  }
+}
+@media (max-width: 680px) {
+  body.page-context--lobby[data-lobby-flow="single-column"]
+    .lobby-screen__hero[data-title-placement="centered"] .lobby-screen__title {
+    --lobby-lobby-mobile-composition-overrides-local-lobby-screen-title-line-height: 0.92;
+  }
+}
+@media (min-width: 681px) and (max-width: 980px) {
+  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] #lobbyScreen {
+    --lobby-lobby-mobile-composition-overrides-local-page-context-lobby-padding: clamp(4px, 0.66vh, 10px)
+      0
+      clamp(4px, calc(1vh + 4px), var(--app-shell-gutter));
+  }
+}
+body.page-context--lobby .lobby-app-install-dialog button:focus-visible,
+body.page-context--lobby .lobby-screen__app-invite-button:focus-visible {
+  --lobby-lobby-mobile-composition-overrides-local-lobby-screen-app-invite-button-outline: 2px solid var(--teal);
+  --lobby-lobby-mobile-composition-overrides-local-lobby-screen-app-invite-button-outline-offset: 2px;
+}
+@media (min-width: 681px) and (max-width: 980px) {
+  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] .lobby-screen__hero {
+    --lobby-section-gap: clamp(6px, calc(8vh - 16px), 32px);
   }
 }
 
@@ -69,10 +93,45 @@ body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__descrip
   );
 }
 
+body.page-context--lobby #lobbyScreen[data-lobby-marquee="pending"],
+body.page-context--lobby #lobbyScreen[data-lobby-marquee="visible"] {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+body.page-context--lobby #lobbyScreen[data-lobby-marquee="hidden"] {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+body.page-context--lobby #lobbyScreen[data-lobby-marquee="hidden"] .lobby-screen__marquee {
+  display: none;
+}
+
+@media (min-width: 681px) and (max-width: 980px) {
+  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] #lobbyScreen[data-lobby-marquee="pending"],
+  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] #lobbyScreen[data-lobby-marquee="visible"] {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] #lobbyScreen[data-lobby-marquee="hidden"] {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+
+body.page-context--lobby .lobby-app-install-dialog button:focus-visible,
+body.page-context--lobby .lobby-screen__app-invite-button:focus-visible {
+  outline: var(--lobby-lobby-mobile-composition-overrides-local-lobby-screen-app-invite-button-outline);
+  outline-offset: var(--lobby-lobby-mobile-composition-overrides-local-lobby-screen-app-invite-button-outline-offset);
+}
+@media (min-width: 681px) and (orientation: portrait) {
+  body.page-context--lobby[data-lobby-layout="columns"] .lobby-screen__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 680px) {
   body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__grid {
-    gap: clamp(12px, 1.8vh, 18px);
-    margin-top: clamp(16px, 2vh, 24px);
+    gap: var(--lobby-lobby-mobile-composition-overrides-local-lobby-screen-grid-gap);
+    margin-top: var(--lobby-lobby-mobile-composition-overrides-local-lobby-screen-grid-margin-top);
     transform: none;
   }
 
@@ -101,7 +160,7 @@ body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__descrip
     justify-self: center;
     /* El alto disponible da presencia; el ancho del hero evita que el título
        se desborde en teléfonos angostos. */
-    line-height: 0.92;
+    line-height: var(--lobby-lobby-mobile-composition-overrides-local-lobby-screen-title-line-height);
     text-align: center;
   }
 
@@ -131,9 +190,7 @@ body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__descrip
     min-height: 0;
     grid-template-rows: auto minmax(0, 1fr) auto;
     padding:
-      clamp(4px, 0.66vh, 10px)
-      0
-      clamp(4px, calc(1vh + 4px), var(--app-shell-gutter));
+      var(--lobby-lobby-mobile-composition-overrides-local-page-context-lobby-padding);
   }
 
   body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] #lobbyScreen[data-lobby-marquee="hidden"] {
@@ -147,7 +204,6 @@ body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__descrip
   }
 
   body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] .lobby-screen__hero {
-    --lobby-section-gap: clamp(6px, calc(8vh - 16px), 32px);
     transform: none;
   }
 
@@ -155,34 +211,4 @@ body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__descrip
     margin-top: 0;
   }
 
-}
-
-body.page-context--lobby #lobbyScreen[data-lobby-marquee="pending"],
-body.page-context--lobby #lobbyScreen[data-lobby-marquee="visible"] {
-  grid-template-rows: auto minmax(0, 1fr) auto;
-}
-
-body.page-context--lobby #lobbyScreen[data-lobby-marquee="hidden"] {
-  grid-template-rows: minmax(0, 1fr) auto;
-}
-
-body.page-context--lobby #lobbyScreen[data-lobby-marquee="hidden"] .lobby-screen__marquee {
-  display: none;
-}
-
-@media (min-width: 681px) and (max-width: 980px) {
-  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] #lobbyScreen[data-lobby-marquee="pending"],
-  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] #lobbyScreen[data-lobby-marquee="visible"] {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
-
-  body.page-context--lobby[data-lobby-layout="columns"][data-lobby-flow="columns"] #lobbyScreen[data-lobby-marquee="hidden"] {
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
-}
-
-body.page-context--lobby .lobby-app-install-dialog button:focus-visible,
-body.page-context--lobby .lobby-screen__app-invite-button:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 2px;
 }

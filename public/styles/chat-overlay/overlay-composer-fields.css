@@ -105,7 +105,7 @@
   z-index: 0;
   height: var(--border-width-thin);
   background: var(--black-alpha-50);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   box-shadow: var(--overlay-composer-rail-shadow);
   filter: blur(var(--overlay-composer-rail-shadow-blur));
   content: "";
@@ -194,7 +194,7 @@
   top: 0;
   width: 100%;
   min-height: var(--overlay-composer-scrollbar-thumb-min-block-size);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--scrollbar-thumb-color);
 }
 

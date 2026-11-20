@@ -67,7 +67,7 @@
   box-sizing: border-box;
   appearance: none;
   border: var(--player-seek-thumb-border-width) solid var(--player-seek-thumb-border-color);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--amber);
   box-shadow: none;
 }
@@ -77,7 +77,7 @@
   height: var(--player-seek-thumb-size);
   box-sizing: border-box;
   border: var(--player-seek-thumb-border-width) solid var(--player-seek-thumb-border-color);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--amber);
   box-shadow: none;
 }
@@ -249,7 +249,7 @@
   padding: 0;
   box-sizing: border-box;
   appearance: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   outline: 0;
   background: transparent;
   cursor: pointer;
@@ -263,7 +263,7 @@
 
 .player-volume-group__input::-webkit-slider-runnable-track {
   height: var(--volume-track-height);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
 }
 

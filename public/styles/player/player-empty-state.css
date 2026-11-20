@@ -89,7 +89,7 @@
   min-height: var(--player-chat-toggle-size);
   flex-basis: var(--player-chat-toggle-size);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--player-chat-toggle-text-color);
   box-shadow: none;
@@ -186,7 +186,7 @@
     min-height: var(--mobile-player-center-control-size);
     flex: 0 0 var(--mobile-player-center-control-size);
     border-color: var(--white-alpha-18);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--mobile-player-center-control-background);
     box-shadow: none;
     color: var(--white-alpha-92);

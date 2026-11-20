@@ -1,4 +1,24 @@
+.message__system-roll-stage {
+  --chat-system-message-roll-local-message-system-roll-stage-perspective-origin: 50% 50%;
+  --chat-system-message-roll-local-message-system-roll-stage-webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--pure-black) 12%,
+    var(--pure-black) 88%,
+    transparent 100%
+  );
+  --chat-system-message-roll-local-message-system-roll-stage-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--pure-black) 12%,
+    var(--pure-black) 88%,
+    transparent 100%
+  );
+}
 
+.message.message--system .message__system-text.message__system-roll-viewport {
+  --chat-system-message-roll-local-message-system-roll-viewport-height: var(--system-roll-height, 1.25em);
+}
 
 .message__system-roll-stage {
   position: absolute;
@@ -10,23 +30,11 @@
   align-items: center;
   justify-content: center;
   perspective: var(--system-roll-perspective);
-  perspective-origin: 50% 50%;
+  perspective-origin: var(--chat-system-message-roll-local-message-system-roll-stage-perspective-origin);
   pointer-events: none;
   transform: translate(-50%, -50%);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    var(--pure-black) 12%,
-    var(--pure-black) 88%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    var(--pure-black) 12%,
-    var(--pure-black) 88%,
-    transparent 100%
-  );
+  -webkit-mask-image: var(--chat-system-message-roll-local-message-system-roll-stage-webkit-mask-image);
+  mask-image: var(--chat-system-message-roll-local-message-system-roll-stage-mask-image);
 }
 
 .message__system-roll-drum {
@@ -79,7 +87,7 @@
   display: inline-block;
   overflow: visible;
   width: var(--system-roll-width, 100%);
-  height: var(--system-roll-height, 1.25em);
+  height: var(--chat-system-message-roll-local-message-system-roll-viewport-height);
   flex: 0 0 var(--system-roll-width, auto);
   min-width: 0;
   vertical-align: top;

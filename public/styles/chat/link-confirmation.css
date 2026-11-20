@@ -38,6 +38,9 @@
   --chat-link-dialog-close-icon-size: 20px;
   --chat-link-dialog-url-underline-offset: 0.16em;
   --chat-link-dialog-motion-duration: 150ms;
+}
+
+.chat-link-confirmation {
   position: relative;
   width: var(--chat-link-dialog-width);
   max-width: var(--chat-link-dialog-width);
@@ -117,11 +120,6 @@
   transition: color var(--chat-link-dialog-motion-duration) ease, text-decoration-color var(--chat-link-dialog-motion-duration) ease;
 }
 
-.chat-link-confirmation__url:hover {
-  color: color-mix(in srgb, var(--accent-2) 78%, var(--text));
-  text-decoration-color: currentColor;
-}
-
 .chat-link-confirmation__remember {
   display: flex;
   align-items: center;
@@ -163,12 +161,6 @@
   height: var(--chat-link-dialog-close-icon-size);
 }
 
-.chat-link-confirmation__close:hover,
-.chat-link-confirmation__close.u-touch-hover,
-.chat-link-confirmation__close.u-touch-hover:hover {
-  color: var(--danger);
-}
-
 .chat-link-confirmation__actions {
   display: flex;
   justify-content: flex-end;
@@ -204,6 +196,17 @@
   border-color: transparent;
   background: var(--accent-2);
   color: var(--bg-deep);
+}
+
+.chat-link-confirmation__url:hover {
+  color: color-mix(in srgb, var(--accent-2) 78%, var(--text));
+  text-decoration-color: currentColor;
+}
+
+.chat-link-confirmation__close:hover,
+.chat-link-confirmation__close.u-touch-hover,
+.chat-link-confirmation__close.u-touch-hover:hover {
+  color: var(--danger);
 }
 
 .chat-link-confirmation__actions .chat-link-confirmation__open:hover,

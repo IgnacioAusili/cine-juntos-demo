@@ -280,14 +280,14 @@ body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__app-inv
   translate: 0 var(--lobby-app-invite-center-shift, var(--lobby-app-invite-center-shift-fallback));
 }
 
-body.page-context--lobby .lobby-screen__app-invite-line--short {
-  width: var(--lobby-app-invite-short-line-size);
-  opacity: var(--lobby-app-invite-short-line-opacity);
-}
-
 body.page-context--lobby .lobby-screen__app-invite[hidden],
 body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__app-invite[hidden] {
   display: none;
+}
+
+body.page-context--lobby .lobby-screen__app-invite-line--short {
+  width: var(--lobby-app-invite-short-line-size);
+  opacity: var(--lobby-app-invite-short-line-opacity);
 }
 
 @media (hover: hover) {

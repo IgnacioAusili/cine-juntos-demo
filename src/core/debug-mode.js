@@ -1,5 +1,5 @@
 // Cambiar a true para habilitar las rutas de prueba y las herramientas de diagnóstico.
-export const DEBUG_MODE = true;
+export const DEBUG_MODE = false;
 
 export function isDebugMode() {
   return DEBUG_MODE;

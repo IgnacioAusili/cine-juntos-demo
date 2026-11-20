@@ -102,7 +102,7 @@
   height: var(--system-group-toggle-block-size);
   margin: 0;
   border: var(--border-width-thin) solid var(--system-group-toggle-border-color);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--system-group-toggle-background);
   color: var(--muted);
   line-height: var(--system-group-toggle-line-height);

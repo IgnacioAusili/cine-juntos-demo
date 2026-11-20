@@ -7,17 +7,74 @@
 
 /* Contraste del selector según el fondo real del chat-overlay. */
 .player-frame[data-chat-style="panel"] #overlayMessages .message__system-group-toggle {
-  border-color: rgba(215, 229, 232, 0.3);
-  background: rgba(24, 34, 38, 0.44);
-  color: rgba(235, 247, 247, 0.94);
-  box-shadow: 0 2px 8px var(--black-alpha-16);
+  --chat-overlay-overlay-system-message-layout-message-system-group-toggle-border-color: rgba(215, 229, 232, 0.3);
+  --chat-overlay-overlay-system-message-layout-message-system-group-toggle-background: rgba(24, 34, 38, 0.44);
+  --chat-overlay-overlay-system-message-layout-message-system-group-toggle-color: rgba(235, 247, 247, 0.94);
+  --chat-overlay-overlay-system-message-layout-message-system-group-toggle-box-shadow: 0 2px 8px var(--black-alpha-16);
+}
+.player-frame[data-chat-style="float"] #overlayMessages .message__system-group-toggle {
+  --chat-overlay-overlay-system-message-layout-message-system-group-toggle-border-color-2: rgba(215, 229, 232, 0.46);
+  --chat-overlay-overlay-system-message-layout-message-system-group-toggle-background-2: rgba(24, 34, 38, 0.28);
+  --chat-overlay-overlay-system-message-layout-message-system-group-toggle-color-2: rgba(235, 247, 247, 0.92);
+  --chat-overlay-overlay-system-message-layout-message-system-group-toggle-box-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.chat-message-list.chat-message-list--overlay .message.message--system .message__system-bubble {
+  --chat-overlay-overlay-system-message-layout-message-system-bubble-max-width: min(100%, 420px);
+}
+#overlayMessages .message.message--system .message__system-row .message__swipe-reply-hint-wrapper {
+  --chat-overlay-overlay-system-message-layout-message-swipe-reply-hint-wrapper-right: -15px;
+}
+#overlayMessages .message.message--system:not(.message--mine) .message__system-row .message__swipe-reply-hint-wrapper {
+  --chat-overlay-overlay-system-message-layout-message-swipe-reply-hint-wrapper-left: -15px;
+}
+.chat-message-list.chat-message-list--overlay .message.message--system .message__bubble {
+  --chat-overlay-overlay-system-message-layout-message-bubble-max-width: min(100%, 420px);
+  --chat-overlay-overlay-system-message-layout-message-bubble-color: rgba(255, 255, 255, 0.72);
+  --chat-overlay-overlay-system-message-layout-message-bubble-font-size: 0.68rem;
+  --chat-overlay-overlay-system-message-layout-message-bubble-padding: 2px 0;
+}
+.chat-message-list.chat-message-list--overlay .message.message--system .message__system-line {
+  --chat-overlay-overlay-system-message-layout-message-system-line-height: 1px;
+  --chat-overlay-overlay-system-message-layout-message-system-line-background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+}
+.chat-message-list.chat-message-list--overlay .message.message--system .message__system-name {
+  --chat-overlay-overlay-system-message-layout-message-system-name-font-weight: 700;
+}
+#overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-bubble,
+#overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-bubble {
+  --chat-overlay-overlay-system-message-layout-message-system-bubble-color: rgba(255, 255, 255, 0.72);
+}
+#overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-text,
+#overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-text {
+  --chat-overlay-overlay-system-message-layout-message-system-text-filter: brightness(1.18);
+}
+#overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-line,
+#overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-line {
+  --chat-overlay-overlay-system-message-layout-message-system-line-background-2: linear-gradient(90deg, transparent, rgba(165, 176, 184, 0.82), transparent);
+}
+.chat-message-list.chat-message-list--overlay .message.message--mine .message__bubble--emoji-only .message__time-anchor {
+  --chat-overlay-overlay-system-message-layout-message-time-anchor-border-radius: 14px;
+}
+.chat-message-list.chat-message-list--overlay .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
+  --chat-overlay-overlay-system-message-layout-message-time-anchor-border-radius-2: 14px;
+}
+.player-frame[data-chat-style="panel"] #overlayMessages .message__system-group-toggle:hover,
+.player-frame[data-chat-style="panel"] #overlayMessages .message__system-group-toggle:focus-visible,
+.player-frame[data-chat-style="panel"] #overlayMessages .message__system-group-toggle.u-transitioning {
+  --chat-overlay-overlay-system-message-layout-u-transitioning-background: rgba(24, 73, 70, 0.92);
+}
+.player-frame[data-chat-style="panel"] #overlayMessages .message__system-group-toggle {
+  border-color: var(--chat-overlay-overlay-system-message-layout-message-system-group-toggle-border-color);
+  background: var(--chat-overlay-overlay-system-message-layout-message-system-group-toggle-background);
+  color: var(--chat-overlay-overlay-system-message-layout-message-system-group-toggle-color);
+  box-shadow: var(--chat-overlay-overlay-system-message-layout-message-system-group-toggle-box-shadow);
 }
 
 .player-frame[data-chat-style="float"] #overlayMessages .message__system-group-toggle {
-  border-color: rgba(215, 229, 232, 0.46);
-  background: rgba(24, 34, 38, 0.28);
-  color: rgba(235, 247, 247, 0.92);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-color: var(--chat-overlay-overlay-system-message-layout-message-system-group-toggle-border-color-2);
+  background: var(--chat-overlay-overlay-system-message-layout-message-system-group-toggle-background-2);
+  color: var(--chat-overlay-overlay-system-message-layout-message-system-group-toggle-color-2);
+  box-shadow: var(--chat-overlay-overlay-system-message-layout-message-system-group-toggle-box-shadow-2);
 }
 
 .chat-message-list.chat-message-list--overlay .message.message--system .message__system-bubble {
@@ -25,7 +82,7 @@
   align-items: center;
   gap: var(--system-line-gap);
   width: fit-content;
-  max-width: min(100%, 420px);
+  max-width: var(--chat-overlay-overlay-system-message-layout-message-system-bubble-max-width);
 }
 
 /* La regla de mensajes simples usa position:absolute; los emojis necesitan flujo normal. */
@@ -49,7 +106,7 @@
 #overlayMessages .message.message--system .message__system-row .message__swipe-reply-hint-wrapper {
   position: absolute;
   top: 50%;
-  right: -15px;
+  right: var(--chat-overlay-overlay-system-message-layout-message-swipe-reply-hint-wrapper-right);
   left: auto;
   width: 0;
   height: 0;
@@ -60,7 +117,7 @@
 
 #overlayMessages .message.message--system:not(.message--mine) .message__system-row .message__swipe-reply-hint-wrapper {
   right: auto;
-  left: -15px;
+  left: var(--chat-overlay-overlay-system-message-layout-message-swipe-reply-hint-wrapper-left);
 }
 
 /* El viewport del texto ya recorta la rueda 3D. La fila debe seguir siendo
@@ -71,22 +128,22 @@
 
 .chat-message-list.chat-message-list--overlay .message.message--system .message__bubble {
   width: fit-content;
-  max-width: min(100%, 420px);
+  max-width: var(--chat-overlay-overlay-system-message-layout-message-bubble-max-width);
   margin-inline: auto;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.68rem;
-  padding: 2px 0;
+  color: var(--chat-overlay-overlay-system-message-layout-message-bubble-color);
+  font-size: var(--chat-overlay-overlay-system-message-layout-message-bubble-font-size);
+  padding: var(--chat-overlay-overlay-system-message-layout-message-bubble-padding);
   text-align: center;
 }
 
 .player-chat .chat-message-list.chat-message-list--overlay .message.message--system .message__bubble,
 .player-chat .chat-message-list.chat-message-list--overlay .message.message--system .message__system-bubble {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 /* Las variantes visuales del reproductor no deben convertir los avisos de
@@ -101,8 +158,8 @@
   display: block;
   flex: 0 0 var(--system-line-reserve);
   width: var(--system-line-reserve);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  height: var(--chat-overlay-overlay-system-message-layout-message-system-line-height);
+  background: var(--chat-overlay-overlay-system-message-layout-message-system-line-background);
   pointer-events: none;
 }
 
@@ -116,23 +173,7 @@
 
 .chat-message-list.chat-message-list--overlay .message.message--system .message__system-name {
   color: var(--participant-accent, var(--white-alpha-84));
-  font-weight: 700;
-}
-
-#overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-bubble,
-#overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-bubble {
-  color: rgba(255, 255, 255, 0.72);
-  filter: none;
-}
-
-#overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-text,
-#overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-text {
-  filter: brightness(1.18);
-}
-
-#overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-line,
-#overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-line {
-  background: linear-gradient(90deg, transparent, rgba(165, 176, 184, 0.82), transparent);
+  font-weight: var(--chat-overlay-overlay-system-message-layout-message-system-name-font-weight);
 }
 
 /* En el overlay, los mensajes solo con emojis tampoco llevan burbuja. */
@@ -149,13 +190,13 @@
 .chat-message-list.chat-message-list--overlay .message.message--mine .message__bubble--emoji-only .message__time-anchor {
   border-color: var(--teal-glow-medium);
   background: var(--teal-glow-faint);
-  border-radius: 14px;
+  border-radius: var(--chat-overlay-overlay-system-message-layout-message-time-anchor-border-radius);
 }
 
 .chat-message-list.chat-message-list--overlay .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
   border-color: var(--amber-glow-low);
   background: var(--amber-glow-faint);
-  border-radius: 14px;
+  border-radius: var(--chat-overlay-overlay-system-message-layout-message-time-anchor-border-radius-2);
 }
 
 /* Los emojis standalone quedan fuera de cualquier burbuja; la hora conserva
@@ -171,31 +212,37 @@
 
 /* La tarjeta de hora de un emoji solo debe conservar el mismo contraste que
    la burbuja equivalente cuando el chat interno usa panel u overlay flotante. */
-.player-frame[data-chat-style="panel"] .chat-message-list.chat-message-list--overlay .message.message--mine .message__bubble--emoji-only .message__time-anchor {
+#overlayMessages .message.message--mine .message__bubble--emoji-only .message__time-anchor {
   border-color: var(--teal-glow-medium);
   background: var(--teal-glow-faint);
 }
 
-.player-frame[data-chat-style="panel"] .chat-message-list.chat-message-list--overlay .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
+#overlayMessages .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
   border-color: var(--amber-glow-low);
   background: var(--amber-glow-faint);
 }
 
-.player-frame[data-chat-style="float"] .chat-message-list.chat-message-list--overlay .message.message--mine .message__bubble--emoji-only .message__time-anchor {
-  border-color: var(--teal-glow-medium);
-  background: var(--teal-glow-faint);
+#overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-bubble,
+#overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-bubble {
+  color: var(--chat-overlay-overlay-system-message-layout-message-system-bubble-color);
+  filter: none;
 }
 
-.player-frame[data-chat-style="float"] .chat-message-list.chat-message-list--overlay .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
-  border-color: var(--amber-glow-low);
-  background: var(--amber-glow-faint);
+#overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-text,
+#overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-text {
+  filter: var(--chat-overlay-overlay-system-message-layout-message-system-text-filter);
+}
+
+#overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-line,
+#overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-line {
+  background: var(--chat-overlay-overlay-system-message-layout-message-system-line-background-2);
 }
 
 .player-frame[data-chat-style="panel"] #overlayMessages .message__system-group-toggle:hover,
 .player-frame[data-chat-style="panel"] #overlayMessages .message__system-group-toggle:focus-visible,
 .player-frame[data-chat-style="panel"] #overlayMessages .message__system-group-toggle.u-transitioning {
   border-color: var(--accent-2);
-  background: rgba(24, 73, 70, 0.92);
+  background: var(--chat-overlay-overlay-system-message-layout-u-transitioning-background);
   color: var(--text);
 }
 

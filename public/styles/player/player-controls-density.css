@@ -20,33 +20,64 @@
   --player-controls-item-gap: 3px;
 }
 
-.player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) > .video-control-button,
-.player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) > .player-volume-group > .video-control-button,
-.player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) .player-controls-bar__scroll-track > .video-control-button {
+.player-frame .player-controls-bar[data-control-density="compact"] > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="scroll"] > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="compact"] > .player-volume-group > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="scroll"] > .player-volume-group > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="compact"] .player-controls-bar__scroll-track > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="scroll"] .player-controls-bar__scroll-track > .video-control-button {
   --player-control-button-size: 28px;
   --player-control-layout-width: var(--player-control-button-size);
 }
 
-.player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) > .video-control-button,
-.player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) > .player-volume-group > .video-control-button,
-.player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) .player-controls-bar__scroll-track > .video-control-button {
-  width: var(--player-control-button-size);
-  min-width: var(--player-control-button-size);
-  min-height: 28px;
-  flex-basis: 28px;
+.player-frame .player-controls-bar[data-control-density="compact"] > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="scroll"] > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="compact"] > .player-volume-group > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="scroll"] > .player-volume-group > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="compact"] .player-controls-bar__scroll-track > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="scroll"] .player-controls-bar__scroll-track > .video-control-button {
+  --player-player-controls-density-local-video-control-button-min-height: 28px;
+  --player-player-controls-density-local-video-control-button-flex-basis: 28px;
 }
 
 .player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) .video-control-button svg {
-  width: 17px;
-  height: 17px;
+  --player-player-controls-density-local-video-control-button-width: 17px;
+  --player-player-controls-density-local-video-control-button-height: 17px;
 }
 
 .player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) .video-control-button--primary svg {
-  width: 20px;
-  height: 20px;
+  --player-player-controls-density-local-video-control-button-primary-width: 20px;
+  --player-player-controls-density-local-video-control-button-primary-height: 20px;
 }
 
 .player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) .player-rate-select {
-  width: max(42px, var(--player-rate-layout-width, 48px));
-  min-width: 42px;
+  --player-player-controls-density-local-player-rate-select-width: max(42px, var(--player-rate-layout-width, 48px));
+  --player-player-controls-density-local-player-rate-select-min-width: 42px;
+}
+
+.player-frame .player-controls-bar[data-control-density="compact"] > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="scroll"] > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="compact"] > .player-volume-group > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="scroll"] > .player-volume-group > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="compact"] .player-controls-bar__scroll-track > .video-control-button,
+.player-frame .player-controls-bar[data-control-density="scroll"] .player-controls-bar__scroll-track > .video-control-button {
+  width: var(--player-control-button-size);
+  min-width: var(--player-control-button-size);
+  min-height: var(--player-player-controls-density-local-video-control-button-min-height);
+  flex-basis: var(--player-player-controls-density-local-video-control-button-flex-basis);
+}
+
+.player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) .video-control-button svg {
+  width: var(--player-player-controls-density-local-video-control-button-width);
+  height: var(--player-player-controls-density-local-video-control-button-height);
+}
+
+.player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) .video-control-button--primary svg {
+  width: var(--player-player-controls-density-local-video-control-button-primary-width);
+  height: var(--player-player-controls-density-local-video-control-button-primary-height);
+}
+
+.player-frame .player-controls-bar:is([data-control-density="compact"], [data-control-density="scroll"]) .player-rate-select {
+  width: var(--player-player-controls-density-local-player-rate-select-width);
+  min-width: var(--player-player-controls-density-local-player-rate-select-min-width);
 }

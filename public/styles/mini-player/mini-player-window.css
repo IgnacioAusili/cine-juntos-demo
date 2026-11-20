@@ -3,6 +3,9 @@
   --mini-player-window-min-inline-size: 320px;
   --mini-player-window-min-block-size: 210px;
   --mini-player-window-block-size: 100dvh;
+}
+
+:root {
   background: var(--mini-player-window-background);
 }
 

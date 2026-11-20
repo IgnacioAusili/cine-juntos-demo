@@ -18,6 +18,81 @@
     auto;
 }
 
+html:has(body.page-context--lobby) {
+  --base-local-page-context-lobby-background: radial-gradient(circle at 18% -8%, var(--amber-glow-soft), transparent 42%),
+    radial-gradient(circle at 92% 8%, rgba(47, 184, 164, 0.13), transparent 44%),
+    radial-gradient(circle at 50% 108%, var(--amber-glow-faint), transparent 50%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(135deg, transparent 0 45%, var(--white-alpha-025) 45% 46%, transparent 46%),
+    var(--bg);
+  --base-local-page-context-lobby-background-size: var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
+    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
+    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
+    56px 56px,
+    56px 56px,
+    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
+    auto;
+}
+
+h1 {
+  --base-local-base-font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+  --base-local-base-font-weight: 800;
+  --base-local-base-line-height: 0.95;
+  --base-local-base-letter-spacing: -0.02em;
+  --base-local-base-text-shadow: 0 0 32px rgba(240, 140, 58, 0.35);
+}
+
+input[type="text"],
+input[type="url"],
+input[type="search"],
+textarea,
+select {
+  --base-local-base-min-height: 40px;
+  --base-local-base-border: 1px solid var(--line);
+  --base-local-base-background: rgba(7, 9, 11, 0.6);
+  --base-local-base-padding: 0 12px;
+  --base-local-base-transition: border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+textarea {
+  --base-local-base-min-height-2: 38px;
+  --base-local-base-max-height: 118px;
+  --base-local-base-line-height-2: 1.35;
+  --base-local-base-padding-block: 9px;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
+  --base-local-base-box-shadow: 0 0 0 3px var(--teal-alpha-18);
+  --base-local-base-background-2: rgba(7, 9, 11, 0.85);
+}
+
+.message-form textarea:focus,
+.message-form .message-form__rich-editor:focus,
+.message-form.message-form--overlay textarea:focus {
+  --base-local-message-form-overlay-box-shadow: 0 0 0 3px var(--white-alpha-06);
+}
+
+select {
+  --base-local-base-min-width: 128px;
+  --base-local-base-background-3: linear-gradient(45deg, transparent 50%, var(--muted) 50%) calc(100% - 16px) 18px / 6px 6px no-repeat,
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%) calc(100% - 10px) 18px / 6px 6px no-repeat,
+    rgba(7, 9, 11, 0.6);
+  --base-local-base-padding-right: 32px;
+}
+
+.chat-message-list.chat-message-list--overlay::-webkit-scrollbar,
+.chat-message-list::-webkit-scrollbar,
+textarea::-webkit-scrollbar {
+  --base-local-chat-message-list-width: 6px;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -33,6 +108,8 @@
 }
 
 [hidden] {
+  /* El atributo HTML hidden debe prevalecer sobre cualquier display de autor. */
+  /* stylelint-disable-next-line declaration-no-important -- hidden debe prevalecer sobre cualquier display de autor. */
   display: none !important;
 }
 
@@ -49,24 +126,12 @@ html:has(body.page-context--lobby) {
   overflow: hidden;
   overscroll-behavior-y: none;
   background:
-    radial-gradient(circle at 18% -8%, rgba(240, 140, 58, 0.18), transparent 42%),
-    radial-gradient(circle at 92% 8%, rgba(47, 184, 164, 0.13), transparent 44%),
-    radial-gradient(circle at 50% 108%, var(--amber-glow-faint), transparent 50%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(135deg, transparent 0 45%, var(--white-alpha-025) 45% 46%, transparent 46%),
-    var(--bg);
+    var(--base-local-page-context-lobby-background);
   /* El navegador Android reduce el viewport visual cuando abre el teclado.
      Si los degradados quedan en auto, cambian su tamaño y el color del fondo.
      Las capas decorativas usan las métricas estructurales estables. */
   background-size:
-    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
-    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
-    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
-    56px 56px,
-    56px 56px,
-    var(--app-viewport-width, 100lvw) var(--app-viewport-height, 100lvh),
-    auto;
+    var(--base-local-page-context-lobby-background-size);
   background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat;
   background-attachment: fixed, fixed, fixed, fixed, fixed, fixed, fixed;
@@ -137,17 +202,17 @@ a,
 
 *:focus,
 *:focus-visible {
-  outline: none !important;
+  outline: none;
 }
 
 /* h1 con halo cinematografico (ambar tenue) */
 h1 {
   margin: 0;
-  font-size: clamp(1.55rem, 2.5vw, 2.35rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-shadow: 0 0 32px rgba(240, 140, 58, 0.35);
+  font-size: var(--base-local-base-font-size);
+  font-weight: var(--base-local-base-font-weight);
+  line-height: var(--base-local-base-line-height);
+  letter-spacing: var(--base-local-base-letter-spacing);
+  text-shadow: var(--base-local-base-text-shadow);
 }
 
 input[type="text"],
@@ -156,17 +221,15 @@ input[type="search"],
 textarea,
 select {
   width: 100%;
-  min-height: 40px;
-  border: 1px solid var(--line);
+  min-height: var(--base-local-base-min-height);
+  border: var(--base-local-base-border);
   border-radius: var(--radius-sm);
   outline: none;
-  background: rgba(7, 9, 11, 0.6);
+  background: var(--base-local-base-background);
   color: var(--text);
-  padding: 0 12px;
+  padding: var(--base-local-base-padding);
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    background 160ms ease;
+    var(--base-local-base-transition);
 }
 
 input[type="text"],
@@ -181,12 +244,12 @@ textarea,
 }
 
 textarea {
-  min-height: 38px;
-  max-height: 118px;
+  min-height: var(--base-local-base-min-height-2);
+  max-height: var(--base-local-base-max-height);
   resize: none;
-  line-height: 1.35;
+  line-height: var(--base-local-base-line-height-2);
   overflow-y: auto;
-  padding-block: 9px;
+  padding-block: var(--base-local-base-padding-block);
   scrollbar-gutter: stable;
 }
 
@@ -197,36 +260,34 @@ input[type="search"]:focus,
 textarea:focus,
 select:focus {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px var(--teal-alpha-18);
-  background: rgba(7, 9, 11, 0.85);
+  box-shadow: var(--base-local-base-box-shadow);
+  background: var(--base-local-base-background-2);
 }
 
 .message-form textarea:focus,
 .message-form .message-form__rich-editor:focus,
 .message-form.message-form--overlay textarea:focus {
   border-color: var(--glass-border-strong);
-  box-shadow: 0 0 0 3px var(--white-alpha-06);
+  box-shadow: var(--base-local-message-form-overlay-box-shadow);
 }
 
 select {
   appearance: none;
-  min-width: 128px;
+  min-width: var(--base-local-base-min-width);
   background:
-    linear-gradient(45deg, transparent 50%, var(--muted) 50%) calc(100% - 16px) 18px / 6px 6px no-repeat,
-    linear-gradient(135deg, var(--muted) 50%, transparent 50%) calc(100% - 10px) 18px / 6px 6px no-repeat,
-    rgba(7, 9, 11, 0.6);
-  padding-right: 32px;
+    var(--base-local-base-background-3);
+  padding-right: var(--base-local-base-padding-right);
 }
 
 .chat-message-list.chat-message-list--overlay::-webkit-scrollbar,
 .chat-message-list::-webkit-scrollbar,
 textarea::-webkit-scrollbar {
-  width: 6px;
+  width: var(--base-local-chat-message-list-width);
 }
 
 .chat-message-list.chat-message-list--overlay::-webkit-scrollbar-thumb,
 .chat-message-list::-webkit-scrollbar-thumb,
 textarea::-webkit-scrollbar-thumb {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--scrollbar-thumb-color);
 }

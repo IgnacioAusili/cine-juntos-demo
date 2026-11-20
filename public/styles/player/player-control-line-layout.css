@@ -5,9 +5,104 @@
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button--primary svg {
-  width: 22px;
-  height: 22px;
-  stroke-width: 2.45;
+  --player-player-control-line-layout-video-control-button-primary-width: 22px;
+  --player-player-control-line-layout-video-control-button-primary-height: 22px;
+  --player-player-control-line-layout-video-control-button-primary-stroke-width: 2.45;
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button {
+  --player-player-control-line-layout-video-control-button-transition: background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button > svg,
+.player-frame[data-control-style="line"] .player-controls-bar .player-rate-select__trigger {
+  --player-player-control-line-layout-player-rate-select-trigger-transition: top 0.1s ease;
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button > .video-control-button__cooldown {
+  --player-player-control-line-layout-video-control-button-cooldown-transition: transform 0.1s ease;
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button--primary[data-play-button-cooldown="true"] {
+  --player-player-control-line-layout-video-control-button-primary-width-2: 30px;
+  --player-player-control-line-layout-video-control-button-primary-min-width: 30px;
+  --player-player-control-line-layout-video-control-button-primary-flex: 0 0 30px;
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button:not(:disabled):is(:hover, :focus-visible) > svg,
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > svg,
+.player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within) .player-rate-select__trigger {
+  --player-player-control-line-layout-player-rate-select-trigger-top: -1px;
+}
+
+[data-control-style="line"] .player-controls-bar .video-control-button:not(:disabled):is(:hover, :focus-visible) > .video-control-button__cooldown,
+[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > .video-control-button__cooldown {
+  --player-player-control-line-layout-video-control-button-cooldown-transform: translateY(-1px);
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .player-select {
+  --player-player-control-line-layout-player-select-height: 30px;
+  --player-player-control-line-layout-player-select-margin-right: 6px;
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .player-select::after {
+  --player-player-control-line-layout-player-select-right: 4px;
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within)::after {
+  --player-player-control-line-layout-player-select-top: calc(50% - 1px);
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .player-select select {
+  --player-player-control-line-layout-player-select-padding-right: 16px;
+  --player-player-control-line-layout-player-select-padding-left: 2px;
+  --player-player-control-line-layout-player-select-background-position: right 2px center;
+}
+
+.player-progress-group {
+  --player-player-control-line-layout-player-progress-group-gap: 8px;
+}
+
+.player-progress-group__seek-input {
+  --player-player-control-line-layout-player-progress-group-seek-input-height: 6px;
+  --player-player-control-line-layout-player-progress-group-seek-input-background: linear-gradient(
+      90deg,
+      var(--amber) 0,
+      var(--accent) var(--player-progress),
+      var(--white-alpha-22) var(--player-progress),
+      var(--white-alpha-22) 100%
+    );
+  --player-player-control-line-layout-player-progress-group-seek-input-transition: height 150ms ease;
+}
+
+.player-progress-group__time {
+  --player-player-control-line-layout-player-progress-group-time-min-width: 32px;
+  --player-player-control-line-layout-player-progress-group-time-font-size: 0.68rem;
+  --player-player-control-line-layout-player-progress-group-time-font-weight: 700;
+}
+
+.player-progress-group__seek-input::-webkit-slider-runnable-track {
+  --player-player-control-line-layout-player-progress-group-seek-input-height-2: 6px;
+}
+
+.player-progress-group__seek-input::-moz-range-track {
+  --player-player-control-line-layout-player-progress-group-seek-input-height-3: 6px;
+}
+
+.player-progress-group__time--total {
+  --player-player-control-line-layout-player-progress-group-time-total-transition: color 180ms ease, opacity 180ms ease;
+}
+
+.player-progress-group__time[data-disabled="true"] {
+  --player-player-control-line-layout-player-progress-group-time-opacity: 0.7;
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button--primary svg {
+  width: var(--player-player-control-line-layout-video-control-button-primary-width);
+  height: var(--player-player-control-line-layout-video-control-button-primary-height);
+  stroke-width: var(--player-player-control-line-layout-video-control-button-primary-stroke-width);
 }
 
 /* El hitbox de cada comando permanece fijo mientras el contenido conserva el
@@ -17,36 +112,34 @@
   top: 0;
   transform: none;
   transition:
-    background 0.18s,
-    color 0.18s,
-    border-color 0.18s;
+    var(--player-player-control-line-layout-video-control-button-transition);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button > svg,
 .player-frame[data-control-style="line"] .player-controls-bar .player-rate-select__trigger {
   position: relative;
   top: 0;
-  transition: top 0.1s ease;
+  transition: var(--player-player-control-line-layout-player-rate-select-trigger-transition);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button > .video-control-button__cooldown {
   top: 0;
   transform: translateY(0);
-  transition: transform 0.1s ease;
+  transition: var(--player-player-control-line-layout-video-control-button-cooldown-transition);
 }
 
 /* El contador de cooldown es absoluto y no aporta ancho al botón. Reservar
    el mismo espacio que ocupa el ícono evita que el número se desplace. */
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button--primary[data-play-button-cooldown="true"] {
-  width: 30px;
-  min-width: 30px;
-  flex: 0 0 30px;
+  width: var(--player-player-control-line-layout-video-control-button-primary-width-2);
+  min-width: var(--player-player-control-line-layout-video-control-button-primary-min-width);
+  flex: var(--player-player-control-line-layout-video-control-button-primary-flex);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button:not(:disabled):is(:hover, :focus-visible) > svg,
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > svg,
 .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within) .player-rate-select__trigger {
-  top: -1px;
+  top: var(--player-player-control-line-layout-player-rate-select-trigger-top);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button--primary {
@@ -64,15 +157,15 @@
   transform: none;
 }
 
-.player-frame[data-control-style="line"] .player-controls-bar .video-control-button:not(:disabled):is(:hover, :focus-visible) > .video-control-button__cooldown,
-.player-frame[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > .video-control-button__cooldown {
-  transform: translateY(-1px);
+[data-control-style="line"] .player-controls-bar .video-control-button:not(:disabled):is(:hover, :focus-visible) > .video-control-button__cooldown,
+[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > .video-control-button__cooldown {
+  transform: var(--player-player-control-line-layout-video-control-button-cooldown-transform);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select {
-  height: 30px;
+  height: var(--player-player-control-line-layout-player-select-height);
   margin-left: auto;
-  margin-right: 6px;
+  margin-right: var(--player-player-control-line-layout-player-select-margin-right);
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -100,11 +193,11 @@
   border-bottom-color: var(--accent-soft);
 }
 
-.player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing,
-.player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:hover,
-.player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:focus-within {
+:root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing,
+:root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:hover,
+:root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:focus-within {
   color: var(--white-alpha-74);
-  transform: none !important;
+  transform: none;
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing::after,
@@ -116,17 +209,17 @@
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select::after {
-  right: 4px;
+  right: var(--player-player-control-line-layout-player-select-right);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within)::after {
-  top: calc(50% - 1px);
+  top: var(--player-player-control-line-layout-player-select-top);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select select {
-  padding-right: 16px;
-  padding-left: 2px;
-  background-position: right 2px center;
+  padding-right: var(--player-player-control-line-layout-player-select-padding-right);
+  padding-left: var(--player-player-control-line-layout-player-select-padding-left);
+  background-position: var(--player-player-control-line-layout-player-select-background-position);
 }
 
 .player-progress-group {
@@ -135,65 +228,59 @@
   flex: 1 1 auto;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: var(--player-player-control-line-layout-player-progress-group-gap);
 }
 
 .player-progress-group__seek-input {
   display: block;
   width: 100%;
   min-width: 0;
-  height: 6px;
+  height: var(--player-player-control-line-layout-player-progress-group-seek-input-height);
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   appearance: none;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   outline: 0;
   background:
-    linear-gradient(
-      90deg,
-      var(--amber) 0,
-      var(--accent) var(--player-progress),
-      var(--white-alpha-22) var(--player-progress),
-      var(--white-alpha-22) 100%
-    );
+    var(--player-player-control-line-layout-player-progress-group-seek-input-background);
   cursor: pointer;
-  transition: height 150ms ease;
+  transition: var(--player-player-control-line-layout-player-progress-group-seek-input-transition);
 }
 
 .player-progress-group__time {
-  min-width: 32px;
+  min-width: var(--player-player-control-line-layout-player-progress-group-time-min-width);
   border: 0;
   background: transparent;
   padding: 0;
   color: var(--white-alpha-78);
-  font-size: 0.68rem;
+  font-size: var(--player-player-control-line-layout-player-progress-group-time-font-size);
   font-variant-numeric: tabular-nums;
   font-family: inherit;
-  font-weight: 700;
+  font-weight: var(--player-player-control-line-layout-player-progress-group-time-font-weight);
   text-align: center;
 }
 
 .player-progress-group__seek-input::-webkit-slider-runnable-track {
   width: 100%;
   box-sizing: border-box;
-  height: 6px;
-  border-radius: 999px;
+  height: var(--player-player-control-line-layout-player-progress-group-seek-input-height-2);
+  border-radius: var(--radius-pill);
   background: transparent;
 }
 
 .player-progress-group__seek-input::-moz-range-track {
-  height: 6px;
+  height: var(--player-player-control-line-layout-player-progress-group-seek-input-height-3);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
 }
 
 .player-progress-group__time--total {
   color: var(--white-alpha-78);
   cursor: pointer;
-  transition: color 180ms ease, opacity 180ms ease;
+  transition: var(--player-player-control-line-layout-player-progress-group-time-total-transition);
 }
 
 .player-progress-group__time--total[data-mode="remaining"] {
@@ -202,7 +289,7 @@
 
 .player-progress-group__time[data-disabled="true"] {
   color: var(--white-alpha-42);
-  opacity: 0.7;
+  opacity: var(--player-player-control-line-layout-player-progress-group-time-opacity);
 }
 
 .player-progress-group__time--total:hover,

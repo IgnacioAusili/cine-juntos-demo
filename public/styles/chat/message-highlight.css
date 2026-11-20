@@ -1,54 +1,104 @@
+.message-highlight::before {
+  --chat-message-highlight-message-highlight-top: -2px;
+  --chat-message-highlight-message-highlight-bottom: -2px;
+  --chat-message-highlight-message-highlight-left: var(--message-highlight-left, -10px);
+  --chat-message-highlight-message-highlight-width: var(--message-highlight-width, calc(100% + 20px));
+  --chat-message-highlight-message-highlight-box-shadow: 0 0 0 1px var(--white-alpha-06) inset;
+  --chat-message-highlight-message-highlight-z-index: 2;
+  --chat-message-highlight-message-highlight-animation: messageReplyHighlightPulse 2.4s linear both;
+  --chat-message-highlight-local-message-highlight-pulse-opacity-early: 0.48;
+  --chat-message-highlight-local-message-highlight-pulse-opacity-mid: 0.13;
+  --chat-message-highlight-local-message-highlight-pulse-opacity-late: 0.42;
+  --chat-message-highlight-local-message-highlight-pulse-opacity-faint: 0.12;
+}
 
+.message-highlight > * {
+  --chat-message-highlight-message-highlight-z-index-2: 3;
+}
+
+.message-highlight .message__bubble {
+  --chat-message-highlight-message-bubble-z-index: 3;
+}
+
+.message.message--system.message-highlight::before {
+  --chat-message-highlight-message-highlight-top-2: -1px;
+  --chat-message-highlight-message-highlight-bottom-2: -1px;
+  --chat-message-highlight-message-highlight-left-2: var(--message-highlight-left, -2px);
+  --chat-message-highlight-message-highlight-width-2: var(--message-highlight-width, calc(100% + 4px));
+}
+
+.message--media-only.message-highlight::before {
+  --chat-message-highlight-message-highlight-left-3: var(--message-highlight-left, -10px);
+  --chat-message-highlight-message-highlight-width-3: var(--message-highlight-width, calc(100% + 20px));
+}
+
+.message__bubble--fragment-highlighted > .message__content {
+  --chat-message-highlight-message-content-z-index: 2;
+}
+
+.message-fragment-highlight-layer {
+  --chat-message-highlight-message-fragment-highlight-layer-z-index: 1;
+}
+
+.message-fragment-highlight {
+  --chat-message-highlight-message-fragment-highlight-border-radius: 0.18em;
+  --chat-message-highlight-message-fragment-highlight-box-shadow: 0 0 0 1px color-mix(in srgb, var(--participant-accent, var(--teal-soft)) 52%, transparent);
+  --chat-message-highlight-message-fragment-highlight-animation: messageFragmentPulse 2.4s ease-in-out both;
+  --chat-message-highlight-local-fragment-pulse-opacity-early: 0.76;
+  --chat-message-highlight-local-fragment-pulse-opacity-mid: 0.24;
+  --chat-message-highlight-local-fragment-pulse-opacity-late: 0.68;
+  --chat-message-highlight-local-fragment-pulse-opacity-faint: 0.2;
+}
 
 .message-highlight::before {
   position: absolute;
-  top: -2px;
-  bottom: -2px;
+  top: var(--chat-message-highlight-message-highlight-top);
+  bottom: var(--chat-message-highlight-message-highlight-bottom);
   right: auto;
-  left: var(--message-highlight-left, -10px);
-  width: var(--message-highlight-width, calc(100% + 20px));
+  left: var(--chat-message-highlight-message-highlight-left);
+  width: var(--chat-message-highlight-message-highlight-width);
   border-radius: 0;
   background: var(--white-alpha-10);
-  box-shadow: 0 0 0 1px var(--white-alpha-06) inset;
+  box-shadow: var(--chat-message-highlight-message-highlight-box-shadow);
   content: "";
   pointer-events: none;
-  z-index: 2;
-  animation: messageReplyHighlightPulse 2.4s linear both;
+  z-index: var(--chat-message-highlight-message-highlight-z-index);
+  animation: var(--chat-message-highlight-message-highlight-animation);
 }
 
 .message-highlight > * {
   position: relative;
-  z-index: 3;
+  z-index: var(--chat-message-highlight-message-highlight-z-index-2);
 }
 
 .message-highlight .message__bubble {
   position: relative;
-  z-index: 3;
+  z-index: var(--chat-message-highlight-message-bubble-z-index);
 }
 
 .message.message--system.message-highlight::before {
-  top: -1px;
-  bottom: -1px;
-  left: var(--message-highlight-left, -2px);
-  width: var(--message-highlight-width, calc(100% + 4px));
+  top: var(--chat-message-highlight-message-highlight-top-2);
+  bottom: var(--chat-message-highlight-message-highlight-bottom-2);
+  left: var(--chat-message-highlight-message-highlight-left-2);
+  width: var(--chat-message-highlight-message-highlight-width-2);
   border-radius: 0;
 }
 
 .message--media-only.message-highlight::before {
   right: auto;
-  left: var(--message-highlight-left, -10px);
-  width: var(--message-highlight-width, calc(100% + 20px));
+  left: var(--chat-message-highlight-message-highlight-left-3);
+  width: var(--chat-message-highlight-message-highlight-width-3);
 }
 
 .message__bubble--fragment-highlighted > .message__content {
   position: relative;
-  z-index: 2;
+  z-index: var(--chat-message-highlight-message-content-z-index);
 }
 
 .message-fragment-highlight-layer {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: var(--chat-message-highlight-message-fragment-highlight-layer-z-index);
   pointer-events: none;
 }
 
@@ -56,10 +106,10 @@
   position: absolute;
   display: block;
   pointer-events: none;
-  border-radius: 0.18em;
+  border-radius: var(--chat-message-highlight-message-fragment-highlight-border-radius);
   background: color-mix(in srgb, var(--participant-accent, var(--teal-soft)) 38%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--participant-accent, var(--teal-soft)) 52%, transparent);
-  animation: messageFragmentPulse 2.4s ease-in-out both;
+  box-shadow: var(--chat-message-highlight-message-fragment-highlight-box-shadow);
+  animation: var(--chat-message-highlight-message-fragment-highlight-animation);
 }
 
 @keyframes messageFragmentPulse {
@@ -68,19 +118,19 @@
   }
 
   14% {
-    opacity: 0.76;
+    opacity: var(--chat-message-highlight-local-fragment-pulse-opacity-early);
   }
 
   30% {
-    opacity: 0.24;
+    opacity: var(--chat-message-highlight-local-fragment-pulse-opacity-mid);
   }
 
   47% {
-    opacity: 0.68;
+    opacity: var(--chat-message-highlight-local-fragment-pulse-opacity-late);
   }
 
   63% {
-    opacity: 0.2;
+    opacity: var(--chat-message-highlight-local-fragment-pulse-opacity-faint);
   }
 
   100% {
@@ -95,22 +145,22 @@
   }
 
   12% {
-    opacity: 0.48;
+    opacity: var(--chat-message-highlight-local-message-highlight-pulse-opacity-early);
     animation-timing-function: ease-in-out;
   }
 
   28% {
-    opacity: 0.13;
+    opacity: var(--chat-message-highlight-local-message-highlight-pulse-opacity-mid);
     animation-timing-function: ease-in-out;
   }
 
   40% {
-    opacity: 0.42;
+    opacity: var(--chat-message-highlight-local-message-highlight-pulse-opacity-late);
     animation-timing-function: ease-in-out;
   }
 
   50% {
-    opacity: 0.12;
+    opacity: var(--chat-message-highlight-local-message-highlight-pulse-opacity-faint);
     animation-timing-function: linear;
   }
 

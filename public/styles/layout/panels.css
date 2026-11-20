@@ -3,6 +3,55 @@
 }
 
 .chat-area {
+  --layout-panels-chat-area-border: 1px solid var(--glass-border-strong);
+  --layout-panels-chat-area-backdrop-filter: blur(16px);
+  --layout-panels-chat-area-transition: opacity 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chat-area::before,
+.session-toolbar::before {
+  --layout-panels-session-toolbar-background: linear-gradient(180deg, var(--white-alpha-05), transparent 22%),
+    radial-gradient(circle at top right, var(--amber-glow-soft), transparent 60%);
+}
+
+.session-view.session-view--chat-collapsed[data-chat-dock="bottom"]
+  .player-frame:not(.mini-player-surface) {
+  --layout-panels-mini-player-surface-border-bottom: 1px solid var(--glass-border-strong);
+}
+
+.session-view[data-chat-dock="bottom"] .chat-area {
+  --layout-panels-chat-area-border-left: 1px solid var(--glass-border-strong);
+}
+
+.session-view[data-chat-dock="right"] .chat-area > .message-form {
+  --layout-panels-message-form-right: 18px;
+}
+
+.session-view[data-chat-dock="bottom"].session-view--chat-bottom-collapse-visual .chat-area {
+  --layout-panels-chat-area-transition-2: clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.session-view[data-chat-dock="bottom"].session-view--chat-bottom-collapse-visual.session-view--chat-bottom-curtain-active .chat-area {
+  --layout-panels-chat-area-clip-path: inset(0 0 100% 0);
+}
+
+.session-view[data-chat-dock="bottom"].session-view--chat-bottom-expand-visual .chat-area {
+  --layout-panels-chat-area-clip-path-2: inset(0 0 100% 0);
+  --layout-panels-chat-area-transition-3: clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease 60ms;
+}
+
+.session-view[data-chat-dock="bottom"].session-view--chat-bottom-pc-collapse-visual.session-view--chat-bottom-curtain-active .chat-area {
+  --layout-panels-chat-area-clip-path-3: inset(0 0 var(--chat-bottom-curtain-clip, 100%) 0);
+}
+
+.session-view[data-chat-dock="bottom"].session-view--chat-bottom-pc-expand-visual .chat-area {
+  --layout-panels-chat-area-clip-path-4: inset(0 0 var(--chat-bottom-curtain-clip, 100%) 0);
+}
+
+.chat-area {
   position: relative;
   height: 100%;
   min-width: 0;
@@ -11,15 +60,14 @@
   grid-area: chat;
   grid-template-rows: auto minmax(0, 1fr);
   padding: 0;
-  border: 1px solid var(--glass-border-strong);
+  border: var(--layout-panels-chat-area-border);
   border-left: 0;
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: var(--glass-bg);
   box-shadow: var(--shadow-lg);
-  backdrop-filter: blur(16px);
+  backdrop-filter: var(--layout-panels-chat-area-backdrop-filter);
   transition:
-    opacity 220ms ease,
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    var(--layout-panels-chat-area-transition);
   overflow-x: hidden;
   overflow-y: hidden;
   will-change: opacity, transform;
@@ -33,8 +81,7 @@
   inset: 0;
   border-radius: inherit;
   background:
-    linear-gradient(180deg, var(--white-alpha-05), transparent 22%),
-    radial-gradient(circle at top right, var(--amber-glow-soft), transparent 60%);
+    var(--layout-panels-session-toolbar-background);
   content: "";
   pointer-events: none;
 }
@@ -66,7 +113,7 @@
 /* Al contraer el dock inferior, el reproductor vuelve a ser un panel cerrado. */
 .session-view.session-view--chat-collapsed[data-chat-dock="bottom"]
   .player-frame:not(.mini-player-surface) {
-  border-bottom: 1px solid var(--glass-border-strong);
+  border-bottom: var(--layout-panels-mini-player-surface-border-bottom);
 }
 
 /* Si el chat inferior queda contraído con espacio lateral visible, el video
@@ -80,7 +127,7 @@
 .session-view[data-chat-dock="bottom"] .chat-area {
   padding-top: 0;
   border-top: 0;
-  border-left: 1px solid var(--glass-border-strong);
+  border-left: var(--layout-panels-chat-area-border-left);
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   overflow-anchor: none;
 }
@@ -98,7 +145,7 @@
 
 .session-view[data-chat-dock="right"] .chat-area > .message-form {
   width: auto;
-  right: 18px;
+  right: var(--layout-panels-message-form-right);
 }
 
 .session-view.session-view--chat-collapsed .chat-area {
@@ -123,26 +170,24 @@
   opacity: 1;
   transform: none;
   transition:
-    clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 220ms ease;
+    var(--layout-panels-chat-area-transition-2);
   will-change: clip-path, opacity;
 }
 
 /* Al contraer, la cortina sube desde el borde inferior hacia la unión. */
 .session-view[data-chat-dock="bottom"].session-view--chat-bottom-collapse-visual.session-view--chat-bottom-curtain-active .chat-area {
-  clip-path: inset(0 0 100% 0);
+  clip-path: var(--layout-panels-chat-area-clip-path);
   opacity: 0;
 }
 
 /* Al expandir, la fila ya está reservada pero permanece oculta hasta que la
    cortina baje desde la unión superior. */
 .session-view[data-chat-dock="bottom"].session-view--chat-bottom-expand-visual .chat-area {
-  clip-path: inset(0 0 100% 0);
+  clip-path: var(--layout-panels-chat-area-clip-path-2);
   opacity: 0;
   transform: none;
   transition:
-    clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 220ms ease 60ms;
+    var(--layout-panels-chat-area-transition-3);
   will-change: clip-path, opacity;
 }
 
@@ -168,12 +213,12 @@
 }
 
 .session-view[data-chat-dock="bottom"].session-view--chat-bottom-pc-collapse-visual.session-view--chat-bottom-curtain-active .chat-area {
-  clip-path: inset(0 0 var(--chat-bottom-curtain-clip, 100%) 0);
+  clip-path: var(--layout-panels-chat-area-clip-path-3);
   opacity: 1;
 }
 
 .session-view[data-chat-dock="bottom"].session-view--chat-bottom-pc-expand-visual .chat-area {
-  clip-path: inset(0 0 var(--chat-bottom-curtain-clip, 100%) 0);
+  clip-path: var(--layout-panels-chat-area-clip-path-4);
   opacity: 1;
   transform: none;
   transition: none;

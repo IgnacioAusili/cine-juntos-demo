@@ -39,6 +39,9 @@
   --reaction-selected-surface: color-mix(in srgb, var(--reaction-panel-amber) 40%, transparent);
   --reaction-selected-hover-surface: color-mix(in srgb, var(--reaction-panel-amber) 48%, transparent);
   --reaction-hover-surface: color-mix(in srgb, var(--reaction-panel-amber) 40%, transparent);
+}
+
+.message__reaction-tools {
   position: absolute;
   display: flex;
   width: fit-content;
@@ -199,6 +202,20 @@
   transform: translateY(var(--reaction-picker-lower-offset));
 }
 
+.message:not(.message--system).message--text-selected .message__reaction-picker {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0ms, 0ms, var(--reaction-motion-duration);
+}
+
+.message:not(.message--system).message--reaction-button-dismissed .message__reaction-picker {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0ms, 0ms, var(--reaction-motion-duration);
+}
+
 .message__reaction-chip:hover,
 .message__reaction-chip:focus-visible {
   background: var(--reaction-hover-surface);
@@ -213,6 +230,16 @@
 .message__reaction-chip:focus-visible {
   outline: var(--reaction-focus-size) solid var(--reaction-amber);
   outline-offset: var(--reaction-focus-size);
+}
+
+.message:not(.message--system) .message__reaction-picker.message__reaction-picker--open,
+.message:not(.message--system).message--reaction-button-dismissed .message__reaction-picker.message__reaction-picker--open {
+  visibility: visible;
+  opacity: var(--reaction-visible-opacity);
+  filter: blur(var(--reaction-clear-blur));
+  pointer-events: auto;
+  transform: translateY(var(--reaction-picker-lower-offset));
+  transition-delay: 0ms;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -293,30 +320,6 @@
     outline: var(--reaction-focus-size) solid var(--reaction-amber);
     outline-offset: var(--reaction-focus-size);
   }
-}
-
-.message:not(.message--system) .message__reaction-picker.message__reaction-picker--open,
-.message:not(.message--system).message--reaction-button-dismissed .message__reaction-picker.message__reaction-picker--open {
-  visibility: visible;
-  opacity: var(--reaction-visible-opacity);
-  filter: blur(var(--reaction-clear-blur));
-  pointer-events: auto;
-  transform: translateY(var(--reaction-picker-lower-offset));
-  transition-delay: 0ms;
-}
-
-.message:not(.message--system).message--text-selected .message__reaction-picker {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition-delay: 0ms, 0ms, var(--reaction-motion-duration);
-}
-
-.message:not(.message--system).message--reaction-button-dismissed .message__reaction-picker {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition-delay: 0ms, 0ms, var(--reaction-motion-duration);
 }
 
 @media (prefers-reduced-motion: reduce) {

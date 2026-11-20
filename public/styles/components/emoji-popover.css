@@ -21,19 +21,64 @@
 }
 
 .emoji-popover {
+  --components-emoji-popover-emoji-popover-z-index: 9000;
+  --components-emoji-popover-emoji-popover-max-width: calc(100vw - 16px);
+  --components-emoji-popover-emoji-popover-gap: 2px;
+  --components-emoji-popover-emoji-popover-padding: 6px;
+}
+
+.emoji-popover__page {
+  --components-emoji-popover-emoji-popover-page-gap: 2px;
+}
+
+.app-shell:fullscreen .emoji-popover__track {
+  --components-emoji-popover-emoji-popover-track-z-index: 1;
+}
+
+body.page-context--fullscreen #sessionView .chat-area > .emoji-popover {
+  --components-emoji-popover-emoji-popover-max-width-2: calc(100vw - 16px);
+}
+
+.emoji-popover .emoji-popover__option {
+  --components-emoji-popover-emoji-popover-option-z-index: 1;
+}
+
+.emoji-popover__svg path {
+  --components-emoji-popover-emoji-popover-svg-fill: var(--emoji-popover-background, rgb(29, 36, 40));
+  --components-emoji-popover-emoji-popover-svg-stroke: var(--emoji-popover-border, rgb(59, 65, 69));
+  --components-emoji-popover-emoji-popover-svg-stroke-width: var(--emoji-popover-border-width, 1px);
+}
+
+.emoji-popover__option {
+  --components-emoji-popover-emoji-popover-option-aspect-ratio: 1;
+  --components-emoji-popover-emoji-popover-option-border-radius: 8px;
+  --components-emoji-popover-emoji-popover-option-font-size: 0.82rem;
+  --components-emoji-popover-emoji-popover-option-line-height: 1;
+}
+
+.emoji-popover.emoji-popover--paged .emoji-popover__page {
+  --components-emoji-popover-emoji-popover-page-flex: 0 0 100%;
+}
+
+.emoji-popover__option:hover,
+.emoji-popover__option:focus-visible {
+  --components-emoji-popover-emoji-popover-option-background: rgba(255, 255, 255, 0.09);
+}
+
+.emoji-popover {
   position: fixed;
-  z-index: 9000;
+  z-index: var(--components-emoji-popover-emoji-popover-z-index);
   display: block;
   width: var(--emoji-popover-width);
-  max-width: calc(100vw - 16px);
-  gap: 2px;
+  max-width: var(--components-emoji-popover-emoji-popover-max-width);
+  gap: var(--components-emoji-popover-emoji-popover-gap);
   border: 0;
   border-radius: 0;
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow: none;
-  padding: 6px;
+  padding: var(--components-emoji-popover-emoji-popover-padding);
   box-sizing: border-box;
   overflow: visible;
   overscroll-behavior: contain;
@@ -44,6 +89,13 @@
     opacity var(--emoji-popover-transition-duration) ease,
     visibility 0s linear var(--emoji-popover-transition-duration);
   pointer-events: none;
+}
+
+/* En fullscreen el picker pasa a ser hijo del chat, cuyas reglas de cortina
+   fijan el ancho de sus hijos. Debe conservar su propio ancho compacto. */
+body.page-context--fullscreen #sessionView .chat-area > .emoji-popover {
+  width: var(--emoji-popover-width);
+  max-width: var(--components-emoji-popover-emoji-popover-max-width-2);
 }
 
 .emoji-popover__fog {
@@ -61,7 +113,7 @@
   width: 100%;
   grid-template-columns: repeat(var(--emoji-page-columns, 7), minmax(0, 1fr));
   grid-auto-rows: minmax(0, auto);
-  gap: 2px;
+  gap: var(--components-emoji-popover-emoji-popover-page-gap);
   align-content: start;
 }
 
@@ -77,41 +129,34 @@
 
 .app-shell:fullscreen .emoji-popover__track {
   position: relative;
-  z-index: 1;
-}
-
-/* En fullscreen el picker pasa a ser hijo del chat, cuyas reglas de cortina
-   fijan el ancho de sus hijos. Debe conservar su propio ancho compacto. */
-:root body.page-context--fullscreen .app-shell .session-view .chat-area > .emoji-popover {
-  width: var(--emoji-popover-width);
-  max-width: calc(100vw - 16px);
+  z-index: var(--components-emoji-popover-emoji-popover-track-z-index);
 }
 
 .emoji-popover .emoji-popover__option {
   position: relative;
-  z-index: 1;
+  z-index: var(--components-emoji-popover-emoji-popover-option-z-index);
 }
 
 .emoji-popover__svg path {
-  fill: var(--emoji-popover-background, rgb(29, 36, 40));
-  stroke: var(--emoji-popover-border, rgb(59, 65, 69));
-  stroke-width: var(--emoji-popover-border-width, 1px);
+  fill: var(--components-emoji-popover-emoji-popover-svg-fill);
+  stroke: var(--components-emoji-popover-emoji-popover-svg-stroke);
+  stroke-width: var(--components-emoji-popover-emoji-popover-svg-stroke-width);
   stroke-linejoin: round;
 }
 
 .emoji-popover__option {
   display: grid;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: var(--components-emoji-popover-emoji-popover-option-aspect-ratio);
   place-items: center;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--components-emoji-popover-emoji-popover-option-border-radius);
   background: transparent;
   color: var(--text);
   font-family: var(--emoji-font-family);
   font-variant-emoji: emoji;
-  font-size: 0.82rem;
-  line-height: 1;
+  font-size: var(--components-emoji-popover-emoji-popover-option-font-size);
+  line-height: var(--components-emoji-popover-emoji-popover-option-line-height);
   padding: 0;
   overflow: visible;
 }
@@ -144,7 +189,7 @@
 }
 
 .emoji-popover.emoji-popover--paged .emoji-popover__page {
-  flex: 0 0 100%;
+  flex: var(--components-emoji-popover-emoji-popover-page-flex);
   height: 100%;
   grid-template-rows: repeat(var(--emoji-page-rows, 1), minmax(0, 1fr));
   align-content: stretch;
@@ -166,5 +211,5 @@
 
 .emoji-popover__option:hover,
 .emoji-popover__option:focus-visible {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--components-emoji-popover-emoji-popover-option-background);
 }

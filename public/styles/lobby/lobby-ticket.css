@@ -99,7 +99,7 @@
   left: var(--lobby-ticket-stub-width, var(--lobby-ticket-stub-default-width));
   width: var(--lobby-ticket-perforation-size);
   height: var(--lobby-ticket-perforation-size);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--bg);
   box-shadow:
     var(--lobby-ticket-perforation-outline),

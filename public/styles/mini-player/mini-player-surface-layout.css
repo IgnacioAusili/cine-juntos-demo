@@ -46,7 +46,6 @@
   --mini-player-system-group-toggle-inline-size: 22px;
   --mini-player-system-group-toggle-block-size: 16px;
   --mini-player-scroll-enter-offset: 12px;
-  container: mini-player / size;
 }
 
 .mini-player-surface .player-chat {
@@ -88,6 +87,10 @@
 
 .mini-player-surface .message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger {
   --mini-player-composer-emoji-trigger-color: var(--white-alpha-68);
+}
+
+.mini-player-surface {
+  container: mini-player / size;
 }
 /* En la miniatura el chat usa el mismo maximo fijo del overlay normal y queda
    por encima de la barra de controles cuando ambas superficies coinciden. */
@@ -173,7 +176,7 @@
   flex-basis: var(--mini-player-chat-toggle-size);
   margin-top: var(--mini-player-chat-toggle-top-offset);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   box-shadow: none;
   color: var(--text-soft);

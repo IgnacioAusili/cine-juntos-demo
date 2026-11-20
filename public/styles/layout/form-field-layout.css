@@ -197,7 +197,7 @@
   place-items: center;
   padding: 0;
   border: var(--video-hosting-help-button-outline-width) solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--muted-2);
   cursor: pointer;
@@ -280,7 +280,7 @@
 .session-toolbar__load-button-tooltip {
   display: inline-flex;
   flex: 0 0 auto;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .session-toolbar__load-button-tooltip--disabled {

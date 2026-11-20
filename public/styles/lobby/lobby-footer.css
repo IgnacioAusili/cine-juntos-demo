@@ -74,7 +74,7 @@
   height: var(--lobby-about-button-size);
   place-items: center;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0;
   background: transparent;
   color: var(--teal);
@@ -92,7 +92,7 @@
   height: 100%;
   place-items: center;
   border: var(--border-width-thin) solid var(--lobby-about-border-color);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--lobby-about-surface-color);
   color: inherit;
   box-shadow: var(--lobby-about-visual-shadow);
@@ -153,7 +153,7 @@ body:not(.page-context--lobby) .lobby-screen__about-button {
   align-self: start;
   padding: var(--lobby-live-badge-padding);
   border: var(--border-width-thin) solid var(--teal-alpha-32);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--lobby-live-badge-background);
   color: var(--teal);
   font-size: var(--lobby-live-badge-font-size);
@@ -171,7 +171,7 @@ body:not(.page-context--lobby) .live-badge {
 .live-badge__dot {
   width: var(--lobby-live-badge-dot-size);
   height: var(--lobby-live-badge-dot-size);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--teal);
   box-shadow: var(--lobby-live-badge-dot-shadow);
   animation: livePulse var(--lobby-live-badge-pulse-duration) ease-in-out infinite;

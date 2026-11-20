@@ -221,7 +221,7 @@
     height: var(--mobile-collapse-icon-anchor-size);
     flex-basis: var(--mobile-collapse-icon-anchor-size);
     border: var(--border-width-thin) solid var(--white-alpha-20);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--surface-dark-alpha-90);
     box-shadow: var(--shadow-floating-control);
   }

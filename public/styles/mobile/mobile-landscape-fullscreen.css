@@ -22,8 +22,74 @@
 /* En landscape angosto el chat lateral conserva la composicion de escritorio.
    El modo vertical sigue usando la navegacion apilada definida en mobile.css. */
 @media (hover: none) and (pointer: coarse) {
+
   body.page-context--fullscreen {
-    width: var(--app-viewport-width, 100vw);
+    --mobile-mobile-landscape-fullscreen-page-context-fullscreen-width: var(--app-viewport-width, 100vw);}}
+@media (hover: none) and (pointer: coarse) {
+
+  body.page-context--fullscreen .app-shell {
+    --mobile-mobile-landscape-fullscreen-app-shell-width: var(--app-viewport-width, 100vw);}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-tools {
+    --mobile-mobile-landscape-fullscreen-chat-tools-gap: 4px;
+    --mobile-mobile-landscape-fullscreen-chat-tools-padding-top: 1px;
+    --mobile-mobile-landscape-fullscreen-chat-tools-padding-bottom: 1px;
+    --mobile-mobile-landscape-fullscreen-chat-tools-gap-2: 4px;
+    --mobile-mobile-landscape-fullscreen-chat-tools-transition: opacity 220ms ease,
+      padding 220ms ease;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-tools__actions {
+    --mobile-mobile-landscape-fullscreen-chat-tools-actions-gap: 4px;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] #dockChatButton {
+    --mobile-mobile-landscape-fullscreen-session-view-width: 24px;
+    --mobile-mobile-landscape-fullscreen-session-view-min-height: 24px;
+    --mobile-mobile-landscape-fullscreen-session-view-height: 24px;
+    --mobile-mobile-landscape-fullscreen-session-view-flex-basis: 24px;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape #sessionView[data-chat-dock="bottom"] .chat-area {
+    --mobile-mobile-landscape-fullscreen-chat-area-gap: 3px;
+    --mobile-mobile-landscape-fullscreen-chat-area-grid-template-rows: 38px minmax(0, 1fr);
+    --mobile-mobile-landscape-fullscreen-chat-area-transition: grid-template-rows 220ms ease;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape #sessionView:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
+    --mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-width: 38px;
+    --mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-height: 38px;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape #sessionView:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area__collapse-handle {
+    --mobile-mobile-landscape-fullscreen-chat-area-collapse-handle-width: 32px;
+    --mobile-mobile-landscape-fullscreen-chat-area-collapse-handle-height: 32px;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape #sessionView.session-view--chat-header-collapsed[data-chat-dock="bottom"] .chat-tools {
+    --mobile-mobile-landscape-fullscreen-chat-tools-z-index: 14;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape #sessionView[data-chat-dock="bottom"] .chat-tools > :not(.chat-area__collapse-hover-zone) {
+    --mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-transition: opacity 220ms ease, visibility 0s linear;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape #sessionView.session-view--chat-header-collapsed[data-chat-dock="bottom"] .chat-area {
+    --mobile-mobile-landscape-fullscreen-chat-area-gap-2: 3px;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape #sessionView.session-view--chat-header-collapsed
+    .chat-tools > :not(.chat-area__collapse-hover-zone) {
+    --mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-transition-2: opacity 220ms ease, visibility 0s linear 220ms;}}
+@media (hover: none) and (pointer: coarse) {
+
+  html.page-context--viewport-landscape #sessionView.session-view--chat-header-collapsed
+    .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+    --mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-top: calc(38px / 2);}}
+@media (hover: none) and (pointer: coarse) {
+  body.page-context--fullscreen {
+    width: var(--mobile-mobile-landscape-fullscreen-page-context-fullscreen-width);
     height: var(--app-viewport-height);
     min-height: 0;
     overflow: visible;
@@ -33,7 +99,7 @@
     position: fixed;
     inset: var(--app-viewport-offset-top, 0px) auto auto var(--app-viewport-offset-left, 0px);
     display: grid;
-    width: var(--app-viewport-width, 100vw);
+    width: var(--mobile-mobile-landscape-fullscreen-app-shell-width);
     height: var(--app-viewport-height);
     min-width: 0;
     min-height: 0;
@@ -113,19 +179,19 @@
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-tools {
-    gap: 4px;
+    gap: var(--mobile-mobile-landscape-fullscreen-chat-tools-gap);
     padding-inline: var(--chat-tools-inline-gutter);
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-tools__actions {
-    gap: 4px;
+    gap: var(--mobile-mobile-landscape-fullscreen-chat-tools-actions-gap);
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] #dockChatButton {
-    width: 24px;
-    min-height: 24px;
-    height: 24px;
-    flex-basis: 24px;
+    width: var(--mobile-mobile-landscape-fullscreen-session-view-width);
+    min-height: var(--mobile-mobile-landscape-fullscreen-session-view-min-height);
+    height: var(--mobile-mobile-landscape-fullscreen-session-view-height);
+    flex-basis: var(--mobile-mobile-landscape-fullscreen-session-view-flex-basis);
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .o-workspace {
@@ -145,23 +211,23 @@
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-area {
-    gap: 3px;
-    grid-template-rows: 38px minmax(0, 1fr);
-    transition: grid-template-rows 220ms ease;
+    gap: var(--mobile-mobile-landscape-fullscreen-chat-area-gap);
+    grid-template-rows: var(--mobile-mobile-landscape-fullscreen-chat-area-grid-template-rows);
+    transition: var(--mobile-mobile-landscape-fullscreen-chat-area-transition);
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
+  html.page-context--viewport-landscape #sessionView:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
     /* El control es hijo de .chat-area: top: 0 coincide con la unión
        superior del panel, sin mezclar coordenadas del workspace. */
     top: 0;
-    width: 38px;
-    height: 38px;
+    width: var(--mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-width);
+    height: var(--mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-height);
     transform: translate(-50%, -50%);
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area__collapse-handle {
-    width: 32px;
-    height: 32px;
+  html.page-context--viewport-landscape #sessionView:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area__collapse-handle {
+    width: var(--mobile-mobile-landscape-fullscreen-chat-area-collapse-handle-width);
+    height: var(--mobile-mobile-landscape-fullscreen-chat-area-collapse-handle-height);
   }
 
   html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-tools {
@@ -172,17 +238,16 @@
     /* La flecha se ancla al centro geométrico del header. El contenido
        restante debe tener el mismo centro: padding simétrico evita que el
        track normal quede un píxel más abajo. */
-    padding-top: 1px;
-    padding-bottom: 1px;
+    padding-top: var(--mobile-mobile-landscape-fullscreen-chat-tools-padding-top);
+    padding-bottom: var(--mobile-mobile-landscape-fullscreen-chat-tools-padding-bottom);
     padding-inline: var(--chat-tools-inline-gutter);
-    gap: 4px;
+    gap: var(--mobile-mobile-landscape-fullscreen-chat-tools-gap-2);
     overflow: hidden;
     transition:
-      opacity 220ms ease,
-      padding 220ms ease;
+      var(--mobile-mobile-landscape-fullscreen-chat-tools-transition);
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-tools > * {
+  html.page-context--viewport-landscape #sessionView[data-chat-dock="bottom"] .chat-tools > * {
     align-self: center;
     transform: none;
   }
@@ -190,49 +255,43 @@
   /* Al plegarse solo el contenido del header, la flecha sigue siendo el
      control visible para recuperar la cabecera. El ancho landscape del móvil
      no entra en el bloque portrait de mobile.css, por eso se declara aquí. */
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"] .chat-tools {
+  html.page-context--viewport-landscape #sessionView.session-view--chat-header-collapsed[data-chat-dock="bottom"] .chat-tools {
     opacity: 1;
     pointer-events: auto;
     /* La fila de mensajes ocupa el espacio liberado por el header. El
        control debe permanecer por encima de esa fila y poder sobresalir del
        alto reducido del header. */
     position: relative;
-    z-index: 14;
+    z-index: var(--mobile-mobile-landscape-fullscreen-chat-tools-z-index);
     overflow: visible;
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"]
+  html.page-context--viewport-landscape #sessionView.session-view--chat-header-collapsed
     .chat-tools > :not(.chat-area__collapse-hover-zone) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .chat-tools > :not(.chat-area__collapse-hover-zone) {
-    transition: opacity 220ms ease, visibility 0s linear;
+  html.page-context--viewport-landscape #sessionView[data-chat-dock="bottom"] .chat-tools > :not(.chat-area__collapse-hover-zone) {
+    transition: var(--mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-transition);
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"] .chat-area {
-    gap: 3px;
+  html.page-context--viewport-landscape #sessionView.session-view--chat-header-collapsed[data-chat-dock="bottom"] .chat-area {
+    gap: var(--mobile-mobile-landscape-fullscreen-chat-area-gap-2);
     grid-template-rows: 0 minmax(0, 1fr);
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"]
+  html.page-context--viewport-landscape #sessionView.session-view--chat-header-collapsed
     .chat-tools > :not(.chat-area__collapse-hover-zone) {
-    transition: opacity 220ms ease, visibility 0s linear 220ms;
+    transition: var(--mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-transition-2);
   }
 
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"]
-    .chat-area > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+  html.page-context--viewport-landscape #sessionView.session-view--chat-header-collapsed
+    .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
     /* .chat-tools se reduce a 0px al ocultar el header. Mantener el punto
        medio de su altura original evita que la flecha se desplace con la fila. */
-    top: calc(38px / 2);
+    top: var(--mobile-mobile-landscape-fullscreen-chat-area-collapse-hover-zone-top);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;

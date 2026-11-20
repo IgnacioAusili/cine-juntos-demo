@@ -1,3 +1,19 @@
+.message-form.message-form--over-limit .message-form__input-wrapper,.message-form.message-form--overlay.message-form--over-limit .message-form__input-wrapper {
+  --chat-char-counter-local-message-form-input-wrapper-border-color: rgba(233, 68, 68, 0.65);
+}
+
+.message-form.message-form--over-limit .icon-button--send,.message-form.message-form--overlay.message-form--over-limit .icon-button--send {
+  --chat-char-counter-local-icon-button-send-opacity: 0.9;
+}
+
+.char-counter--shake {
+  --chat-char-counter-local-char-counter-shake-animation: counterShake 0.45s ease;
+  --chat-char-counter-local-char-counter-shake-offset-left-large: -4px;
+  --chat-char-counter-local-char-counter-shake-offset-right-large: 4px;
+  --chat-char-counter-local-char-counter-shake-offset-left-small: -3px;
+  --chat-char-counter-local-char-counter-shake-offset-right-small: 3px;
+}
+
 .char-counter {
   display: none;
 }
@@ -7,12 +23,12 @@
 }
 
 .message-form.message-form--over-limit .message-form__input-wrapper,.message-form.message-form--overlay.message-form--over-limit .message-form__input-wrapper {
-  border-color: rgba(233, 68, 68, 0.65);
+  border-color: var(--chat-char-counter-local-message-form-input-wrapper-border-color);
   box-shadow: none;
 }
 
 .message-form.message-form--over-limit .icon-button--send,.message-form.message-form--overlay.message-form--over-limit .icon-button--send {
-  opacity: 0.9;
+  opacity: var(--chat-char-counter-local-icon-button-send-opacity);
   cursor: not-allowed;
   pointer-events: auto;
 }
@@ -28,7 +44,7 @@
 }
 
 .char-counter--shake {
-  animation: counterShake 0.45s ease;
+  animation: var(--chat-char-counter-local-char-counter-shake-animation);
 }
 
 @keyframes counterShake {
@@ -38,18 +54,18 @@
   }
 
   20% {
-    transform: translateX(-4px);
+    transform: translateX(var(--chat-char-counter-local-char-counter-shake-offset-left-large));
   }
 
   40% {
-    transform: translateX(4px);
+    transform: translateX(var(--chat-char-counter-local-char-counter-shake-offset-right-large));
   }
 
   60% {
-    transform: translateX(-3px);
+    transform: translateX(var(--chat-char-counter-local-char-counter-shake-offset-left-small));
   }
 
   80% {
-    transform: translateX(3px);
+    transform: translateX(var(--chat-char-counter-local-char-counter-shake-offset-right-small));
   }
 }

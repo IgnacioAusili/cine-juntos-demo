@@ -216,7 +216,7 @@ video::-webkit-media-controls-fullscreen-button {
 }
 
 .player-status-badge .sync-status__dot {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--pure-white);
   transition: var(--player-status-dot-transition);
 }

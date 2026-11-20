@@ -1,17 +1,26 @@
 .player-chat__header {
+  --chat-overlay-header-local-player-chat-header-gap: 4px;
+  --chat-overlay-header-local-player-chat-header-padding: 0 8px 0 10px;
+}
+
+.player-chat__header-actions {
+  --chat-overlay-header-local-player-chat-header-actions-gap: 4px;
+}
+
+.player-chat__header {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 4px;
-  padding: 0 8px 0 10px;
+  gap: var(--chat-overlay-header-local-player-chat-header-gap);
+  padding: var(--chat-overlay-header-local-player-chat-header-padding);
 }
 
 .player-chat__header-actions {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: 4px;
+  gap: var(--chat-overlay-header-local-player-chat-header-actions-gap);
   min-width: 0;
 }
 

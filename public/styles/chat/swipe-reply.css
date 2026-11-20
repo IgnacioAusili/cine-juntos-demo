@@ -2,6 +2,40 @@
   --reply-swipe-reserve: 64px;
 }
 
+.message__bubble-row > .message__bubble {
+  --chat-swipe-reply-message-bubble-z-index: 1;
+}
+
+.message__swipe-reply-hint-wrapper {
+  --chat-swipe-reply-message-swipe-reply-hint-wrapper-z-index: 2;
+}
+
+.message__swipe-reply-hint {
+  --chat-swipe-reply-message-swipe-reply-hint-width: 26px;
+  --chat-swipe-reply-message-swipe-reply-hint-height: 26px;
+  --chat-swipe-reply-message-swipe-reply-hint-transform: translate(13px, -50%) scale(0.72);
+  --chat-swipe-reply-message-swipe-reply-hint-z-index: 5;
+}
+
+.message.message--mine .message__swipe-reply-hint-wrapper {
+  --chat-swipe-reply-message-swipe-reply-hint-wrapper-order: -1;
+}
+
+.message__swipe-reply-hint svg {
+  --chat-swipe-reply-message-swipe-reply-hint-width-2: 13px;
+  --chat-swipe-reply-message-swipe-reply-hint-height-2: 13px;
+  --chat-swipe-reply-message-swipe-reply-hint-stroke-width: 2.2;
+  --chat-swipe-reply-message-swipe-reply-hint-transform-2: scaleX(-1);
+}
+
+.message:not(.message--mine) .message__swipe-reply-hint {
+  --chat-swipe-reply-message-swipe-reply-hint-transform-3: translate(-13px, -50%) scale(0.72);
+}
+
+.message.message--mine .message__swipe-reply-hint {
+  --chat-swipe-reply-message-swipe-reply-hint-transform-4: translate(13px, -50%) scale(0.72);
+}
+
 .message__bubble-row {
   display: flex;
   position: relative;
@@ -15,7 +49,7 @@
   flex: 0 1 auto;
   max-width: 100%;
   min-width: 0;
-  z-index: 1;
+  z-index: var(--chat-swipe-reply-message-bubble-z-index);
   order: initial;
 }
 
@@ -27,7 +61,7 @@
   height: 0;
   overflow: visible;
   pointer-events: none;
-  z-index: 2;
+  z-index: var(--chat-swipe-reply-message-swipe-reply-hint-wrapper-z-index);
 }
 
 .message__swipe-reply-hint {
@@ -37,14 +71,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: var(--chat-swipe-reply-message-swipe-reply-hint-width);
+  height: var(--chat-swipe-reply-message-swipe-reply-hint-height);
   color: var(--accent-2);
   opacity: 0;
-  transform: translate(13px, -50%) scale(0.72);
+  transform: var(--chat-swipe-reply-message-swipe-reply-hint-transform);
   transform-origin: center;
   pointer-events: none;
-  z-index: 5;
+  z-index: var(--chat-swipe-reply-message-swipe-reply-hint-z-index);
 }
 
 .message__bubble.message--swipe-dragging,
@@ -91,15 +125,15 @@
   margin-inline-start: auto;
   flex: 0 0 0;
   align-self: center;
-  order: -1;
+  order: var(--chat-swipe-reply-message-swipe-reply-hint-wrapper-order);
 }
 
 .message__swipe-reply-hint svg {
   display: block;
-  width: 13px;
-  height: 13px;
-  stroke-width: 2.2;
-  transform: scaleX(-1);
+  width: var(--chat-swipe-reply-message-swipe-reply-hint-width-2);
+  height: var(--chat-swipe-reply-message-swipe-reply-hint-height-2);
+  stroke-width: var(--chat-swipe-reply-message-swipe-reply-hint-stroke-width);
+  transform: var(--chat-swipe-reply-message-swipe-reply-hint-transform-2);
   transform-origin: center;
 }
 
@@ -107,13 +141,13 @@
 .message:not(.message--mine) .message__swipe-reply-hint {
   left: 0;
   right: auto;
-  transform: translate(-13px, -50%) scale(0.72);
+  transform: var(--chat-swipe-reply-message-swipe-reply-hint-transform-3);
 }
 
 .message.message--mine .message__swipe-reply-hint {
   right: 0;
   left: auto;
-  transform: translate(13px, -50%) scale(0.72);
+  transform: var(--chat-swipe-reply-message-swipe-reply-hint-transform-4);
 }
 
 .message__bubble.message--swipe-ready + .message__swipe-reply-hint-wrapper .message__swipe-reply-hint {

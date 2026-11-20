@@ -4,9 +4,19 @@
    movimiento. La fila se interpola al mismo tiempo que la cortina del chat;
    así no queda una pausa entre ambos estados. */
 @media (hover: none) and (pointer: coarse) {
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"].session-view--chat-bottom-mobile-collapse-visual .o-workspace,
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"].session-view--chat-bottom-mobile-expand-visual .o-workspace {
-    transition: none !important;
+  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"].session-view--chat-bottom-mobile-expand-visual .chat-area {
+    --mobile-mobile-dock-transitions-local-chat-area-clip-path: inset(0 0 100% 0);
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .session-view--chat-bottom-mobile-collapse-visual.session-view--chat-bottom-mobile-curtain-active .chat-area {
+    --mobile-mobile-dock-transitions-local-chat-area-clip-path-2: inset(0 0 100% 0);
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  #sessionView[data-chat-dock="bottom"].session-view--chat-bottom-mobile-collapse-visual .o-workspace,
+  #sessionView[data-chat-dock="bottom"].session-view--chat-bottom-mobile-expand-visual .o-workspace {
+    transition: none;
   }
 
   body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"].session-view--chat-bottom-mobile-collapse-visual .chat-area,
@@ -25,17 +35,17 @@
   }
 
   body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"].session-view--chat-bottom-mobile-expand-visual .chat-area {
-    clip-path: inset(0 0 100% 0);
+    clip-path: var(--mobile-mobile-dock-transitions-local-chat-area-clip-path);
   }
 
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"].session-view--chat-bottom-mobile-collapse-visual.session-view--chat-bottom-mobile-curtain-active .chat-area {
-    clip-path: inset(0 0 100% 0);
+  .session-view--chat-bottom-mobile-collapse-visual.session-view--chat-bottom-mobile-curtain-active .chat-area {
+    clip-path: var(--mobile-mobile-dock-transitions-local-chat-area-clip-path-2);
     /* La cortina recorta el panel desde abajo; no debe convertirse en un
        desvanecido mientras la fila del chat todavía está visible. */
     opacity: 1;
   }
 
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"].session-view--chat-bottom-mobile-expand-visual.session-view--chat-bottom-mobile-curtain-active .chat-area {
+  .session-view--chat-bottom-mobile-expand-visual.session-view--chat-bottom-mobile-curtain-active .chat-area {
     clip-path: inset(0 0 0 0);
     opacity: 1;
   }

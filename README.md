@@ -1,151 +1,120 @@
 # Cine Juntos
 
-App estatica para crear una sala, cargar un link directo de video y sincronizar reproduccion + chat.
+![Ícono de Cine Juntos](public/favicon.svg)
 
-## Licencia y responsabilidad
+**Mirar, chatear y compartir.**
 
-El proyecto se distribuye bajo la **GNU General Public License v3.0 (GPLv3)**. Consulta el archivo
-[LICENSE](./LICENSE) para conocer los términos aplicables.
+## Descripción
 
-Cine Juntos no aloja ni distribuye videos: solo reproduce enlaces aportados por sus usuarios. El
-creador no se responsabiliza por el contenido reproducido ni por el uso del servicio.
+Cine Juntos es una aplicación web para ver videos en grupo y conversar en una sala compartida. Cada persona puede crear una sala o entrar con un código, cargar un enlace directo a un video y seguir la reproducción sincronizada con los demás.
 
-## Usar localmente
+La aplicación no aloja videos: reproduce enlaces aportados por sus usuarios. También se puede instalar como aplicación web progresiva (PWA) desde un navegador compatible.
 
-```powershell
+**Probar la aplicación:** [ignacioausili.github.io/cine-juntos-demo](https://ignacioausili.github.io/cine-juntos-demo/)
+
+## Capturas
+
+### Portada de escritorio
+
+![Portada de Cine Juntos con el formulario para crear o ingresar a una sala](docs/screenshots/portada.png)
+
+### Sala en escritorio
+
+![Reproductor de video y chat dentro de una sala](docs/screenshots/sala.png)
+
+### Portada en móvil
+
+![Cine Juntos en un iPhone 15](docs/screenshots/movil.png)
+
+### Portada en tablet
+
+![Cine Juntos en un iPad Pro de 11 pulgadas](docs/screenshots/tablet.png)
+
+### Diálogo para retomar un video
+
+![Diálogo que pregunta si se quiere retomar el video desde el tiempo guardado](docs/screenshots/dialogo-retomar.png)
+
+### Chat con una imagen
+
+![Mensaje de chat con una imagen adjunta](docs/screenshots/chat-imagen.png)
+
+### Respuesta a un mensaje
+
+![Respuesta que cita el mensaje con la imagen y muestra emojis](docs/screenshots/chat-respuesta.png)
+
+### Cita y emojis
+
+![Mensaje con formato de cita y conversación con emojis](docs/screenshots/chat-cita-emojis.png)
+
+## Cómo usarla
+
+1. Escribí el nombre que quieras mostrar en el chat.
+2. Elegí **Crear sala** para iniciar una sala nueva, o ingresá un código o enlace de invitación y seleccioná **Entrar**.
+3. Compartí el código o enlace de la sala con las personas que quieras invitar.
+4. Pegá un enlace HTTPS directo a un archivo de video y presioná **Cargar**. Se admiten formatos que pueda reproducir el navegador, como MP4, WebM, Ogg, MOV y M4V.
+5. Usá el reproductor para reproducir, pausar, cambiar la velocidad o avanzar y retroceder. En una sala compartida, esos cambios se sincronizan para los participantes.
+6. Conversá en el chat de la sala. Podés moverlo, ocultarlo o abrirlo sobre el reproductor según el espacio que prefieras.
+
+Para compartir una sala entre distintos dispositivos hace falta una conexión Firebase configurada. Si todavía no está disponible, podés entrar sin conexión para explorar la aplicación en ese navegador; esa sala local no se comparte con otras personas.
+
+Los enlaces a páginas de YouTube, Google Drive o Vimeo normalmente no son enlaces directos al archivo de video y no sirven en el campo del reproductor. El servidor que aloja el video también debe permitir que el navegador lo reproduzca.
+
+## Cómo instalarla
+
+### Instalarla como aplicación
+
+1. Abrí [Cine Juntos](https://ignacioausili.github.io/cine-juntos-demo/) en el navegador de tu dispositivo.
+2. Abrí el menú del navegador y elegí **Instalar app** o **Agregar a pantalla de inicio**. El nombre de la opción puede variar según el navegador.
+3. Confirmá la instalación. Después vas a poder abrir Cine Juntos desde el escritorio o la pantalla de inicio.
+
+La portada incluye el botón **Ver cómo**, con una guía visual para encontrar esta opción en el navegador.
+
+### Ejecutarla desde el código fuente
+
+Necesitás Node.js 22 o una versión compatible con las dependencias del proyecto.
+
+```bash
+git clone https://github.com/IgnacioAusili/cine-juntos-demo.git
+cd cine-juntos-demo
+npm install
 node scripts/dev-server.js --port 8080
 ```
 
-Abrir `http://localhost:8080`. El servidor genera `index.html` al iniciar y lo vuelve a generar cuando se guarda una fuente HTML.
+Luego abrí [http://localhost:8080](http://localhost:8080). Para generar la versión lista para publicar, ejecutá:
 
-El modo debug se controla con la variable `DEBUG_MODE` en `src/core/debug-mode.js`. Ponerla en `true` y recargar habilita las rutas `/test/dialog/...`, `/test/player/...`, el botón `Logs` y los registros de diagnóstico. Por ejemplo, con el modo activado, `http://localhost:8080/test/dialog/resume` abre el diálogo de reanudación dentro del reproductor. Mantener `DEBUG_MODE` en `false` para el uso normal y la publicación.
-
-El marcado se edita en `src/index.template.html` y en los parciales `src/features/<feature>/templates/*.html`. `scripts/build-html.js` ensambla esos parciales; después Vite agrupa el HTML, CSS y JavaScript y genera nombres de recursos con hash de contenido. Para publicar, ejecutar `npm run build` y subir el contenido de `dist/`. GitHub Pages lo hace automáticamente desde su workflow; en Cloudflare Pages, usar `npm run build` como comando y `dist` como directorio de salida.
-
-El hash de cada recurso depende de su contenido: si el favicon u otro icono no cambia, conserva el mismo nombre entre builds. Las fuentes de Google se sirven desde Google Fonts y no se renombran en el build local.
-
-Con `scripts/dev-server.js`, los logs del cliente se imprimen en la terminal que corre el servidor cuando la página está en modo debug. En GitHub Pages o Cloudflare Pages no hay una terminal del dispositivo disponible, así que en ese modo los logs quedan en la consola del navegador.
-
-Sin Firebase configurado, la app usa modo local para probar dos pestanas del mismo navegador. Si preferis un servidor basico sin logs de terminal, tambien funciona:
-
-```powershell
-python -m http.server 8080
+```bash
+npm run build
 ```
 
-Ese servidor básico sirve el último `index.html` generado y no observa cambios en los parciales.
+El resultado queda en `dist/`. El workflow de GitHub Pages de este repositorio ejecuta ese build y publica esa carpeta cuando hay cambios en la rama `main`.
 
-## Linters
+## Detalles técnicos
 
-Las herramientas de desarrollo se instalan con `npm install`. Se pueden ejecutar juntas con `npm run lint` o por separado con `npm run lint:js`, `npm run lint:css`, `npm run lint:html` y `npm run lint:md`. Para regenerar explícitamente la página desde sus parciales, usar `npm run build:html`.
+- **Interfaz:** HTML, CSS y JavaScript en módulos, sin framework de frontend.
+- **Build:** Vite genera los recursos optimizados y los nombres con hash de contenido.
+- **Reproductor:** usa el elemento `<video>` de HTML5 y enlaces directos a archivos compatibles con el navegador.
+- **Salas compartidas:** Firebase Authentication con acceso anónimo y Firebase Realtime Database para el estado de reproducción y el chat. Sin Firebase, está disponible el modo local para explorar la página.
+- **PWA:** incluye un manifiesto y sus íconos para instalarla desde navegadores compatibles.
+- **Despliegue:** GitHub Actions compila el proyecto con `npm run build` y publica `dist/` en GitHub Pages.
 
-Stylelint muestra como advertencias los selectores de más de 160 caracteres, las cadenas de más de cuatro bloques unidos por combinadores, la anidación CSS superior a tres niveles, el uso de `!important`, los números directos en valores CSS, los colores escritos directamente en propiedades de color y las variables CSS declaradas fuera de la sección inicial del archivo. Los colores literales dentro de una variable CSS (`--color: #...`) están permitidos. `lint:css` también distingue entre valores de diseño repetidos dentro de una misma regla, en selectores distintos o en bloques separados del mismo selector —incluye colores que resuelven a través de variables distintas—, omite propiedades estructurales y advierte si un bloque BEM vuelve a una categoría anterior en el orden base, elementos, variantes, estados y responsive. Los módulos de botones y los controles del reproductor validan nombres BEM; las clases heredadas se migran por componente.
+Para usar Firebase en una instalación propia, creá un proyecto, habilitá el inicio de sesión anónimo y Realtime Database, y cargá la configuración web del proyecto en `public/firebase-config.js` o desde el diálogo de conexión de la aplicación. La configuración web es visible para el navegador: protegé la base con reglas de seguridad adecuadas para tu despliegue.
 
-`lint:html` regenera `index.html` desde sus parciales antes de validar el resultado generado y las páginas HTML independientes de `console/`.
+Comandos disponibles para desarrollo:
 
-La pantalla ya trae precargado este video MP4 de ejemplo:
-
-```text
-https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+```bash
+npm run build       # Genera dist/
+npm run preview     # Sirve localmente el último build
+npm run lint        # Ejecuta los linters del proyecto
 ```
 
-Usar `Crear`, despues `Cargar` o `Ejemplo`.
+## Acerca de
 
-## Controles
+Cine Juntos es un proyecto comunitario de código abierto pensado como una base sencilla para compartir contenido de video y conversar durante la reproducción. Las personas que participan pueden aportar el enlace del contenido, crear una sala e invitar a otras mediante un código.
 
-- Selector `Chat`: elige `Costado`, `Dentro`, `Ambos` u `Oculto`.
-- Boton `Ocultar`: oculta todo el chat.
-- Boton `#` sobre el video: muestra u oculta el chat sin abrir pantalla completa.
+## Licencia
 
-La pagina incluye una politica CSP para permitir el CDN de iconos, Firebase y carga de videos desde URLs `http`, `https`, `blob` o `data`. Si un video no carga, puede ser una restriccion del servidor del video, no de esta pagina.
+Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0 o posterior (GPL-3.0-or-later)**. Consultá el archivo [LICENSE](LICENSE) para ver los términos completos.
 
-## Conectar Firebase
+## Disclaimer
 
-No hace falta un token secreto en el frontend. La configuracion web de Firebase es publica; la seguridad depende de Authentication y las reglas de Realtime Database.
-
-1. Crear un proyecto en Firebase.
-2. Activar Authentication > Sign-in method > Anonymous.
-3. Crear Realtime Database.
-4. Copiar la configuracion web en `public/firebase-config.js`.
-5. Publicar en GitHub Pages o Cloudflare Pages.
-
-La integracion usa la menor cantidad de operaciones posible: autenticacion anonima, un listener para estado del video, un listener para los ultimos mensajes y el offset de tiempo de Firebase. No escribe presencia ni hace heartbeat periodico.
-
-Reglas iniciales para Realtime Database:
-
-```json
-{
-  "rules": {
-    "rooms": {
-      "$room": {
-        ".read": "auth != null",
-        ".write": "auth != null",
-        "messages": {
-          "$message": {
-            ".validate": "newData.hasChildren(['id', 'from', 'name', 'text', 'createdAt']) && newData.child('text').isString() && newData.child('text').val().length <= 500"
-          }
-        },
-        "state": {
-          ".validate": "newData.hasChildren(['action', 'from', 'name', 'sentAt'])"
-        }
-      }
-    }
-  }
-}
-```
-
-## Videos compatibles
-
-El link debe ser un archivo reproducible por el navegador, por ejemplo `.mp4`, `.webm` u otro formato HTML5 soportado. El servidor del video debe permitir reproduccion desde la pagina.
-
-## Estructura
-
-```text
-/
-  index.html
-  src/
-    index.template.html
-    main.js
-    core/
-    state/
-    services/
-    features/
-      chat/
-        templates/
-          *.html
-        dock/
-        composer/
-        messages/
-        system-messages/
-      diagnostics/
-      layout/
-      lobby/
-        templates/
-          *.html
-      player/
-        templates/
-          *.html
-        controls/
-        fullscreen/
-        mini-player/
-      presence/
-      room/
-      session/
-        templates/
-          *.html
-      tooltip/
-  public/
-    styles.css
-    styles/
-      chat/
-      lobby/
-      mini-player/
-      mobile/
-      player/
-      session/
-    firebase-config.js
-    dev-runtime.js
-  scripts/
-    build-html.js
-    dev-server.js
-  docs/
-```
+Cine Juntos se ofrece como una demostración del proyecto, sin garantía de disponibilidad, funcionamiento ininterrumpido ni adecuación a un uso particular. La aplicación no aloja ni distribuye videos. Cada usuario es responsable de los enlaces y mensajes que comparte, de contar con los derechos necesarios sobre el contenido y de respetar las leyes aplicables. Las personas que mantienen el proyecto no se responsabilizan por el contenido reproducido ni por el uso que se le dé a la aplicación.

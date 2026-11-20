@@ -124,25 +124,6 @@
   max-height: var(--player-dialog-card-max-height);
 }
 
-.player-dialog--compact > .player-dialog__card {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: var(--app-shell-gutter);
-}
-
-.player-dialog--compact .player-dialog__header {
-  gap: var(--app-shell-gutter);
-  margin-bottom: var(--app-shell-gutter);
-}
-
-.player-dialog--compact .player-dialog__message {
-  margin-bottom: var(--app-shell-gutter);
-}
-
-.player-dialog--compact.player-dialog--confirm-load .player-dialog__confirm-checkbox {
-  margin: 0 0 var(--app-shell-gutter);
-}
-
 .player-inline-dialog {
   position: absolute;
   inset: 0;
@@ -154,17 +135,6 @@
   backdrop-filter: blur(var(--player-dialog-overlay-blur));
   z-index: var(--player-inline-dialog-layer);
   box-sizing: border-box;
-}
-
-.player-inline-dialog--compact {
-  padding: var(--app-shell-gutter);
-}
-
-.player-inline-dialog--compact .player-inline-dialog__card {
-  max-height: var(--player-inline-dialog-card-max-height);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: var(--app-shell-gutter);
 }
 
 .player-inline-dialog--compact .player-dialog__header {
@@ -193,6 +163,17 @@
   border: var(--player-dialog-card-border);
   padding: var(--player-dialog-card-padding);
   box-shadow: var(--player-dialog-card-shadow);
+}
+
+.player-inline-dialog--compact {
+  padding: var(--app-shell-gutter);
+}
+
+.player-inline-dialog--compact .player-inline-dialog__card {
+  max-height: var(--player-inline-dialog-card-max-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--app-shell-gutter);
 }
 
 .player-dialog__header {
@@ -282,6 +263,25 @@
 
 .player-dialog__confirm-checkbox {
   margin: var(--player-dialog-confirm-checkbox-margin);
+}
+
+.player-dialog--compact > .player-dialog__card {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--app-shell-gutter);
+}
+
+.player-dialog--compact .player-dialog__header {
+  gap: var(--app-shell-gutter);
+  margin-bottom: var(--app-shell-gutter);
+}
+
+.player-dialog--compact .player-dialog__message {
+  margin-bottom: var(--app-shell-gutter);
+}
+
+.player-dialog--compact.player-dialog--confirm-load .player-dialog__confirm-checkbox {
+  margin: 0 0 var(--app-shell-gutter);
 }
 
 .o-dialog-checkbox input {

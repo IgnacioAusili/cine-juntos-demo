@@ -17,13 +17,45 @@
 }
 
 .u-status-dot {
+  --components-app-status-u-status-dot-z-index: 1;
+  --components-app-status-u-status-dot-width: 8px;
+  --components-app-status-u-status-dot-height: 8px;
+  --components-app-status-u-status-dot-flex: 0 0 8px;
+}
+
+.u-status-dot::before {
+  --components-app-status-u-status-dot-inset: -5px;
+  --components-app-status-u-status-dot-background: radial-gradient(circle, var(--status-glow) 0%, transparent 72%);
+}
+
+.app-status[data-state="online"] {
+  --components-app-status-app-status-border-color: rgba(56, 216, 121, 0.35);
+  --components-app-status-app-status-color: #d8ffe8;
+}
+
+.app-status[data-state="local"] {
+  --components-app-status-app-status-border-color-2: rgba(240, 140, 58, 0.35);
+  --components-app-status-app-status-color-2: #ffd8b8;
+}
+
+.app-status[data-state="error"] {
+  --components-app-status-app-status-border-color-3: rgba(232, 109, 109, 0.55);
+  --components-app-status-app-status-color-3: #ffb0b0;
+}
+
+.app-status[data-state="starting"] .app-status__dot {
+  --components-app-status-app-status-dot-animation: statusPulse 1.4s ease-in-out infinite;
+  --components-app-status-local-app-status-dot-pulse-min-opacity: 0.45;
+}
+
+.u-status-dot {
   position: relative;
-  z-index: 1;
+  z-index: var(--components-app-status-u-status-dot-z-index);
   isolation: isolate;
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
-  border-radius: 999px;
+  width: var(--components-app-status-u-status-dot-width);
+  height: var(--components-app-status-u-status-dot-height);
+  flex: var(--components-app-status-u-status-dot-flex);
+  border-radius: var(--radius-pill);
   background: var(--muted-2);
   box-shadow: none;
 }
@@ -45,26 +77,26 @@
 .u-status-dot::before {
   content: "";
   position: absolute;
-  inset: -5px;
+  inset: var(--components-app-status-u-status-dot-inset);
   z-index: 0;
   border-radius: inherit;
-  background: radial-gradient(circle, var(--status-glow) 0%, transparent 72%);
+  background: var(--components-app-status-u-status-dot-background);
   pointer-events: none;
 }
 
 .app-status[data-state="online"] {
-  border-color: rgba(56, 216, 121, 0.35);
-  color: #d8ffe8;
+  border-color: var(--components-app-status-app-status-border-color);
+  color: var(--components-app-status-app-status-color);
 }
 
 .app-status[data-state="local"] {
-  border-color: rgba(240, 140, 58, 0.35);
-  color: #ffd8b8;
+  border-color: var(--components-app-status-app-status-border-color-2);
+  color: var(--components-app-status-app-status-color-2);
 }
 
 .app-status[data-state="error"] {
-  border-color: rgba(232, 109, 109, 0.55);
-  color: #ffb0b0;
+  border-color: var(--components-app-status-app-status-border-color-3);
+  color: var(--components-app-status-app-status-color-3);
 }
 
 .app-status__dot {
@@ -88,13 +120,13 @@
 }
 
 .app-status[data-state="starting"] .app-status__dot {
-  animation: statusPulse 1.4s ease-in-out infinite;
+  animation: var(--components-app-status-app-status-dot-animation);
 }
 
 @keyframes statusPulse {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: var(--components-app-status-local-app-status-dot-pulse-min-opacity);
   }
 
   50% {

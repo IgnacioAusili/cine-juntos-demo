@@ -5,22 +5,111 @@
 }
 
 .chat-tools {
+  --layout-source-form-layout-chat-tools-z-index: 1;
+  --layout-source-form-layout-chat-tools-gap: 6px;
+  --layout-source-form-layout-chat-tools-padding: 2px var(--chat-tools-inline-gutter);
+}
+
+.image-preview-container__source-strip,
+.sync-bar {
+  --layout-source-form-layout-sync-bar-z-index: 1;
+  --layout-source-form-layout-sync-bar-gap: 8px;
+}
+
+.session-view[data-chat-dock="bottom"] .chat-tools > * {
+  --layout-source-form-layout-chat-tools-transform: translateY(6px);
+}
+
+.session-view[data-chat-dock="bottom"] .chat-tools {
+  --layout-source-form-layout-chat-tools-min-height: 48px;
+  --layout-source-form-layout-chat-tools-padding-top: 8px;
+  --layout-source-form-layout-chat-tools-padding-bottom: 4px;
+}
+
+.chat-tools__actions {
+  --layout-source-form-layout-chat-tools-actions-gap: 6px;
+}
+
+.chat-name-editor {
+  --layout-source-form-layout-chat-name-editor-min-height: 24px;
+}
+
+.chat-name-editor__display-row,
+.chat-name-editor__edit-row {
+  --layout-source-form-layout-chat-name-editor-edit-row-min-height: 24px;
+  --layout-source-form-layout-chat-name-editor-edit-row-gap: 6px;
+  --layout-source-form-layout-chat-name-editor-edit-row-transition: opacity 140ms ease,
+    visibility 0s linear;
+}
+
+.chat-name-editor__display {
+  --layout-source-form-layout-chat-name-editor-display-font-size: 0.9rem;
+  --layout-source-form-layout-chat-name-editor-display-font-weight: 600;
+  --layout-source-form-layout-chat-name-editor-display-line-height: 1.2;
+}
+
+.chat-name-editor:not([data-editing="true"]) .chat-name-editor__edit-row,
+.chat-name-editor[data-editing="true"] .chat-name-editor__display-row {
+  --layout-source-form-layout-chat-name-editor-display-row-inset-inline-start: 50%;
+}
+
+.chat-name-editor__edit-row input[type="text"],
+.chat-name-editor__edit-row input[type="search"] {
+  --layout-source-form-layout-chat-name-editor-edit-row-height: 1.2em;
+  --layout-source-form-layout-chat-name-editor-edit-row-font-size: 0.9rem;
+  --layout-source-form-layout-chat-name-editor-edit-row-font-weight: 600;
+  --layout-source-form-layout-chat-name-editor-edit-row-line-height: 1.2;
+  --layout-source-form-layout-chat-name-editor-edit-row-transform: translateY(-1px);
+}
+
+.chat-name-editor__edit-button,
+.chat-name-editor__confirm-button {
+  --layout-source-form-layout-chat-name-editor-confirm-button-width: 20px;
+  --layout-source-form-layout-chat-name-editor-confirm-button-min-height: 20px;
+  --layout-source-form-layout-chat-name-editor-confirm-button-flex: 0 0 20px;
+  --layout-source-form-layout-chat-name-editor-confirm-button-transition: color 140ms ease, filter 180ms ease;
+}
+
+.chat-name-editor__edit-button {
+  --layout-source-form-layout-chat-name-editor-edit-button-width: 22px;
+  --layout-source-form-layout-chat-name-editor-edit-button-min-height: 22px;
+  --layout-source-form-layout-chat-name-editor-edit-button-flex: 0 0 22px;
+}
+
+.chat-name-editor__edit-button:disabled {
+  --layout-source-form-layout-chat-name-editor-edit-button-opacity: 0.42;
+  --layout-source-form-layout-chat-name-editor-edit-button-filter: saturate(0.55);
+}
+
+.chat-name-editor__edit-button:disabled:hover,
+.chat-name-editor__edit-button:disabled:focus-visible {
+  --layout-source-form-layout-chat-name-editor-edit-button-opacity-2: 0.42;
+}
+
+@media (min-width: 981px) {
+
+  .session-view[data-chat-dock="right"] .chat-tools {
+    --layout-source-form-layout-chat-tools-padding-left: 8px;
+  }
+}
+
+.chat-tools {
   position: relative;
-  z-index: 1;
+  z-index: var(--layout-source-form-layout-chat-tools-z-index);
   display: grid;
   align-items: center;
-  gap: 6px;
+  gap: var(--layout-source-form-layout-chat-tools-gap);
   grid-template-columns: auto minmax(0, 1fr) auto;
   width: 100%;
-  padding: 2px var(--chat-tools-inline-gutter);
+  padding: var(--layout-source-form-layout-chat-tools-padding);
 }
 
 .image-preview-container__source-strip,
 .sync-bar {
   position: relative;
-  z-index: 1;
+  z-index: var(--layout-source-form-layout-sync-bar-z-index);
   display: flex;
-  gap: 8px;
+  gap: var(--layout-source-form-layout-sync-bar-gap);
 }
 
 /* Aisla el layout del header del reflow del panel durante la animacion
@@ -32,13 +121,13 @@
 
 /* Baja el contenido solo en la cabecera del chat acoplado abajo. */
 .session-view[data-chat-dock="bottom"] .chat-tools > * {
-  transform: translateY(6px);
+  transform: var(--layout-source-form-layout-chat-tools-transform);
 }
 
 .session-view[data-chat-dock="bottom"] .chat-tools {
-  min-height: 48px;
-  padding-top: 8px;
-  padding-bottom: 4px;
+  min-height: var(--layout-source-form-layout-chat-tools-min-height);
+  padding-top: var(--layout-source-form-layout-chat-tools-padding-top);
+  padding-bottom: var(--layout-source-form-layout-chat-tools-padding-bottom);
 }
 
 .chat-tools__actions {
@@ -49,14 +138,14 @@
   min-width: 0;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--layout-source-form-layout-chat-tools-actions-gap);
 }
 
 .chat-name-editor {
   display: grid;
   position: relative;
   min-width: 0;
-  min-height: 24px;
+  min-height: var(--layout-source-form-layout-chat-name-editor-min-height);
   width: fit-content;
   max-width: 100%;
   overflow: hidden;
@@ -87,15 +176,14 @@
   display: flex;
   grid-area: 1 / 1;
   min-width: 0;
-  min-height: 24px;
+  min-height: var(--layout-source-form-layout-chat-name-editor-edit-row-min-height);
   width: fit-content;
   max-width: 100%;
   overflow: hidden;
   align-items: center;
-  gap: 6px;
+  gap: var(--layout-source-form-layout-chat-name-editor-edit-row-gap);
   transition:
-    opacity 140ms ease,
-    visibility 0s linear;
+    var(--layout-source-form-layout-chat-name-editor-edit-row-transition);
 }
 
 .chat-name-editor__display-row {
@@ -108,9 +196,9 @@
   max-width: 100%;
   overflow: hidden;
   color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: var(--layout-source-form-layout-chat-name-editor-display-font-size);
+  font-weight: var(--layout-source-form-layout-chat-name-editor-display-font-weight);
+  line-height: var(--layout-source-form-layout-chat-name-editor-display-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -128,7 +216,7 @@
 .chat-name-editor[data-editing="true"] .chat-name-editor__display-row {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: 50%;
+  inset-inline-start: var(--layout-source-form-layout-chat-name-editor-display-row-inset-inline-start);
   translate: -50% 0;
 }
 
@@ -140,24 +228,24 @@
   flex: 0 1 auto;
   field-sizing: fixed;
   width: 0;
-  height: 1.2em;
+  height: var(--layout-source-form-layout-chat-name-editor-edit-row-height);
   max-width: none;
   min-height: 0;
-  border: 0 !important;
+  border: 0;
   border-radius: 0;
   outline: none;
-  background: transparent !important;
-  box-shadow: none !important;
+  background: transparent;
+  box-shadow: none;
   padding: 0;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: var(--layout-source-form-layout-chat-name-editor-edit-row-font-size);
+  font-weight: var(--layout-source-form-layout-chat-name-editor-edit-row-font-weight);
   box-sizing: border-box;
   align-self: center;
   overflow-x: auto;
-  line-height: 1.2;
+  line-height: var(--layout-source-form-layout-chat-name-editor-edit-row-line-height);
   /* Chromium dibuja el texto del input de búsqueda 1px por debajo del
      nombre normal aunque ambas cajas compartan altura e interlineado. */
-  transform: translateY(-1px);
+  transform: var(--layout-source-form-layout-chat-name-editor-edit-row-transform);
   white-space: nowrap;
   /* El ancho del editor se recalcula al entrar en edición. Animarlo hace que
      la fila centrada se desplace horizontalmente durante la transición. */
@@ -166,18 +254,18 @@
 
 .chat-name-editor__edit-row input[type="text"]:focus,
 .chat-name-editor__edit-row input[type="search"]:focus {
-  border: 0 !important;
+  border: 0;
   outline: none;
-  background: transparent !important;
-  box-shadow: none !important;
+  background: transparent;
+  box-shadow: none;
 }
 
 .chat-name-editor__edit-button,
 .chat-name-editor__confirm-button {
   display: inline-grid;
-  width: 20px;
-  min-height: 20px;
-  flex: 0 0 20px;
+  width: var(--layout-source-form-layout-chat-name-editor-confirm-button-width);
+  min-height: var(--layout-source-form-layout-chat-name-editor-confirm-button-min-height);
+  flex: var(--layout-source-form-layout-chat-name-editor-confirm-button-flex);
   place-items: center;
   padding: 0;
   border: 0;
@@ -186,26 +274,26 @@
   box-shadow: none;
   color: var(--text);
   transform: none;
-  transition: color 140ms ease, filter 180ms ease;
+  transition: var(--layout-source-form-layout-chat-name-editor-confirm-button-transition);
 }
 
 .chat-name-editor__edit-button {
-  width: 22px;
-  min-height: 22px;
-  flex: 0 0 22px;
+  width: var(--layout-source-form-layout-chat-name-editor-edit-button-width);
+  min-height: var(--layout-source-form-layout-chat-name-editor-edit-button-min-height);
+  flex: var(--layout-source-form-layout-chat-name-editor-edit-button-flex);
 }
 
 .chat-name-editor__edit-button:disabled {
   cursor: not-allowed;
-  opacity: 0.42;
+  opacity: var(--layout-source-form-layout-chat-name-editor-edit-button-opacity);
   color: color-mix(in srgb, var(--muted-2) 70%, var(--text-faint) 30%);
-  filter: saturate(0.55);
+  filter: var(--layout-source-form-layout-chat-name-editor-edit-button-filter);
 }
 
 .chat-name-editor__edit-button:disabled:hover,
 .chat-name-editor__edit-button:disabled:focus-visible {
   color: color-mix(in srgb, var(--muted-2) 70%, var(--text-faint) 30%);
-  opacity: 0.42;
+  opacity: var(--layout-source-form-layout-chat-name-editor-edit-button-opacity-2);
   transform: none;
 }
 
@@ -216,7 +304,7 @@
 
 @media (min-width: 981px) {
   .session-view[data-chat-dock="right"] .chat-tools {
-    padding-left: 8px;
+    padding-left: var(--layout-source-form-layout-chat-tools-padding-left);
   }
 }
 

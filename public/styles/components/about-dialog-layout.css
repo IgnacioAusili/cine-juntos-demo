@@ -66,6 +66,34 @@
   --about-dialog-scrollbar-layer: 3;
 }
 
+@media (max-width: 680px) {
+
+  .about-dialog {
+    --about-dialog-card-top-padding: 26px;
+    --about-dialog-fixed-header-vertical-padding: 8px;
+    --about-dialog-close-target-size: 42px;
+    --about-dialog-details-label-column-size: 60px;
+    --about-dialog-header-inline-inset: 20px;
+    --about-dialog-content-inline-inset: 20px;
+    --about-dialog-mobile-scrollbar-reservation: 28px;
+    --about-dialog-mobile-card-padding: var(--about-dialog-card-top-padding) var(--about-dialog-mobile-scrollbar-reservation) 24px var(--about-dialog-content-inline-inset);
+    --about-dialog-mobile-header-margin: calc(0px - var(--about-dialog-card-top-padding)) calc(0px - var(--about-dialog-mobile-scrollbar-reservation)) 0 calc(0px - var(--about-dialog-header-inline-inset));
+    --about-dialog-mobile-header-padding: var(--about-dialog-fixed-header-vertical-padding) 12px var(--about-dialog-fixed-header-vertical-padding) var(--about-dialog-header-inline-inset);
+    --about-dialog-section-gap: 20px;
+    --about-dialog-details-list-gap: 15px;
+    --about-dialog-details-row-gap: 14px;
+    --about-dialog-small-label-size: 0.74rem;
+    --about-dialog-title-size: 1.42rem;
+    --about-dialog-intro-size: 0.94rem;
+    --about-dialog-intro-line-height: 1.6;
+    --about-dialog-details-value-size: 0.88rem;
+    --about-dialog-detail-label-letter-spacing: 0.04em;
+    --about-dialog-detail-label-line-height: 1.2;
+    --about-dialog-detail-label-optical-offset: -3px;
+    --about-dialog-disclaimer-size: 0.78rem;
+  }
+}
+
 .about-dialog .o-dialog-close {
   display: grid;
   place-items: center;
@@ -93,33 +121,6 @@
   .about-dialog .o-dialog-close.u-touch-hover,
   .about-dialog .o-dialog-close.u-touch-hover:hover {
     color: var(--dialog-close-hover-color, var(--text));
-  }
-}
-
-@media (max-width: 680px) {
-  .about-dialog {
-    --about-dialog-card-top-padding: 26px;
-    --about-dialog-fixed-header-vertical-padding: 8px;
-    --about-dialog-close-target-size: 42px;
-    --about-dialog-details-label-column-size: 60px;
-    --about-dialog-header-inline-inset: 20px;
-    --about-dialog-content-inline-inset: 20px;
-    --about-dialog-mobile-scrollbar-reservation: 28px;
-    --about-dialog-mobile-card-padding: var(--about-dialog-card-top-padding) var(--about-dialog-mobile-scrollbar-reservation) 24px var(--about-dialog-content-inline-inset);
-    --about-dialog-mobile-header-margin: calc(0px - var(--about-dialog-card-top-padding)) calc(0px - var(--about-dialog-mobile-scrollbar-reservation)) 0 calc(0px - var(--about-dialog-header-inline-inset));
-    --about-dialog-mobile-header-padding: var(--about-dialog-fixed-header-vertical-padding) 12px var(--about-dialog-fixed-header-vertical-padding) var(--about-dialog-header-inline-inset);
-    --about-dialog-section-gap: 20px;
-    --about-dialog-details-list-gap: 15px;
-    --about-dialog-details-row-gap: 14px;
-    --about-dialog-small-label-size: 0.74rem;
-    --about-dialog-title-size: 1.42rem;
-    --about-dialog-intro-size: 0.94rem;
-    --about-dialog-intro-line-height: 1.6;
-    --about-dialog-details-value-size: 0.88rem;
-    --about-dialog-detail-label-letter-spacing: 0.04em;
-    --about-dialog-detail-label-line-height: 1.2;
-    --about-dialog-detail-label-optical-offset: -3px;
-    --about-dialog-disclaimer-size: 0.78rem;
   }
 }
 
@@ -288,7 +289,7 @@
     bottom: var(--about-dialog-scrollbar-end-inset);
     display: block;
     width: var(--about-dialog-scrollbar-width);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: transparent;
     overflow: hidden;
     pointer-events: none;
@@ -316,7 +317,7 @@
     left: 0;
     width: 100%;
     height: var(--about-dialog-scrollbar-thumb-height);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--about-dialog-scrollbar-thumb-color);
     will-change: transform;
   }
