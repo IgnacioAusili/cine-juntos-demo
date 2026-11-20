@@ -1,25 +1,73 @@
+video {
+  --player-video-layer: 1;
+}
+
 .player-frame {
   --player-control-fade-bg: linear-gradient(0deg, rgba(5, 6, 7, 0.85) 0%, rgba(5, 6, 7, 0.4) 60%, transparent 100%);
+  --player-loading-overlay-background: rgba(5, 6, 7, 0.18);
+  --player-loading-spinner-min-size: 38px;
+  --player-loading-spinner-fluid-size: 6vw;
+  --player-loading-spinner-max-size: 66px;
+  --player-loading-spinner-min-border-width: 3px;
+  --player-loading-spinner-fluid-border-width: 0.45vw;
+  --player-loading-spinner-max-border-width: 5px;
+  --player-loading-spinner-accent-highlight: rgba(240, 140, 58, 0.88);
+  --player-loading-spinner-radius: 50%;
+  --player-loading-spinner-shadow: 0 0 24px rgba(240, 140, 58, 0.24);
+  --player-loading-spinner-duration: 850ms;
+  --player-loading-spinner-reduced-motion-duration: 1800ms;
+  --player-empty-state-color: #47515a;
+  --player-frame-glass-blur: 16px;
+  --player-video-layer: 1;
+  --player-loading-overlay-layer: 3;
+  --player-empty-state-layer: 2;
+  --player-status-layer: 4;
+  --player-status-top-inset: 13px;
+  --player-status-inline-inset: 20px;
+  --player-status-min-block-size: 24px;
+  --player-status-max-inline-size: 240px;
+  --player-status-reserved-inline-size: 84px;
+  --player-status-font-size: 0.76rem;
+  --player-status-font-weight: 700;
+  --player-status-letter-spacing: 0.01em;
+  --player-status-line-height: 1;
+  --player-status-text-content-line-height: 1;
+  --player-status-text-shadow: 0 1px 3px var(--black-alpha-90), 0 0 10px var(--black-alpha-45);
+  --player-status-drop-shadow: drop-shadow(0 1px 2px var(--black-alpha-68));
+  --player-status-transition-duration: 180ms;
+  --player-status-loaded-offset: -4px;
+  --player-status-dot-transition: background 180ms ease, box-shadow 180ms ease;
+  --player-status-dot-overflow-inset: -2px;
+  --player-status-dot-empty-glow: var(--white-alpha-38);
+  --player-status-dot-loading-glow: rgba(245, 197, 24, 0.42);
+  --player-status-dot-loaded-glow: var(--status-success-glow-42);
+  --player-status-dot-error-glow: rgba(233, 68, 68, 0.42);
+  --player-status-dot-loading-color: #f5c518;
+  --player-status-empty-dot-opacity: 0.38;
+  --player-status-live-pulse-duration: 1.25s;
+  --player-status-live-pulse-min-opacity: 0.42;
+  --player-status-live-pulse-min-scale: 0.88;
+  --player-status-live-pulse-max-scale: 1.12;
 }
 
 .player-status-badge .sync-status__dot {
-  --status-glow: rgba(255, 255, 255, 0.38);
+  --status-glow: var(--player-status-dot-empty-glow);
 }
 
 .player-status-badge.sync-status--video.sync-status--empty .sync-status__dot {
-  --status-glow: rgba(255, 255, 255, 0.38);
+  --status-glow: var(--player-status-dot-empty-glow);
 }
 
 .player-status-badge.sync-status--video.sync-status--loading .sync-status__dot {
-  --status-glow: rgba(245, 197, 24, 0.42);
+  --status-glow: var(--player-status-dot-loading-glow);
 }
 
 .player-status-badge.sync-status--video.sync-status--loaded .sync-status__dot {
-  --status-glow: rgba(56, 216, 121, 0.42);
+  --status-glow: var(--player-status-dot-loaded-glow);
 }
 
 .player-status-badge.sync-status--video.sync-status--error .sync-status__dot {
-  --status-glow: rgba(233, 68, 68, 0.42);
+  --status-glow: var(--player-status-dot-error-glow);
 }
 
 .player-frame {
@@ -28,11 +76,11 @@
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--glass-border-strong);
+  border: var(--border-width-thin) solid var(--glass-border-strong);
   border-radius: 0 0 0 var(--radius-md);
   background: var(--ink-deep);
   box-shadow: var(--shadow-lg);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(var(--player-frame-glass-blur));
   user-select: none;
 }
 
@@ -45,7 +93,7 @@
 
 video {
   position: relative;
-  z-index: 1;
+  z-index: var(--player-video-layer);
   display: block;
   width: 100%;
   height: 100%;
@@ -67,23 +115,35 @@ video::-webkit-media-controls-fullscreen-button {
 
 .player-frame__loading-overlay {
   position: absolute;
-  z-index: 3;
+  z-index: var(--player-loading-overlay-layer);
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(5, 6, 7, 0.18);
+  background: var(--player-loading-overlay-background);
   pointer-events: none;
 }
 
 .player-frame__loading-spinner {
-  width: clamp(38px, 6vw, 66px);
-  height: clamp(38px, 6vw, 66px);
-  border: clamp(3px, 0.45vw, 5px) solid var(--white-alpha-20);
+  width: clamp(
+    var(--player-loading-spinner-min-size),
+    var(--player-loading-spinner-fluid-size),
+    var(--player-loading-spinner-max-size)
+  );
+  height: clamp(
+    var(--player-loading-spinner-min-size),
+    var(--player-loading-spinner-fluid-size),
+    var(--player-loading-spinner-max-size)
+  );
+  border: clamp(
+    var(--player-loading-spinner-min-border-width),
+    var(--player-loading-spinner-fluid-border-width),
+    var(--player-loading-spinner-max-border-width)
+  ) solid var(--white-alpha-20);
   border-top-color: var(--accent);
-  border-right-color: rgba(240, 140, 58, 0.88);
-  border-radius: 50%;
-  box-shadow: 0 0 24px rgba(240, 140, 58, 0.24);
-  animation: playerLoadingSpin 850ms linear infinite;
+  border-right-color: var(--player-loading-spinner-accent-highlight);
+  border-radius: var(--player-loading-spinner-radius);
+  box-shadow: var(--player-loading-spinner-shadow);
+  animation: playerLoadingSpin var(--player-loading-spinner-duration) linear infinite;
 }
 
 /* Ocultar el puntero solo cuando el reproductor ya entró en inactividad. */
@@ -94,17 +154,17 @@ video::-webkit-media-controls-fullscreen-button {
 
 @media (prefers-reduced-motion: reduce) {
   .player-frame__loading-spinner {
-    animation-duration: 1800ms;
+    animation-duration: var(--player-loading-spinner-reduced-motion-duration);
   }
 }
 
 .empty-player {
   position: absolute;
-  z-index: 2;
+  z-index: var(--player-empty-state-layer);
   inset: 0;
   display: grid;
   place-items: center;
-  color: #47515a;
+  color: var(--player-empty-state-color);
   pointer-events: none;
 }
 
@@ -115,14 +175,17 @@ video::-webkit-media-controls-fullscreen-button {
 .player-status-badge {
   position: absolute;
   /* El diálogo inline y su backdrop deben cubrir también este estado. */
-  z-index: 4;
-  top: 13px;
-  left: 20px;
+  z-index: var(--player-status-layer);
+  top: var(--player-status-top-inset);
+  left: var(--player-status-inline-inset);
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  min-height: 24px;
-  max-width: min(240px, calc(100% - 84px));
+  min-height: var(--player-status-min-block-size);
+  max-width: min(
+    var(--player-status-max-inline-size),
+    calc(100% - var(--player-status-reserved-inline-size))
+  );
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -130,25 +193,24 @@ video::-webkit-media-controls-fullscreen-button {
   overflow: visible;
   text-overflow: clip;
   color: var(--white-alpha-82);
-  text-shadow: 0 0 7px var(--white-alpha-16);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.45);
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.68));
+  font-size: var(--player-status-font-size);
+  font-weight: var(--player-status-font-weight);
+  letter-spacing: var(--player-status-letter-spacing);
+  line-height: var(--player-status-line-height);
+  text-shadow: var(--player-status-text-shadow);
+  filter: var(--player-status-drop-shadow);
   pointer-events: auto;
   cursor: help;
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity 180ms ease,
-    transform 180ms ease;
+    opacity var(--player-status-transition-duration) ease,
+    transform var(--player-status-transition-duration) ease;
 }
 
 /* El halo de la bolita no debe quedar recortado por la regla general del estado. */
 .sync-status.player-status-badge {
-  margin: -2px 0 0 -2px;
+  margin: var(--player-status-dot-overflow-inset) 0 0 var(--player-status-dot-overflow-inset);
   overflow: visible;
   text-overflow: clip;
 }
@@ -156,7 +218,7 @@ video::-webkit-media-controls-fullscreen-button {
 .player-status-badge .sync-status__dot {
   border-radius: 999px;
   background: var(--pure-white);
-  transition: background 180ms ease, box-shadow 180ms ease;
+  transition: var(--player-status-dot-transition);
 }
 
 .player-status-badge.sync-status--video.sync-status--empty .sync-status__dot {
@@ -164,7 +226,7 @@ video::-webkit-media-controls-fullscreen-button {
 }
 
 .player-status-badge.sync-status--video.sync-status--loaded .sync-status__dot {
-  background: #38d879;
+  background: var(--status-success-color);
 }
 
 .player-status-badge.sync-status--video.sync-status--error .sync-status__dot {
@@ -174,13 +236,13 @@ video::-webkit-media-controls-fullscreen-button {
 /* El badge siempre es visible cuando no hay video cargado o se está cargando. Con video cargado se oculta y reaparece con el hover del reproductor (.player-overlay-visible) */
 .player-status-badge.sync-status--loaded {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(var(--player-status-loaded-offset));
 }
 
 #videoStatusText {
   display: inline-flex;
   align-items: center;
-  line-height: 1;
+  line-height: var(--player-status-text-content-line-height);
 }
 
 .player-status-badge.sync-status--video.sync-status--empty {
@@ -188,7 +250,7 @@ video::-webkit-media-controls-fullscreen-button {
 }
 
 .player-status-badge.sync-status--video.sync-status--empty .sync-status__dot::before {
-  opacity: 0.38;
+  opacity: var(--player-status-empty-dot-opacity);
 }
 
 .player-status-badge.sync-status--video.sync-status--loaded {
@@ -208,7 +270,7 @@ video::-webkit-media-controls-fullscreen-button {
 }
 
 .player-status-badge.sync-status--video.sync-status--loading .sync-status__dot {
-  background: #f5c518;
+  background: var(--player-status-dot-loading-color);
 }
 
 .player-status-badge.sync-status--video.sync-status--loading {
@@ -217,7 +279,7 @@ video::-webkit-media-controls-fullscreen-button {
 
 .player-status-badge.sync-status--video.sync-status--loading .sync-status__dot,
 .player-status-badge.sync-status--video.sync-status--live .sync-status__dot {
-  animation: playerLiveStatusPulse 1.25s ease-in-out infinite;
+  animation: playerLiveStatusPulse var(--player-status-live-pulse-duration) ease-in-out infinite;
 }
 
 @keyframes playerLoadingSpin {
@@ -229,12 +291,12 @@ video::-webkit-media-controls-fullscreen-button {
 @keyframes playerLiveStatusPulse {
   0%,
   100% {
-    opacity: 0.42;
-    transform: scale(0.88);
+    opacity: var(--player-status-live-pulse-min-opacity);
+    transform: scale(var(--player-status-live-pulse-min-scale));
   }
 
   50% {
     opacity: 1;
-    transform: scale(1.12);
+    transform: scale(var(--player-status-live-pulse-max-scale));
   }
 }

@@ -1,184 +1,210 @@
-
+@media (max-width: 680px) {
+  body:not(.page-context--lobby) {
+    --mobile-portrait-viewport-width: var(--app-viewport-width, 100vw);
+    --mobile-portrait-shell-bleed: calc(var(--app-shell-gutter, 14px) * -1);
+    --mobile-portrait-video-row-share: 40fr;
+    --mobile-portrait-chat-row-share: 60fr;
+    --mobile-portrait-video-edge-width: var(--border-width-thin);
+    --mobile-portrait-video-height-adjustment: var(--border-width-thin);
+    --mobile-portrait-collapse-handle-height: 30px;
+    --mobile-portrait-right-chat-panel-width: 100%;
+    --mobile-portrait-right-chat-handle-top: 1px;
+    --mobile-portrait-right-chat-handle-inset: 8px;
+    --mobile-portrait-right-chat-handle-width: 22px;
+    --mobile-portrait-right-chat-header-height: 40px;
+    --mobile-portrait-collapse-handle-transition-duration: 160ms;
+  }
+}
 
 @media (max-width: 680px) {
   body:not(.page-context--lobby) .session-view {
-    width: var(--app-viewport-width, 100vw);
-    max-width: var(--app-viewport-width, 100vw);
-    margin-left: calc(var(--app-shell-gutter, 14px) * -1);
-    margin-right: calc(var(--app-shell-gutter, 14px) * -1);
-    margin-inline: calc(var(--app-shell-gutter, 14px) * -1);
-  }
+    width: var(--mobile-portrait-viewport-width);
+    max-width: var(--mobile-portrait-viewport-width);
+    margin-left: var(--mobile-portrait-shell-bleed);
+    margin-right: var(--mobile-portrait-shell-bleed);
+    margin-inline: var(--mobile-portrait-shell-bleed);
 
-  body:not(.page-context--lobby) .session-view .o-workspace,
-  body:not(.page-context--lobby) .session-view .o-video-area,
-  body:not(.page-context--lobby) .session-view .player-frame,
-  body:not(.page-context--lobby) .session-view .player-frame video {
-    width: 100% !important;
-    max-width: 100%;
-    min-width: 0;
-  }
+    /* La composición a sangre elimina las restricciones y bordes heredados
+       del reproductor de escritorio en el viewport móvil. */
+    /* stylelint-disable declaration-no-important -- El frame y el video deben ocupar el viewport móvil sin conservar límites del layout de escritorio. */
+    .o-workspace,
+    .o-video-area,
+    .player-frame,
+    .player-frame video {
+      width: 100% !important;
+      max-width: 100%;
+      min-width: 0;
+    }
 
-  body:not(.page-context--lobby) .session-view .player-frame:not(.mini-player-surface) {
-    border: 0 !important;
-    border-top: 1px solid var(--glass-border-strong) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-
-  body:not(.page-context--lobby) .session-view .player-frame:not(.mini-player-surface) video {
-    border: 0 !important;
-    border-radius: 0 !important;
-    height: calc(100% + 1px) !important;
-  }
-
-  /* El chat inferior llega hasta el borde del teléfono en vertical: sus
-     esquinas inferiores no deben dejar una curva separada del borde. */
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-area {
-    border: 0 !important;
-    box-shadow: none !important;
-    border-bottom-left-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
-  }
-
-  /* El reproductor ya está unido al borde superior del viewport cuando la
-     barra de Chrome se oculta. Su borde superior de 1px dejaba una línea
-     visible entre la toolbar y el video. */
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"]
     .player-frame:not(.mini-player-surface) {
-    border-top: 0 !important;
+      border: 0 !important;
+      border-top: var(--mobile-portrait-video-edge-width) solid var(--glass-border-strong) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+
+      video {
+        border: 0 !important;
+        border-radius: 0 !important;
+        height: calc(100% + var(--mobile-portrait-video-height-adjustment)) !important;
+      }
+    }
+
+    /* El dock inferior llega al borde del teléfono en vertical; las esquinas
+       inferiores no deben dejar una curva separada del borde. */
+    &[data-chat-dock="bottom"] .chat-area {
+      border: 0 !important;
+      box-shadow: none !important;
+      border-bottom-left-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+    }
+    /* stylelint-enable declaration-no-important */
+
+    /* Cuando Chrome oculta su barra, el frame ya toca el borde superior. */
+    &[data-chat-dock="bottom"] .player-frame:not(.mini-player-surface) {
+      /* stylelint-disable declaration-no-important -- Evita una línea entre la toolbar y el video al ocupar el borde superior del viewport. */
+      border-top: 0 !important;
+      /* stylelint-enable declaration-no-important */
+    }
+
+    &[data-chat-dock="bottom"] .o-workspace {
+      grid-template-rows:
+        minmax(var(--bottom-dock-video-min-block-size, 0px), var(--mobile-portrait-video-row-share))
+        minmax(var(--bottom-dock-chat-min-block-size, 0px), var(--mobile-portrait-chat-row-share));
+    }
+
+    &:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
+      top: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    &:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area {
+      overflow: visible;
+      contain: layout;
+    }
+
+    &.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
+      top: var(--chat-bottom-dock-collapsed-handle-top);
+      height: var(--mobile-portrait-collapse-handle-height);
+      transform: translate(-50%, -50%);
+    }
+
+    /* El dock lateral vertical es una capa sobre el reproductor, no una
+       segunda fila; el panel se abre desde el borde derecho hacia la izquierda. */
+    &.session-view--chat-overlay[data-chat-dock="right"] .o-workspace {
+      position: relative;
+      display: block;
+      height: var(--right-chat-visible-height, var(--app-viewport-height));
+      flex: 0 0 var(--right-chat-visible-height, var(--app-viewport-height));
+      min-height: 0;
+      padding: 0;
+      gap: 0;
+      grid-template: none;
+      overflow: visible;
+    }
+
+    &.session-view--chat-overlay[data-chat-dock="right"] .o-video-area {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      grid-area: auto;
+    }
+
+    &.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
+      position: absolute;
+      z-index: var(--right-chat-overlay-z-index);
+      top: 0;
+      right: 0;
+      bottom: auto;
+      left: 0;
+      width: var(--mobile-portrait-right-chat-panel-width);
+      max-width: var(--mobile-portrait-right-chat-panel-width);
+      height: var(--right-chat-visible-height, var(--app-viewport-height));
+      min-height: 0;
+      flex: 0 0 var(--mobile-portrait-right-chat-panel-width);
+      transform: none;
+      clip-path: inset(0);
+      overflow: hidden;
+      /* La superficie sólida evita revelar el reproductor durante la cortina. */
+      background: var(--surface-dark);
+      transition: clip-path var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: clip-path;
+    }
+
+    /* Mantener el contenido al ancho final evita que sus textos se reacomoden
+       mientras la cortina lateral se desplaza. */
+    &.session-view--chat-overlay[data-chat-dock="right"] .chat-area > * {
+      width: var(--mobile-portrait-viewport-width);
+      max-width: none;
+    }
+
+    &.session-view--chat-overlay[data-chat-dock="right"] .chat-area > .message-form {
+      left: var(--mobile-chat-overlay-composer-inset);
+      right: var(--mobile-chat-overlay-composer-inset);
+      width: auto;
+    }
+
+    /* La capa mantiene la opacidad; clip-path la oculta al completar la cortina. */
+    &.session-view--chat-layout-transitioning.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
+      /* stylelint-disable declaration-no-important -- El cambio de dock anima el recorte, no un desvanecimiento del panel. */
+      opacity: 1 !important;
+      /* stylelint-enable declaration-no-important */
+    }
+
+    /* Estas fases reemplazan el ancho fijo de escritorio mientras cambia el
+       dock y conservan el contenido al ancho final. */
+    /* stylelint-disable declaration-no-important -- El ancho del overlay debe prevalecer sobre el tamaño lateral durante las fases de cambio de dock. */
+    &.session-view--chat-dock-switching.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
+      width: 0 !important;
+      max-width: 100% !important;
+      flex-basis: 0 !important;
+      opacity: 1 !important;
+      transition: none !important;
+    }
+
+    &.session-view--chat-dock-switching.session-view--chat-dock-switching-entered.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
+      width: var(--mobile-portrait-right-chat-panel-width) !important;
+      max-width: var(--mobile-portrait-right-chat-panel-width) !important;
+      flex-basis: var(--mobile-portrait-right-chat-panel-width) !important;
+      opacity: 1 !important;
+      transition: width var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    /* stylelint-enable declaration-no-important */
+
+    &.session-view--chat-collapsed.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
+      width: var(--mobile-portrait-right-chat-panel-width);
+      flex-basis: var(--mobile-portrait-right-chat-panel-width);
+      clip-path: var(--right-chat-overlay-closed-clip);
+      pointer-events: none;
+    }
+
+    /* La flecha permanece en el header lateral mientras el panel ocupa el video. */
+    &.session-view--chat-overlay:not(.session-view--chat-collapsed)[data-chat-dock="right"] {
+      .chat-area__collapse-hover-zone {
+        top: var(--mobile-portrait-right-chat-handle-top);
+        right: auto;
+        bottom: auto;
+        left: var(--mobile-portrait-right-chat-handle-inset);
+        width: var(--mobile-portrait-right-chat-handle-width);
+        height: var(--mobile-portrait-right-chat-header-height);
+        transform: none;
+      }
+
+      .chat-area__collapse-handle {
+        width: var(--mobile-portrait-right-chat-handle-width);
+        height: var(--mobile-portrait-right-chat-header-height);
+        /* Evita un fade adicional después de abrirse la cortina. */
+        transition:
+          color var(--mobile-portrait-collapse-handle-transition-duration) ease,
+          background var(--mobile-portrait-collapse-handle-transition-duration) ease;
+      }
+    }
   }
 
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .o-workspace {
-    grid-template-rows:
-      minmax(var(--bottom-dock-video-min-block-size, 0px), 40fr)
-      minmax(var(--bottom-dock-chat-min-block-size, 0px), 60fr);
-  }
-
-  body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
-    top: 0;
-    transform: translate(-50%, -50%);
-  }
-
-  body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area {
-    overflow: visible;
-    contain: layout;
-  }
-
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
-    top: var(--chat-bottom-dock-collapsed-handle-top);
-    height: 30px;
-    transform: translate(-50%, -50%);
-  }
-
-  /* El dock lateral vertical es una capa sobre el reproductor, no una
-     segunda fila. El video conserva toda la superficie y el panel se abre
-     desde el borde derecho hacia la izquierda, igual que la cortina lateral
-     de escritorio. */
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .o-workspace {
-    position: relative;
-    display: block;
-    height: var(--right-chat-visible-height, var(--app-viewport-height));
-    flex: 0 0 var(--right-chat-visible-height, var(--app-viewport-height));
-    min-height: 0;
-    padding: 0;
-    gap: 0;
-    grid-template: none;
-    overflow: visible;
-  }
-
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .o-video-area {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    grid-area: auto;
-  }
-
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    position: absolute;
-    z-index: 10;
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: 0;
-    width: 100%;
-    max-width: 100%;
-    height: var(--right-chat-visible-height, var(--app-viewport-height));
-    min-height: 0;
-    flex: 0 0 100%;
-    transform: none;
-    clip-path: inset(0);
-    overflow: hidden;
-    /* En vertical el dock es una capa sobre el video: su superficie debe ser
-       sólida durante todo el barrido, sin revelar el reproductor debajo. */
-    background: rgb(20 24 28);
-    transition: clip-path 350ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: clip-path;
-  }
-
-  /* Mantener el contenido con el ancho final hace que el borde izquierdo
-     funcione como una cortina y evita que los textos se reacomoden durante
-     cada frame de la apertura. */
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .chat-area > * {
-    width: var(--app-viewport-width, 100vw);
-    max-width: none;
-  }
-
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .chat-area > .message-form {
-    left: 18px;
-    right: 18px;
-    width: auto;
-  }
-
-  /* La capa mantiene la opacidad; clip-path la oculta al completar la cortina. */
-  body:not(.page-context--lobby) .session-view--chat-layout-transitioning.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
+  /* El paisaje usa la cortina horizontal incluso al entrar desde el dock inferior. */
+  html.page-context--viewport-landscape body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area {
+    /* stylelint-disable declaration-no-important -- El clip-path es el único efecto de cierre en este layout apaisado. */
     opacity: 1 !important;
-  }
-
-  /* Al cambiar desde el dock inferior, la entrada del panel lateral debe
-     conservar la misma cortina horizontal que su apertura normal. Estas
-     reglas reemplazan el ancho fijo de escritorio y mantienen el contenido
-     con el ancho final para que no quede un hueco en el borde izquierdo. */
-  body:not(.page-context--lobby) .session-view--chat-dock-switching.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    width: 0 !important;
-    max-width: 100% !important;
-    flex-basis: 0 !important;
-    opacity: 1 !important;
-    transition: none !important;
-  }
-
-  body:not(.page-context--lobby) .session-view--chat-dock-switching.session-view--chat-dock-switching-entered.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    width: 100% !important;
-    max-width: 100% !important;
-    flex-basis: 100% !important;
-    opacity: 1 !important;
-    transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-  }
-
-  body:not(.page-context--lobby) .session-view--chat-collapsed.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    width: 100%;
-    flex-basis: 100%;
-    clip-path: inset(0 0 0 100%);
-    pointer-events: none;
-  }
-
-  /* La flecha permanece dentro del header del chat, como en la vista anterior;
-     el panel puede ocupar todo el ancho sin mover este control. */
-  body:not(.page-context--lobby) .session-view--chat-overlay:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-    top: 1px;
-    right: auto;
-    bottom: auto;
-    left: 8px;
-    width: 22px;
-    height: 40px;
-    transform: none;
-  }
-
-  body:not(.page-context--lobby) .session-view--chat-overlay:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-handle {
-    width: 22px;
-    height: 40px;
-    /* La flecha reaparece exactamente al terminar la cortina, sin un fade
-       adicional que la deje oculta después de que el panel ya se abrió. */
-    transition: color 160ms ease, background 160ms ease;
+    /* stylelint-enable declaration-no-important */
   }
 }

@@ -32,10 +32,6 @@
     --mobile-landscape-player-composer-inline-padding: 6px;
     --mobile-landscape-player-composer-block-padding: 8px;
     --mobile-landscape-viewport-width-fallback: 100vw;
-    --mobile-landscape-collapse-anchor-border: 1px solid var(--white-alpha-20);
-    --mobile-landscape-collapse-anchor-shadow:
-      0 4px 14px var(--black-alpha-35),
-      inset 0 1px 0 var(--white-alpha-08);
   }
 }
 

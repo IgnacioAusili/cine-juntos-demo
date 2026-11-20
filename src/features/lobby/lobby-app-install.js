@@ -1,3 +1,5 @@
+import { focusDialogLabel } from "../../core/dialog-focus.js";
+
 export function wireLobbyAppInstall() {
   const card = document.querySelector("#lobbyAppInvite");
   const button = document.querySelector("#lobbyAppInstallButton");
@@ -18,7 +20,10 @@ export function wireLobbyAppInstall() {
   });
 
   button.addEventListener("click", () => {
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      focusDialogLabel(dialog);
+    }
     button.setAttribute("aria-expanded", "true");
   });
 

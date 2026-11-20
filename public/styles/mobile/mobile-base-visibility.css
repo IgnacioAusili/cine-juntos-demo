@@ -1,49 +1,40 @@
-
-
 @media (hover: none) and (pointer: coarse) {
-  /* En móvil vertical el documento debe seguir exactamente el recorrido que
-     hace el dedo. Ningún contenedor de la composición puede atraerlo a una
-     sección cercana al terminar el gesto. */
-
-  /* El trazo de circle-help queda ópticamente bajo respecto de las etiquetas
-     aunque la caja táctil ya esté centrada por flex/grid. */
-
-  /* El chat interno debe quedar por encima de los controles centrales y de la
-     barra inferior cuando el video y el overlay comparten la superficie. */
-
-  /* El overlay tiene un tamaño máximo propio. Solo se reduce si no entra
-     entre sus dos bordes del reproductor; la barra de controles no participa
-     en este cálculo y puede quedar debajo del overlay. */
-  body:not(.page-context--lobby) .player-frame:not(.mini-player-surface) > .player-chat {
-    --player-chat-bottom-inset: 8px;
+  :root {
+    --mobile-help-icon-baseline-offset: -1px;
+    --mobile-chat-input-font-size: 16px;
+    --mobile-chat-input-line-height: 20px;
+    --mobile-chat-composer-leading-padding: 4px;
+    --mobile-chat-emoji-button-size: 24px;
+    --mobile-chat-send-button-size: 34px;
+    --mobile-chat-composer-control-height: 30px;
+    --mobile-chat-send-icon-center-offset: 3px;
+    --mobile-collapse-handle-width: 32px;
+    --mobile-collapse-handle-height: 30px;
+    --mobile-collapse-icon-anchor-size: 26px;
+    --mobile-collapse-icon-size: 18px;
+    --mobile-collapse-icon-stroke: 2.35px;
   }
 
-  /* El disparador del overlay conserva acceso táctil aunque el panel abierto
-     llegue a solaparse con su esquina superior derecha. */
+  body:not(.page-context--lobby) .player-frame:not(.mini-player-surface) > .player-chat {
+    --player-chat-bottom-inset: 8px;
+    --mobile-player-chat-top-offset: 48px;
+  }
 
-  /* El video debe poder iniciar el desplazamiento vertical de la página. El
-     toque corto se resuelve en JS; los arrastres no deben quedar bloqueados
-     por los eventos del reproductor. */
+  body:not(.page-context--lobby) .player-frame .player-chat {
+    --mobile-player-chat-layer: 12;
+  }
 
-  /* iOS Safari amplía la página al enfocar controles de texto menores a
-     16px. La línea explícita conserva la misma métrica en motores móviles;
-     el padding vertical del campo centra el texto. */
+  body:not(.page-context--lobby) .player-frame .player-frame__actions {
+    --mobile-player-actions-layer: 13;
+  }
 
-  /* Todos los compositores externos usan la misma caja que el dock inferior:
-     el shell ocupa la altura disponible y el textarea conserva su línea y
-     padding vertical para que el texto quede centrado en cualquier dock u
-     orientación móvil. */
-
-  /* El ancho temporal que se conserva durante el cambio desde el dock
-     lateral no debe sobrevivir en el dock inferior: sus márgenes laterales
-     son los que centran el compositor. Mientras la cortina está activa se
-     mantiene el ancho estable para evitar un salto visual. */
-
-  /* Los botones conservan el alto de una línea aun cuando el textarea crece.
-     El ancho extra queda dentro del botón, por lo que también es táctil. */
-
-  /* El control móvil actual siempre lleva su flecha dentro del círculo. Esta
-     regla debe cubrir también landscape, cuyo ancho puede superar 680px. */
+  body.page-context--fullscreen .session-view {
+    --mobile-dock-transition-distance: 100%;
+    --mobile-dock-transition-fast-duration: 260ms;
+    --mobile-dock-transition-in-duration: 320ms;
+    --mobile-dock-transition-out-fade-duration: 220ms;
+    --mobile-dock-transition-in-fade-duration: 260ms;
+  }
 }
 
 /* Ajustes de composición para teléfonos. Se carga después del resto de las
@@ -60,6 +51,7 @@
   /* En móvil vertical el documento debe seguir exactamente el recorrido que
      hace el dedo. Ningún contenedor de la composición puede atraerlo a una
      sección cercana al terminar el gesto. */
+  /* stylelint-disable declaration-no-important -- Desactiva el snap de capas de layout para que el scroll táctil siga el gesto. */
   @media (orientation: portrait) {
     html,
     body,
@@ -79,19 +71,20 @@
       scroll-snap-stop: normal !important;
     }
   }
+  /* stylelint-enable declaration-no-important */
 
   /* El trazo de circle-help queda ópticamente bajo respecto de las etiquetas
      aunque la caja táctil ya esté centrada por flex/grid. */
   .room-chip__label-row .help-button svg,
   .session-toolbar__label-row .help-button svg,
   .lobby-screen__fields .o-field__label-row .help-button svg {
-    transform: translateY(-1px);
+    transform: translateY(var(--mobile-help-icon-baseline-offset));
   }
 
   /* El chat interno debe quedar por encima de los controles centrales y de la
      barra inferior cuando el video y el overlay comparten la superficie. */
   body:not(.page-context--lobby) .player-frame .player-chat {
-    z-index: 12;
+    z-index: var(--mobile-player-chat-layer);
   }
 
   /* El overlay tiene un tamaño máximo propio. Solo se reduce si no entra
@@ -100,14 +93,14 @@
   body:not(.page-context--lobby) .player-frame:not(.mini-player-surface) > .player-chat {
     bottom: var(--player-chat-bottom-inset);
     max-height: calc(
-      100% - var(--inside-chat-top-offset, 48px) - var(--player-chat-bottom-inset)
+      100% - var(--inside-chat-top-offset, var(--mobile-player-chat-top-offset)) - var(--player-chat-bottom-inset)
     );
   }
 
   /* El disparador del overlay conserva acceso táctil aunque el panel abierto
      llegue a solaparse con su esquina superior derecha. */
   body:not(.page-context--lobby) .player-frame .player-frame__actions {
-    z-index: 13;
+    z-index: var(--mobile-player-actions-layer);
   }
 
   /* El video debe poder iniciar el desplazamiento vertical de la página. El
@@ -122,105 +115,121 @@
      altura compacta del composer sin alterar el layout de escritorio. */
   body:not(.page-context--lobby) .message-form .message-form__input-wrapper .message-form__rich-editor,
   body:not(.page-context--lobby) .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {
-    font-size: 16px;
-    line-height: 20px;
+    font-size: var(--mobile-chat-input-font-size);
+    line-height: var(--mobile-chat-input-line-height);
   }
 
   /* Todos los compositores externos usan la misma caja que el dock inferior:
      el shell ocupa la altura disponible y el textarea conserva su línea y
      padding vertical para que el texto quede centrado en cualquier dock u
      orientación móvil. */
-  body:not(.page-context--lobby) .chat-area > .message-form .message-form__input-wrapper {
-    align-items: center;
-    padding-left: 4px;
-  }
+  body:not(.page-context--lobby) .chat-area > .message-form {
+    .message-form__input-wrapper {
+      align-items: center;
+      padding-left: var(--mobile-chat-composer-leading-padding);
 
-  body:not(.page-context--lobby) .chat-area > .message-form .message-form__input-wrapper .message-form__textarea-shell {
-    align-self: stretch;
+      .message-form__textarea-shell {
+        align-self: stretch;
+      }
+    }
   }
 
   /* El ancho temporal que se conserva durante el cambio desde el dock
      lateral no debe sobrevivir en el dock inferior: sus márgenes laterales
      son los que centran el compositor. Mientras la cortina está activa se
      mantiene el ancho estable para evitar un salto visual. */
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"]:not(.session-view--chat-bottom-mobile-expand-visual):not(.session-view--chat-bottom-mobile-collapse-visual) .chat-area > .message-form {
-    width: auto !important;
+  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] {
+    &:not(.session-view--chat-bottom-mobile-expand-visual):not(.session-view--chat-bottom-mobile-collapse-visual) {
+      /* stylelint-disable declaration-no-important -- Restablece el ancho al salir del cambio de dock. */
+      .chat-area > .message-form {
+        width: auto !important;
+      }
+      /* stylelint-enable declaration-no-important */
+    }
   }
 
   /* Al crecer el campo, los botones permanecen alineados con su borde
      inferior; el estado de una sola línea los centra más abajo. */
-  body:not(.page-context--lobby) .chat-area > .message-form .message-form__input-wrapper .icon-button--emoji-trigger {
-    align-self: flex-end;
-    flex: 0 0 24px;
-    width: 24px;
-    min-height: 30px;
-    height: 30px;
-    margin: 0;
-    padding: 0;
+  body:not(.page-context--lobby) .chat-area > .message-form {
+    .message-form__input-wrapper {
+      .icon-button--emoji-trigger {
+        align-self: flex-end;
+        flex: 0 0 var(--mobile-chat-emoji-button-size);
+        width: var(--mobile-chat-emoji-button-size);
+        min-height: var(--mobile-chat-composer-control-height);
+        height: var(--mobile-chat-composer-control-height);
+        margin: 0;
+        padding: 0;
+      }
+
+      .icon-button--send {
+        align-self: flex-end;
+        flex: 0 0 var(--mobile-chat-send-button-size);
+        width: var(--mobile-chat-send-button-size);
+        min-height: var(--mobile-chat-composer-control-height);
+        height: var(--mobile-chat-composer-control-height);
+        margin: 0;
+        padding: 0;
+      }
+
+      &:not([data-expanded="true"]) {
+        .icon-button--emoji-trigger,
+        .icon-button--send {
+          align-self: center;
+        }
+      }
+
+      .icon-button--send > * {
+        left: calc(50% - var(--mobile-chat-send-icon-center-offset));
+      }
+    }
   }
 
-  body:not(.page-context--lobby) .chat-area > .message-form .message-form__input-wrapper .icon-button--send {
-    align-self: flex-end;
-    flex: 0 0 34px;
-    width: 34px;
-    min-height: 30px;
-    height: 30px;
-    margin: 0;
-    padding: 0;
-  }
+  body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay {
+    .message-form__input-wrapper {
+      .icon-button--emoji-trigger {
+        width: var(--mobile-chat-emoji-button-size);
+        min-height: var(--mobile-chat-send-button-size);
+        height: var(--mobile-chat-send-button-size);
+        flex-basis: var(--mobile-chat-emoji-button-size);
+        margin: 0;
+      }
 
-  body:not(.page-context--lobby) .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--emoji-trigger,
-  body:not(.page-context--lobby) .chat-area > .message-form .message-form__input-wrapper:not([data-expanded="true"]) .icon-button--send {
-    align-self: center;
-  }
+      .icon-button--send {
+        width: var(--mobile-chat-send-button-size);
+        min-height: var(--mobile-chat-send-button-size);
+        height: var(--mobile-chat-send-button-size);
+        flex-basis: var(--mobile-chat-send-button-size);
+        margin: 0;
+      }
 
-  body:not(.page-context--lobby) .chat-area > .message-form .message-form__input-wrapper .icon-button--send > * {
-    left: calc(50% - 3px);
-  }
-
-  body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger {
-    width: 24px;
-    min-height: 34px;
-    height: 34px;
-    flex-basis: 24px;
-    margin: 0;
-  }
-
-  body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send {
-    width: 34px;
-    min-height: 34px;
-    height: 34px;
-    flex-basis: 34px;
-    margin: 0;
-  }
-
-  body:not(.page-context--lobby) .player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send > * {
-    left: calc(50% - 3px);
+      .icon-button--send > * {
+        left: calc(50% - var(--mobile-chat-send-icon-center-offset));
+      }
+    }
   }
 
   /* El control móvil actual siempre lleva su flecha dentro del círculo. Esta
      regla debe cubrir también landscape, cuyo ancho puede superar 680px. */
   body:not(.page-context--lobby) .session-view[data-chat-dock] .chat-area__collapse-handle {
-    width: 32px;
-    height: 30px;
+    width: var(--mobile-collapse-handle-width);
+    height: var(--mobile-collapse-handle-height);
   }
 
   body:not(.page-context--lobby) .session-view[data-chat-dock] .chat-area__collapse-icon-anchor {
-    width: 26px;
-    height: 26px;
-    flex-basis: 26px;
-    border: 1px solid var(--white-alpha-20);
+    width: var(--mobile-collapse-icon-anchor-size);
+    height: var(--mobile-collapse-icon-anchor-size);
+    flex-basis: var(--mobile-collapse-icon-anchor-size);
+    border: var(--border-width-thin) solid var(--white-alpha-20);
     border-radius: 999px;
     background: var(--surface-dark-alpha-90);
-    box-shadow:
-      0 4px 14px var(--black-alpha-35),
-      inset 0 1px 0 var(--white-alpha-08);
+    box-shadow: var(--shadow-floating-control);
   }
 
   body:not(.page-context--lobby) .session-view[data-chat-dock] .chat-area__collapse-handle svg {
-    width: 18px;
-    height: 18px;
-    stroke-width: 2.35px;
+    width: var(--mobile-collapse-icon-size);
+    height: var(--mobile-collapse-icon-size);
+    stroke-width: var(--mobile-collapse-icon-stroke);
   }
 }
 
@@ -228,6 +237,7 @@
    antes de cambiar de composición y el nuevo panel entra desde su borde.
    La prioridad alta mantiene estas fases por encima de las reglas de layout
    que fuerzan opacity: 1 mientras se sincronizan los controles. */
+/* stylelint-disable declaration-no-important -- Las fases temporales del dock deben vencer los important de layout que mantienen visibles los controles. */
 @media (hover: none) and (pointer: coarse) {
   body.page-context--fullscreen
     .session-view.session-view--chat-dock-mobile-transition-out
@@ -243,8 +253,10 @@
     .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="right"]
     .chat-area {
     opacity: 0 !important;
-    transform: translateX(100%) !important;
-    transition: transform 260ms ease, opacity 220ms ease !important;
+    transform: translateX(var(--mobile-dock-transition-distance)) !important;
+    transition:
+      transform var(--mobile-dock-transition-fast-duration) ease,
+      opacity var(--mobile-dock-transition-out-fade-duration) ease !important;
     pointer-events: none;
   }
 
@@ -252,8 +264,10 @@
     .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="bottom"]
     .chat-area {
     opacity: 0 !important;
-    transform: translateY(100%) !important;
-    transition: transform 260ms ease, opacity 220ms ease !important;
+    transform: translateY(var(--mobile-dock-transition-distance)) !important;
+    transition:
+      transform var(--mobile-dock-transition-fast-duration) ease,
+      opacity var(--mobile-dock-transition-out-fade-duration) ease !important;
     pointer-events: none;
   }
 
@@ -261,7 +275,7 @@
     .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="right"]
     .chat-area {
     opacity: 0 !important;
-    transform: translateX(100%) !important;
+    transform: translateX(var(--mobile-dock-transition-distance)) !important;
     transition: none !important;
     pointer-events: none;
     will-change: transform, opacity;
@@ -272,7 +286,9 @@
     .chat-area {
     opacity: 1 !important;
     transform: translateX(0) !important;
-    transition: transform 320ms ease, opacity 260ms ease !important;
+    transition:
+      transform var(--mobile-dock-transition-in-duration) ease,
+      opacity var(--mobile-dock-transition-in-fade-duration) ease !important;
     pointer-events: auto;
   }
 
@@ -280,7 +296,7 @@
     .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="bottom"]
     .chat-area {
     opacity: 0 !important;
-    transform: translateY(100%) !important;
+    transform: translateY(var(--mobile-dock-transition-distance)) !important;
     transition: none !important;
     pointer-events: none;
     will-change: transform, opacity;
@@ -291,7 +307,10 @@
     .chat-area {
     opacity: 1 !important;
     transform: translateY(0) !important;
-    transition: transform 320ms ease, opacity 260ms ease !important;
+    transition:
+      transform var(--mobile-dock-transition-in-duration) ease,
+      opacity var(--mobile-dock-transition-in-fade-duration) ease !important;
     pointer-events: auto;
   }
 }
+/* stylelint-enable declaration-no-important */

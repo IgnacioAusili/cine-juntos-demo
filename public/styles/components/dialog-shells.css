@@ -3,7 +3,7 @@
   --player-dialog-error-radius: 12px;
   --player-dialog-error-surface: linear-gradient(180deg, #161213, #0d0909);
   --player-dialog-error-padding: 24px;
-  --player-dialog-error-shadow: 0 20px 40px var(--black-alpha-50), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --player-dialog-error-shadow: 0 20px 40px var(--black-alpha-50), inset 0 1px 0 var(--white-alpha-05);
 }
 
 .app-dialog {
@@ -11,6 +11,53 @@
   width: calc(100% - var(--dialog-default-inline-inset));
   color: var(--text);
   outline: none;
+}
+
+.app-dialog::backdrop {
+  background: var(--app-dialog-backdrop-color);
+  backdrop-filter: blur(var(--app-dialog-backdrop-blur));
+}
+
+.o-dialog-close {
+  position: absolute;
+  top: var(--dialog-close-top-inset);
+  right: var(--dialog-close-inline-inset);
+  display: grid;
+  width: var(--dialog-close-target-size);
+  height: var(--dialog-close-target-size);
+  place-items: center;
+  z-index: var(--dialog-close-layer);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dialog-close-icon-color);
+  font-size: 0;
+  line-height: var(--dialog-close-line-height);
+  cursor: pointer;
+  transition: color var(--dialog-close-transition-duration) ease;
+  transform: none;
+}
+
+.o-dialog-close svg {
+  width: var(--dialog-close-icon-size);
+  height: var(--dialog-close-icon-size);
+  stroke-width: var(--dialog-close-icon-stroke);
+}
+
+.o-dialog-close:hover {
+  color: var(--dialog-close-hover-color);
+  transform: none;
+}
+
+@media (hover: none) {
+  .o-dialog-close:hover:not(.u-touch-hover) {
+    color: var(--dialog-close-icon-color);
+  }
+
+  .o-dialog-close.u-touch-hover,
+  .o-dialog-close.u-touch-hover:hover {
+    color: var(--dialog-close-hover-color);
+  }
 }
 
 .player-dialog--error {
@@ -28,10 +75,10 @@
   );
   max-width: none;
   height: calc(
-    var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+    var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
   );
   max-height: calc(
-    var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+    var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
   );
   padding: 0;
   overflow: hidden;
@@ -44,7 +91,7 @@
 
 .about-dialog__card {
   position: relative;
-  max-height: calc(var(--app-viewport-height) - var(--about-dialog-card-viewport-inset));
+  max-height: calc(var(--about-dialog-viewport-height) - var(--about-dialog-card-viewport-inset));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--about-dialog-default-card-padding);

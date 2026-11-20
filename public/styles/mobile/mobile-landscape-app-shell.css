@@ -1,241 +1,246 @@
-/* En landscape angosto el chat lateral conserva la composicion de escritorio.
-   El modo vertical sigue usando la navegacion apilada definida en mobile.css. */
+/* Valores locales al shell móvil apaisado y a las fases de cambio del dock. */
 @media (hover: none) and (pointer: coarse) {
-
-  html.page-context--viewport-landscape body.page-context--fullscreen .app-shell {
-    position: fixed;
-    inset: var(--app-viewport-offset-top, 0px) auto auto var(--app-viewport-offset-left, 0px);
-    display: grid;
-    width: var(--app-viewport-width, 100vw);
-    height: var(--app-viewport-height);
-    min-width: 0;
-    min-height: 0;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    gap: 0;
-    overflow: hidden;
-    grid-template-rows: minmax(0, 1fr);
+  html.page-context--viewport-landscape body.page-context--fullscreen {
+    --mobile-landscape-viewport-width: var(--app-viewport-width, 100vw);
+    --mobile-landscape-chat-layer: 20;
+    --mobile-landscape-collapse-zone-layer: 22;
+    --mobile-landscape-dock-hidden-offset: 100%;
+    --mobile-landscape-chat-header-row-height: 38px;
+    --mobile-landscape-collapse-arrow-nudge: 2px;
+    --mobile-landscape-panel-motion-duration: 320ms;
+    --mobile-landscape-panel-layout-duration: 220ms;
+    --mobile-landscape-dock-exit-duration: 260ms;
+    --mobile-landscape-dock-exit-fade-duration: 220ms;
+    --mobile-landscape-dock-enter-duration: 320ms;
+    --mobile-landscape-dock-enter-fade-duration: 260ms;
   }
+}
 
-  html.page-context--viewport-landscape body.page-context--fullscreen .site-header {
-    display: none;
-  }
+/* En landscape angosto el chat lateral conserva la composición de escritorio.
+   El modo vertical sigue usando la navegación apilada definida en mobile.css. */
+@media (hover: none) and (pointer: coarse) {
+  html.page-context--viewport-landscape body.page-context--fullscreen {
+    .app-shell {
+      position: fixed;
+      inset: var(--app-viewport-offset-top, 0px) auto auto var(--app-viewport-offset-left, 0px);
+      display: grid;
+      width: var(--mobile-landscape-viewport-width);
+      height: var(--app-viewport-height);
+      min-width: 0;
+      min-height: 0;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      gap: 0;
+      overflow: hidden;
+      grid-template-rows: minmax(0, 1fr);
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view[data-chat-dock="right"] {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    margin: 0;
-  }
+    .site-header {
+      display: none;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view[data-chat-dock="right"] .o-workspace {
-    display: grid;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    margin: 0;
-    flex: 1 1 auto;
-    grid-template-columns: minmax(0, 1fr) var(--chat-panel-width);
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: "video chat";
-  }
+    .session-view[data-chat-dock="right"] {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      margin: 0;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view.session-view--chat-collapsed[data-chat-dock="right"] .o-workspace {
-    grid-template-columns: minmax(0, 1fr) 0;
-  }
+    .session-view[data-chat-dock="right"] .o-workspace {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      margin: 0;
+      flex: 1 1 auto;
+      grid-template-columns: minmax(0, 1fr) var(--chat-panel-width);
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-areas: "video chat";
+    }
 
-  /* También en fullscreen el ancho debe animarse desde el borde derecho;
-     mobile-fullscreen-viewport sólo fija el tamaño de la superficie. */
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view[data-chat-dock="right"] .o-workspace {
-    display: flex;
-    grid-template-columns: none;
-    grid-template-rows: none;
-    grid-template-areas: none;
-  }
+    .session-view.session-view--chat-collapsed[data-chat-dock="right"] .o-workspace {
+      grid-template-columns: minmax(0, 1fr) 0;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view[data-chat-dock="right"] .chat-area {
-    flex: 0 0 var(--chat-panel-width);
-    width: var(--chat-panel-width);
-    min-width: 0;
-  }
+    /* También en fullscreen el ancho debe animarse desde el borde derecho;
+       mobile-fullscreen-viewport sólo fija el tamaño de la superficie. */
+    .session-view[data-chat-dock="right"] .o-workspace {
+      display: flex;
+      grid-template-columns: none;
+      grid-template-rows: none;
+      grid-template-areas: none;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area {
-    flex-basis: 0;
-    width: 0;
-  }
+    .session-view[data-chat-dock="right"] .chat-area {
+      flex: 0 0 var(--chat-panel-width);
+      width: var(--chat-panel-width);
+      min-width: 0;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view[data-chat-dock="right"] .o-video-area,
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view[data-chat-dock="right"] .player-frame,
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view[data-chat-dock="right"] .chat-area {
-    height: 100%;
-    min-height: 0;
-  }
+    .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area {
+      flex-basis: 0;
+      width: 0;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen .session-view[data-chat-dock="right"] .session-toolbar {
-    display: none;
-  }
+    .session-view[data-chat-dock="right"] .o-video-area,
+    .session-view[data-chat-dock="right"] .player-frame,
+    .session-view[data-chat-dock="right"] .chat-area {
+      height: 100%;
+      min-height: 0;
+    }
 
-  /* En fullscreen apaisado móvil el dock inferior se comporta como la misma
-     cortina del chat normal, pero sobre el video: no agrega una segunda fila
-     ni desplaza la página y cubre toda la superficie al terminar de abrirse. */
-  html.page-context--viewport-landscape body.page-context--fullscreen
+    .session-view[data-chat-dock="right"] .session-toolbar {
+      display: none;
+    }
+
+    /* En fullscreen apaisado móvil el dock inferior se comporta como la misma
+       cortina del chat normal, pero sobre el video: no agrega una segunda fila
+       ni desplaza la página y cubre toda la superficie al terminar de abrirse. */
+    /* stylelint-disable declaration-no-important -- El dock inferior ocupa el shell fullscreen y debe imponerse a la cuadrícula responsive de escritorio. */
     .session-view[data-chat-dock="bottom"] {
-    position: relative;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0;
-    margin: 0 !important;
-  }
+      position: relative;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0;
+      margin: 0 !important;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="bottom"] .o-workspace {
-    position: relative;
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden;
-    grid-template: none !important;
-  }
+      position: relative;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden;
+      grid-template: none !important;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="bottom"] .o-video-area {
-    position: relative;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-  }
+      position: relative;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="bottom"] .chat-area {
-    position: absolute;
-    top: auto;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 20;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    opacity: 1 !important;
-    transform: translateY(0);
-    transition:
-      transform 320ms ease,
-      grid-template-rows 220ms ease;
-    will-change: transform, grid-template-rows;
-  }
+      position: absolute;
+      top: auto;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: var(--mobile-landscape-chat-layer);
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      opacity: 1 !important;
+      transform: translateY(0);
+      transition:
+        transform var(--mobile-landscape-panel-motion-duration) ease,
+        grid-template-rows var(--mobile-landscape-panel-layout-duration) ease;
+      will-change: transform, grid-template-rows;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
     .session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area {
-    transform: translateY(100%);
-    opacity: 1 !important;
-    pointer-events: none;
-  }
+      transform: translateY(var(--mobile-landscape-dock-hidden-offset));
+      opacity: 1 !important;
+      pointer-events: none;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
-    z-index: 22;
-  }
+      z-index: var(--mobile-landscape-collapse-zone-layer);
+    }
 
-  /* En fullscreen la referencia visual del header incluye el separador
-     inferior; bajar solo la flecha la alinea con esa referencia sin mover el
-     resto del contenido ni cambiar el botón. */
-  html.page-context--viewport-landscape body.page-context--fullscreen
     .session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
-    /* El botón superior no depende del rectángulo animado del chat: aparece
-       en su posición final desde el primer frame de la expansión. */
-    top: calc(38px / 2);
-    transform: translate(-50%, calc(-50% + 2px));
-  }
+      .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+      /* El botón superior no depende del rectángulo animado del chat: aparece
+         en su posición final desde el primer frame de la expansión. */
+      top: calc(var(--mobile-landscape-chat-header-row-height) / 2);
+      transform: translate(-50%, calc(-50% + var(--mobile-landscape-collapse-arrow-nudge)));
+    }
 
-  /* La flecha no desaparece durante la cortina. La zona puede seguir sin
-     capturar un segundo toque durante el reflow, pero el control permanece
-     visible y no deja que el nombre salte a ocupar su lugar. */
-  html.page-context--viewport-landscape body.page-context--fullscreen
+    /* La flecha no desaparece durante la cortina. La zona puede seguir sin
+       capturar un segundo toque durante el reflow, pero el control permanece
+       visible y no deja que el nombre salte a ocupar su lugar. */
     .session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone.u-transitioning,
-  html.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone.u-transitioning .chat-area__collapse-handle,
-  html.page-context--viewport-landscape body.page-context--fullscreen
     .session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone.u-transitioning .chat-area__collapse-icon-anchor {
-    visibility: visible;
-    opacity: 1 !important;
+      visibility: visible;
+      opacity: 1 !important;
+    }
+    /* stylelint-enable declaration-no-important */
   }
-
 }
 
 /* En fullscreen apaisado el dock inferior y el lateral son superficies
-   distintas. Estas fases hacen que el cambio conserve la secuencia de PC:
-   esconder, cambiar la composición y revelar el nuevo panel. */
+   distintas. Estas fases conservan la secuencia de PC: esconder, cambiar la
+   composición y revelar el nuevo panel. */
 @media (hover: none) and (pointer: coarse) and (orientation: landscape) {
-  html.page-context--viewport-landscape body.page-context--fullscreen
-    .session-view.session-view--chat-dock-mobile-transition-out
-    .chat-area {
-    opacity: 1 !important;
-    transform: translate(0, 0) !important;
-    transition: none !important;
-    pointer-events: auto;
-    will-change: transform, opacity;
-  }
+  html.page-context--viewport-landscape body.page-context--fullscreen {
+    /* stylelint-disable declaration-no-important -- Cada fase de transición debe prevalecer sobre los estados estáticos y los estilos en línea del dock. */
+    .session-view.session-view--chat-dock-mobile-transition-out .chat-area {
+      opacity: 1 !important;
+      transform: translate(0, 0) !important;
+      transition: none !important;
+      pointer-events: auto;
+      will-change: transform, opacity;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
-    .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="right"]
-    .chat-area {
-    opacity: 0 !important;
-    transform: translateX(100%) !important;
-    transition: transform 260ms ease, opacity 220ms ease !important;
-    pointer-events: none;
-  }
+    .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="right"] .chat-area {
+      opacity: 0 !important;
+      transform: translateX(var(--mobile-landscape-dock-hidden-offset)) !important;
+      transition:
+        transform var(--mobile-landscape-dock-exit-duration) ease,
+        opacity var(--mobile-landscape-dock-exit-fade-duration) ease !important;
+      pointer-events: none;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
-    .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="bottom"]
-    .chat-area {
-    opacity: 0 !important;
-    transform: translateY(100%) !important;
-    transition: transform 260ms ease, opacity 220ms ease !important;
-    pointer-events: none;
-  }
+    .session-view.session-view--chat-dock-mobile-transition-out-active[data-chat-dock="bottom"] .chat-area {
+      opacity: 0 !important;
+      transform: translateY(var(--mobile-landscape-dock-hidden-offset)) !important;
+      transition:
+        transform var(--mobile-landscape-dock-exit-duration) ease,
+        opacity var(--mobile-landscape-dock-exit-fade-duration) ease !important;
+      pointer-events: none;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
-    .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="right"]
-    .chat-area {
-    opacity: 0 !important;
-    transform: translateX(100%) !important;
-    transition: none !important;
-    pointer-events: none;
-    will-change: transform, opacity;
-  }
+    .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="right"] .chat-area {
+      opacity: 0 !important;
+      transform: translateX(var(--mobile-landscape-dock-hidden-offset)) !important;
+      transition: none !important;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
-    .session-view.session-view--chat-dock-mobile-transition-in-active[data-chat-dock="right"]
-    .chat-area {
-    opacity: 1 !important;
-    transform: translateX(0) !important;
-    transition: transform 320ms ease, opacity 260ms ease !important;
-    pointer-events: auto;
-  }
+    .session-view.session-view--chat-dock-mobile-transition-in-active[data-chat-dock="right"] .chat-area {
+      opacity: 1 !important;
+      transform: translateX(0) !important;
+      transition:
+        transform var(--mobile-landscape-dock-enter-duration) ease,
+        opacity var(--mobile-landscape-dock-enter-fade-duration) ease !important;
+      pointer-events: auto;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
-    .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="bottom"]
-    .chat-area {
-    opacity: 0 !important;
-    transform: translateY(100%) !important;
-    transition: none !important;
-    pointer-events: none;
-    will-change: transform, opacity;
-  }
+    .session-view.session-view--chat-dock-mobile-transition-in[data-chat-dock="bottom"] .chat-area {
+      opacity: 0 !important;
+      transform: translateY(var(--mobile-landscape-dock-hidden-offset)) !important;
+      transition: none !important;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
 
-  html.page-context--viewport-landscape body.page-context--fullscreen
-    .session-view.session-view--chat-dock-mobile-transition-in-active[data-chat-dock="bottom"]
-    .chat-area {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-    transition: transform 320ms ease, opacity 260ms ease !important;
-    pointer-events: auto;
+    .session-view.session-view--chat-dock-mobile-transition-in-active[data-chat-dock="bottom"] .chat-area {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition:
+        transform var(--mobile-landscape-dock-enter-duration) ease,
+        opacity var(--mobile-landscape-dock-enter-fade-duration) ease !important;
+      pointer-events: auto;
+    }
+    /* stylelint-enable declaration-no-important */
   }
 }

@@ -1,19 +1,68 @@
 
 
+.empty-player {
+  --empty-player-icon-size: 68px;
+  --empty-player-icon-stroke-width: 1.2;
+}
+
+.player-frame {
+  --player-actions-layer: 8;
+  --player-actions-top-inset: 2px;
+  --player-actions-inline-inset: 4px;
+  --player-actions-gap: 5px;
+  --player-bottom-actions-padding: 12px 16px 14px;
+  --player-bottom-actions-hidden-offset: 6px;
+  --player-actions-transition-duration: 180ms;
+}
+
+.player-select--chat-style {
+  --player-chat-style-select-height: 28px;
+  --player-chat-style-select-spacing: 2px;
+  --player-chat-style-select-background: rgba(9, 12, 15, 0.28);
+  --player-chat-style-select-font-size: 0.66rem;
+  --player-chat-style-select-letter-spacing: 0.04em;
+}
+
+#playerChatToggleButton {
+  --player-chat-toggle-size: 32px;
+  --player-chat-toggle-offset: 2px;
+  --player-chat-toggle-text-color: var(--white-alpha-84);
+  --player-chat-toggle-transition-duration: 160ms;
+  --player-chat-toggle-active-icon-shadow: drop-shadow(0 0 5px rgba(119, 244, 222, 0.36));
+}
+
+@media (max-width: 980px) and (hover: none) and (pointer: coarse) {
+  .player-frame__center-actions {
+    --mobile-player-center-actions-layer: 7;
+    --mobile-player-center-actions-gap: clamp(18px, 4vw, 30px);
+    --mobile-player-center-actions-transition-duration: 180ms;
+    --mobile-player-center-control-size: clamp(42px, 12vw, 52px);
+    --mobile-player-center-control-icon-size: clamp(19px, 5vw, 25px);
+    --mobile-player-center-primary-size: clamp(54px, 15vw, 66px);
+    --mobile-player-center-primary-icon-size: clamp(25px, 7vw, 32px);
+    --mobile-player-center-control-background: rgba(14, 19, 21, 0.7);
+    --mobile-player-center-primary-background: rgba(116, 67, 31, 0.68);
+    --mobile-player-center-skip-background: rgba(45, 78, 57, 0.64);
+    --mobile-player-center-skip-color: #b4cfba;
+    --mobile-player-center-button-bounce-duration: 240ms;
+    --mobile-player-center-button-bounce-scale: 0.88;
+  }
+}
+
 .empty-player svg {
-  width: 68px;
-  height: 68px;
-  stroke-width: 1.2;
+  width: var(--empty-player-icon-size);
+  height: var(--empty-player-icon-size);
+  stroke-width: var(--empty-player-icon-stroke-width);
 }
 
 .player-frame__actions {
   position: absolute;
-  z-index: 8;
-  top: 2px;
-  right: 4px;
+  z-index: var(--player-actions-layer);
+  top: var(--player-actions-top-inset);
+  right: var(--player-actions-inline-inset);
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--player-actions-gap);
 }
 
 .player-frame__center-actions {
@@ -21,37 +70,39 @@
 }
 
 .player-select--chat-style {
-  height: 28px;
-  margin-top: 2px;
-  margin-right: 2px;
+  height: var(--player-chat-style-select-height);
+  margin-top: var(--player-chat-style-select-spacing);
+  margin-right: var(--player-chat-style-select-spacing);
   border-color: var(--white-alpha-10);
-  background: rgba(9, 12, 15, 0.28);
+  background: var(--player-chat-style-select-background);
 }
 
 .player-select--chat-style select {
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
+  font-size: var(--player-chat-style-select-font-size);
+  letter-spacing: var(--player-chat-style-select-letter-spacing);
 }
 
 #playerChatToggleButton {
   position: relative;
-  margin-top: 2px;
-  width: 32px;
-  min-height: 32px;
-  flex-basis: 32px;
+  margin-top: var(--player-chat-toggle-offset);
+  width: var(--player-chat-toggle-size);
+  min-height: var(--player-chat-toggle-size);
+  flex-basis: var(--player-chat-toggle-size);
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.84);
+  color: var(--player-chat-toggle-text-color);
   box-shadow: none;
   padding: 0;
   transition:
-    background 160ms ease,
-    color 160ms ease,
-    transform 160ms ease;
+    background var(--player-chat-toggle-transition-duration) ease,
+    color var(--player-chat-toggle-transition-duration) ease,
+    transform var(--player-chat-toggle-transition-duration) ease;
 }
 
 #playerChatToggleButton:hover,
+#playerChatToggleButton.u-touch-hover,
+#playerChatToggleButton.u-touch-hover:hover,
 #playerChatToggleButton:focus-visible {
   background: var(--white-alpha-08);
   color: var(--pure-white);
@@ -60,41 +111,41 @@
 }
 
 #playerChatToggleButton.player-chat-toggle--active {
-  background: rgba(47, 184, 164, 0.14);
+  background: var(--teal-alpha-14);
   color: var(--accent-soft);
 }
 
 #playerChatToggleButton.player-chat-toggle--active svg {
-  filter: drop-shadow(0 0 5px rgba(119, 244, 222, 0.36));
+  filter: var(--player-chat-toggle-active-icon-shadow);
 }
 
 .player-frame__bottom-actions {
   position: absolute;
-  z-index: 8;
+  z-index: var(--player-actions-layer);
   right: 0;
   bottom: 0;
   left: 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 12px 16px 14px;
+  padding: var(--player-bottom-actions-padding);
   background: var(--player-control-fade-bg);
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(var(--player-bottom-actions-hidden-offset));
   transition:
-    opacity 180ms ease,
-    transform 180ms ease;
+    opacity var(--player-actions-transition-duration) ease,
+    transform var(--player-actions-transition-duration) ease;
   pointer-events: none;
 }
 
-.player-frame.player-frame--overlay-visible .player-frame__bottom-actions {
+.player-frame.player-frame--overlay-visible:not(.player-frame--overlay-suppressed) .player-frame__bottom-actions {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
 }
 
 /* Sin contenido, un toque no debe poder dejar inutilizables los controles. */
-.player-frame.player-frame--no-content .player-frame__bottom-actions {
+.player-frame.player-frame--no-content:not(.player-frame--overlay-suppressed) .player-frame__bottom-actions {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -106,17 +157,17 @@
 @media (max-width: 980px) and (hover: none) and (pointer: coarse) {
   .player-frame__center-actions {
     position: absolute;
-    z-index: 7;
+    z-index: var(--mobile-player-center-actions-layer);
     top: 50%;
     left: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(18px, 4vw, 30px);
+    gap: var(--mobile-player-center-actions-gap);
     opacity: 0;
     pointer-events: none;
     transform: translate(-50%, -50%);
-    transition: opacity 180ms ease;
+    transition: opacity var(--mobile-player-center-actions-transition-duration) ease;
   }
 
   .player-frame.player-frame--overlay-visible .player-frame__center-actions {
@@ -129,16 +180,16 @@
   }
 
   .player-frame__center-actions .video-control-button {
-    width: clamp(42px, 12vw, 52px);
-    min-width: clamp(42px, 12vw, 52px);
-    height: clamp(42px, 12vw, 52px);
-    min-height: clamp(42px, 12vw, 52px);
-    flex: 0 0 clamp(42px, 12vw, 52px);
+    width: var(--mobile-player-center-control-size);
+    min-width: var(--mobile-player-center-control-size);
+    height: var(--mobile-player-center-control-size);
+    min-height: var(--mobile-player-center-control-size);
+    flex: 0 0 var(--mobile-player-center-control-size);
     border-color: var(--white-alpha-18);
     border-radius: 999px;
-    background: rgba(14, 19, 21, 0.7) !important;
-    box-shadow: none !important;
-    color: rgba(255, 255, 255, 0.92);
+    background: var(--mobile-player-center-control-background);
+    box-shadow: none;
+    color: var(--white-alpha-92);
     filter: none;
     outline: none;
     transform: none;
@@ -147,8 +198,8 @@
   }
 
   .player-frame__center-actions .video-control-button--skip svg {
-    width: clamp(19px, 5vw, 25px);
-    height: clamp(19px, 5vw, 25px);
+    width: var(--mobile-player-center-control-icon-size);
+    height: var(--mobile-player-center-control-icon-size);
     display: block;
     margin: 0;
     filter: none;
@@ -157,56 +208,80 @@
   }
 
   .player-frame__center-actions .video-control-button--primary {
-    width: clamp(54px, 15vw, 66px);
-    min-width: clamp(54px, 15vw, 66px);
-    height: clamp(54px, 15vw, 66px);
-    min-height: clamp(54px, 15vw, 66px);
-    flex-basis: clamp(54px, 15vw, 66px);
-    border-color: transparent !important;
-    background: rgba(116, 67, 31, 0.68) !important;
+    width: var(--mobile-player-center-primary-size);
+    min-width: var(--mobile-player-center-primary-size);
+    height: var(--mobile-player-center-primary-size);
+    min-height: var(--mobile-player-center-primary-size);
+    flex-basis: var(--mobile-player-center-primary-size);
+    border-color: transparent;
+    background: var(--mobile-player-center-primary-background);
     color: var(--amber-highlight);
   }
 
   .player-frame__center-actions .video-control-button--skip {
     display: grid;
     place-items: center;
-    border: 0 !important;
-    background: rgba(45, 78, 57, 0.64) !important;
-    color: #b4cfba;
+    border: 0;
+    background: var(--mobile-player-center-skip-background);
+    color: var(--mobile-player-center-skip-color);
     line-height: 0;
   }
 
   .player-frame__center-actions .video-control-button--primary svg {
-    width: clamp(25px, 7vw, 32px);
-    height: clamp(25px, 7vw, 32px);
+    width: var(--mobile-player-center-primary-icon-size);
+    height: var(--mobile-player-center-primary-icon-size);
   }
 
   .player-frame__center-actions .video-control-button:not(:disabled):hover,
+  .player-frame__center-actions .video-control-button:not(:disabled).u-touch-hover,
+  .player-frame__center-actions .video-control-button:not(:disabled).u-touch-hover:hover,
   .player-frame__center-actions .video-control-button:not(:disabled):focus-visible {
-    background: rgba(14, 19, 21, 0.7) !important;
-    border-color: var(--white-alpha-18) !important;
-    color: rgba(255, 255, 255, 0.92);
+    background: var(--mobile-player-center-control-background);
+    border-color: var(--white-alpha-18);
+    color: var(--white-alpha-92);
     transform: none;
   }
 
   .player-frame__center-actions .video-control-button--primary:not(:disabled):hover,
+  .player-frame__center-actions .video-control-button--primary:not(:disabled).u-touch-hover,
+  .player-frame__center-actions .video-control-button--primary:not(:disabled).u-touch-hover:hover,
   .player-frame__center-actions .video-control-button--primary:not(:disabled):focus-visible {
-    background: rgba(116, 67, 31, 0.68) !important;
-    border-color: transparent !important;
+    background: var(--mobile-player-center-primary-background);
+    border-color: transparent;
     color: var(--amber-highlight);
   }
 
   .player-frame__center-actions .video-control-button--primary.video-control-button--active:not(:disabled) {
-    background: rgba(116, 67, 31, 0.68) !important;
-    border-color: transparent !important;
+    background: var(--mobile-player-center-primary-background);
+    border-color: transparent;
     color: var(--amber-highlight);
   }
 
   .player-frame__center-actions .video-control-button--skip:not(:disabled):hover,
+  .player-frame__center-actions .video-control-button--skip:not(:disabled).u-touch-hover,
+  .player-frame__center-actions .video-control-button--skip:not(:disabled).u-touch-hover:hover,
   .player-frame__center-actions .video-control-button--skip:not(:disabled):focus-visible {
-    border: 0 !important;
-    background: rgba(45, 78, 57, 0.64) !important;
-    color: #b4cfba;
+    border: 0;
+    background: var(--mobile-player-center-skip-background);
+    color: var(--mobile-player-center-skip-color);
+  }
+
+  .player-frame__center-actions .video-control-button:not(:disabled):hover:not(.u-touch-hover):not(:focus-visible):not(.video-control-button--active) {
+    background: var(--mobile-player-center-control-background);
+    border-color: var(--white-alpha-18);
+    color: var(--white-alpha-92);
+  }
+
+  .player-frame__center-actions .video-control-button--primary:not(:disabled):hover:not(.u-touch-hover):not(:focus-visible):not(.video-control-button--active) {
+    background: var(--mobile-player-center-primary-background);
+    border-color: transparent;
+    color: var(--amber-highlight);
+  }
+
+  .player-frame__center-actions .video-control-button--skip:not(:disabled):hover:not(.u-touch-hover):not(:focus-visible) {
+    border: 0;
+    background: var(--mobile-player-center-skip-background);
+    color: var(--mobile-player-center-skip-color);
   }
 
   .player-frame__center-actions .video-control-button__cooldown {
@@ -214,15 +289,13 @@
   }
 
   .player-frame__center-actions .video-control-button.video-control-button--click-bouncing {
-    animation: player-center-button-bounce 240ms ease-out;
+    animation: player-center-button-bounce var(--mobile-player-center-button-bounce-duration) ease-out;
     backface-visibility: hidden;
     transform-origin: center;
     will-change: transform;
   }
 
   @keyframes player-center-button-bounce {
-    0% { transform: scale(1); }
-    38% { transform: scale(0.88); }
-    100% { transform: scale(1); }
+    38% { transform: scale(var(--mobile-player-center-button-bounce-scale)); }
   }
 }

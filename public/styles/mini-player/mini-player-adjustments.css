@@ -1,12 +1,10 @@
-
-
 /* La barra mini usa una caja propia y compacta. Asi el area que recibe el
    click coincide con la posicion visible de cada control. */
 .mini-player-surface.mini-player-surface--scroll .player-frame__bottom-actions {
   min-height: 0;
   height: auto;
   box-sizing: border-box;
-  padding: 6px 8px 8px;
+  padding: var(--mini-player-scroll-controls-padding);
 }
 
 .mini-player-surface.mini-player-surface--scroll.player-frame--overlay-visible:not(.player-frame--overlay-suppressed)
@@ -17,15 +15,15 @@
 }
 
 .mini-player-surface.mini-player-surface--scroll .player-controls-bar {
-  min-height: 36px;
-  height: 36px;
+  min-height: var(--mini-player-scroll-controls-block-size);
+  height: var(--mini-player-scroll-controls-block-size);
   box-sizing: border-box;
   align-items: center;
   transform: none;
 }
 
 .mini-player-surface.mini-player-surface--scroll .player-controls-bar .video-control-button {
-  height: 30px;
+  height: var(--mini-player-scroll-control-size);
   margin-top: 0;
   margin-bottom: 0;
   transform: none;
@@ -39,16 +37,16 @@
    el contador queda centrado en la misma caja que ocupa el icono. */
 .mini-player-surface[data-control-style="line"] .player-controls-bar
   .video-control-button--primary[data-play-button-cooldown="true"] {
-  width: 30px;
-  min-width: 30px;
-  flex: 0 0 30px;
+  width: var(--mini-player-scroll-control-size);
+  min-width: var(--mini-player-scroll-control-size);
+  flex: 0 0 var(--mini-player-scroll-control-size);
 }
 
 /* El boton de salida del mini reproductor no debe crear un segundo espacio
    automatico en la barra grande: el selector de velocidad conserva su lugar. */
 .player-frame.mini-player-surface--active[data-control-style="line"] #playerMiniPlayerButton.video-control-button--active {
   margin-left: 0;
-  margin-right: -7px;
+  margin-right: var(--mini-player-exit-button-inline-offset);
 }
 
 .mini-player-surface.mini-player-surface--scroll .player-controls-bar .video-control-button:hover,
@@ -58,9 +56,9 @@
 
 /* El composer del mini no necesita ocupar casi todo el ancho del video. */
 .mini-player-surface .player-chat {
-  width: min(240px, calc(100% - 16px));
+  width: min(var(--mini-player-scroll-chat-max-inline-size), calc(100% - var(--mini-player-chat-surface-inset)));
   height: var(--player-chat-max-height);
-  max-height: calc(100% - 16px);
+  max-height: calc(100% - var(--mini-player-chat-surface-inset));
 }
 
 .mini-player-surface .message-form.message-form--overlay {
@@ -71,19 +69,19 @@
 .mini-player-surface.mini-player-surface--scroll .player-chat,
 .mini-player-surface.mini-player-surface--scroll #playerChatToggleButton,
 .mini-player-surface.mini-player-surface--scroll [data-proxy-for="playerChatToggleButton"] {
-  display: none !important;
+  display: none;
 }
 
 /* Cuando la altura es limitada, el overlay aparece a la izquierda del boton
    que lo abre. El umbral se basa en la superficie, no en un viewport fijo. */
 @container mini-player (max-height: 300px) {
   .mini-player-surface .player-chat {
-    top: 8px;
-    right: 42px;
+    top: var(--mini-player-compact-chat-top-inset);
+    right: var(--mini-player-compact-chat-trigger-offset);
     bottom: auto;
-    width: min(224px, calc(100% - 52px));
+    width: min(var(--mini-player-scroll-compact-chat-max-inline-size), calc(100% - var(--mini-player-compact-chat-width-inset)));
     height: var(--player-chat-max-height);
-    max-height: calc(100% - 16px);
+    max-height: calc(100% - var(--mini-player-compact-chat-max-block-inset));
   }
 
   .mini-player-surface .message-form.message-form--overlay .message-form__input-wrapper {
@@ -91,12 +89,20 @@
   }
 }
 
+/* Los eventos de la superficie mini se propagan al reproductor que la
+   contiene. La barra principal sigue visible salvo cuando el mini suprime el overlay. */
+#playerFrame.mini-player-surface--active:not(.player-frame--overlay-suppressed, :has(.player-frame--overlay-suppressed)) .player-frame__bottom-actions {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
 /* Al abrir el chat, :hover y :focus-within siguen activos porque el overlay
    forma parte de la misma superficie. Solo el estado propio del reproductor
    debe decidir si la barra se mantiene visible. */
 .mini-player-surface.mini-player-surface--scroll.u-chat-inside-open:not(.player-frame--overlay-visible) .player-frame__bottom-actions {
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(var(--mini-player-controls-hidden-offset));
   pointer-events: none;
 }
 
@@ -106,15 +112,6 @@
 .mini-player-surface.mini-player-surface--scroll:not(.player-frame--overlay-visible):not(:hover)
   .player-frame__bottom-actions {
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(var(--mini-player-controls-hidden-offset));
   pointer-events: none;
-}
-
-/* Los eventos de la superficie mini se propagan al reproductor que la
-   contiene. Mientras esa superficie esté activa, la barra principal conserva
-   su visibilidad independientemente del overlay local del mini reproductor. */
-.player-frame.mini-player-surface--active:not(.mini-player-surface) .player-frame__bottom-actions {
-  opacity: 1 !important;
-  transform: translateY(0);
-  pointer-events: auto;
 }

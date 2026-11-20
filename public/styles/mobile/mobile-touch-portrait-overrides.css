@@ -1,10 +1,44 @@
+/* Medidas locales para la pista táctil del reproductor y sus transiciones. */
+@media (max-width: 680px) {
+  body:not(.page-context--lobby) .session-view {
+    --mobile-line-controls-side-inset: clamp(8px, 2vw, 14px);
+    --mobile-line-progress-edge-inset: 18px;
+    --mobile-url-focus-player-min-height: 220px;
+    --mobile-url-focus-player-row-share: 40%;
+    --mobile-line-progress-inline-inset: 8px;
+    --mobile-line-progress-expanded-bottom: 52px;
+    --mobile-line-progress-collapse-offset: -9px;
+    --mobile-line-progress-transition-duration: 320ms;
+    --mobile-line-progress-layer: 39;
+    --mobile-line-collapse-hover-layer: 41;
+    --mobile-line-expanded-progress-layer: 42;
+    --mobile-line-control-layer: 2;
+    --mobile-line-rate-select-layer: 8;
+    --mobile-line-controls-footer-padding: 4px;
+    --mobile-line-controls-expanded-min-height: 112px;
+    --mobile-line-controls-expanded-padding-bottom: 10px;
+    --mobile-line-track-transition-duration: 180ms;
+    --mobile-line-track-active-offset: 2.5px;
+    --mobile-line-track-active-thickness: 3px;
+    --mobile-line-progress-active-offset: -1.5px;
+    --mobile-line-progress-idle-opacity: 0.68;
+    --mobile-line-gradient-middle-stop: 38%;
+    --mobile-line-gradient-end-stop: 100%;
+    --mobile-line-controls-shadow:
+      inset 0 var(--border-width-thin) 0 var(--white-alpha-025),
+      inset 0 8px 18px rgba(0, 0, 0, 0.08);
+  }
+}
 
+/* stylelint-disable declaration-no-important -- Estos estados táctiles pisan bordes, proporciones y skin del reproductor definidos en otras capas. */
 
 /* Esta anulación queda al final de la hoja para ganar también sobre el borde
    estructural del frame definido en la variante de viewport móvil compacto. */
 @media (hover: none) and (pointer: coarse) and (max-width: 680px) {
-  body:not(.page-context--lobby) .session-view .player-frame:not(.mini-player-surface) {
-    border-top: 0 !important;
+  body:not(.page-context--lobby) .session-view {
+    .player-frame:not(.mini-player-surface) {
+      border-top: 0 !important;
+    }
   }
 }
 
@@ -12,24 +46,28 @@
    even though the phone stays in portrait. Keep the player row stable while
    its URL field is focused, without overriding the chat's keyboard layout. */
 @media (hover: none) and (pointer: coarse) and (max-width: 680px) {
-  html:not(.page-context--viewport-landscape)
-    body:not(.page-context--lobby)
-    .session-view[data-chat-dock=bottom]:has(#videoUrlInput:focus) .o-workspace {
-    grid-template-rows: minmax(220px, 40%) minmax(0, 1fr) !important;
-  }
+  html:not(.page-context--viewport-landscape) body:not(.page-context--lobby) {
+    .session-view[data-chat-dock="bottom"]:has(#videoUrlInput:focus) {
+      .o-workspace {
+        grid-template-rows:
+          minmax(var(--mobile-url-focus-player-min-height), var(--mobile-url-focus-player-row-share))
+          minmax(0, 1fr) !important;
+      }
+    }
 
-  html:not(.page-context--viewport-landscape)
-    body:not(.page-context--lobby) .session-view .player-frame:not(.mini-player-surface) {
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
+    .session-view {
+      .player-frame:not(.mini-player-surface) {
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
 
-  html:not(.page-context--viewport-landscape)
-    body:not(.page-context--lobby) .session-view .player-frame:not(.mini-player-surface) video {
-    border: 0 !important;
-    border-radius: 0 !important;
-    height: calc(100% + 1px) !important;
+        video {
+          border: 0 !important;
+          border-radius: 0 !important;
+          height: calc(100% + var(--border-width-thin)) !important;
+        }
+      }
+    }
   }
 }
 
@@ -37,255 +75,218 @@
    video y chat aunque el conjunto necesite scroll; la fila de controles queda
    por encima de la línea. */
 @media (max-width: 680px) {
-  :root {
-    --mobile-line-controls-side-inset: clamp(8px, 2vw, 14px);
-    --mobile-line-progress-edge-inset: 18px;
+  body:not(.page-context--lobby) .session-view[data-chat-dock] {
+    .player-frame:not(.mini-player-surface)[data-control-style="line"] {
+      .player-frame__bottom-actions {
+        padding-inline: var(--mobile-line-controls-side-inset);
+      }
+    }
   }
 
-  /* La fila táctil usa más ancho para separar los controles hacia los
-     extremos; el progreso conserva la alineación definida para el dock. */
-  body:not(.page-context--lobby) .session-view[data-chat-dock]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-frame__bottom-actions {
-    padding-inline: var(--mobile-line-controls-side-inset);
-  }
-
-  body:not(.page-context--lobby) .session-view[data-chat-dock="right"]
+  body:not(.page-context--lobby) .session-view[data-chat-dock="right"] {
     .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
-    right: calc(var(--mobile-line-progress-edge-inset) - var(--mobile-line-controls-side-inset));
-    left: calc(var(--mobile-line-progress-edge-inset) - var(--mobile-line-controls-side-inset));
+      right: calc(var(--mobile-line-progress-edge-inset) - var(--mobile-line-controls-side-inset));
+      left: calc(var(--mobile-line-progress-edge-inset) - var(--mobile-line-controls-side-inset));
+    }
   }
 
   /* Mantener la pista anclada al mismo contenedor en ambas disposiciones. Si
      la barra pasa de relative a static al expandir el chat, cambia su bloque
      de referencia y la línea salta antes de que termine la cortina. */
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack).session-view--chat-collapsed[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-controls-bar {
-    position: static;
-    z-index: auto;
-  }
+  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack).session-view--chat-collapsed[data-chat-dock="bottom"] {
+    .player-frame:not(.mini-player-surface)[data-control-style="line"] {
+      .player-controls-bar {
+        position: static;
+        z-index: auto;
+      }
 
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack).session-view--chat-collapsed[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
-    right: 8px;
-    bottom: 52px;
-    left: 8px;
-  }
-
-  body:not(.page-context--lobby) .session-view:is(
-    .session-view--chat-bottom-mobile-expand-visual,
-    .session-view--chat-bottom-mobile-collapse-visual
-  )[data-chat-dock="bottom"] .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
-    transition:
-      bottom 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      left 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      right 320ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* En escritorio la pista y cada control se interpolan desde su rectángulo
-     real con FLIP; evitar una segunda animación de bottom/left/right para que
-     no parpadeen ni recorran dos trayectorias a la vez. */
-  body:not(.page-context--lobby) .session-view:is(
-    .session-view--chat-bottom-pc-expand-controls-transition,
-    .session-view--chat-bottom-pc-collapse-controls-transition
-  )[data-chat-dock="bottom"] .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
-    transition: none;
-  }
-
-  /* Al expandir, el layout tarda unos frames en marcar que ambos paneles
-     caben. La pista ya debe quedar sobre el chat desde el primer frame, no
-     recién cuando aparece esa clase al final del reflujo. */
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed).session-view--chat-bottom-pc-expand-controls-transition.session-view--chat-bottom-pc-expand-visual[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
-    z-index: 42;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    body:not(.page-context--lobby) .session-view:is(
-      .session-view--chat-bottom-pc-expand-visual,
-      .session-view--chat-bottom-pc-expand-controls-transition,
-      .session-view--chat-bottom-pc-collapse-visual,
-      .session-view--chat-bottom-mobile-expand-visual,
-      .session-view--chat-bottom-mobile-collapse-visual
-    )[data-chat-dock="bottom"] .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
-      transition-duration: 0s;
+      .player-progress-group {
+        right: var(--mobile-line-progress-inline-inset);
+        bottom: var(--mobile-line-progress-expanded-bottom);
+        left: var(--mobile-line-progress-inline-inset);
+      }
     }
   }
 
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
+  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] {
+    &.session-view--chat-bottom-mobile-expand-visual .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group,
+    &.session-view--chat-bottom-mobile-collapse-visual .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
+      transition:
+        bottom var(--mobile-line-progress-transition-duration) cubic-bezier(0.22, 1, 0.36, 1),
+        left var(--mobile-line-progress-transition-duration) cubic-bezier(0.22, 1, 0.36, 1),
+        right var(--mobile-line-progress-transition-duration) cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* En escritorio la pista y cada control se interpolan desde su rectángulo
+       real con FLIP; evitar una segunda animación de bottom/left/right para que
+       no parpadeen ni recorran dos trayectorias a la vez. */
+    &.session-view--chat-bottom-pc-expand-controls-transition .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group,
+    &.session-view--chat-bottom-pc-collapse-controls-transition .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
+      transition: none;
+    }
+
+    /* Al expandir, el layout tarda unos frames en marcar que ambos paneles
+       caben. La pista ya debe quedar sobre el chat desde el primer frame, no
+       recién cuando aparece esa clase al final del reflujo. */
+    &:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed) {
+      &.session-view--chat-bottom-pc-expand-controls-transition.session-view--chat-bottom-pc-expand-visual {
+        .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
+          z-index: var(--mobile-line-expanded-progress-layer);
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &.session-view--chat-bottom-pc-expand-visual,
+      &.session-view--chat-bottom-pc-expand-controls-transition,
+      &.session-view--chat-bottom-pc-collapse-controls-transition,
+      &.session-view--chat-bottom-mobile-expand-visual,
+      &.session-view--chat-bottom-mobile-collapse-visual {
+        .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
+          transition-duration: 0s;
+        }
+      }
+    }
+  }
+
+  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"] {
     .player-frame:not(.mini-player-surface) {
-    /* La pista sobresale unos píxeles para que su centro quede sobre la unión
-       video/chat; el frame no debe recortarla. */
-    overflow: visible;
-    overflow-x: clip;
-    /* El blur crea un contexto de apilado que arrastraba también al video por
-       encima de la flecha. La superficie móvil no necesita ese blur para sus
-       bordes y así la pista puede elevarse por separado. */
-    z-index: auto;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
+      /* La pista sobresale unos píxeles para que su centro quede sobre la unión
+         video/chat; el frame no debe recortarla. */
+      overflow: visible;
+      overflow-x: clip;
+      /* El blur crea un contexto de apilado que arrastraba también al video por
+         encima de la flecha. La superficie móvil no necesita ese blur para sus
+         bordes y así la pista puede elevarse por separado. */
+      z-index: auto;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
 
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface) .player-frame__bottom-actions {
-    /* El chat y su flecha deben quedar por encima del video; la pista queda
-       debajo de esa capa y se mantiene dentro del borde del reproductor. */
-    z-index: auto;
-    transform: none;
-    padding-bottom: 4px;
-    background:
-      linear-gradient(
-        180deg,
-        rgba(4, 7, 8, 0) 0%,
-        rgba(4, 7, 8, 0.14) 38%,
-        rgba(4, 7, 8, 0.42) 100%
-      );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.025),
-      inset 0 8px 18px rgba(0, 0, 0, 0.08);
-  }
+      .player-frame__bottom-actions {
+        /* El chat y su flecha deben quedar por encima del video; la pista queda
+           debajo de esa capa y se mantiene dentro del borde del reproductor. */
+        z-index: auto;
+        transform: none;
+        padding-bottom: var(--mobile-line-controls-footer-padding);
+        background:
+          linear-gradient(
+            180deg,
+            var(--scrim-alpha-00) 0%,
+            var(--scrim-alpha-14) var(--mobile-line-gradient-middle-stop),
+            var(--scrim-alpha-42) var(--mobile-line-gradient-end-stop)
+          );
+        box-shadow: var(--mobile-line-controls-shadow);
+      }
+    }
 
-  /* La pista debe poder quedar sobre el borde del chat, mientras la flecha
-     sigue siendo el elemento superior. Estas propiedades evitan que el blur,
-     el containment y el will-change del panel lo encierren en otra capa. */
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-area {
-    z-index: auto;
-    contain: none !important;
-    will-change: auto;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
+    /* La pista debe poder quedar sobre el borde del chat, mientras la flecha
+       sigue siendo el elemento superior. Estas propiedades evitan que el blur,
+       el containment y el will-change del panel lo encierren en otra capa. */
+    .chat-area {
+      z-index: auto;
+      contain: none !important;
+      will-change: auto;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
 
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
     .chat-area > .chat-area__collapse-hover-zone {
-    z-index: 41;
-  }
+      z-index: var(--mobile-line-collapse-hover-layer);
+    }
 
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-controls-bar {
-    position: static;
-    z-index: auto;
-  }
+    .player-frame:not(.mini-player-surface)[data-control-style="line"] {
+      .player-controls-bar {
+        position: static;
+        z-index: auto;
+      }
 
-  /* Estos controles deben quedar sobre el video, pero debajo de la flecha del
-     chat. El contenedor no puede recibir z-index porque encerraría la pista. */
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-controls-bar > .video-control-button,
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-controls-bar > .player-volume-group,
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-controls-bar > .player-controls-bar__scroll-zone {
-    position: relative;
-    z-index: 2;
-  }
+      /* Estos controles deben quedar sobre el video, pero debajo de la flecha
+         del chat. El contenedor no puede recibir z-index porque encerraría la pista. */
+      .player-controls-bar > .video-control-button,
+      .player-controls-bar > .player-volume-group,
+      .player-controls-bar > .player-controls-bar__scroll-zone {
+        position: relative;
+        z-index: var(--mobile-line-control-layer);
+      }
 
-  /* Al abrir velocidad, esta pista debe superar al botón central de avance
-     (que vive en otra capa), sin alterar el orden de la toolbar. */
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-controls-bar > .player-controls-bar__scroll-zone:has(.player-rate-select.player-rate-select--open) {
-    z-index: 8;
-  }
+      /* Al abrir velocidad, esta pista debe superar al botón central de avance
+         (que vive en otra capa), sin alterar el orden de la toolbar. */
+      .player-controls-bar > .player-controls-bar__scroll-zone:has(.player-rate-select.player-rate-select--open) {
+        z-index: var(--mobile-line-rate-select-layer);
+      }
 
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
-    right: 8px;
-    bottom: -9px;
-    left: 8px;
-    z-index: 39;
+      .player-progress-group {
+        right: var(--mobile-line-progress-inline-inset);
+        bottom: var(--mobile-line-progress-collapse-offset);
+        left: var(--mobile-line-progress-inline-inset);
+        z-index: var(--mobile-line-progress-layer);
+      }
+
+      .player-progress-group::before {
+        top: calc(50% - var(--border-width-thin));
+        height: var(--border-width-thin);
+        transform: translateY(-50%);
+        transition:
+          height var(--mobile-line-track-transition-duration) ease-out,
+          top var(--mobile-line-track-transition-duration) ease-out;
+      }
+
+      &.player-frame--seek-control-dragging .player-progress-group::before,
+      .player-progress-group:has(.player-progress-group__seek-input:active)::before,
+      .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):focus-within::before,
+      .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):hover::before {
+        top: calc(50% - var(--mobile-line-track-active-offset));
+        height: var(--mobile-line-track-active-thickness);
+        transform: translateY(-50%);
+      }
+
+      .player-progress-group:has(.player-progress-group__seek-input:active) .player-progress-group__seek-input,
+      .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):focus-within .player-progress-group__seek-input,
+      .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):hover .player-progress-group__seek-input,
+      &.player-frame--seek-control-dragging .player-progress-group__seek-input {
+        opacity: 1;
+        transform: translateY(var(--mobile-line-progress-active-offset));
+      }
+
+      .player-progress-group__seek-input {
+        background: transparent !important;
+        background-image: none !important;
+        opacity: var(--mobile-line-progress-idle-opacity);
+        transition:
+          opacity var(--mobile-line-track-transition-duration) ease-out,
+          transform var(--mobile-line-track-transition-duration) ease-out;
+      }
+
+      .player-progress-group__seek-input::-webkit-slider-runnable-track,
+      .player-progress-group__seek-input::-moz-range-track {
+        background: transparent !important;
+        background-image: none !important;
+      }
+    }
   }
 
   /* Durante el cierre, conservar el mismo bloque de referencia y destino de
      la pista que en el estado contraído; así no hay un salto al quitar esta
      clase al finalizar la cortina. */
-  body:not(.page-context--lobby) .session-view.session-view--bottom-dock-panels-fit-viewport.session-view--chat-bottom-pc-collapse-controls-transition:not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-controls-bar {
-    position: static;
-    z-index: auto;
-  }
+  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] {
+    &.session-view--bottom-dock-panels-fit-viewport.session-view--chat-bottom-pc-collapse-controls-transition:not(.session-view--chat-collapsed) {
+      .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-controls-bar,
+      .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
+        position: static;
+        z-index: auto;
+      }
 
-  body:not(.page-context--lobby) .session-view.session-view--bottom-dock-panels-fit-viewport.session-view--chat-bottom-pc-collapse-controls-transition:not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
-    right: 8px;
-    bottom: 52px;
-    left: 8px;
-    z-index: auto;
-  }
+      .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group {
+        right: var(--mobile-line-progress-inline-inset);
+        bottom: var(--mobile-line-progress-expanded-bottom);
+        left: var(--mobile-line-progress-inline-inset);
+      }
 
-  body:not(.page-context--lobby) .session-view.session-view--bottom-dock-panels-fit-viewport.session-view--chat-bottom-pc-collapse-controls-transition:not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-frame__bottom-actions {
-    min-height: 112px;
-    padding-bottom: 10px;
-  }
-
-  /* En esta disposición el avance deshabilitado comparte el borde entre
-     video y chat: conserva la línea, pero deja pasar el puntero. */
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-progress-group:has(.player-progress-group__seek-input:disabled) {
-    pointer-events: none;
-  }
-
-  /* La pista queda como un hilo en reposo y aumenta sólo mientras se
-     interactúa con ella. */
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group::before {
-    top: calc(50% - 1px);
-    height: 1px;
-    transform: translateY(-50%);
-    transition: height 180ms ease-out, top 180ms ease-out;
-  }
-
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface).player-frame--seek-control-dragging[data-control-style="line"]
-    .player-progress-group::before,
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-progress-group:has(.player-progress-group__seek-input:active)::before,
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):focus-within::before,
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):hover::before {
-    top: calc(50% - 2.5px);
-    height: 3px;
-    transform: translateY(-50%) scaleY(1);
-  }
-
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-progress-group:has(.player-progress-group__seek-input:active) .player-progress-group__seek-input,
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):focus-within .player-progress-group__seek-input,
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):hover .player-progress-group__seek-input,
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface).player-frame--seek-control-dragging[data-control-style="line"]
-    .player-progress-group__seek-input {
-    opacity: 1;
-    transform: translateY(-1.5px);
-  }
-
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-progress-group__seek-input {
-    background: transparent !important;
-    background-image: none !important;
-    opacity: 0.68;
-    transition: opacity 180ms ease-out, transform 180ms ease-out;
-  }
-
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-progress-group__seek-input::-webkit-slider-runnable-track,
-  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"]
-    .player-frame:not(.mini-player-surface)[data-control-style="line"]
-    .player-progress-group__seek-input::-moz-range-track {
-    background: transparent !important;
-    background-image: none !important;
+      .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-frame__bottom-actions {
+        min-height: var(--mobile-line-controls-expanded-min-height);
+        padding-bottom: var(--mobile-line-controls-expanded-padding-bottom);
+      }
+    }
   }
 }
+/* stylelint-enable declaration-no-important */

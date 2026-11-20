@@ -1,46 +1,74 @@
+.message-form {
+  --reply-preview-desktop-form-min-height: 86px;
+  --reply-preview-overlay-form-min-height: 94px;
+  --reply-preview-desktop-inline-inset: 14px;
+  --reply-preview-desktop-offset-fallback: 44px;
+  --reply-preview-desktop-layer: 2;
+}
+
 .reply-preview {
+  --reply-preview-item-gap: 7px;
+  --reply-preview-inline-size-inset: 28px;
+  --reply-preview-accent-border-width: 2px;
+  --reply-preview-border-width: var(--border-width-thin);
+  --reply-preview-radius: 5px;
+  --reply-preview-surface-background: rgba(18, 24, 27, 0.94);
+  --reply-preview-panel-background: rgba(18, 24, 27, 0.72);
+  --reply-preview-border-color: var(--teal-alpha-18);
+  --reply-preview-inline-padding: 8px;
+  --reply-preview-text-row-gap: 1px;
+  --reply-preview-icon-size: 14px;
+  --reply-preview-name-font-size: 0.84rem;
+  --reply-preview-name-font-weight: 700;
+  --reply-preview-name-line-height: 1.05;
+  --reply-preview-body-font-size: 0.74rem;
+  --reply-preview-body-font-weight: 500;
+  --reply-preview-body-line-height: 1.2;
+  --reply-preview-short-transition-duration: 0.15s;
+  --reply-preview-image-font-size: 0.68rem;
+  --reply-preview-quote-gap: 0.3em;
+  --reply-preview-close-button-size: 22px;
+  --reply-preview-visible-block-padding: 6px;
+  --reply-preview-close-icon-size: 16px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--reply-preview-item-gap);
   min-width: 0;
-  width: calc(100% - 28px);
-  max-width: calc(100% - 28px);
+  width: calc(100% - var(--reply-preview-inline-size-inset));
+  max-width: calc(100% - var(--reply-preview-inline-size-inset));
   align-self: center;
   box-sizing: border-box;
-  border-left: 2px solid var(--accent-2);
-  border-radius: 5px;
-  background: rgba(18, 24, 27, 0.94);
-  border-top: 1px solid rgba(47, 184, 164, 0.18);
-  border-right: 1px solid rgba(47, 184, 164, 0.18);
-  border-bottom: 1px solid rgba(47, 184, 164, 0.18);
-  padding: 6px 8px;
-  min-height: 34px;
+  border-left: var(--reply-preview-accent-border-width) solid var(--accent-2);
+  border-radius: var(--reply-preview-radius);
+  background: var(--reply-preview-surface-background);
+  border-top: var(--reply-preview-border-width) solid var(--reply-preview-border-color);
+  border-right: var(--reply-preview-border-width) solid var(--reply-preview-border-color);
+  border-bottom: var(--reply-preview-border-width) solid var(--reply-preview-border-color);
+  padding: 0 var(--reply-preview-inline-padding);
   overflow: hidden;
   opacity: 0;
   transform: none;
   height: 0;
   max-height: none;
   margin: 0;
-  padding-top: 0;
-  padding-bottom: 0;
   min-height: 0;
   pointer-events: none;
   transition: none;
 }
 
 .reply-preview[hidden] {
-  display: none !important;
+  display: none;
 }
 
 /* El preview del chat externo deja ver sutilmente el panel que queda debajo. */
 #replyPreview.reply-preview {
-  background: rgba(18, 24, 27, 0.72);
+  background: var(--reply-preview-panel-background);
 }
 
 .reply-preview__content {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--reply-preview-item-gap);
   width: 100%;
   min-width: 0;
 }
@@ -53,8 +81,8 @@
 }
 
 .reply-preview__icon svg {
-  width: 14px;
-  height: 14px;
+  width: var(--reply-preview-icon-size);
+  height: var(--reply-preview-icon-size);
 }
 
 .reply-preview__text {
@@ -64,7 +92,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: var(--reply-preview-text-row-gap);
   border: 0;
   background: transparent;
   text-align: left;
@@ -74,38 +102,24 @@
 }
 
 .reply-preview__name {
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: var(--reply-preview-name-font-size);
+  font-weight: var(--reply-preview-name-font-weight);
   color: var(--reply-participant-accent, var(--accent-2));
-  line-height: 1.05;
+  line-height: var(--reply-preview-name-line-height);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .reply-preview__body {
-  font-size: 0.74rem;
-  font-weight: 500;
-  line-height: 1.2;
+  font-size: var(--reply-preview-body-font-size);
+  font-weight: var(--reply-preview-body-font-weight);
+  line-height: var(--reply-preview-body-line-height);
   color: var(--text-soft);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color 0.15s ease;
-}
-
-.reply-preview__body--image {
-  font-size: 0.68rem;
-}
-
-.reply-preview__body--quote {
-  display: flex;
-  align-items: baseline;
-  gap: 0.3em;
-  width: fit-content;
-  max-width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
+  transition: color var(--reply-preview-short-transition-duration) ease;
 }
 
 .reply-preview__close {
@@ -113,22 +127,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  min-height: 22px;
+  width: var(--reply-preview-close-button-size);
+  min-height: var(--reply-preview-close-button-size);
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--muted-2);
   padding: 0;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition:
+    background var(--reply-preview-short-transition-duration) ease,
+    color var(--reply-preview-short-transition-duration) ease;
 }
 
-.reply-preview--visible {
-  opacity: 1;
-  padding-top: 6px;
-  padding-bottom: 6px;
-  pointer-events: auto;
+.reply-preview__close svg {
+  width: var(--reply-preview-close-icon-size);
+  height: var(--reply-preview-close-icon-size);
+}
+
+.reply-preview__body--image {
+  font-size: var(--reply-preview-image-font-size);
+}
+
+.reply-preview__body--quote {
+  display: flex;
+  align-items: baseline;
+  gap: var(--reply-preview-quote-gap);
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .reply-preview__text:hover .reply-preview__body {
@@ -140,33 +168,35 @@
   color: var(--text);
 }
 
+.reply-preview--visible {
+  opacity: 1;
+  padding-top: var(--reply-preview-visible-block-padding);
+  padding-bottom: var(--reply-preview-visible-block-padding);
+  pointer-events: auto;
+}
+
 /* En escritorio el preview flota sobre el compositor. Si participa del flujo
    flex, el alto del formulario cambia durante la animación y el área de
    mensajes recalcula su reserva; eso hace que el contenido de las burbujas
    parezca saltar, especialmente en los mensajes alineados a la izquierda. */
 @media (min-width: 769px) {
   .message-form:has(> .reply-preview:not([hidden])):not(.reply-preview--closing) {
-    min-height: 86px;
+    min-height: var(--reply-preview-desktop-form-min-height);
     justify-content: flex-end;
   }
 
   .message-form.message-form--overlay:has(> .reply-preview:not([hidden])):not(.reply-preview--closing) {
-    min-height: 94px;
+    min-height: var(--reply-preview-overlay-form-min-height);
   }
 
   .message-form > .reply-preview {
     position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: var(--reply-preview-offset, 44px);
+    left: var(--reply-preview-desktop-inline-inset);
+    right: var(--reply-preview-desktop-inline-inset);
+    bottom: var(--reply-preview-offset, var(--reply-preview-desktop-offset-fallback));
     width: auto;
     max-width: none;
     align-self: auto;
-    z-index: 2;
+    z-index: var(--reply-preview-desktop-layer);
   }
-}
-
-.reply-preview__close svg {
-  width: 16px;
-  height: 16px;
 }

@@ -1,4 +1,5 @@
 import { dom } from "../../core/dom.js";
+import { focusDialogLabel } from "../../core/dialog-focus.js";
 import { isDebugMode } from "../../core/debug-mode.js";
 import { clearClientLog, getClientLogText, logEvent } from "../../core/state.js";
 
@@ -497,7 +498,7 @@ export function wireDebugPanelTools() {
   dom.debugPanelButton.addEventListener("click", () => {
     debugPanelScrollPosition = { left: window.scrollX, top: window.scrollY };
     dom.debugPanelDialog.showModal();
-    dom.debugPanelCloseButton?.focus({ preventScroll: true });
+    focusDialogLabel(dom.debugPanelDialog);
     restoreMobileDebugScroll();
     requestAnimationFrame(restoreMobileDebugScroll);
   });

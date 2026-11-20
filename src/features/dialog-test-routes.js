@@ -1,6 +1,7 @@
 import {
   dom,
 } from "../core/dom.js";
+import { focusDialogLabel } from "../core/dialog-focus.js";
 import { isDebugMode } from "../core/debug-mode.js";
 import {
   showErrorDialog,
@@ -80,7 +81,7 @@ export async function openDialogTestRoute() {
       break;
     case "debug-panel":
       dom.debugPanelDialog?.showModal();
-      dom.debugPanelCloseButton?.focus();
+      focusDialogLabel(dom.debugPanelDialog);
       break;
     case "image-lightbox":
       roomFeatures.chat.openLightboxForTest();

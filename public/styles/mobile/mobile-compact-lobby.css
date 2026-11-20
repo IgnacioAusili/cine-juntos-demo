@@ -1,6 +1,47 @@
 
 
 @media (max-width: 680px) and (max-height: 760px) {
+  body:not(.page-context--lobby) .message-form {
+    --chat-composer-single-line-height: var(--lobby-compact-composer-height, 30px);
+    --chat-composer-editor-collapsed-padding-block: var(--lobby-compact-composer-padding-block, 5px);
+  }
+
+  .lobby-screen {
+    --lobby-compact-grid-gap: clamp(10px, 1.8vh, 15px);
+    --lobby-compact-hero-column-gap: 12px;
+    --lobby-compact-hero-offset: -8px;
+    --lobby-compact-mobile-title-icon-size: 58px;
+    --lobby-compact-title-min-size: 3.9rem;
+    --lobby-compact-title-fluid-size: 16vw;
+    --lobby-compact-title-max-size: 5.2rem;
+    --lobby-compact-title-line-height: 0.92;
+    --lobby-compact-description-inline-overflow: 48px;
+    --lobby-compact-description-font-size: 0.82rem;
+    --lobby-compact-description-line-height: 1.45;
+    --lobby-compact-description-offset: -4px;
+    --lobby-compact-feature-column-gap: 10px;
+    --lobby-compact-feature-row-gap: 6px;
+    --lobby-compact-feature-block-inset: 10px;
+    --lobby-compact-feature-icon-size: 22px;
+    --lobby-compact-feature-glyph-size: 16px;
+    --lobby-compact-feature-title-size: 0.68rem;
+    --lobby-compact-feature-description-size: 0.56rem;
+    --lobby-compact-ticket-max-inline-size: 372px;
+    --lobby-compact-ticket-body-gap: 10px;
+    --lobby-compact-ticket-body-padding: 10px 12px 8px;
+    --lobby-compact-ticket-head-block-padding: 6px;
+    --lobby-compact-ticket-label-size: 0.9rem;
+    --lobby-compact-ticket-hint-size: 0.68rem;
+    --lobby-compact-fields-gap: 8px;
+    --lobby-compact-field-height: 36px;
+    --lobby-compact-actions-gap: 6px;
+    --lobby-compact-footer-gap: 8px;
+    --lobby-compact-footer-offset: -16px;
+    --lobby-compact-footer-disclaimer-offset: 10px;
+  }
+}
+
+@media (max-width: 680px) and (max-height: 760px) {
   /* En áreas visibles muy bajas el contenido sigue fluyendo, pero se reduce
      el espacio estructural para que el lobby no necesite scroll en reposo. */
   .lobby-screen {
@@ -9,125 +50,122 @@
   }
 
   .lobby-screen__grid {
-    gap: clamp(10px, 1.8vh, 15px);
+    gap: var(--lobby-compact-grid-gap);
   }
 
   .lobby-screen__hero {
-    column-gap: 12px;
-    row-gap: clamp(10px, 1.8vh, 15px);
-    transform: translateY(-8px);
+    column-gap: var(--lobby-compact-hero-column-gap);
+    row-gap: var(--lobby-compact-grid-gap);
+    transform: translateY(var(--lobby-compact-hero-offset));
   }
 
   .lobby-screen__mobile-title-icon {
-    width: 58px;
-    height: 58px;
+    width: var(--lobby-compact-mobile-title-icon-size);
+    height: var(--lobby-compact-mobile-title-icon-size);
   }
 
   .lobby-screen__title {
-    font-size: clamp(3.9rem, 16vw, 5.2rem);
-    line-height: 0.92;
+    font-size: clamp(
+      var(--lobby-compact-title-min-size),
+      var(--lobby-compact-title-fluid-size),
+      var(--lobby-compact-title-max-size)
+    );
+    line-height: var(--lobby-compact-title-line-height);
   }
 
     .lobby-screen__description {
-      width: calc(100% + 48px);
-      font-size: 0.82rem;
-      line-height: 1.45;
+      width: calc(100% + var(--lobby-compact-description-inline-overflow));
+      font-size: var(--lobby-compact-description-font-size);
+      line-height: var(--lobby-compact-description-line-height);
     text-wrap: pretty;
     white-space: normal;
-    transform: translateY(-4px);
+      transform: translateY(var(--lobby-compact-description-offset));
   }
 
   .lobby-screen__features {
-    column-gap: 10px;
-    row-gap: 6px;
-    margin-top: 10px;
+    column-gap: var(--lobby-compact-feature-column-gap);
+    row-gap: var(--lobby-compact-feature-row-gap);
+    margin-top: var(--lobby-compact-feature-block-inset);
   }
 
   .lobby-screen__feature-icon {
-    width: 22px;
-    height: 22px;
+    width: var(--lobby-compact-feature-icon-size);
+    height: var(--lobby-compact-feature-icon-size);
   }
 
   .lobby-screen__feature-icon svg {
-    width: 16px;
-    height: 16px;
+    width: var(--lobby-compact-feature-glyph-size);
+    height: var(--lobby-compact-feature-glyph-size);
   }
 
   .lobby-screen__feature-text strong {
-    font-size: 0.68rem;
+    font-size: var(--lobby-compact-feature-title-size);
   }
 
   .lobby-screen__feature-text small {
-    font-size: 0.56rem;
+    font-size: var(--lobby-compact-feature-description-size);
   }
 
   .lobby-screen__ticket {
-    width: min(372px, 100%);
+    width: min(var(--lobby-compact-ticket-max-inline-size), 100%);
   }
 
   .lobby-screen__ticket-body {
-    gap: 10px;
-    padding: 10px 12px 8px;
+    gap: var(--lobby-compact-ticket-body-gap);
+    padding: var(--lobby-compact-ticket-body-padding);
   }
 
   .lobby-screen__ticket-head {
-    padding-bottom: 6px;
+    padding-bottom: var(--lobby-compact-ticket-head-block-padding);
   }
 
   .lobby-screen__ticket-label {
-    font-size: 0.9rem;
+    font-size: var(--lobby-compact-ticket-label-size);
   }
 
   .lobby-screen__ticket-hint {
-    font-size: 0.68rem;
+    font-size: var(--lobby-compact-ticket-hint-size);
   }
 
   .lobby-screen__fields {
-    gap: 8px;
+    gap: var(--lobby-compact-fields-gap);
   }
 
   .lobby-screen__fields input:is([type="text"], [type="search"]) {
-    height: 36px;
-    min-height: 36px;
-    line-height: 36px;
+    height: var(--lobby-compact-field-height);
+    min-height: var(--lobby-compact-field-height);
+    line-height: var(--lobby-compact-field-height);
   }
 
   .lobby-screen__actions {
-    gap: 6px;
+    gap: var(--lobby-compact-actions-gap);
   }
 
   .lobby-screen__footer {
-    gap: 8px;
+    gap: var(--lobby-compact-footer-gap);
     padding: 0;
-    transform: translateY(-16px);
+    transform: translateY(var(--lobby-compact-footer-offset));
   }
 
   .lobby-screen__footer .lobby-screen__disclaimer {
-    transform: translateY(10px);
+    transform: translateY(var(--lobby-compact-footer-disclaimer-offset));
   }
 
-  /* Los dos composers comparten una única altura compacta. El textarea
-     conserva 20px de línea y 5px arriba/abajo para centrar el hint; si el
-     contenido crece, el autoajuste multilinea sigue teniendo prioridad. */
+  /* Los dos composers comparten una altura compacta: 20px de línea más 5px
+     arriba y abajo. Los tokens ajustan también la regla principal por ID. */
   body:not(.page-context--lobby) .message-form .message-form__input-wrapper {
-    min-height: 30px;
+    min-height: var(--chat-composer-single-line-height);
   }
 
   body:not(.page-context--lobby) .message-form .message-form__input-wrapper .message-form__rich-editor {
-    height: 30px;
-    min-height: 30px;
-    padding-block: 5px;
-  }
-
-  /* composer-fields.css usa #messageInput para la caja móvil de 36px; en
-     este modo compacto la línea de 20px necesita 5px por lado en 30px. */
-  body:not(.page-context--lobby) .message-form .message-form__input-wrapper:not([data-expanded="true"]) #messageInput {
-    padding-block: 5px;
+    height: var(--chat-composer-single-line-height);
+    min-height: var(--chat-composer-single-line-height);
+    padding-block: var(--chat-composer-editor-collapsed-padding-block);
   }
 
   body:not(.page-context--lobby) .message-form .message-form__input-wrapper .icon-button--emoji-trigger,
   body:not(.page-context--lobby) .message-form .message-form__input-wrapper .icon-button--send {
-    min-height: 30px !important;
-    height: 30px !important;
+    min-height: var(--chat-composer-single-line-height);
+    height: var(--chat-composer-single-line-height);
   }
 }

@@ -58,8 +58,28 @@ initializeAboutDialog();
 wireAboutDialogScrollbar();
 renderPresence();
 wireRoomEvents();
+wireTouchHover(document.body, {
+  selector: [
+    "#sessionView .chat-area__collapse-hover-zone",
+    "#sessionView button:not(:disabled):not(#copyInviteButton):not(#backToLobbyButton):not(#editNameButton):not(#confirmNameButton):not(#collapseChatButton):not(#expandChatButton)",
+    "body:not(.page-context--lobby) .app-dialog button:not(:disabled):not(#closeAboutDialogButton):not(#firebaseAccessCloseButton):not(#firebaseAccessLocalButton):not(#firebaseAccessSubmitButton)",
+    "body:not(.page-context--lobby) .player-inline-dialog button:not(:disabled)",
+    "body:not(.page-context--lobby) #messageMenu button:not(:disabled)",
+    "body:not(.page-context--lobby) .image-lightbox button:not(:disabled)",
+    "body:not(.page-context--lobby) .video-context-menu button:not(:disabled)",
+    "body:not(.page-context--lobby) .video-load-popover button:not(:disabled)",
+    "body:not(.page-context--lobby) .chat-link-confirmation button:not(:disabled)",
+  ].join(", "),
+});
 wireTouchHover(dom.createRoomButton);
 wireTouchHover(dom.joinRoomButton);
+wireTouchHover(dom.lobbyAppInstallButton);
+wireTouchHover(dom.lobbyAppInstallCloseButton);
+wireTouchHover(dom.lobbyAppInstallDoneButton);
+wireTouchHover(dom.closeAboutDialogButton);
+wireTouchHover(dom.firebaseAccessCloseButton);
+wireTouchHover(dom.firebaseAccessLocalButton);
+wireTouchHover(dom.firebaseAccessSubmitButton);
 wireTouchHover(dom.copyInviteButton, {
   onDeactivate: () => dom.copyInviteButton?.blur(),
 });

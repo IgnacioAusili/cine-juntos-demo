@@ -1,3 +1,5 @@
+import { focusDialogLabel } from "../../../core/dialog-focus.js";
+
 const SKIP_CONFIRMATION_KEY = "cine-juntos.skip-chat-link-confirmation";
 const SCROLL_LOCK_CLASS = "chat-link-confirmation-open";
 const HTTP_PROTOCOLS = new Set(["http:", "https:"]);
@@ -50,6 +52,7 @@ function requestOpenChatLink(href) {
   if (!dialog.open) {
     lockPageScroll();
     dialog.showModal();
+    focusDialogLabel(dialog);
   }
 }
 

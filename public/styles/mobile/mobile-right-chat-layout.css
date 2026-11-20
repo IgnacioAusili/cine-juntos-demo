@@ -1,232 +1,258 @@
-
+@media (max-width: 680px) {
+  body:not(.page-context--lobby) {
+    --mobile-right-chat-panel-size: 100%;
+    --mobile-right-chat-tools-height: 40px;
+    --mobile-right-chat-tools-gap: 4px;
+    --mobile-right-chat-tools-inline-padding: 4px;
+    --mobile-right-chat-volume-gap: 6px;
+    --mobile-right-chat-volume-slider-width: 60px;
+    --mobile-right-chat-volume-slider-height: 28px;
+    --mobile-right-chat-collapse-handle-top: 19px;
+    --mobile-right-chat-collapse-handle-inset: 6px;
+    --mobile-right-chat-collapse-anchor-size: 26px;
+    --mobile-right-chat-leading-layer: 13;
+    --mobile-right-chat-collapse-target-width: 44px;
+    --mobile-right-chat-collapse-target-height: 34px;
+    --mobile-bottom-chat-tools-padding-top: 2px;
+    --mobile-bottom-chat-tools-transition-duration: 220ms;
+    --mobile-bottom-chat-form-inline-inset: 32px;
+    --mobile-bottom-chat-form-bottom-inset: 10px;
+    --mobile-bottom-chat-composer-field-height: 30px;
+    --mobile-bottom-chat-composer-leading-padding: 4px;
+    --mobile-bottom-chat-rich-editor-padding-block: 5px;
+    --mobile-bottom-chat-rich-editor-padding-inline: 8px;
+  }
+}
 
 @media (max-width: 680px) {
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    position: absolute;
-    z-index: 10;
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: 0;
-    width: 100%;
-    max-width: 100%;
-    height: var(--right-chat-visible-height, var(--app-viewport-height));
-    min-height: 0;
-    flex: 0 0 100%;
-    clip-path: inset(0);
-    overflow: hidden;
-    /* El panel debe ocultar el video por completo mientras se desplaza la
-       cortina; un fondo translúcido hace que parezca que cambia la opacidad. */
-    background: rgb(20 24 28);
-    transition: clip-path 350ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: clip-path;
-  }
+  body:not(.page-context--lobby) {
+    .session-view--chat-overlay[data-chat-dock="right"] .chat-area {
+      position: absolute;
+      z-index: var(--right-chat-overlay-z-index);
+      top: 0;
+      right: 0;
+      bottom: auto;
+      left: 0;
+      width: var(--mobile-right-chat-panel-size);
+      max-width: var(--mobile-right-chat-panel-size);
+      height: var(--right-chat-visible-height, var(--app-viewport-height));
+      min-height: 0;
+      flex: 0 0 var(--mobile-right-chat-panel-size);
+      clip-path: inset(0);
+      overflow: hidden;
+      /* El panel tapa el video durante el desplazamiento de la cortina; un
+         fondo translúcido haría parecer que el panel cambia de opacidad. */
+      background: var(--surface-dark);
+      transition: clip-path var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: clip-path;
+    }
 
-  /* Mantener el panel y el input con tamaño de viewport; la cortina recorta
-     lo que se ve sin reacomodar el contenido durante el cierre. */
-  body:not(.page-context--lobby) .session-view--chat-collapsed.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    width: 100%;
-    flex-basis: 100%;
-    clip-path: inset(0 0 0 100%);
-    pointer-events: none;
-  }
+    /* Mantener el panel y el input al tamaño del viewport; la cortina recorta
+       lo visible sin reacomodar el contenido durante el cierre. */
+    .session-view--chat-collapsed.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
+      width: var(--mobile-right-chat-panel-size);
+      flex-basis: var(--mobile-right-chat-panel-size);
+      clip-path: var(--right-chat-overlay-closed-clip);
+      pointer-events: none;
+    }
 
-  /* En landscape la cortina es el único efecto de ocultamiento. Mantener la
-     opacidad fija evita el desvanecido al cerrar el panel ya recortado. */
-  html.page-context--viewport-landscape body:not(.page-context--lobby)
-    .session-view[data-chat-dock="right"] .chat-area {
-    opacity: 1 !important;
-  }
+    /* En landscape la cortina es el único efecto de ocultamiento. Mantener la
+       opacidad fija evita el desvanecido del panel ya recortado. */
+    html.page-context--viewport-landscape & .session-view[data-chat-dock="right"] .chat-area {
+      /* stylelint-disable declaration-no-important -- En landscape el clip-path es la única animación de cierre; se mantiene fija la opacidad. */
+      opacity: 1 !important;
+      /* stylelint-enable declaration-no-important */
+    }
 
-  body:not(.page-context--lobby) .session-view.session-view--chat-layout-transitioning[data-chat-dock="right"] .chat-area {
-    opacity: 1 !important;
-  }
+    .session-view[data-chat-dock="right"] {
+      .chat-area > * {
+        width: 100%;
+        max-width: 100%;
+      }
 
-  body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area > * {
-    width: 100%;
-    max-width: 100%;
-  }
+      .chat-area > .message-form {
+        left: var(--mobile-chat-overlay-composer-inset);
+        right: var(--mobile-chat-overlay-composer-inset);
+        width: auto;
+      }
 
-  body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area > .message-form {
-    left: 18px;
-    right: 18px;
-    width: auto;
-  }
+      .chat-area {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
 
-  body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-area {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
+      .chat-tools {
+        height: var(--mobile-right-chat-tools-height);
+        min-height: var(--mobile-right-chat-tools-height);
+        max-height: var(--mobile-right-chat-tools-height);
+        overflow: hidden;
+        box-sizing: border-box;
+        gap: var(--mobile-right-chat-tools-gap);
+        padding-left: var(--mobile-right-chat-tools-inline-padding);
+        padding-right: var(--mobile-right-chat-tools-inline-padding);
+      }
+    }
 
-  /* El header del chat conserva su altura; la flecha se integra en su borde
-     lateral izquierdo cuando el panel ocupa la superficie del video. */
-  body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools {
-    height: 40px;
-    min-height: 40px;
-    max-height: 40px;
-    overflow: hidden;
-    box-sizing: border-box;
-    gap: 4px;
-    padding-left: 4px;
-    padding-right: 4px;
-  }
+    .session-view.session-view--chat-layout-transitioning[data-chat-dock="right"] {
+      .chat-area {
+        /* El estado de transición conserva el panel visible mientras corre la cortina. */
+        /* stylelint-disable declaration-no-important -- La transición de dock anima clip-path, no la opacidad del chat. */
+        opacity: 1 !important;
+        /* stylelint-enable declaration-no-important */
+      }
+    }
 
-  body:not(.page-context--lobby) .player-volume-group {
-    gap: 6px;
-    transition: none;
-  }
+    .player-volume-group {
+      gap: var(--mobile-right-chat-volume-gap);
+      transition: none;
 
-  body:not(.page-context--lobby) .player-volume-group__slider {
-    display: flex;
-    width: 60px;
-    height: 28px;
-    align-items: center;
-    max-width: 60px;
-    transition: none;
-  }
+      &__slider {
+        display: flex;
+        width: var(--mobile-right-chat-volume-slider-width);
+        height: var(--mobile-right-chat-volume-slider-height);
+        align-items: center;
+        max-width: var(--mobile-right-chat-volume-slider-width);
+        transition: none;
+      }
 
-  body:not(.page-context--lobby) .player-volume-group__input {
-    width: 60px;
-    height: 28px;
-    background: transparent;
-  }
+      &__input {
+        width: var(--mobile-right-chat-volume-slider-width);
+        height: var(--mobile-right-chat-volume-slider-height);
+        background: transparent;
 
-  body:not(.page-context--lobby) .player-volume-group__input::-webkit-slider-runnable-track {
-    height: var(--volume-track-height);
-  }
+        &::-webkit-slider-runnable-track,
+        &::-moz-range-track {
+          height: var(--volume-track-height);
+        }
 
-  body:not(.page-context--lobby) .player-volume-group__input::-moz-range-track {
-    height: var(--volume-track-height);
-  }
+        &::-webkit-slider-thumb {
+          width: var(--volume-thumb-size);
+          height: var(--volume-thumb-size);
+          margin-top: calc((var(--volume-track-height) - var(--volume-thumb-size)) / 2);
+        }
 
-  body:not(.page-context--lobby) .player-volume-group__input::-webkit-slider-thumb {
-    width: var(--volume-thumb-size);
-    height: var(--volume-thumb-size);
-    margin-top: calc((var(--volume-track-height) - var(--volume-thumb-size)) / 2);
-  }
+        &::-moz-range-thumb {
+          width: var(--volume-thumb-size);
+          height: var(--volume-thumb-size);
+        }
+      }
+    }
 
-  body:not(.page-context--lobby) .player-volume-group__input::-moz-range-thumb {
-    width: var(--volume-thumb-size);
-    height: var(--volume-thumb-size);
-  }
+    /* El chat expandido ocupa el video; la flecha mantiene la misma pieza
+       circular del estado contraído y queda separada del borde. */
+    .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] {
+      .chat-area__collapse-hover-zone {
+        top: var(--chat-right-collapse-handle-top, var(--mobile-right-chat-collapse-handle-top));
+        right: auto;
+        bottom: auto;
+        left: var(--chat-right-collapse-handle-left, var(--mobile-right-chat-collapse-handle-inset));
+        width: var(--chat-right-collapse-handle-size, var(--mobile-right-chat-collapse-anchor-size));
+        height: var(--chat-right-collapse-handle-size, var(--mobile-right-chat-collapse-anchor-size));
+        transform: translateY(-50%);
+      }
 
-  /* El chat expandido ocupa la superficie del video; la flecha mantiene la
-     misma pieza circular que el estado contraído y queda separada del borde. */
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-    top: var(--chat-right-collapse-handle-top, 19px);
-    right: auto;
-    bottom: auto;
-    left: var(--chat-right-collapse-handle-left, 6px);
-    width: var(--chat-right-collapse-handle-size, 26px);
-    height: var(--chat-right-collapse-handle-size, 26px);
-    transform: translateY(-50%);
-  }
+      .chat-area__collapse-handle {
+        width: var(--chat-right-collapse-handle-size, var(--mobile-right-chat-collapse-anchor-size));
+        height: var(--chat-right-collapse-handle-size, var(--mobile-right-chat-collapse-anchor-size));
+      }
 
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-handle {
-    width: var(--chat-right-collapse-handle-size, 26px);
-    height: var(--chat-right-collapse-handle-size, 26px);
-  }
+      .chat-area__collapse-icon-anchor {
+        width: var(--mobile-right-chat-collapse-anchor-size);
+        height: var(--mobile-right-chat-collapse-anchor-size);
+        flex-basis: var(--mobile-right-chat-collapse-anchor-size);
+      }
 
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-icon-anchor {
-    width: 26px;
-    height: 26px;
-    flex-basis: 26px;
-  }
+      /* La flecha usa el espacio inicial del header y mantiene sus controles
+         delante del contenido que se desplaza junto a ella. */
+      .chat-tools__leading > .presence-pill {
+        transform: none;
+        position: relative;
+        z-index: var(--mobile-right-chat-leading-layer);
+      }
+    }
 
-  /* La flecha ocupa los primeros 32px del header; el contenido comienza
-     después de esa reserva para que ningún control quede debajo del círculo. */
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools__leading > .presence-pill {
-    transform: none;
-    position: relative;
-    z-index: 13;
-  }
+    .session-view.session-view--chat-collapsed[data-chat-dock="right"] {
+      .chat-area__collapse-icon-anchor {
+        width: var(--mobile-right-chat-collapse-anchor-size);
+        height: var(--mobile-right-chat-collapse-anchor-size);
+        flex-basis: var(--mobile-right-chat-collapse-anchor-size);
+        border: var(--border-width-thin) solid var(--white-alpha-20);
+        border-radius: 999px;
+        background: var(--glass-bg);
+        box-shadow: var(--shadow-floating-control);
+      }
 
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-icon-anchor {
-    width: 26px;
-    height: 26px;
-    flex-basis: 26px;
-    border: 1px solid var(--white-alpha-20);
-    border-radius: 999px;
-    background: var(--glass-bg);
-    box-shadow:
-      0 4px 14px var(--black-alpha-35),
-      inset 0 1px 0 var(--white-alpha-08);
-  }
+      /* Centrar verticalmente la flecha junto al borde del reproductor. */
+      .chat-area__collapse-hover-zone[data-chat-control="expand"] {
+        top: var(--chat-right-mobile-collapsed-handle-top, 50%);
+        bottom: auto;
+        left: auto;
+        transform: translateY(-50%);
+      }
 
-  /* Centrar verticalmente la flecha y mantenerla junto al borde del reproductor. */
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapsed[data-chat-dock="right"]
-    .chat-area__collapse-hover-zone[data-chat-control="expand"] {
-    top: var(--chat-right-mobile-collapsed-handle-top, 50%);
-    bottom: auto;
-    left: auto;
-    transform: translateY(-50%);
-  }
+      /* Si la flecha está oculta, su zona ampliada tampoco debe ejecutar la
+         acción. El overlay del reproductor habilita los controles visibles. */
+      .chat-area__collapse-hover-zone,
+      .chat-area__collapse-handle,
+      .chat-area__collapse-icon-anchor {
+        pointer-events: none;
+      }
 
-  /* Si la flecha de expandir está oculta, su área ampliada tampoco debe
-     ejecutar la acción. Solo se habilita cuando el overlay del reproductor
-     la hace visible. */
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-hover-zone,
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-handle,
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-icon-anchor {
-    pointer-events: none;
-  }
+      &:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-hover-zone,
+      &:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-handle,
+      &:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-icon-anchor {
+        pointer-events: auto;
+      }
+    }
 
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-hover-zone,
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-handle,
-  body:not(.page-context--lobby) .session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-icon-anchor {
-    pointer-events: auto;
-  }
+    /* La expansión del reproductor no debe empezar con la barra de controles
+       oculta cuando el overlay entra mediante el gesto de contraer. */
+    .session-view--chat-layout-transitioning .player-frame__bottom-actions {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
 
-  /* La expansión del reproductor no debe arrancar con la barra de controles
-     oculta: el overlay puede estar entrando mediante el gesto de contraer. */
-  body:not(.page-context--lobby) .session-view.session-view--chat-layout-transitioning .player-frame__bottom-actions {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
+    /* En móvil la flecha queda contenida en un botón circular cómodo al tacto. */
+    .session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
+      width: var(--mobile-right-chat-collapse-target-width);
+      height: var(--mobile-right-chat-collapse-target-height);
+    }
 
-  /* En móvil la flecha queda contenida en un botón circular más cómodo para
-     tocar, tanto al contraer como al volver a expandir el chat. */
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
-    width: 44px;
-    height: 34px;
-  }
+    /* El chat inferior pliega la cabecera al recorrer mensajes y la revela al
+       mover el gesto hacia arriba. */
+    .session-view[data-chat-dock="bottom"] .chat-tools {
+      box-sizing: border-box;
+      min-height: 0;
+      height: auto;
+      max-height: none;
+      padding-top: var(--mobile-bottom-chat-tools-padding-top);
+      padding-bottom: 0;
+      overflow: hidden;
+      transition:
+        opacity var(--mobile-bottom-chat-tools-transition-duration) ease,
+        padding var(--mobile-bottom-chat-tools-transition-duration) ease;
+      transform: translateY(0);
+    }
 
-  /* El chat inferior gana espacio útil: la cabecera se pliega al recorrer
-     mensajes y vuelve a entrar cuando el gesto va hacia arriba. */
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-tools {
-    box-sizing: border-box;
-    min-height: 0;
-    height: auto;
-    max-height: none;
-    padding-top: 2px;
-    padding-bottom: 0;
-    overflow: hidden;
-    transition:
-      opacity 220ms ease,
-      padding 220ms ease;
-    transform: translateY(0);
-  }
+    /* El compositor conserva su área táctil; el dock toca el borde inferior. */
+    .session-view[data-chat-dock="bottom"] .chat-area > .message-form {
+      left: var(--mobile-bottom-chat-form-inline-inset);
+      right: var(--mobile-bottom-chat-form-inline-inset);
+      bottom: var(--mobile-bottom-chat-form-bottom-inset);
+    }
 
-  /* El compositor queda más angosto y compacto en el dock inferior vertical,
-     sin reducir el área táctil del chat completo. */
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .chat-area > .message-form {
-    left: 32px;
-    right: 32px;
-    /* El chat inferior llega al borde de la pantalla en este layout; dejar
-       10px aquí evita sumar el margen predeterminado de 20px. */
-    bottom: 10px;
-  }
+    .session-view[data-chat-dock="bottom"] .message-form .message-form__input-wrapper {
+      min-height: var(--mobile-bottom-chat-composer-field-height);
+      border-radius: var(--mobile-composer-input-radius);
+      padding-left: var(--mobile-bottom-chat-composer-leading-padding);
+    }
 
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .message-form .message-form__input-wrapper {
-    min-height: 30px;
-    border-radius: 16px;
-    padding-left: 4px;
+    .session-view[data-chat-dock="bottom"] .message-form .message-form__input-wrapper .message-form__rich-editor {
+      min-height: var(--mobile-bottom-chat-composer-field-height);
+      max-height: var(--mobile-composer-editor-max-height);
+      padding-block: var(--mobile-bottom-chat-rich-editor-padding-block);
+      padding-inline: var(--mobile-bottom-chat-rich-editor-padding-inline);
+    }
   }
-
-  body:not(.page-context--lobby) .session-view[data-chat-dock="bottom"] .message-form .message-form__input-wrapper .message-form__rich-editor {
-    min-height: 30px;
-    max-height: 66px;
-    padding-block: 5px;
-    padding-inline: 8px;
-  }}
+}

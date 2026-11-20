@@ -5,7 +5,7 @@
 }
 
 .app-status[data-state="online"] .app-status__dot {
-  --status-glow: rgba(56, 216, 121, 0.38);
+  --status-glow: var(--status-success-glow-38);
 }
 
 .app-status[data-state="local"] .app-status__dot {
@@ -76,7 +76,7 @@
 }
 
 .app-status[data-state="online"] .app-status__dot {
-  background: #38d879;
+  background: var(--status-success-color);
 }
 
 .app-status[data-state="local"] .app-status__dot {

@@ -1,59 +1,133 @@
 
-
-.player-controls-bar {
-  display: flex;
-  width: 100%;
-  max-width: 840px;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--glass-border-strong);
-  border-radius: 999px;
-  background:
-    linear-gradient(0deg, rgba(5, 6, 7, 0.85) 0%, rgba(5, 6, 7, 0.4) 60%, transparent 100%),
-    var(--glass-bg);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+.player-frame {
+  --player-controls-bar-max-inline-size: 840px;
+  --player-controls-bar-gap: 8px;
+  --player-controls-bar-border-width: var(--border-width-thin);
+  --player-controls-bar-shadow:
+    inset 0 var(--border-width-thin) 0 var(--white-alpha-05),
     0 10px 32px rgba(0, 0, 0, 0.4);
-  padding: 6px 10px;
-  backdrop-filter: blur(18px);
-}
-
-#playerChatToggleButton svg {
-  width: 19px;
-  height: 19px;
-  stroke-width: 2.25;
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
-}
-
-#playerChatToggleButton:not(:disabled):hover,
-#playerChatToggleButton:not(:disabled):focus-visible {
-  color: var(--pure-white);
-  filter: drop-shadow(0 1px 5px var(--black-alpha-55));
-}
-
-/* Línea: controles desnudos, sin panel. El progreso se vuelve la única guía visual. */
-.player-frame[data-control-style="line"] .player-frame__bottom-actions {
-  min-height: 112px;
-  box-sizing: border-box;
-  padding: 10px 18px 10px;
-  background:
+  --player-controls-bar-padding: 6px 10px;
+  --player-controls-bar-backdrop-blur: 18px;
+  --player-chat-toggle-icon-size: 19px;
+  --player-chat-toggle-icon-stroke-width: 2.25;
+  --player-chat-toggle-icon-shadow: drop-shadow(0 var(--border-width-thin) 4px var(--black-alpha-45));
+  --player-chat-toggle-icon-hover-shadow: drop-shadow(0 var(--border-width-thin) 5px var(--black-alpha-55));
+  --player-line-bottom-actions-min-block-size: 112px;
+  --player-line-bottom-actions-padding: 10px 18px 10px;
+  --player-line-bottom-actions-background:
     radial-gradient(ellipse 32% 72% at 10% 100%, var(--black-alpha-50) 0%, transparent 78%),
     radial-gradient(ellipse 38% 84% at 38% 100%, var(--black-alpha-50) 0%, transparent 76%),
     radial-gradient(ellipse 30% 68% at 67% 100%, var(--black-alpha-50) 0%, transparent 80%),
     radial-gradient(ellipse 34% 76% at 94% 100%, var(--black-alpha-50) 0%, transparent 77%),
-    linear-gradient(0deg, rgba(4, 7, 8, 0.78), rgba(4, 7, 8, 0.32) 42%, transparent 100%);
+    linear-gradient(0deg, var(--scrim-alpha-78), var(--scrim-alpha-32) 42%, transparent 100%);
+  --player-line-controls-layer: 1;
+  --player-line-controls-gap: 10px;
+  --player-line-controls-padding: 4px 0;
+  --player-line-progress-group-block-size: 16px;
+  --player-gesture-indicator-layer: 6;
+  --player-gesture-indicator-size: 76px;
+  --player-gesture-indicator-border-width: var(--border-width-thin);
+  --player-gesture-indicator-background: rgba(8, 11, 13, 0.48);
+  --player-gesture-indicator-shadow: 0 8px 26px var(--black-alpha-28);
+  --player-gesture-indicator-color: rgba(255, 255, 255, 0.94);
+  --player-gesture-indicator-hidden-scale: 0.72;
+  --player-gesture-indicator-visible-scale: 1;
+  --player-gesture-indicator-visible-opacity: 1;
+  --player-gesture-indicator-transition:
+    opacity 160ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --player-gesture-icon-size: 34px;
+  --player-gesture-icon-stroke-width: 1.8;
+  --player-gesture-volume-label-bottom-inset: 12px;
+  --player-gesture-volume-label-font-size: 0.78rem;
+  --player-gesture-volume-label-font-weight: 750;
+  --player-line-progress-track-center-adjustment: calc(50% - var(--border-width-thin));
+  --player-line-progress-track-block-size: 3px;
+  --player-line-progress-track-background:
+    linear-gradient(
+      90deg,
+      var(--amber) 0,
+      var(--accent) var(--player-progress, 0%),
+      var(--white-alpha-22) var(--player-progress, 0%),
+      var(--white-alpha-22) 100%
+    );
+  --player-line-progress-track-transition-duration: 180ms;
+  --player-line-progress-track-rest-scale: 1;
+  --player-line-progress-input-block-size: 14px;
+  --player-line-progress-input-inline-size: calc(100% + 14px);
+  --player-line-progress-input-inline-offset: -7px;
+  --player-line-progress-input-layer: 2;
+  --player-line-progress-active-scale: 1.67;
+  --player-line-control-button-min-block-size: 30px;
+  --player-line-control-button-padding-inline: 4px;
+  --player-line-control-icon-size: 19px;
+  --player-line-control-icon-stroke-width: 2.35;
+  --player-line-control-icon-shadow: drop-shadow(0 var(--border-width-thin) 3px var(--black-alpha-55));
+}
+
+.player-controls-bar {
+  display: flex;
+  width: 100%;
+  max-width: var(--player-controls-bar-max-inline-size);
+  align-items: center;
+  gap: var(--player-controls-bar-gap);
+  border: var(--player-controls-bar-border-width) solid var(--glass-border-strong);
+  border-radius: 999px;
+  background:
+    var(--player-control-fade-bg),
+    var(--glass-bg);
+  box-shadow: var(--player-controls-bar-shadow);
+  padding: var(--player-controls-bar-padding);
+  backdrop-filter: blur(var(--player-controls-bar-backdrop-blur));
+}
+
+#playerChatToggleButton svg {
+  width: var(--player-chat-toggle-icon-size);
+  height: var(--player-chat-toggle-icon-size);
+  stroke-width: var(--player-chat-toggle-icon-stroke-width);
+  filter: var(--player-chat-toggle-icon-shadow);
+}
+
+#playerChatToggleButton:not(:disabled):hover,
+#playerChatToggleButton:not(:disabled).u-touch-hover,
+#playerChatToggleButton:not(:disabled).u-touch-hover:hover,
+#playerChatToggleButton:not(:disabled):focus-visible {
+  color: var(--pure-white);
+  filter: var(--player-chat-toggle-icon-hover-shadow);
+}
+
+@media (hover: none) {
+  #playerChatToggleButton:not(:disabled):hover:not(.u-touch-hover):not(:focus-visible):not(.player-chat-toggle--active) {
+    background: transparent;
+    color: var(--player-chat-toggle-text-color);
+    filter: none;
+  }
+
+  #playerChatToggleButton.player-chat-toggle--active:not(:disabled):hover:not(.u-touch-hover):not(:focus-visible) {
+    background: var(--teal-alpha-14);
+    color: var(--accent-soft);
+    filter: none;
+  }
+}
+
+/* Línea: controles desnudos, sin panel. El progreso se vuelve la única guía visual. */
+.player-frame[data-control-style="line"] .player-frame__bottom-actions {
+  min-height: var(--player-line-bottom-actions-min-block-size);
+  box-sizing: border-box;
+  padding: var(--player-line-bottom-actions-padding);
+  background: var(--player-line-bottom-actions-background);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar {
   position: relative;
-  z-index: 1;
+  z-index: var(--player-line-controls-layer);
   max-width: none;
-  gap: 10px;
+  gap: var(--player-line-controls-gap);
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  padding: 4px 0;
+  padding: var(--player-line-controls-padding);
   backdrop-filter: none;
 }
 
@@ -63,48 +137,48 @@
   bottom: 100%;
   left: 0;
   display: block;
-  height: 16px;
+  height: var(--player-line-progress-group-block-size);
 }
 
 .player-frame__gesture-indicator {
   position: absolute;
-  z-index: 6;
+  z-index: var(--player-gesture-indicator-layer);
   top: 50%;
   left: 50%;
   display: grid;
-  width: 76px;
-  height: 76px;
+  width: var(--player-gesture-indicator-size);
+  height: var(--player-gesture-indicator-size);
   place-items: center;
-  border: 1px solid var(--white-alpha-22);
+  border: var(--player-gesture-indicator-border-width) solid var(--white-alpha-22);
   border-radius: 999px;
-  background: rgba(8, 11, 13, 0.48);
-  box-shadow: 0 8px 26px var(--black-alpha-28);
-  color: rgba(255, 255, 255, 0.94);
+  background: var(--player-gesture-indicator-background);
+  box-shadow: var(--player-gesture-indicator-shadow);
+  color: var(--player-gesture-indicator-color);
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.72);
-  transition: opacity 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate(-50%, -50%) scale(var(--player-gesture-indicator-hidden-scale));
+  transition: var(--player-gesture-indicator-transition);
 }
 
 .player-frame__gesture-indicator.u-visible {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
+  opacity: var(--player-gesture-indicator-visible-opacity);
+  transform: translate(-50%, -50%) scale(var(--player-gesture-indicator-visible-scale));
 }
 
 .player-frame__gesture-icon {
   display: none;
-  width: 34px;
-  height: 34px;
+  width: var(--player-gesture-icon-size);
+  height: var(--player-gesture-icon-size);
   fill: currentColor;
-  stroke-width: 1.8;
+  stroke-width: var(--player-gesture-icon-stroke-width);
 }
 
 .player-frame__gesture-indicator[data-action^="volume-"]::after {
   position: absolute;
-  bottom: 12px;
+  bottom: var(--player-gesture-volume-label-bottom-inset);
   content: attr(data-volume-label);
-  font-size: 0.78rem;
-  font-weight: 750;
+  font-size: var(--player-gesture-volume-label-font-size);
+  font-weight: var(--player-gesture-volume-label-font-weight);
 }
 
 .player-frame__gesture-indicator[data-action="play"] .player-frame__gesture-icon--play,
@@ -113,8 +187,10 @@
   display: block;
 }
 
-.player-frame.player-frame--overlay-suppressed .player-frame__bottom-actions {
-  opacity: 0 !important;
+#playerFrame.player-frame--overlay-suppressed .player-frame__bottom-actions,
+#playerFrame .player-frame--overlay-suppressed .player-frame__bottom-actions,
+body:not(.page-context--lobby) .player-frame.player-frame--overlay-suppressed .player-frame__bottom-actions {
+  opacity: 0;
   /* Al ocultar por una reproducción solo debe desvanecerse; mover la barra
      unos píxeles produce un salto perceptible al cambiar play/pausa. */
   transform: translateY(0);
@@ -123,24 +199,27 @@
 
 /* El arrastre del volumen mantiene visibles los controles aunque otro evento
    del reproductor intente ocultar el overlay durante el movimiento. */
-.player-frame.player-frame--volume-control-dragging .player-frame__bottom-actions {
-  opacity: 1 !important;
+#playerFrame.player-frame--volume-control-dragging .player-frame__bottom-actions,
+body:not(.page-context--lobby) .player-frame.player-frame--volume-control-dragging .player-frame__bottom-actions {
+  opacity: var(--player-gesture-indicator-visible-opacity);
   transform: translateY(0);
   pointer-events: auto;
 }
 
 /* El range puede perder el foco y el hover durante un gesto táctil; el
    estado explícito del arrastre mantiene la barra disponible hasta soltar. */
-.player-frame.player-frame--seek-control-dragging .player-frame__bottom-actions {
-  opacity: 1 !important;
+#playerFrame.player-frame--seek-control-dragging .player-frame__bottom-actions,
+body:not(.page-context--lobby) .player-frame.player-frame--seek-control-dragging .player-frame__bottom-actions {
+  opacity: var(--player-gesture-indicator-visible-opacity);
   transform: translateY(0);
   pointer-events: auto;
 }
 
 /* El range nativo puede conservar :active aunque se pierda la captura del
    puntero; mientras ese estado exista, la barra tampoco debe desaparecer. */
-.player-frame:has(.player-volume-group__input:active) .player-frame__bottom-actions {
-  opacity: 1 !important;
+#playerFrame:has(.player-volume-group__input:active) .player-frame__bottom-actions,
+body:not(.page-context--lobby) .player-frame:has(.player-volume-group__input:active) .player-frame__bottom-actions {
+  opacity: var(--player-gesture-indicator-visible-opacity);
   transform: translateY(0);
   pointer-events: auto;
 }
@@ -149,24 +228,18 @@
   position: absolute;
   /* El input de 14px queda un pixel por encima del centro del contenedor de
      16px; alineamos la barra con el centro real del thumb. */
-  top: calc(50% - 1px);
+  top: var(--player-line-progress-track-center-adjustment);
   right: 0;
   left: 0;
   z-index: 0;
-  height: 3px;
+  height: var(--player-line-progress-track-block-size);
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--amber) 0,
-    var(--accent) var(--player-progress, 0%),
-    var(--white-alpha-22) var(--player-progress, 0%),
-    var(--white-alpha-22) 100%
-  );
+  background: var(--player-line-progress-track-background);
   content: "";
   pointer-events: none;
-  transform: translateY(-50%) scaleY(1);
+  transform: translateY(-50%) scaleY(var(--player-line-progress-track-rest-scale));
   transform-origin: center;
-  transition: transform 180ms ease-out;
+  transition: transform var(--player-line-progress-track-transition-duration) ease-out;
 }
 
 .player-frame.player-frame--no-content .player-progress-group__seek-input {
@@ -179,20 +252,20 @@
 
 .player-frame[data-control-style="line"] .player-progress-group__seek-input {
   position: relative;
-  z-index: 2;
-  height: 14px;
-  width: calc(100% + 14px);
-  margin-left: -7px;
+  z-index: var(--player-line-progress-input-layer);
+  height: var(--player-line-progress-input-block-size);
+  width: var(--player-line-progress-input-inline-size);
+  margin-left: var(--player-line-progress-input-inline-offset);
   background: transparent;
 }
 
 .player-frame[data-control-style="line"] .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):hover::before,
 .player-frame[data-control-style="line"] .player-progress-group:has(.player-progress-group__seek-input:not(:disabled)):focus-within::before {
-  transform: translateY(-50%) scaleY(1.67);
+  transform: translateY(-50%) scaleY(var(--player-line-progress-active-scale));
 }
 
 .player-frame[data-control-style="line"] .player-progress-group:has(.player-progress-group__seek-input:disabled)::before {
-  transform: translateY(-50%) scaleY(1);
+  transform: translateY(-50%) scaleY(var(--player-line-progress-track-rest-scale));
   transition: none;
 }
 
@@ -204,19 +277,19 @@
 /* En Línea ningún comando tiene una cápsula: solo quedan los iconos y su estado. */
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button {
   width: auto;
-  min-height: 30px;
+  min-height: var(--player-line-control-button-min-block-size);
   flex-basis: auto;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   color: var(--white-alpha-74);
-  padding: 0 4px;
+  padding: 0 var(--player-line-control-button-padding-inline);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button svg {
-  width: 19px;
-  height: 19px;
-  stroke-width: 2.35;
-  filter: drop-shadow(0 1px 3px var(--black-alpha-55));
+  width: var(--player-line-control-icon-size);
+  height: var(--player-line-control-icon-size);
+  stroke-width: var(--player-line-control-icon-stroke-width);
+  filter: var(--player-line-control-icon-shadow);
 }

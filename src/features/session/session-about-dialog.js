@@ -1,4 +1,5 @@
 import { dom } from "../../core/dom.js";
+import { focusDialogLabel } from "../../core/dialog-focus.js";
 
 let aboutDialogInitialized = false;
 
@@ -59,7 +60,7 @@ export function initializeAboutDialog() {
 
   dom.aboutButton.addEventListener("click", () => {
     dom.aboutDialog.showModal();
-    dom.closeAboutDialogButton?.focus();
+    focusDialogLabel(dom.aboutDialog);
   });
 
   dom.closeAboutDialogButton?.addEventListener("click", () => {

@@ -1,3 +1,4 @@
+import { focusDialogLabel } from "../../core/dialog-focus.js";
 import { firebaseConfig } from "../../core/state.js";
 import { FIREBASE_VERSION, hasFirebaseConfig } from "../../core/utils.js";
 import { hideTooltip } from "../icons-tooltips.js";
@@ -191,7 +192,10 @@ function openAccessDialog(entry, { initialConfig = null, message = "" } = {}) {
   setValidationStatus(message ? "invalid" : "idle", message || CONFIG_INPUT_HINT);
   if (scrollBody) scrollBody.scrollTop = 0;
   hideTooltip(true);
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    dialog.showModal();
+    focusDialogLabel(dialog);
+  }
   moveTooltipLayersIntoDialog();
   if (!message && input.value.trim()) scheduleConfigVerification({ immediate: true });
 }

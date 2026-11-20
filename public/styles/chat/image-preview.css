@@ -19,7 +19,7 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--white-alpha-03);
   border: 1px dashed rgba(255, 255, 255, 0.15);
   border-radius: 6px;
   margin-bottom: 3px;

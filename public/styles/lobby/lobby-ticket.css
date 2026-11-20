@@ -1,4 +1,56 @@
 
+.lobby-screen {
+  --lobby-ticket-control-height: 40px;
+  --lobby-ticket-surface: rgba(7, 9, 11, 0.5);
+  --lobby-ticket-stub-background: rgba(14, 16, 20, 0.45);
+  --lobby-ticket-stub-layer: 0;
+  --lobby-ticket-stub-stripe-size: 6px;
+  --lobby-ticket-stub-stripe-period: 12px;
+  --lobby-ticket-body-layer: 1;
+  --lobby-ticket-body-gap: 14px;
+  --lobby-ticket-body-padding: 18px 18px 16px;
+  --lobby-ticket-perforation-layer: 2;
+  --lobby-ticket-stub-default-width: 36px;
+  --lobby-ticket-perforation-size: 16px;
+  --lobby-ticket-perforation-outline: inset 0 0 0 var(--border-width-thin) var(--glass-border);
+  --lobby-ticket-perforation-shadow: inset 0 1px 2px var(--black-alpha-50);
+  --lobby-ticket-header-gap: 12px;
+  --lobby-ticket-header-padding: 12px;
+  --lobby-ticket-metadata-gap: 2px;
+  --lobby-ticket-label-gap: 6px;
+  --lobby-ticket-label-font-size: 0.96rem;
+  --lobby-ticket-strong-font-weight: 800;
+  --lobby-ticket-label-letter-spacing: -0.01em;
+  --lobby-ticket-mark-size: 15px;
+  --lobby-ticket-icon-stroke-width: 2;
+  --lobby-ticket-code-inset: 1px;
+  --lobby-ticket-code-inline-size: clamp(48px, calc(100% - 202px), 128px);
+  --lobby-ticket-code-color: rgba(225, 231, 231, 0.72);
+  --lobby-ticket-code-opacity: 0.84;
+  --lobby-ticket-code-bars-aspect-ratio: 352 / 22;
+  --lobby-ticket-code-bars-scale: 1.2;
+  --lobby-ticket-code-serial-color: rgba(205, 215, 215, 0.56);
+  --lobby-ticket-code-serial-font-size: 0.36rem;
+  --lobby-ticket-code-serial-letter-spacing: 0.04em;
+  --lobby-ticket-icon-label-gap: 4px;
+  --lobby-ticket-hint-font-size: 0.72rem;
+  --lobby-ticket-hint-icon-size: 12px;
+  --lobby-ticket-hint-icon-offset: 1px;
+  --lobby-ticket-fields-gap: 10px;
+  --lobby-ticket-tight-line-height: 1;
+  --lobby-ticket-help-target-size: 16px;
+  --lobby-ticket-actions-gap: 8px;
+  --lobby-ticket-footer-inline-size: min(980px, calc(100% - 40px));
+  --lobby-ticket-footer-offset: 14px;
+  --lobby-ticket-footer-padding: 4px 16px;
+  --lobby-ticket-disclaimer-color: rgba(190, 196, 202, 0.58);
+  --lobby-ticket-disclaimer-font-size: clamp(0.54rem, 0.62vw, 0.64rem);
+  --lobby-ticket-disclaimer-font-weight: 500;
+  --lobby-ticket-disclaimer-letter-spacing: 0.035em;
+  --lobby-ticket-disclaimer-line-height: 1.3;
+  --lobby-ticket-monospace-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
 
 .lobby-screen__fields input:is([type="text"], [type="search"]) {
   --lobby-input-offset: 3px;
@@ -7,51 +59,51 @@
 .lobby-screen__fields input:is([type="text"], [type="search"]) {
   appearance: none;
   display: block;
-  height: 40px;
-  min-height: 40px;
+  height: var(--lobby-ticket-control-height);
+  min-height: var(--lobby-ticket-control-height);
   padding-block: 0;
-  line-height: 40px;
+  line-height: var(--lobby-ticket-control-height);
   text-align: start;
   box-shadow: none;
-  background: rgba(7, 9, 11, 0.5);
+  background: var(--lobby-ticket-surface);
 }
 
 .lobby-screen__ticket-stub::before {
   position: absolute;
-  z-index: 0;
+  z-index: var(--lobby-ticket-stub-layer);
   inset: 0;
   background:
     repeating-linear-gradient(
       45deg,
-      rgba(240, 140, 58, 0.38) 0 6px,
-      transparent 6px 12px
+      var(--amber-outline-strong) 0 var(--lobby-ticket-stub-stripe-size),
+      transparent var(--lobby-ticket-stub-stripe-size) var(--lobby-ticket-stub-stripe-period)
     ),
-    rgba(14, 16, 20, 0.45);
+    var(--lobby-ticket-stub-background);
   content: "";
   pointer-events: none;
 }
 
 /* Cuerpo principal del boleto */
 .lobby-screen__ticket-body {
-  z-index: 1;
+  z-index: var(--lobby-ticket-body-layer);
   display: grid;
-  gap: 14px;
-  padding: 18px 18px 16px;
+  gap: var(--lobby-ticket-body-gap);
+  padding: var(--lobby-ticket-body-padding);
 }
 
 /* Perforacion del ticket: el mismo corte circular que en escritorio. */
 .lobby-screen__ticket-perforation {
   position: absolute;
-  z-index: 2;
+  z-index: var(--lobby-ticket-perforation-layer);
   top: 50%;
-  left: var(--lobby-ticket-stub-width, 36px);
-  width: 16px;
-  height: 16px;
+  left: var(--lobby-ticket-stub-width, var(--lobby-ticket-stub-default-width));
+  width: var(--lobby-ticket-perforation-size);
+  height: var(--lobby-ticket-perforation-size);
   border-radius: 999px;
   background: var(--bg);
   box-shadow:
-    inset 0 0 0 1px var(--glass-border),
-    inset 0 1px 2px var(--black-alpha-50);
+    var(--lobby-ticket-perforation-outline),
+    var(--lobby-ticket-perforation-shadow);
   transform: translate(-50%, -50%);
 }
 
@@ -59,32 +111,32 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed var(--glass-border-strong);
+  gap: var(--lobby-ticket-header-gap);
+  padding-bottom: var(--lobby-ticket-header-padding);
+  border-bottom: var(--border-width-thin) dashed var(--glass-border-strong);
 }
 
 .lobby-screen__ticket-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--lobby-ticket-metadata-gap);
 }
 
 .lobby-screen__ticket-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--lobby-ticket-label-gap);
   color: var(--text);
-  font-size: 0.96rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-size: var(--lobby-ticket-label-font-size);
+  font-weight: var(--lobby-ticket-strong-font-weight);
+  letter-spacing: var(--lobby-ticket-label-letter-spacing);
 }
 
 .lobby-screen__ticket-mark {
   display: inline-flex;
-  width: 15px;
-  height: 15px;
-  flex: 0 0 15px;
+  width: var(--lobby-ticket-mark-size);
+  height: var(--lobby-ticket-mark-size);
+  flex: 0 0 var(--lobby-ticket-mark-size);
   color: var(--amber);
 }
 
@@ -92,28 +144,28 @@
   display: block;
   width: 100%;
   height: 100%;
-  stroke-width: 2;
+  stroke-width: var(--lobby-ticket-icon-stroke-width);
 }
 
 .lobby-screen__ticket-code {
   position: absolute;
-  top: 1px;
+  top: var(--lobby-ticket-code-inset);
   right: 0;
   display: grid;
   justify-items: center;
-  gap: 2px;
-  width: clamp(48px, calc(100% - 202px), 128px);
-  color: rgba(225, 231, 231, 0.72);
-  opacity: 0.84;
+  gap: var(--lobby-ticket-metadata-gap);
+  width: var(--lobby-ticket-code-inline-size);
+  color: var(--lobby-ticket-code-color);
+  opacity: var(--lobby-ticket-code-opacity);
 }
 
 .lobby-screen__ticket-code-bars {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 352 / 22;
+  aspect-ratio: var(--lobby-ticket-code-bars-aspect-ratio);
   overflow: visible;
-  transform: scaleY(1.2);
+  transform: scaleY(var(--lobby-ticket-code-bars-scale));
   transform-origin: center;
 }
 
@@ -122,12 +174,12 @@
 }
 
 .lobby-screen__ticket-code-serial {
-  color: rgba(205, 215, 215, 0.56);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: 0.36rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1;
+  color: var(--lobby-ticket-code-serial-color);
+  font-family: var(--lobby-ticket-monospace-font-family);
+  font-size: var(--lobby-ticket-code-serial-font-size);
+  font-weight: var(--lobby-ticket-strong-font-weight);
+  letter-spacing: var(--lobby-ticket-code-serial-letter-spacing);
+  line-height: var(--lobby-ticket-tight-line-height);
   text-align: center;
   white-space: nowrap;
 }
@@ -136,19 +188,19 @@
   display: inline-flex;
   flex-direction: row;
   align-items: center;
-  gap: 4px;
+  gap: var(--lobby-ticket-icon-label-gap);
   color: var(--muted-2);
-  font-size: 0.72rem;
+  font-size: var(--lobby-ticket-hint-font-size);
 }
 
 .lobby-screen__ticket-hint-icon {
   display: inline-block;
   color: var(--amber);
   line-height: 0;
-  width: 12px;
-  height: 12px;
+  width: var(--lobby-ticket-hint-icon-size);
+  height: var(--lobby-ticket-hint-icon-size);
   flex: 0 0 auto;
-  transform: translateY(1px);
+  transform: translateY(var(--lobby-ticket-hint-icon-offset));
 }
 
 .lobby-screen__ticket-hint-icon svg {
@@ -157,13 +209,13 @@
   height: 100%;
   transform: none;
   transform-origin: center;
-  stroke-width: 2;
+  stroke-width: var(--lobby-ticket-icon-stroke-width);
 }
 
 /* Form dentro del boleto */
 .lobby-screen__fields {
   display: grid;
-  gap: 10px;
+  gap: var(--lobby-ticket-fields-gap);
 }
 
 .lobby-screen__fields input:is([type="text"], [type="search"]):focus {
@@ -172,9 +224,9 @@
 
 .lobby-screen__fields .o-field__label-row {
   align-items: center;
-  line-height: 1;
+  line-height: var(--lobby-ticket-tight-line-height);
   padding-inline-start: 0;
-  gap: 4px;
+  gap: var(--lobby-ticket-icon-label-gap);
   width: max-content;
   justify-self: start;
   pointer-events: none;
@@ -182,10 +234,10 @@
 
 .lobby-screen__fields .o-field__label-row .help-button {
   align-self: center;
-  width: 16px;
-  height: 16px;
-  min-height: 16px;
-  flex: 0 0 16px;
+  width: var(--lobby-ticket-help-target-size);
+  height: var(--lobby-ticket-help-target-size);
+  min-height: var(--lobby-ticket-help-target-size);
+  flex: 0 0 var(--lobby-ticket-help-target-size);
   pointer-events: auto;
   transform: none;
 }
@@ -193,31 +245,31 @@
 .lobby-screen__actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--lobby-ticket-actions-gap);
   margin-top: 0;
 }
 
 #createRoomButton {
-  gap: 4px;
+  gap: var(--lobby-ticket-icon-label-gap);
 }
 
 /* ===== Información legal inferior ===== */
 .lobby-screen__footer {
   overflow: visible;
-  width: min(980px, calc(100% - 40px));
-  margin-top: 14px;
-  padding: 4px 16px;
+  width: var(--lobby-ticket-footer-inline-size);
+  margin-top: var(--lobby-ticket-footer-offset);
+  padding: var(--lobby-ticket-footer-padding);
 }
 
 .lobby-screen__disclaimer {
   overflow: hidden;
   margin: 0;
-  color: rgba(190, 196, 202, 0.58);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: clamp(0.54rem, 0.62vw, 0.64rem);
-  font-weight: 500;
-  letter-spacing: 0.035em;
-  line-height: 1.3;
+  color: var(--lobby-ticket-disclaimer-color);
+  font-family: var(--lobby-ticket-monospace-font-family);
+  font-size: var(--lobby-ticket-disclaimer-font-size);
+  font-weight: var(--lobby-ticket-disclaimer-font-weight);
+  letter-spacing: var(--lobby-ticket-disclaimer-letter-spacing);
+  line-height: var(--lobby-ticket-disclaimer-line-height);
   text-overflow: ellipsis;
   text-align: center;
   text-transform: uppercase;

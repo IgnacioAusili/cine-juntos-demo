@@ -54,11 +54,11 @@ body.page-context--lobby .lobby-app-install-dialog {
   --lobby-app-install-dialog-menu-hint-radius: 50%;
   --lobby-app-install-dialog-menu-hint-background: linear-gradient(145deg, #495050, #303636 72%);
   --lobby-app-install-dialog-menu-hint-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 2px 4px var(--black-alpha-30),
     inset 0 1px 0 var(--glass-border-strong);
   --lobby-app-install-dialog-menu-hint-icon-size: 18px;
   --lobby-app-install-dialog-menu-hint-icon-fill: #f3f5f4;
-  --lobby-app-install-dialog-menu-hint-icon-shadow: drop-shadow(0 0 1px rgba(255, 255, 255, 0.24));
+  --lobby-app-install-dialog-menu-hint-icon-shadow: drop-shadow(0 0 1px var(--white-alpha-24));
   --lobby-app-install-dialog-browser-shot-block-start-gap: 2px;
   --lobby-app-install-dialog-browser-shot-radius: 15px;
   --lobby-app-install-dialog-browser-shot-background:
@@ -71,16 +71,20 @@ body.page-context--lobby .lobby-app-install-dialog {
   --lobby-app-install-dialog-done-min-inline-size: 84px;
   --lobby-app-install-dialog-done-min-block-size: 36px;
   --lobby-app-install-dialog-done-padding: 7px 14px;
-  --lobby-app-install-dialog-done-border: 1px solid rgba(255, 174, 94, 0.5);
+  --lobby-app-install-dialog-done-border-color: rgba(255, 174, 94, 0.5);
+  --lobby-app-install-dialog-done-border: 1px solid var(--lobby-app-install-dialog-done-border-color);
   --lobby-app-install-dialog-done-radius: 6px;
   --lobby-app-install-dialog-done-background: linear-gradient(145deg, #ffb15f, #f58b3e);
   --lobby-app-install-dialog-done-color: #171413;
   --lobby-app-install-dialog-done-size: 0.76rem;
   --lobby-app-install-dialog-done-weight: 850;
   --lobby-app-install-dialog-done-transition-duration: 0.2s;
-  --lobby-app-install-dialog-done-hover-background: #de7d31;
-  --lobby-app-install-dialog-done-hover-border-color: rgba(240, 140, 58, 0.38);
-  --lobby-app-install-dialog-done-hover-shadow: 0 8px 18px var(--black-alpha-22);
+  --lobby-app-install-dialog-done-hover-background: linear-gradient(145deg, #ffd08a, #ff9b52);
+  --lobby-app-install-dialog-done-hover-border-color: var(--amber);
+  --lobby-app-install-dialog-done-hover-shadow:
+    0 0 0 2px var(--amber-glow-subtle),
+    0 8px 18px var(--amber-glow-medium),
+    inset 0 1px 0 var(--white-alpha-18);
 }
 
 body.page-context--lobby .lobby-app-install-dialog {
@@ -95,7 +99,7 @@ body.page-context--lobby .lobby-app-install-dialog {
     )
   );
   max-width: none;
-  max-height: calc(var(--app-viewport-height) - var(--lobby-app-install-dialog-block-inset));
+  max-height: calc(var(--app-visible-viewport-height, var(--app-viewport-height)) - var(--lobby-app-install-dialog-block-inset));
   margin: auto;
   padding: var(--lobby-app-install-dialog-padding);
   overflow: auto;
@@ -296,6 +300,31 @@ body.page-context--lobby .lobby-app-install-dialog__done:hover {
   background: var(--lobby-app-install-dialog-done-hover-background);
   border-color: var(--lobby-app-install-dialog-done-hover-border-color);
   box-shadow: var(--lobby-app-install-dialog-done-hover-shadow);
+}
+
+@media (hover: none) {
+  body.page-context--lobby .lobby-app-install-dialog__close:hover:not(.u-touch-hover) {
+    color: var(--lobby-app-install-dialog-muted-color);
+    transform: none;
+  }
+
+  body.page-context--lobby .lobby-app-install-dialog__close.u-touch-hover,
+  body.page-context--lobby .lobby-app-install-dialog__close.u-touch-hover:hover {
+    color: var(--lobby-app-install-dialog-close-hover-color);
+  }
+
+  body.page-context--lobby .lobby-app-install-dialog__done:hover:not(.u-touch-hover) {
+    background: var(--lobby-app-install-dialog-done-background);
+    border-color: var(--lobby-app-install-dialog-done-border-color);
+    box-shadow: none;
+  }
+
+  body.page-context--lobby .lobby-app-install-dialog__done.u-touch-hover,
+  body.page-context--lobby .lobby-app-install-dialog__done.u-touch-hover:hover {
+    background: var(--lobby-app-install-dialog-done-hover-background);
+    border-color: var(--lobby-app-install-dialog-done-hover-border-color);
+    box-shadow: var(--lobby-app-install-dialog-done-hover-shadow);
+  }
 }
 
 body.page-context--lobby .lobby-app-install-dialog:not([open]) {

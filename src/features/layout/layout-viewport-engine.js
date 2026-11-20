@@ -160,13 +160,17 @@ export function syncViewportMetrics(force = false) {
   );
   rootStyle.setProperty("--app-viewport-width", `${metrics.width}px`);
   rootStyle.setProperty("--app-viewport-height", `${metrics.height}px`);
+  const visibleViewportHeight = Math.round(
+    window.visualViewport?.height || currentViewportHeight || metrics.height,
+  );
+  rootStyle.setProperty("--app-visible-viewport-height", `${visibleViewportHeight}px`);
   rootStyle.setProperty(
     "--chat-bottom-viewport-height",
     `${currentViewportHeight || metrics.height}px`,
   );
   rootStyle.setProperty(
     "--right-chat-visible-height",
-    `${Math.round(window.visualViewport?.height || currentViewportHeight || metrics.height)}px`,
+    `${visibleViewportHeight}px`,
   );
   syncBottomChatVisibleHeight(currentViewportHeight);
   rootStyle.setProperty("--app-viewport-offset-left", `${metrics.offsetLeft}px`);

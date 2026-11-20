@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0c0e10" />
+      <stop offset="1" stop-color="#171d20" />
+    </linearGradient>
+    <linearGradient id="brandIcon" x1="8" y1="13" x2="56" y2="55" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffcf5c" />
+      <stop offset=".55" stop-color="#ff7a59" />
+      <stop offset="1" stop-color="#f24e1e" />
+    </linearGradient>
+    <linearGradient id="titleAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#f5a05a" />
+      <stop offset=".5" stop-color="#ffd9a8" />
+      <stop offset="1" stop-color="#f08c3a" />
+    </linearGradient>
+    <radialGradient id="amberGlow">
+      <stop stop-color="#f08c3a" stop-opacity=".25" />
+      <stop offset="1" stop-color="#f08c3a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="greenGlow">
+      <stop stop-color="#2fb8a4" stop-opacity=".2" />
+      <stop offset="1" stop-color="#2fb8a4" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#40574b" />
+      <stop offset=".56" stop-color="#49382d" />
+      <stop offset="1" stop-color="#282724" />
+    </linearGradient>
+    <linearGradient id="amberHill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b96b37" />
+      <stop offset="1" stop-color="#754329" />
+    </linearGradient>
+    <linearGradient id="greenHill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#347967" />
+      <stop offset="1" stop-color="#205347" />
+    </linearGradient>
+    <linearGradient id="ctaSurface" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3b4941" />
+      <stop offset="1" stop-color="#2b3330" />
+    </linearGradient>
+    <filter id="whiteTextGlow" x="-.25" y="-.4" width="1.5" height="1.8">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#f3f5f7" flood-opacity=".16" />
+    </filter>
+    <filter id="amberTextGlow" x="-.25" y="-.4" width="1.5" height="1.8">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#f08c3a" flood-opacity=".36" />
+    </filter>
+    <filter id="ctaShadow" x="-.2" y="-.3" width="1.4" height="1.7">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" />
+      <feOffset dy="5" />
+      <feComponentTransfer><feFuncA type="linear" slope=".3" /></feComponentTransfer>
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="softShadow" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="15" />
+      <feOffset dy="9" />
+      <feComponentTransfer><feFuncA type="linear" slope=".35" /></feComponentTransfer>
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="screenClip"><rect x="684" y="164" width="400" height="258" rx="18" /></clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#background)" />
+  <ellipse cx="1012" cy="207" rx="390" ry="355" fill="url(#greenGlow)" />
+  <ellipse cx="203" cy="650" rx="355" ry="280" fill="url(#amberGlow)" />
+
+  <g fill="#d7e8dc" opacity=".16">
+    <circle cx="82" cy="94" r="2" /><circle cx="578" cy="112" r="1.5" />
+    <circle cx="1110" cy="86" r="2" /><circle cx="1150" cy="570" r="1.5" />
+    <circle cx="580" cy="530" r="1.5" /><circle cx="58" cy="485" r="1.5" />
+  </g>
+
+  <g transform="translate(30 34) scale(.65)">
+    <rect width="64" height="64" rx="10" fill="#10131a" />
+    <path d="M14 13h36a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H35L20 55V43h-6a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6Z" fill="url(#brandIcon)" />
+    <path d="M26 19v18l15-9Z" fill="#10131a" />
+  </g>
+  <g transform="translate(-25 -1) scale(.65)" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="48" font-weight="900" letter-spacing="-2">
+    <text x="162" y="78" fill="#f3f5f7" filter="url(#whiteTextGlow)">CINE</text>
+    <text x="162" y="125" fill="url(#titleAmber)" filter="url(#amberTextGlow)">JUNTOS</text>
+  </g>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-weight="750" letter-spacing="-2.5">
+    <text x="92" y="294" fill="#f3f5f7" font-size="67"><tspan fill="#3fd0bb">Mirar</tspan>, chatear</text>
+    <text x="92" y="377" fill="#f3f5f7" font-size="72">y <tspan fill="#f08c3a">compartir.</tspan></text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="654" y="138" width="462" height="356" rx="29" fill="#202724" stroke="#f3f5f7" stroke-opacity=".3" stroke-width="2" />
+    <rect x="684" y="164" width="400" height="258" rx="18" fill="url(#screen)" />
+    <g clip-path="url(#screenClip)">
+      <path d="M684 328c50-62 112-80 190-59 57 16 107 8 161-28 19-12 35-19 49-23v204H684Z" fill="#3fd0bb" fill-opacity=".15" />
+      <circle cx="976" cy="230" r="43" fill="#ffc896" />
+      <path d="M664 355c66-60 130-75 199-48 46 18 93 18 136-5 40-21 75-28 107-22v166H664Z" fill="url(#greenHill)" />
+      <path d="M672 389c76-35 143-39 201-12 54 25 109 27 165 4 30-12 55-18 79-16v79H672Z" fill="url(#amberHill)" />
+      <path d="M672 410c76-20 143-25 201-8 54 17 109 20 165 5 30-8 55-12 79-11v58H672Z" fill="#173a38" />
+      <circle cx="739" cy="212" r="2" fill="#eef1f3" fill-opacity=".65" />
+      <circle cx="786" cy="244" r="1.5" fill="#eef1f3" fill-opacity=".5" />
+      <circle cx="1035" cy="286" r="2" fill="#eef1f3" fill-opacity=".55" />
+    </g>
+    <rect x="684" y="164" width="400" height="258" rx="18" fill="none" stroke="#fff" stroke-opacity=".12" />
+    <circle cx="884" cy="293" r="46" fill="#101416" fill-opacity=".84" />
+    <path d="M872 270v46l36-23Z" fill="#f3f5f7" />
+  </g>
+
+  <g filter="url(#ctaShadow)">
+    <rect x="816" y="435" width="268" height="42" rx="14" fill="url(#ctaSurface)" stroke="#3fd0bb" stroke-opacity=".42" />
+    <text x="846" y="462" fill="#f3f5f7" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="-.35">¿Te sumás a la función?</text>
+    <circle cx="1062" cy="456" r="5.5" fill="#3fd0bb" />
+  </g>
+</svg>

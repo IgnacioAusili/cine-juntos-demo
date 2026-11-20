@@ -1,11 +1,63 @@
 .message-form.message-form--overlay {
+  --overlay-composer-layer: 4;
+  --overlay-composer-input-layer: 1;
+  --overlay-composer-padding: 0 8px 8px;
+  --overlay-composer-reply-preview-background: rgba(18, 24, 27, 0.46);
+  --overlay-composer-surface-radius: 18px;
+  --overlay-composer-background: linear-gradient(180deg, var(--white-alpha-03), rgba(255, 255, 255, 0.005)), var(--ink-alpha-26);
+  --overlay-composer-border: 1px solid var(--white-alpha-06);
+  --overlay-composer-transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  --overlay-composer-soft-shadow-color: rgba(0, 0, 0, 0.12);
+  --overlay-composer-surface-shadow:
+    0 8px 18px -14px var(--black-alpha-24),
+    0 2px 8px -6px var(--overlay-composer-soft-shadow-color),
+    0 0 0 1px var(--white-alpha-04) inset;
+  --overlay-composer-surface-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.006));
+  --overlay-composer-panel-background: var(--overlay-composer-surface-highlight), rgba(27, 30, 32, 0.62);
+  --overlay-composer-float-background: var(--overlay-composer-surface-highlight), rgba(27, 30, 32, 0.38);
+  --overlay-composer-float-border-color: var(--white-alpha-045);
+  --overlay-composer-float-shadow: 0 8px 18px -14px var(--black-alpha-24), 0 2px 8px -6px var(--overlay-composer-soft-shadow-color);
+  --overlay-composer-rail-inline-inset: 16px;
+  --overlay-composer-rail-block-end-inset: 8px;
+  --overlay-composer-rail-shadow: 0 0 14px 5px rgba(0, 0, 0, 0.14);
+  --overlay-composer-rail-shadow-blur: 5px;
+  --overlay-composer-editor-max-block-size: 86px;
+  --overlay-composer-editor-inline-padding: 6px;
+  --overlay-composer-editor-send-padding: 68px;
+  --overlay-composer-editor-line-height: 20px;
+  --overlay-composer-scrollbar-block-inset: 4px;
+  --overlay-composer-scrollbar-inline-inset: 3px;
+  --overlay-composer-scrollbar-inline-size: 3px;
+  --overlay-composer-scrollbar-transition: opacity 0.12s ease;
+  --overlay-composer-scrollbar-thumb-min-block-size: 12px;
+  --overlay-composer-emoji-inline-inset: 34px;
+  --overlay-composer-control-block-inset: 2px;
+  --overlay-composer-control-size: 28px;
+  --overlay-composer-control-opacity: 0.62;
+  --overlay-composer-control-transition: color 0.2s ease, opacity 0.2s ease;
+  --overlay-composer-send-inline-inset: 6px;
+  --overlay-composer-send-color: var(--teal-highlight);
+  --overlay-composer-send-radius: 50%;
+  --overlay-composer-send-opacity: 0.68;
+  --overlay-composer-touch-emoji-hover-color: var(--teal-highlight);
+  --overlay-composer-touch-emoji-hover-opacity: 0.68;
+  --overlay-composer-expanded-radius: 17px;
+  --overlay-composer-focus-border-color: rgba(47, 184, 164, 0.72);
+  --overlay-composer-focus-shadow:
+    0 16px 26px -12px var(--black-alpha-48),
+    0 7px 14px -8px var(--black-alpha-24),
+    0 0 0 1px var(--white-alpha-10),
+    0 0 0 1px rgba(47, 184, 164, 0.08) inset;
+}
+
+.message-form.message-form--overlay {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 4;
+  z-index: var(--overlay-composer-layer);
   width: auto;
-  padding: 0 8px 8px;
+  padding: var(--overlay-composer-padding);
   box-sizing: border-box;
   background: transparent;
   border: 0;
@@ -13,8 +65,8 @@
 }
 
 .message-form.message-form--overlay .reply-preview {
-  background: rgba(18, 24, 27, 0.46);
-  border-left-color: rgba(47, 184, 164, 0.32);
+  background: var(--overlay-composer-reply-preview-background);
+  border-left-color: var(--teal-alpha-32);
   border-top-color: var(--teal-glow-faint);
   border-right-color: var(--teal-glow-faint);
   border-bottom-color: var(--teal-glow-faint);
@@ -24,48 +76,38 @@
 
 .message-form.message-form--overlay .message-form__input-wrapper {
   position: relative;
-  z-index: 1;
+  z-index: var(--overlay-composer-input-layer);
   display: flex;
   align-items: center;
   width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
-  border-radius: 18px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.005)),
-    rgba(12, 15, 17, 0.26);
-  border: 1px solid var(--white-alpha-06);
+  border-radius: var(--overlay-composer-surface-radius);
+  background: var(--overlay-composer-background);
+  border: var(--overlay-composer-border);
   overflow: hidden;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  transition:
-    background 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-  box-shadow:
-    0 8px 18px -14px rgba(0, 0, 0, 0.24),
-    0 2px 8px -6px rgba(0, 0, 0, 0.12),
-    0 0 0 1px var(--white-alpha-04) inset;
+  transition: var(--overlay-composer-transition);
+  box-shadow: var(--overlay-composer-surface-shadow);
 }
 
 .player-frame[data-chat-style="panel"] .message-form.message-form--overlay .message-form__input-wrapper {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.006)),
-    rgba(27, 30, 32, 0.62);
+  background: var(--overlay-composer-panel-background);
   border-color: var(--white-alpha-06);
 }
 
 .message-form.message-form--overlay::after {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 8px;
+  left: var(--overlay-composer-rail-inline-inset);
+  right: var(--overlay-composer-rail-inline-inset);
+  bottom: var(--overlay-composer-rail-block-end-inset);
   z-index: 0;
-  height: 1px;
+  height: var(--border-width-thin);
   background: var(--black-alpha-50);
   border-radius: 999px;
-  box-shadow: 0 0 14px 5px rgba(0, 0, 0, 0.14);
-  filter: blur(5px);
+  box-shadow: var(--overlay-composer-rail-shadow);
+  filter: blur(var(--overlay-composer-rail-shadow-blur));
   content: "";
   pointer-events: none;
 }
@@ -86,17 +128,13 @@
 }
 
 .player-frame[data-chat-style="float"] .message-form.message-form--overlay .message-form__input-wrapper {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.006)),
-    rgba(27, 30, 32, 0.38);
-  border-color: rgba(255, 255, 255, 0.045);
+  background: var(--overlay-composer-float-background);
+  border-color: var(--overlay-composer-float-border-color);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   background-clip: padding-box;
   overflow: hidden;
-  box-shadow:
-    0 8px 18px -14px rgba(0, 0, 0, 0.24),
-    0 2px 8px -6px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--overlay-composer-float-shadow);
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {
@@ -104,17 +142,17 @@
   width: 100%;
   min-width: 0;
   min-height: var(--player-chat-composer-field-height);
-  max-height: 86px;
+  max-height: var(--overlay-composer-editor-max-block-size);
   box-sizing: border-box;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   padding-top: var(--player-chat-composer-field-padding-block);
   padding-bottom: var(--player-chat-composer-field-padding-block);
-  padding-inline: 6px;
-  padding-right: 68px;
+  padding-inline: var(--overlay-composer-editor-inline-padding);
+  padding-right: var(--overlay-composer-editor-send-padding);
   font-size: var(--player-chat-composer-field-font-size);
-  line-height: 20px;
+  line-height: var(--overlay-composer-editor-line-height);
   outline: none;
   resize: none;
   color: var(--text);
@@ -137,13 +175,13 @@
 
 .message-form.message-form--overlay .composer-scrollbar {
   position: absolute;
-  top: 4px;
-  right: 3px;
-  bottom: 4px;
-  width: 3px;
+  top: var(--overlay-composer-scrollbar-block-inset);
+  right: var(--overlay-composer-scrollbar-inline-inset);
+  bottom: var(--overlay-composer-scrollbar-block-inset);
+  width: var(--overlay-composer-scrollbar-inline-size);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: var(--overlay-composer-scrollbar-transition);
 }
 
 .message-form.message-form--overlay .message-form__textarea-shell[data-scrollbar-visible="true"] .composer-scrollbar {
@@ -155,20 +193,20 @@
   left: 0;
   top: 0;
   width: 100%;
-  min-height: 12px;
+  min-height: var(--overlay-composer-scrollbar-thumb-min-block-size);
   border-radius: 999px;
   background: var(--scrollbar-thumb-color);
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .icon-button {
   position: absolute;
-  right: 34px;
-  bottom: 2px;
+  right: var(--overlay-composer-emoji-inline-inset);
+  bottom: var(--overlay-composer-control-block-inset);
   transform: none;
-  flex: 0 0 28px;
-  width: 28px;
-  min-height: 28px;
-  height: 28px;
+  flex: 0 0 var(--overlay-composer-control-size);
+  width: var(--overlay-composer-control-size);
+  min-height: var(--overlay-composer-control-size);
+  height: var(--overlay-composer-control-size);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -177,25 +215,25 @@
   padding: 0;
   margin: 0;
   color: var(--muted);
-  opacity: 0.62;
+  opacity: var(--overlay-composer-control-opacity);
   cursor: pointer;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition: var(--overlay-composer-control-transition);
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send {
   position: absolute;
-  right: 6px;
-  bottom: 2px;
-  flex: 0 0 28px;
-  width: 28px;
-  min-height: 28px;
-  height: 28px;
+  right: var(--overlay-composer-send-inline-inset);
+  bottom: var(--overlay-composer-control-block-inset);
+  flex: 0 0 var(--overlay-composer-control-size);
+  width: var(--overlay-composer-control-size);
+  min-height: var(--overlay-composer-control-size);
+  height: var(--overlay-composer-control-size);
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  color: #7ff5e5;
-  opacity: 0.68;
+  border-radius: var(--overlay-composer-send-radius);
+  color: var(--overlay-composer-send-color);
+  opacity: var(--overlay-composer-send-opacity);
   background: transparent;
   box-shadow: none;
   overflow: visible;
@@ -210,9 +248,16 @@
   margin-top: 0;
 }
 
-.message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger:hover,.message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger.icon-button--emoji-picker-open {
+.message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger:hover,.message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger.u-touch-hover,.message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger.u-touch-hover:hover,.message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger.icon-button--emoji-picker-open {
   color: var(--text);
   opacity: 1;
+}
+
+@media (hover: none) {
+  .session-view .message-form--overlay .icon-button--emoji-trigger:hover:not(.u-touch-hover):not(.icon-button--emoji-picker-open):not(:focus-visible) {
+    color: var(--overlay-composer-touch-emoji-hover-color);
+    opacity: var(--overlay-composer-touch-emoji-hover-opacity);
+  }
 }
 
 /* El composer real del reproductor replica el flujo del chat externo: los
@@ -223,15 +268,11 @@
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper[data-expanded="true"] {
-  border-radius: 17px;
+  border-radius: var(--overlay-composer-expanded-radius);
   align-items: flex-end;
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper:has(.message-form__rich-editor:focus) {
-  border-color: rgba(47, 184, 164, 0.72);
-  box-shadow:
-    0 16px 26px -12px rgba(0, 0, 0, 0.48),
-    0 7px 14px -8px rgba(0, 0, 0, 0.24),
-    0 0 0 1px var(--white-alpha-10),
-    0 0 0 1px rgba(47, 184, 164, 0.08) inset;
+  border-color: var(--overlay-composer-focus-border-color);
+  box-shadow: var(--overlay-composer-focus-shadow);
 }

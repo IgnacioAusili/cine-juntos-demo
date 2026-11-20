@@ -1,6 +1,7 @@
 
 
 .about-dialog {
+  --about-dialog-viewport-height: var(--app-visible-viewport-height, var(--app-viewport-height));
   --about-dialog-surface: var(--dialog-surface-warm);
   --about-dialog-close-icon-size: 36px;
   --about-dialog-frame-border: 1px solid var(--glass-border-strong);
@@ -84,6 +85,17 @@
   color: var(--dialog-close-hover-color, var(--text));
 }
 
+@media (hover: none) {
+  .about-dialog .o-dialog-close:hover:not(.u-touch-hover) {
+    color: var(--dialog-close-icon-color);
+  }
+
+  .about-dialog .o-dialog-close.u-touch-hover,
+  .about-dialog .o-dialog-close.u-touch-hover:hover {
+    color: var(--dialog-close-hover-color, var(--text));
+  }
+}
+
 @media (max-width: 680px) {
   .about-dialog {
     --about-dialog-card-top-padding: 26px;
@@ -144,7 +156,7 @@
 @media (hover: none) and (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
   .about-dialog {
     max-height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 
@@ -157,13 +169,13 @@
   .about-dialog {
     position: relative;
     max-height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 
   .about-dialog__card {
     max-height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
     margin-right: 0;
     padding: var(--about-dialog-mobile-card-padding);

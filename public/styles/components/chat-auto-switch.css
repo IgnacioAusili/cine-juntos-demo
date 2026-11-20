@@ -52,6 +52,8 @@
 }
 
 .chat-auto-switch:hover,
+.chat-auto-switch.u-touch-hover,
+.chat-auto-switch.u-touch-hover:hover,
 .chat-auto-switch:focus-visible {
   background: transparent;
   color: inherit;
@@ -81,6 +83,8 @@
 }
 
 .chat-auto-switch__track:hover .chat-auto-switch__thumb,
+.chat-auto-switch.u-touch-hover .chat-auto-switch__track .chat-auto-switch__thumb,
+.chat-auto-switch.u-touch-hover:hover .chat-auto-switch__track .chat-auto-switch__thumb,
 .chat-auto-switch[data-pointer-glow="true"] .chat-auto-switch__thumb,
 .chat-auto-switch:active .chat-auto-switch__thumb,
 .chat-auto-switch:focus-visible .chat-auto-switch__thumb {
@@ -88,5 +92,12 @@
   box-shadow:
     0 1px 2px var(--black-alpha-35),
     0 0 4px rgba(255, 255, 255, 0.4),
-    0 0 5px rgba(47, 184, 164, 0.22);
+    0 0 5px var(--teal-alpha-22);
+}
+
+@media (hover: none) {
+  .chat-auto-switch:hover:not(.u-touch-hover):not(:focus-visible) .chat-auto-switch__track .chat-auto-switch__thumb {
+    filter: none;
+    box-shadow: 0 1px 2px var(--black-alpha-35);
+  }
 }

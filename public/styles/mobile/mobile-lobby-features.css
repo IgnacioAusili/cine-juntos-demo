@@ -130,9 +130,9 @@
 
   /* Cargar usa el estado nativo de presión: evita que JS y :hover compitan
      durante una pulsación táctil prolongada. */
-  .session-toolbar__body .button.button--primary:hover:not(:active):not(:disabled) {
-    background: #d4762a;
-    border-color: rgba(240, 140, 58, 0.3);
+  .session-toolbar__body .button.button--primary:hover:not(:active):not(:disabled):not(.u-touch-hover) {
+    background: var(--amber-fill-strong);
+    border-color: var(--amber-outline);
     box-shadow: 0 6px 16px var(--black-alpha-18);
     transform: none;
   }
@@ -145,6 +145,17 @@
 
   .session-toolbar__body .button.button--primary:active,
   .session-toolbar__body .button.button--primary:active:hover {
+    background: linear-gradient(180deg, #ffb070, var(--amber));
+    border-color: var(--amber-glow-high);
+    box-shadow:
+      0 0 0 1px var(--amber-glow-high),
+      0 12px 30px var(--amber-alpha-42),
+      inset 0 1px 0 var(--white-alpha-42);
+    transform: none;
+  }
+
+  .session-toolbar__body .button.button--primary.u-touch-hover,
+  .session-toolbar__body .button.button--primary.u-touch-hover:hover {
     background: linear-gradient(180deg, #ffb070, var(--amber));
     border-color: var(--amber-glow-high);
     box-shadow:

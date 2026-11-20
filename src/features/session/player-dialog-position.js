@@ -1,4 +1,5 @@
 import { dom } from "../../core/dom.js";
+import { focusDialogLabel } from "../../core/dialog-focus.js";
 
 const openPlayerDialogs = new Set();
 const COMPACT_PLAYER_DIALOG_CLASS = "player-dialog--compact";
@@ -7,15 +8,24 @@ let positionUpdateQueued = false;
 
 function getPlayerBounds() {
   const playerRect = dom.playerFrame?.getBoundingClientRect();
-  if (playerRect?.width && playerRect.height) return playerRect;
-
   const viewport = window.visualViewport;
-  return {
+  const visibleBounds = {
     left: viewport?.offsetLeft || 0,
     top: viewport?.offsetTop || 0,
     width: viewport?.width || window.innerWidth,
     height: viewport?.height || window.innerHeight,
   };
+  visibleBounds.right = visibleBounds.left + visibleBounds.width;
+  visibleBounds.bottom = visibleBounds.top + visibleBounds.height;
+  if (!playerRect?.width || !playerRect.height) return visibleBounds;
+
+  const left = Math.max(playerRect.left, visibleBounds.left);
+  const top = Math.max(playerRect.top, visibleBounds.top);
+  const right = Math.min(playerRect.right, visibleBounds.right);
+  const bottom = Math.min(playerRect.bottom, visibleBounds.bottom);
+  if (right <= left || bottom <= top) return visibleBounds;
+
+  return { left, top, width: right - left, height: bottom - top };
 }
 
 function positionDialog(dialog) {
@@ -117,6 +127,7 @@ export function showPlayerDialog(dialog) {
   openPlayerDialogs.add(dialog);
   dialog.addEventListener("close", () => openPlayerDialogs.delete(dialog), { once: true });
   dialog.showModal();
+  if (!dialog.querySelector("[autofocus]")) focusDialogLabel(dialog);
   positionDialog(dialog);
   syncDialogCardFit(dialog);
 }

@@ -1,5 +1,6 @@
 :root {
   --app-viewport-height: 100vh;
+  --app-visible-viewport-height: 100vh;
   --session-toolbar-height: 0px;
   --session-page-background:
     radial-gradient(circle at 18% -8%, rgba(240, 140, 58, 0.18), transparent 42%),
@@ -53,7 +54,7 @@ html:has(body.page-context--lobby) {
     radial-gradient(circle at 50% 108%, var(--amber-glow-faint), transparent 50%),
     linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(135deg, transparent 0 45%, rgba(255, 255, 255, 0.025) 45% 46%, transparent 46%),
+    linear-gradient(135deg, transparent 0 45%, var(--white-alpha-025) 45% 46%, transparent 46%),
     var(--bg);
   /* El navegador Android reduce el viewport visual cuando abre el teclado.
      Si los degradados quedan en auto, cambian su tamaño y el color del fondo.
@@ -196,7 +197,7 @@ input[type="search"]:focus,
 textarea:focus,
 select:focus {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(47, 184, 164, 0.18);
+  box-shadow: 0 0 0 3px var(--teal-alpha-18);
   background: rgba(7, 9, 11, 0.85);
 }
 

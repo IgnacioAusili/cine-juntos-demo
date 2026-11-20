@@ -78,7 +78,7 @@
   );
   max-width: none;
   min-height: 0;
-  max-height: calc(var(--app-viewport-height) - var(--video-hosting-dialog-block-inset));
+  max-height: calc(var(--app-visible-viewport-height, var(--app-viewport-height)) - var(--video-hosting-dialog-block-inset));
   margin: auto;
   padding: 0;
   border: 0;
@@ -94,7 +94,7 @@
   box-sizing: border-box;
   width: 100%;
   max-width: none;
-  max-height: calc(var(--app-viewport-height) - var(--video-hosting-dialog-block-inset));
+  max-height: calc(var(--app-visible-viewport-height, var(--app-viewport-height)) - var(--video-hosting-dialog-block-inset));
   overflow: hidden;
   padding: 0;
   background: var(--dialog-surface-warm);
@@ -318,11 +318,11 @@
     width: calc(
       var(--video-hosting-dialog-viewport-inline-size) - var(--video-hosting-dialog-inline-inset)
     );
-    max-height: calc(var(--app-viewport-height) - var(--video-hosting-dialog-block-inset));
+    max-height: calc(var(--app-visible-viewport-height, var(--app-viewport-height)) - var(--video-hosting-dialog-block-inset));
   }
 
   .video-hosting-dialog .player-dialog__card {
-    max-height: calc(var(--app-viewport-height) - var(--video-hosting-dialog-block-inset));
+    max-height: calc(var(--app-visible-viewport-height, var(--app-viewport-height)) - var(--video-hosting-dialog-block-inset));
     min-height: 0;
   }
 

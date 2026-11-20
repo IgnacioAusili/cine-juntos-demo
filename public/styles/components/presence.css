@@ -1,8 +1,8 @@
 
 
 .presence-pill__dot {
-  --presence-dot-color: #38d879;
-  --status-glow: rgba(56, 216, 121, 0.38);
+  --presence-dot-color: var(--status-success-color);
+  --status-glow: var(--status-success-glow-38);
 }
 
 .presence-pill[data-state="solo"] .presence-pill__dot {
@@ -22,7 +22,7 @@
   cursor: default;
   background: transparent;
   color: var(--text-bright);
-  text-shadow: 0 0 7px var(--white-alpha-16);
+  text-shadow: var(--text-shadow-soft-glow);
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
   font-size: 0.74rem;
   font-weight: 700;
@@ -32,7 +32,7 @@
 
 .presence-pill__dot {
   border-radius: 999px;
-  background: #38d879;
+  background: var(--status-success-color);
 }
 
 .presence-pill__icon-wrap {

@@ -15,13 +15,54 @@
 }
 
 .room-chip {
+  --room-chip-layout-gap: 20px;
+  --room-chip-block-padding: 4px 0 6px;
+  --room-chip-label-font-size: 0.68rem;
+  --room-chip-label-font-weight: 700;
+  --room-chip-label-letter-spacing: 0.08em;
+  --room-chip-label-line-height: 1;
+  --room-chip-heading-label-gap: 4px;
+  --room-chip-heading-label-offset: 3px;
+  --room-chip-title-gap: 6px;
+  --room-chip-title-color: var(--text);
+  --room-chip-title-font-size: 2rem;
+  --room-chip-title-line-height: 1;
+  --room-chip-title-font-weight: 700;
+  --room-chip-title-letter-spacing: -0.03em;
+  --room-chip-title-actions-gap: 10px;
+  --room-chip-title-actions-offset: 6px;
+  --room-chip-code-font-size: 0.95em;
+  --room-chip-code-font-weight: 800;
+  --room-chip-code-letter-spacing: 0.1em;
+  --room-chip-code-gradient-start-position: 0%;
+  --room-chip-code-gradient-highlight-position: 45%;
+  --room-chip-code-gradient-end-position: 100%;
+  --room-chip-actions-gap: 12px;
+  --room-chip-back-button-size: 36px;
+  --room-chip-control-transition-duration: 160ms;
+  --room-chip-status-inline-inset: 14px;
+  --room-chip-status-inline-offset: 10px;
+  --room-chip-code-button-gap: 6px;
+  --room-chip-code-button-inline-inset: 2px;
+  --room-chip-copy-hover-brightness: 1.15;
+  --room-chip-copy-hover-saturation: 1.05;
+  --room-chip-copy-hover-small-glow-size: 6px;
+  --room-chip-copy-hover-medium-glow-size: 14px;
+  --room-chip-copy-hover-large-glow-size: 24px;
+  --room-chip-copy-hover-glow-color: rgba(255, 188, 120, 0.24);
+  --room-chip-title-mobile-min-font-size: 1.4rem;
+  --room-chip-title-mobile-width-font-size: 8cqi;
+  --room-chip-title-mobile-max-font-size: 1.8rem;
+  --room-chip-back-button-icon-size: 24px;
+  --room-chip-back-button-icon-stroke-width: 2.5;
+  --room-chip-back-button-icon-transition-duration: 200ms;
   display: flex;
   width: 100%;
   container: room-chip / inline-size;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 4px 0 6px;
+  gap: var(--room-chip-layout-gap);
+  padding: var(--room-chip-block-padding);
 }
 
 .room-chip__label {
@@ -29,13 +70,13 @@
   align-items: center;
   margin-bottom: 0;
   color: var(--text-bright);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--room-chip-label-font-size);
+  font-weight: var(--room-chip-label-font-weight);
+  letter-spacing: var(--room-chip-label-letter-spacing);
   text-transform: uppercase;
-  line-height: 1;
+  line-height: var(--room-chip-label-line-height);
   white-space: nowrap;
-  text-shadow: 0 0 7px var(--white-alpha-16);
+  text-shadow: var(--text-shadow-soft-glow);
 }
 
 .room-chip__heading {
@@ -47,10 +88,10 @@
 .room-chip__label-row {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-bottom: 4px;
+  gap: var(--room-chip-heading-label-gap);
+  margin-bottom: var(--room-chip-heading-label-gap);
   min-width: 0;
-  transform: translateY(3px);
+  transform: translateY(var(--room-chip-heading-label-offset));
 }
 
 .room-chip__label-row .help-button {
@@ -62,13 +103,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--room-chip-title-gap);
   margin: 0;
-  color: #f3f5f7;
-  font-size: 2rem;
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  color: var(--room-chip-title-color);
+  font-size: var(--room-chip-title-font-size);
+  line-height: var(--room-chip-title-line-height);
+  font-weight: var(--room-chip-title-font-weight);
+  letter-spacing: var(--room-chip-title-letter-spacing);
   text-shadow: none;
 }
 
@@ -81,19 +122,24 @@
 .room-chip__title-actions {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-left: 6px;
+  gap: var(--room-chip-title-actions-gap);
+  margin-left: var(--room-chip-title-actions-offset);
 }
 
 .room-chip__code {
   display: inline-flex;
   align-items: center;
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 0.95em;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-size: var(--room-chip-code-font-size);
+  font-weight: var(--room-chip-code-font-weight);
+  letter-spacing: var(--room-chip-code-letter-spacing);
   white-space: nowrap;
-  background: linear-gradient(180deg, var(--pure-white) 0%, var(--amber-highlight) 45%, var(--accent) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--pure-white) var(--room-chip-code-gradient-start-position),
+    var(--amber-highlight) var(--room-chip-code-gradient-highlight-position),
+    var(--accent) var(--room-chip-code-gradient-end-position)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -113,13 +159,13 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  gap: var(--room-chip-actions-gap);
 }
 
 .room-chip__back-button {
   display: inline-flex;
-  width: 36px;
-  min-height: 36px;
+  width: var(--room-chip-back-button-size);
+  min-height: var(--room-chip-back-button-size);
   align-items: center;
   justify-content: center;
   border: 0;
@@ -129,14 +175,14 @@
   padding: 0;
   box-shadow: none;
   transition:
-    background 160ms ease,
-    color 160ms ease,
-    transform 160ms ease;
+    background var(--room-chip-control-transition-duration) ease,
+    color var(--room-chip-control-transition-duration) ease,
+    transform var(--room-chip-control-transition-duration) ease;
 }
 
 .room-chip__status--inline {
-  margin-right: 14px;
-  transform: translateX(10px);
+  margin-right: var(--room-chip-status-inline-inset);
+  transform: translateX(var(--room-chip-status-inline-offset));
 }
 
 .room-chip__code--button {
@@ -146,27 +192,27 @@
   background: transparent;
   color: var(--pure-white);
   cursor: pointer;
-  gap: 6px;
-  margin-left: 2px;
+  gap: var(--room-chip-code-button-gap);
+  margin-left: var(--room-chip-code-button-inline-inset);
   min-height: 0;
   padding: 0;
   box-shadow: none;
   transition:
-    transform 160ms ease,
-    filter 160ms ease,
-    text-shadow 160ms ease,
-    opacity 160ms ease;
+    transform var(--room-chip-control-transition-duration) ease,
+    filter var(--room-chip-control-transition-duration) ease,
+    text-shadow var(--room-chip-control-transition-duration) ease,
+    opacity var(--room-chip-control-transition-duration) ease;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .room-chip__code--button:hover,
 .room-chip__code--button:focus-visible {
-  filter: brightness(1.15) saturate(1.05);
+  filter: brightness(var(--room-chip-copy-hover-brightness)) saturate(var(--room-chip-copy-hover-saturation));
   text-shadow:
-    0 0 6px var(--white-alpha-22),
-    0 0 14px rgba(255, 188, 120, 0.24),
-    0 0 24px var(--amber-glow-low);
+    0 0 var(--room-chip-copy-hover-small-glow-size) var(--white-alpha-22),
+    0 0 var(--room-chip-copy-hover-medium-glow-size) var(--room-chip-copy-hover-glow-color),
+    0 0 var(--room-chip-copy-hover-large-glow-size) var(--amber-glow-low);
   transform: none;
 }
 
@@ -185,7 +231,11 @@
 @container room-chip (max-width: 360px) {
   .room-chip__title-prefix,
   .room-chip__title-actions {
-    font-size: clamp(1.4rem, 8cqi, 1.8rem);
+    font-size: clamp(
+      var(--room-chip-title-mobile-min-font-size),
+      var(--room-chip-title-mobile-width-font-size),
+      var(--room-chip-title-mobile-max-font-size)
+    );
   }
 }
 
@@ -200,11 +250,11 @@
   .room-chip__code--button.u-touch-hover,
   .room-chip__code--button.u-touch-hover:hover,
   .room-chip__code--button.u-touch-hover:focus-visible {
-    filter: brightness(1.15) saturate(1.05);
+    filter: brightness(var(--room-chip-copy-hover-brightness)) saturate(var(--room-chip-copy-hover-saturation));
     text-shadow:
-      0 0 6px var(--white-alpha-22),
-      0 0 14px rgba(255, 188, 120, 0.24),
-      0 0 24px var(--amber-glow-low);
+      0 0 var(--room-chip-copy-hover-small-glow-size) var(--white-alpha-22),
+      0 0 var(--room-chip-copy-hover-medium-glow-size) var(--room-chip-copy-hover-glow-color),
+      0 0 var(--room-chip-copy-hover-large-glow-size) var(--amber-glow-low);
     transform: none;
   }
 
@@ -226,9 +276,9 @@
   }
 }
 
-.room-chip__back-button svg {
-  width: 24px !important;
-  height: 24px !important;
-  stroke-width: 2.5;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+.room-chip .room-chip__back-button svg {
+  width: var(--room-chip-back-button-icon-size);
+  height: var(--room-chip-back-button-icon-size);
+  stroke-width: var(--room-chip-back-button-icon-stroke-width);
+  transition: transform var(--room-chip-back-button-icon-transition-duration) cubic-bezier(0.22, 1, 0.36, 1);
 }

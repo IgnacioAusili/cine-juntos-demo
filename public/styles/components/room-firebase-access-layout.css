@@ -62,7 +62,7 @@
 
 .room-firebase-access__privacy {
   color: var(--muted-2);
-  font-size: calc(var(--rf-copy-size) - 0.04rem);
+  font-size: calc(var(--rf-copy-size) - var(--rf-size-0-04rem));
 }
 
 .room-firebase-access__footer {
@@ -139,16 +139,27 @@
   opacity: var(--rf-opacity-disabled);
 }
 
+@media (hover: none) {
+  .room-firebase-access__actions .button:not(.button--primary):not(:disabled):hover:not(.u-touch-hover) {
+    border-color: var(--line);
+    background: var(--panel-2);
+    transform: none;
+  }
+
+  .room-firebase-access__actions .button:not(.button--primary):not(:disabled).u-touch-hover,
+  .room-firebase-access__actions .button:not(.button--primary):not(:disabled).u-touch-hover:hover {
+    border-color: var(--white-alpha-22);
+    background: var(--surface-hover);
+    transform: translateY(var(--rf-touch-hover-offset));
+  }
+}
+
 @keyframes room-firebase-status-pulse {
   from { transform: scale(var(--rf-scale-small)); }
   to { transform: scale(var(--rf-unit-one)); }
 }
 
 @media (max-width: 680px) {
-  .room-firebase-access {
-    --rf-dialog-width: calc(100vw - 16px);
-  }
-
   .room-firebase-access__info-grid {
     grid-template-columns: minmax(0, var(--rf-grid-unit));
   }

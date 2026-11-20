@@ -1,8 +1,8 @@
 .debug-panel {
   --debug-panel-viewport-clearance: 12px;
   --debug-panel-inline-size: min(1100px, calc(100% - var(--debug-panel-viewport-clearance)));
-  --debug-panel-block-size: min(96dvh, 900px);
-  --debug-panel-max-block-size: calc(var(--app-viewport-height) - var(--debug-panel-viewport-clearance));
+  --debug-panel-max-block-size: calc(var(--app-visible-viewport-height, var(--app-viewport-height)) - var(--debug-panel-viewport-clearance));
+  --debug-panel-block-size: min(96dvh, 900px, var(--debug-panel-max-block-size));
   --debug-panel-frame-border: 1px solid var(--glass-border-strong);
   --debug-panel-frame-radius: 14px;
   --debug-panel-frame-surface: #111619;
@@ -28,7 +28,7 @@
   --debug-panel-filter-clear-edge-inset: 6px;
   --debug-panel-filter-clear-size: 24px;
   --debug-panel-filter-clear-radius: 5px;
-  --debug-panel-filter-clear-color: rgba(255, 255, 255, 0.48);
+  --debug-panel-filter-clear-color: var(--white-alpha-48);
   --debug-panel-filter-clear-transition: color 150ms ease, background 150ms ease;
   --debug-panel-filter-clear-icon-size: 16px;
   --debug-panel-filter-clear-icon-stroke: 2.3;
@@ -95,7 +95,7 @@
   --debug-panel-trigger-hover-border: rgba(255, 193, 7, 0.85);
   --debug-panel-trigger-hover-background: rgba(88, 64, 20, 0.98);
   --debug-panel-trigger-hover-color: #fff2bf;
-  --debug-panel-trigger-hover-shadow: 0 0 0 2px rgba(255, 193, 7, 0.16), 0 8px 24px rgba(0, 0, 0, 0.38);
+  --debug-panel-trigger-hover-shadow: 0 0 0 2px rgba(255, 193, 7, 0.16), 0 8px 24px var(--black-alpha-38);
   --debug-panel-trigger-hover-transform: scale(1.08);
   --debug-panel-trigger-focus-outline: 2px solid rgba(255, 214, 102, 0.9);
   --debug-panel-trigger-focus-outline-offset: 2px;

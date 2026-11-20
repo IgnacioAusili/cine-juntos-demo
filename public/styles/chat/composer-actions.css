@@ -46,7 +46,7 @@
   width: 100%;
   height: 100%;
   place-items: center;
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--white-alpha-48);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   font-weight: 650;
@@ -133,6 +133,8 @@
 }
 
 .chat-area .message-form__input-wrapper .icon-button--emoji-trigger:hover,
+.chat-area .message-form__input-wrapper .icon-button--emoji-trigger.u-touch-hover,
+.chat-area .message-form__input-wrapper .icon-button--emoji-trigger.u-touch-hover:hover,
 .chat-area .message-form__input-wrapper .icon-button--emoji-trigger.icon-button--emoji-picker-open {
   color: var(--text);
 }
@@ -142,8 +144,20 @@
 }
 
 .chat-area .message-form__input-wrapper .icon-button--send:hover:not(:disabled),
+.chat-area .message-form__input-wrapper .icon-button--send.u-touch-hover:not(:disabled),
+.chat-area .message-form__input-wrapper .icon-button--send.u-touch-hover:hover:not(:disabled),
 .chat-area .message-form__input-wrapper .icon-button--send:focus-visible:not(:disabled) {
   filter: var(--chat-send-hover-filter);
+}
+
+@media (hover: none) {
+  .session-view .chat-area .message-form__input-wrapper .icon-button--emoji-trigger:hover:not(.u-touch-hover):not(.icon-button--emoji-picker-open):not(:focus-visible) {
+    color: var(--muted);
+  }
+
+  .session-view .chat-area .message-form__input-wrapper .icon-button--send:hover:not(.u-touch-hover):not(:focus-visible) {
+    filter: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

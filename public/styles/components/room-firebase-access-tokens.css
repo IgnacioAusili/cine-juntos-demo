@@ -1,6 +1,6 @@
 .room-firebase-access {
   --rf-dialog-width: min(820px, calc(100vw - 32px));
-  --rf-dialog-height: calc(100dvh - 28px);
+  --rf-dialog-height: calc(var(--app-visible-viewport-height, 100dvh) - 28px);
   --rf-dialog-border: var(--rf-size-1px) solid var(--glass-border-strong);
   --rf-dialog-surface: var(--dialog-surface-warm);
   --rf-dialog-shadow: 0 32px 90px rgba(0, 0, 0, 0.62), 0 0 42px rgba(240, 140, 58, 0.11);
@@ -34,6 +34,7 @@
   --rf-size-0-83rem: 0.83rem;
   --rf-size-0-82rem: 0.82rem;
   --rf-size-0-78rem: 0.78rem;
+  --rf-size-0-04rem: 0.04rem;
   --rf-share-title-size: 0.9rem;
   --rf-share-copy-size: 0.8rem;
   --rf-size-1-25rem: 1.25rem;
@@ -74,6 +75,7 @@
   --rf-gap-large: 18px;
   --rf-gap-medium: 12px;
   --rf-gap-small: 8px;
+  --rf-touch-hover-offset: -1px;
   --rf-radius: 22px;
   --rf-card-radius: 14px;
   --rf-input-radius: 12px;
@@ -90,4 +92,10 @@
   --rf-status-dot-size: 9px;
   --rf-status-ring: 0 0 0 4px var(--amber-glow-soft);
   --rf-focus-ring: 0 0 0 3px var(--amber-glow-soft);
+}
+
+@media (max-width: 680px) {
+  .room-firebase-access {
+    --rf-dialog-width: calc(100vw - 16px);
+  }
 }

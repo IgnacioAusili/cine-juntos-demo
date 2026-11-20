@@ -1,5 +1,6 @@
 .chat-link-confirmation {
   --chat-link-dialog-width: min(420px, calc(100vw - 32px));
+  --chat-link-dialog-max-block-size: calc(var(--app-visible-viewport-height, 100dvh) - 32px);
   --chat-link-dialog-radius: 12px;
   --chat-link-dialog-padding: 20px;
   --chat-link-dialog-gap: 12px;
@@ -40,6 +41,9 @@
   position: relative;
   width: var(--chat-link-dialog-width);
   max-width: var(--chat-link-dialog-width);
+  max-height: var(--chat-link-dialog-max-block-size);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: var(--chat-link-dialog-border-width) solid var(--glass-border-strong);
   border-radius: var(--chat-link-dialog-radius);
   background: var(--bg-soft);
@@ -159,7 +163,9 @@
   height: var(--chat-link-dialog-close-icon-size);
 }
 
-.chat-link-confirmation__close:hover {
+.chat-link-confirmation__close:hover,
+.chat-link-confirmation__close.u-touch-hover,
+.chat-link-confirmation__close.u-touch-hover:hover {
   color: var(--danger);
 }
 
@@ -181,7 +187,9 @@
   transition: background-color var(--chat-link-dialog-motion-duration) ease, border-color var(--chat-link-dialog-motion-duration) ease, box-shadow var(--chat-link-dialog-motion-duration) ease;
 }
 
-.chat-link-confirmation__actions button:hover {
+.chat-link-confirmation__actions button:hover,
+.chat-link-confirmation__actions button.u-touch-hover,
+.chat-link-confirmation__actions button.u-touch-hover:hover {
   border-color: color-mix(in srgb, var(--text) 16%, transparent);
   background: color-mix(in srgb, var(--glass-highlight) 72%, var(--text) 8%);
   box-shadow: var(--chat-link-dialog-button-hover-shadow);
@@ -198,10 +206,30 @@
   color: var(--bg-deep);
 }
 
-.chat-link-confirmation__actions .chat-link-confirmation__open:hover {
+.chat-link-confirmation__actions .chat-link-confirmation__open:hover,
+.chat-link-confirmation__actions .chat-link-confirmation__open.u-touch-hover,
+.chat-link-confirmation__actions .chat-link-confirmation__open.u-touch-hover:hover {
   border-color: transparent;
   background: color-mix(in srgb, var(--accent-2) 82%, var(--text));
   box-shadow: var(--chat-link-dialog-open-hover-shadow);
+}
+
+@media (hover: none) {
+  body:not(.page-context--lobby) .chat-link-confirmation__close:hover:not(.u-touch-hover):not(:focus-visible) {
+    color: var(--text-soft);
+  }
+
+  body:not(.page-context--lobby) .chat-link-confirmation__actions button:hover:not(.u-touch-hover):not(:focus-visible) {
+    border-color: var(--glass-border-strong);
+    background: var(--glass-highlight);
+    box-shadow: none;
+  }
+
+  body:not(.page-context--lobby) .chat-link-confirmation__actions .chat-link-confirmation__open:hover:not(.u-touch-hover):not(:focus-visible) {
+    border-color: transparent;
+    background: var(--accent-2);
+    box-shadow: none;
+  }
 }
 
 html.chat-link-confirmation-open,

@@ -1,17 +1,33 @@
 body.page-context--lobby .lobby-screen__footer {
-  --lobby-about-panel-size: 42px;
+  --lobby-about-panel-size: var(--lobby-about-button-size);
   --lobby-footer-gap: 12px;
+  --lobby-footer-panel-inline-size: min(980px, calc(100% - 40px));
+  --lobby-footer-panel-bottom: var(--lobby-footer-viewport-inset);
+  --lobby-footer-panel-layer: 7;
+  --lobby-footer-panel-disclaimer-font-size: 0.56rem;
+  --lobby-footer-panel-disclaimer-line-height: 1.15;
+  --lobby-footer-panel-disclaimer-optical-offset: clamp(1px, 0.12em, 2px);
+  --lobby-footer-panel-about-button-offset: -2px;
 }
 
 body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__footer {
-  --lobby-about-panel-size: 42px;
+  --lobby-about-panel-size: var(--lobby-about-button-size);
   --lobby-footer-gap: 10px;
 }
 
 @media (max-width: 680px) {
   body.page-context--lobby .lobby-screen__footer {
     --lobby-footer-gap: 10px;
+    --lobby-footer-panel-inline-size: min(980px, calc(100% - 32px));
+    --lobby-footer-panel-bottom: 10px;
   }
+}
+
+body.page-context--lobby .lobby-screen__about-button:hover,
+body.page-context--lobby .lobby-screen__about-button:focus-visible,
+body.page-context--lobby .lobby-screen__about-button.u-touch-hover,
+body.page-context--lobby .lobby-screen__about-button.u-touch-hover:hover {
+  --lobby-about-visual-hover-offset: -2px;
 }
 
 /* El pie legal y el botón de información comparten siempre una única
@@ -21,13 +37,13 @@ body.page-context--lobby .lobby-screen__footer {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 8px;
-  z-index: 7;
+  bottom: var(--lobby-footer-panel-bottom);
+  z-index: var(--lobby-footer-panel-layer);
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--lobby-about-panel-size);
   align-items: center;
   gap: var(--lobby-footer-gap);
-  width: min(980px, calc(100% - 40px));
+  width: var(--lobby-footer-panel-inline-size);
   height: var(--lobby-about-panel-size);
   margin: 0 auto;
   padding-block: 0;
@@ -37,19 +53,19 @@ body.page-context--lobby .lobby-screen__footer {
 
 body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__footer {
   padding-inline: 0;
-  left: var(--app-shell-gutter, 10px);
-  right: 8px;
+  left: var(--app-shell-gutter);
+  right: var(--lobby-footer-viewport-inset);
   width: auto;
   margin-inline: 0;
 }
 
 body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__about-button svg {
-  width: 20px;
-  height: 20px;
+  width: var(--lobby-about-icon-size);
+  height: var(--lobby-about-icon-size);
 }
 
 body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__footer .lobby-screen__disclaimer {
-  font-size: 0.56rem;
+  font-size: var(--lobby-footer-panel-disclaimer-font-size);
   grid-column: 1 / -1;
   padding-inline-end: calc(var(--lobby-about-panel-size) + var(--lobby-footer-gap));
 }
@@ -57,7 +73,7 @@ body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__footer 
 body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__about-button {
   /* El panel deja 10 px al borde; el botón conserva su anclaje original de 8 px. */
   position: absolute;
-  right: -2px;
+  right: var(--lobby-footer-panel-about-button-offset);
   bottom: 0;
   grid-column: 2;
   grid-row: 1;
@@ -81,17 +97,17 @@ body.page-context--lobby .lobby-screen__footer .lobby-screen__disclaimer {
   padding-inline-end: calc(var(--lobby-about-panel-size) + var(--lobby-footer-gap));
   box-sizing: border-box;
   overflow: hidden;
-  line-height: 1.15;
+  line-height: var(--lobby-footer-panel-disclaimer-line-height);
   /* Este pequeño ajuste compensa el
      centro óptico de la línea monoespaciada, que visualmente cae un poco alto. */
-  transform: translateY(clamp(1px, 0.12em, 2px));
+  transform: translateY(var(--lobby-footer-panel-disclaimer-optical-offset));
 }
 
 body.page-context--lobby .lobby-screen__about-button {
   position: fixed;
-  right: 8px;
-  bottom: 8px;
-  z-index: 8;
+  right: var(--lobby-footer-viewport-inset);
+  bottom: var(--lobby-footer-viewport-inset);
+  z-index: var(--lobby-about-button-layer);
   grid-column: 2;
   grid-row: 1;
   width: var(--lobby-about-panel-size);
@@ -105,25 +121,18 @@ body.page-context--lobby .lobby-screen__about-button {
    exterior; evita acumular el padding y los márgenes de las reglas base. */
 body.page-context--lobby .lobby-screen__footer,
 body.page-context--lobby[data-lobby-flow="single-column"] .lobby-screen__footer {
-  left: 10px;
-  right: 10px;
+  left: var(--app-shell-gutter);
+  right: var(--app-shell-gutter);
   width: auto;
   margin-inline: 0;
   padding-inline: 0;
 }
 
-body.page-context--lobby .lobby-screen__about-button:hover,
-body.page-context--lobby .lobby-screen__about-button:focus-visible,
-body.page-context--lobby .lobby-screen__about-button.u-touch-hover,
-body.page-context--lobby .lobby-screen__about-button.u-touch-hover:hover {
-  --lobby-about-visual-hover-offset: -2px;
-}
-
 @media (max-width: 680px) {
   body.page-context--lobby .lobby-screen__footer {
     grid-template-columns: minmax(0, 1fr) var(--lobby-about-panel-size);
-    width: min(980px, calc(100% - 32px));
-    bottom: 10px;
+    width: var(--lobby-footer-panel-inline-size);
+    bottom: var(--lobby-footer-panel-bottom);
     padding: 0;
   }
 }

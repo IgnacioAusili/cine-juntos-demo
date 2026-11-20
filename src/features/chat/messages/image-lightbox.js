@@ -79,7 +79,7 @@ function ensureLightbox() {
       </div>
       <button class="image-lightbox__button image-lightbox__close" type="button" data-lightbox-action="close" aria-label="Cerrar imagen"><span class="image-lightbox__icon" data-lucide="x" aria-hidden="true"></span></button>
       <div class="image-lightbox__viewport" data-lightbox-action="dismiss">
-        <img class="image-lightbox__image" alt="" draggable="false" />
+        <img class="image-lightbox__image" alt="" draggable="false" tabindex="-1" />
       </div>
     </div>
   `;
@@ -168,7 +168,7 @@ function openLightbox(image) {
   lightboxImage.addEventListener("load", () => applyInitialScale(modal), { once: true });
   if (!modal.open) modal.showModal();
   if (lightboxImage.complete) applyInitialScale(modal);
-  modal.querySelector("[data-lightbox-action='close']")?.focus({ preventScroll: true });
+  lightboxImage?.focus({ preventScroll: true });
   restoreScrollPositions(scrollPositionsBeforeLightbox);
 }
 
@@ -183,7 +183,7 @@ export function openLightboxForTest({ src, alt = "Imagen ampliada de prueba" } =
   lightboxImage.addEventListener("load", () => applyInitialScale(modal), { once: true });
   if (!modal.open) modal.showModal();
   if (lightboxImage.complete) applyInitialScale(modal);
-  modal.querySelector("[data-lightbox-action='close']")?.focus({ preventScroll: true });
+  lightboxImage?.focus({ preventScroll: true });
   restoreScrollPositions(scrollPositionsBeforeLightbox);
 }
 

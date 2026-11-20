@@ -10,7 +10,7 @@
 .player-inline-dialog__card {
   --player-dialog-card-inline-size: 420px;
   --player-dialog-card-max-inline-size: calc(100vw - var(--dialog-default-inline-inset));
-  --player-dialog-card-surface: #1c1c1e;
+  --player-dialog-card-surface: var(--ink-charcoal);
   --player-dialog-card-radius: 12px;
   --player-dialog-card-border: 0.5px solid var(--glass-border);
   --player-dialog-card-padding: 1.75rem 1.75rem 1.25rem;
@@ -46,7 +46,7 @@
 }
 
 .o-dialog-title-icon {
-  --player-dialog-title-icon-color: #f0b429;
+  --player-dialog-title-icon-color: var(--amber-gold);
 }
 
 .o-dialog-checkbox {
@@ -174,42 +174,6 @@
 
 .player-inline-dialog--compact .player-dialog__message {
   margin-bottom: var(--app-shell-gutter);
-}
-
-.app-dialog::backdrop {
-  background: var(--app-dialog-backdrop-color);
-  backdrop-filter: blur(var(--app-dialog-backdrop-blur));
-}
-
-.o-dialog-close {
-  position: absolute;
-  top: var(--dialog-close-top-inset);
-  right: var(--dialog-close-inline-inset);
-  width: var(--dialog-close-target-size);
-  height: var(--dialog-close-target-size);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--dialog-close-icon-color);
-  font-size: 0;
-  line-height: var(--dialog-close-line-height);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  z-index: var(--dialog-close-layer);
-  transition: color var(--dialog-close-transition-duration) ease;
-  transform: none;
-}
-
-.o-dialog-close svg {
-  width: var(--dialog-close-icon-size);
-  height: var(--dialog-close-icon-size);
-  stroke-width: var(--dialog-close-icon-stroke);
-}
-
-.o-dialog-close:hover {
-  color: var(--dialog-close-hover-color);
-  transform: none;
 }
 
 @media (min-width: 681px) {

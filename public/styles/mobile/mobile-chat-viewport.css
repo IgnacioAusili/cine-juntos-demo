@@ -1,83 +1,112 @@
-
-
 /* Renderizar la composición overlay que ya eligió el layout responsive. */
 @media (max-width: 680px) {
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .o-workspace {
-    position: relative;
-    display: block;
-    height: var(--right-chat-visible-height, var(--app-viewport-height));
-    flex: 0 0 var(--right-chat-visible-height, var(--app-viewport-height));
-    min-height: 0;
-    padding: 0;
-    gap: 0;
-    grid-template: none;
-    overflow: visible;
+  body:not(.page-context--lobby) {
+    --mobile-chat-overlay-full-size: 100%;
+    --mobile-chat-overlay-content-width: var(--app-viewport-width, 100vw);
+    --mobile-chat-overlay-composer-inset: 18px;
   }
+}
 
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .o-video-area {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    grid-area: auto;
+@media (hover: none) and (pointer: coarse) {
+  body:not(.page-context--lobby):not(.page-context--fullscreen)
+    .session-view[data-chat-dock]
+    .player-frame.player-controls-bar--keyboard-hidden {
+    --mobile-chat-controls-fade-duration: 180ms;
+    --mobile-chat-controls-hidden-offset: 6px;
   }
+}
 
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    position: absolute;
-    z-index: 10;
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: 0;
-    width: 100%;
-    max-width: 100%;
-    height: var(--right-chat-visible-height, var(--app-viewport-height));
-    min-height: 0;
-    flex: 0 0 100%;
-    transform: none;
-    clip-path: inset(0);
-    overflow: hidden;
-    background: rgb(20 24 28);
-    transition: clip-path 350ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: clip-path;
+@media (max-width: 680px) {
+  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby) {
+    --mobile-bottom-keyboard-player-row-size: 40%;
+    --mobile-bottom-keyboard-chat-tools-gap: 3px;
   }
+}
 
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .chat-area > * {
-    width: var(--app-viewport-width, 100vw);
-    max-width: none;
-  }
+@media (max-width: 680px) {
+  body:not(.page-context--lobby) {
+    .session-view--chat-overlay[data-chat-dock="right"] {
+      .o-workspace {
+        position: relative;
+        display: block;
+        height: var(--right-chat-visible-height, var(--app-viewport-height));
+        flex: 0 0 var(--right-chat-visible-height, var(--app-viewport-height));
+        min-height: 0;
+        padding: 0;
+        gap: 0;
+        grid-template: none;
+        overflow: visible;
+      }
 
-  body:not(.page-context--lobby) .session-view--chat-overlay[data-chat-dock="right"] .chat-area > .message-form {
-    left: 18px;
-    right: 18px;
-    width: auto;
-  }
+      .o-video-area {
+        position: relative;
+        width: var(--mobile-chat-overlay-full-size);
+        height: var(--mobile-chat-overlay-full-size);
+        min-height: 0;
+        grid-area: auto;
+      }
 
-  body:not(.page-context--lobby) .session-view--chat-collapsed.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    width: 100%;
-    flex-basis: 100%;
-    clip-path: inset(0 0 0 100%);
-    pointer-events: none;
-  }
+      .chat-area {
+        position: absolute;
+        z-index: var(--right-chat-overlay-z-index);
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 0;
+        width: var(--mobile-chat-overlay-full-size);
+        max-width: var(--mobile-chat-overlay-full-size);
+        height: var(--right-chat-visible-height, var(--app-viewport-height));
+        min-height: 0;
+        flex: 0 0 var(--mobile-chat-overlay-full-size);
+        transform: none;
+        clip-path: inset(0);
+        overflow: hidden;
+        background: var(--surface-dark);
+        transition: clip-path var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: clip-path;
+      }
 
-  body:not(.page-context--lobby) .session-view--chat-layout-transitioning.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    opacity: 1 !important;
-  }
+      .chat-area > * {
+        width: var(--mobile-chat-overlay-content-width);
+        max-width: none;
+      }
 
-  body:not(.page-context--lobby) .session-view--chat-dock-switching.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    width: 0 !important;
-    max-width: 100% !important;
-    flex-basis: 0 !important;
-    opacity: 1 !important;
-    transition: none !important;
-  }
+      .chat-area > .message-form {
+        left: var(--mobile-chat-overlay-composer-inset);
+        right: var(--mobile-chat-overlay-composer-inset);
+        width: auto;
+      }
 
-  body:not(.page-context--lobby) .session-view--chat-dock-switching.session-view--chat-dock-switching-entered.session-view--chat-overlay[data-chat-dock="right"] .chat-area {
-    width: 100% !important;
-    max-width: 100% !important;
-    flex-basis: 100% !important;
-    opacity: 1 !important;
-    transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+      &.session-view--chat-collapsed .chat-area {
+        width: var(--mobile-chat-overlay-full-size);
+        flex-basis: var(--mobile-chat-overlay-full-size);
+        clip-path: var(--right-chat-overlay-closed-clip);
+        pointer-events: none;
+      }
+
+      /* Dock switches must outrank the shared important transition rules. */
+      /* stylelint-disable declaration-no-important */
+      &.session-view--chat-layout-transitioning .chat-area {
+        opacity: 1 !important;
+      }
+
+      &.session-view--chat-dock-switching .chat-area {
+        width: 0 !important;
+        max-width: var(--mobile-chat-overlay-full-size) !important;
+        flex-basis: 0 !important;
+        opacity: 1 !important;
+        transition: none !important;
+      }
+
+      &.session-view--chat-dock-switching.session-view--chat-dock-switching-entered .chat-area {
+        width: var(--mobile-chat-overlay-full-size) !important;
+        max-width: var(--mobile-chat-overlay-full-size) !important;
+        flex-basis: var(--mobile-chat-overlay-full-size) !important;
+        opacity: 1 !important;
+        transition: width var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+      /* stylelint-enable declaration-no-important */
+    }
   }
 }
 
@@ -86,22 +115,20 @@
    para restaurarlo cuando el teclado se cierra, incluso sin contenido. */
 @media (hover: none) and (pointer: coarse) {
   body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .session-view[data-chat-dock] .player-frame.player-controls-bar--keyboard-hidden
+    .session-view[data-chat-dock]
+    .player-frame.player-controls-bar--keyboard-hidden {
     .player-frame__bottom-actions,
-  body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .session-view[data-chat-dock] .player-frame.player-controls-bar--keyboard-hidden
     .player-frame__center-actions {
-    opacity: 0;
-    pointer-events: none;
-    transition:
-      opacity 180ms ease,
-      transform 180ms ease;
-  }
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity var(--mobile-chat-controls-fade-duration) ease,
+        transform var(--mobile-chat-controls-fade-duration) ease;
+    }
 
-  body:not(.page-context--lobby):not(.page-context--fullscreen)
-    .session-view[data-chat-dock] .player-frame.player-controls-bar--keyboard-hidden
     .player-frame__bottom-actions {
-    transform: translateY(6px);
+      transform: translateY(var(--mobile-chat-controls-hidden-offset));
+    }
   }
 }
 
@@ -109,68 +136,61 @@
    La pagina conserva su altura estructural y solo se comprime la segunda fila:
    el reproductor no cambia de tamaño ni el documento se desplaza para mostrar
    un chat completo que ya no entra sobre el teclado. */
+/* stylelint-disable declaration-no-important -- El estado dinámico del teclado debe imponerse a reglas importantes de layout cargadas desde otras hojas. */
 @media (max-width: 680px) {
   html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby) {
     overscroll-behavior: none !important;
-  }
 
-  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .chat-message-list {
-    overscroll-behavior: contain;
-  }
+    .session-view[data-chat-dock="bottom"] {
+      .chat-message-list {
+        overscroll-behavior: contain;
+      }
 
-  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .chat-area > .message-form {
-    bottom: 0 !important;
-  }
+      .chat-area > .message-form {
+        bottom: 0 !important;
+      }
 
-  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .o-workspace {
-    height: var(--app-viewport-height) !important;
-    min-height: 0 !important;
-    padding-top: 0 !important;
-    grid-template-rows:
-      minmax(0, 40%)
-      minmax(
-        0,
-        var(--chat-bottom-visible-height, 0px)
-      ) !important;
-  }
+      .o-workspace {
+        height: var(--app-viewport-height) !important;
+        min-height: 0 !important;
+        padding-top: 0 !important;
+        grid-template-rows:
+          minmax(0, var(--mobile-bottom-keyboard-player-row-size))
+          minmax(0, var(--chat-bottom-visible-height, 0px)) !important;
+      }
 
-  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"]:not(:has(.chat-name-editor[data-editing="true"])) .chat-tools {
-    min-height: 0 !important;
-    height: 0 !important;
-    max-height: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transform: none !important;
-  }
+      &:not(:has(.chat-name-editor[data-editing="true"])) {
+        .chat-tools {
+          min-height: 0 !important;
+          height: 0 !important;
+          max-height: 0 !important;
+          padding-top: 0 !important;
+          padding-bottom: 0 !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
+          transform: none !important;
+        }
 
-  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"]:not(:has(.chat-name-editor[data-editing="true"])) .chat-area {
-    grid-template-rows: 0px minmax(0, 1fr) !important;
-  }
+        .chat-area {
+          grid-template-rows: 0px minmax(0, 1fr) !important;
+        }
+      }
 
-  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"]:has(.chat-name-editor[data-editing="true"])
-    #messageForm {
-    display: none !important;
-  }
+      &:has(.chat-name-editor[data-editing="true"]) #messageForm {
+        display: none !important;
+      }
 
-  /* El viewport reducido por el teclado puede activar temporalmente
-     orientation: landscape aunque el teléfono siga en vertical. Mantener
-     aquí la composición sin bordes evita que reaparezca el marco base del
-     reproductor y del chat durante ese cambio de media query. */
-  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .player-frame:not(.mini-player-surface),
-  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .chat-area {
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+      /* El viewport reducido por el teclado puede activar temporalmente
+         orientation: landscape aunque el teléfono siga en vertical. Mantener
+         aquí la composición sin bordes evita que reaparezca el marco base del
+         reproductor y del chat durante ese cambio de media query. */
+      .player-frame:not(.mini-player-surface),
+      .chat-area {
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+    }
   }
 }
 
@@ -179,74 +199,73 @@
    zona web muy baja; el chat enfocado debe ocupar esa zona, no conservar las
    dos filas completas del layout apaisado y quedar debajo del teclado. */
 @media (hover: none) and (pointer: coarse) {
-  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"]
-    .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
-    display: none !important;
+  html.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby) {
+    .session-view[data-chat-dock="bottom"] {
+      .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+        display: none !important;
+      }
+    }
   }
 
-  html.page-context--viewport-landscape.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"] .chat-tools {
-    min-height: 0 !important;
-    height: 0 !important;
-    max-height: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    overflow: visible !important;
-    transform: translateY(0) !important;
-  }
+  html.page-context--viewport-landscape.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby) {
+    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"] {
+      .chat-tools {
+        min-height: 0 !important;
+        height: 0 !important;
+        max-height: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        overflow: visible !important;
+        transform: translateY(0) !important;
+      }
 
-  html.page-context--viewport-landscape.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"]
-    .chat-tools > :not(.chat-area__collapse-hover-zone) {
-    opacity: 0 !important;
-    visibility: hidden;
-    pointer-events: none !important;
-  }
+      .chat-tools > :not(.chat-area__collapse-hover-zone) {
+        opacity: 0 !important;
+        visibility: hidden;
+        pointer-events: none !important;
+      }
 
-  html.page-context--viewport-landscape.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"]
-    .chat-area > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
-    opacity: 1 !important;
-    visibility: visible;
-    pointer-events: auto !important;
-  }
+      .chat-area > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+        opacity: 1 !important;
+        visibility: visible;
+        pointer-events: auto !important;
+      }
 
-  html.page-context--viewport-landscape.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view.session-view--chat-header-collapsed[data-chat-dock="bottom"] .chat-area {
-    gap: 3px;
-    grid-template-rows: 0 minmax(0, 1fr) !important;
-  }
+      .chat-area {
+        gap: var(--mobile-bottom-keyboard-chat-tools-gap);
+        grid-template-rows: 0 minmax(0, 1fr) !important;
+      }
+    }
 
-  html.page-context--viewport-landscape.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .o-workspace {
-    height: var(--chat-bottom-viewport-height, var(--app-viewport-height)) !important;
-    min-height: 0 !important;
-    padding-top: 0 !important;
-    grid-template-rows: 0 minmax(0, 1fr) !important;
-  }
+    .session-view[data-chat-dock="bottom"] {
+      .o-workspace {
+        height: var(--chat-bottom-viewport-height, var(--app-viewport-height)) !important;
+        min-height: 0 !important;
+        padding-top: 0 !important;
+        grid-template-rows: 0 minmax(0, 1fr) !important;
+      }
 
-  html.page-context--viewport-landscape.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .o-video-area {
-    height: 0 !important;
-    min-height: 0 !important;
-    overflow: hidden !important;
-  }
+      .o-video-area {
+        height: 0 !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+      }
 
-  html.page-context--viewport-landscape.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .chat-area {
-    height: auto !important;
-    min-height: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    grid-template-rows: 0 minmax(0, 1fr) !important;
-  }
+      .chat-area {
+        height: auto !important;
+        min-height: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        grid-template-rows: 0 minmax(0, 1fr) !important;
+      }
 
-  html.page-context--viewport-landscape.page-context--bottom-chat-keyboard-open body:not(.page-context--lobby)
-    .session-view[data-chat-dock="bottom"] .chat-area > .message-form {
-    bottom: 0 !important;
+      .chat-area > .message-form {
+        bottom: 0 !important;
+      }
+    }
   }
 }
+/* stylelint-enable declaration-no-important */

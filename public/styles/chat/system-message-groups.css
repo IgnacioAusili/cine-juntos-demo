@@ -1,4 +1,67 @@
 .message__system-row {
+  --system-row-gap: 6px;
+  --system-row-swipe-hint-size: 22px;
+  --system-row-hint-offset: -18px;
+  --system-row-overlay-hint-offset: -15px;
+  --system-group-transition-duration: 140ms;
+  --system-group-hover-brightness: 1.18;
+  --system-group-line-hover-color: rgba(165, 176, 184, 0.82);
+  --system-overlay-row-max-inline-size: 420px;
+}
+
+.message__system-group-toggle {
+  --system-group-toggle-inline-inset: 2px;
+  --system-group-toggle-layer: 8;
+  --system-group-toggle-gap: 2px;
+  --system-group-toggle-size: 26px;
+  --system-group-toggle-block-size: 18px;
+  --system-group-toggle-border-color: rgba(120, 131, 145, 0.22);
+  --system-group-toggle-background: rgba(120, 131, 145, 0.1);
+  --system-group-toggle-shift: -50%;
+  --system-group-toggle-line-height: 1;
+  --system-group-toggle-transition-duration: 160ms;
+  --system-group-toggle-icon-size: 10px;
+  --system-group-toggle-icon-stroke-width: 2;
+  --system-group-toggle-count-min-inline-size: 6px;
+  --system-group-toggle-count-font-size: 0.5rem;
+  --system-group-toggle-count-line-height: 1;
+  --system-group-toggle-panel-border-color: rgba(215, 229, 232, 0.34);
+  --system-group-toggle-panel-background: rgba(24, 34, 38, 0.86);
+  --system-group-toggle-panel-color: rgba(235, 247, 247, 0.88);
+  --system-group-toggle-panel-shadow: 0 2px 8px var(--black-alpha-26);
+  --system-group-toggle-panel-active-background: rgba(24, 73, 70, 0.92);
+}
+
+#overlayMessages .message.message--system.message--system-group-member .message__system-group-toggle {
+  --system-group-overlay-toggle-inline-size: 24px;
+  --system-group-overlay-toggle-block-size: 16px;
+}
+
+.message--system-group-member {
+  --system-group-member-transition-duration: 140ms;
+}
+
+#messages .message.message--system .message__system-bubble,
+#overlayMessages .message.message--system .message__system-bubble {
+  --system-group-bubble-inline-inset: 48px;
+  --system-group-bubble-max-inline-size: 560px;
+}
+
+#messages .message.message--system .message__system-bubble {
+  --system-group-panel-bubble-inline-inset: 72px;
+}
+
+#overlayMessages .message.message--system.message--system-group-member .message__system-bubble {
+  --system-group-overlay-bubble-inline-inset: 72px;
+  --system-group-overlay-bubble-max-inline-size: 420px;
+}
+
+#overlayMessages .message.message--system .message__system-bubble {
+  --system-group-overlay-message-bubble-inline-inset: 36px;
+  --system-group-overlay-message-bubble-max-inline-size: 420px;
+}
+
+.message__system-row {
   position: relative;
   align-self: center;
   display: flex;
@@ -6,19 +69,19 @@
   max-width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--system-row-gap);
 }
 
 .message__system-row .message__swipe-reply-hint-wrapper {
   position: absolute;
-  right: -18px;
+  right: var(--system-row-hint-offset);
   left: auto;
   width: 0;
 }
 
 .message__system-row .message__swipe-reply-hint {
-  width: 22px;
-  height: 22px;
+  width: var(--system-row-swipe-hint-size);
+  height: var(--system-row-swipe-hint-size);
   color: var(--accent-2);
 }
 
@@ -28,65 +91,65 @@
 .message__system-group-toggle {
   position: absolute;
   top: 50%;
-  left: 2px;
-  z-index: 8;
+  left: var(--system-group-toggle-inline-inset);
+  z-index: var(--system-group-toggle-layer);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-width: 26px;
-  width: 26px;
-  height: 18px;
+  gap: var(--system-group-toggle-gap);
+  min-width: var(--system-group-toggle-size);
+  width: var(--system-group-toggle-size);
+  height: var(--system-group-toggle-block-size);
   margin: 0;
-  border: 1px solid rgba(120, 131, 145, 0.22);
+  border: var(--border-width-thin) solid var(--system-group-toggle-border-color);
   border-radius: 999px;
-  background: rgba(120, 131, 145, 0.1);
+  background: var(--system-group-toggle-background);
   color: var(--muted);
-  line-height: 1;
+  line-height: var(--system-group-toggle-line-height);
   padding: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    color 160ms ease,
-    border-color 160ms ease,
-    background 160ms ease;
-  transform: translateY(-50%);
+    color var(--system-group-toggle-transition-duration) ease,
+    border-color var(--system-group-toggle-transition-duration) ease,
+    background var(--system-group-toggle-transition-duration) ease;
+  transform: translateY(var(--system-group-toggle-shift));
 }
 
 /* En el panel translúcido el selector necesita una superficie propia para
    conservar contraste sobre el fondo del reproductor. */
 .player-frame[data-chat-style="panel"] .message__system-group-toggle {
-  border-color: rgba(215, 229, 232, 0.34);
-  background: rgba(24, 34, 38, 0.86);
-  color: rgba(235, 247, 247, 0.88);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+  border-color: var(--system-group-toggle-panel-border-color);
+  background: var(--system-group-toggle-panel-background);
+  color: var(--system-group-toggle-panel-color);
+  box-shadow: var(--system-group-toggle-panel-shadow);
 }
 
 .message__system-group-toggle svg {
   display: block;
-  flex: 0 0 10px;
-  width: 10px;
-  height: 10px;
+  flex: 0 0 var(--system-group-toggle-icon-size);
+  width: var(--system-group-toggle-icon-size);
+  height: var(--system-group-toggle-icon-size);
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 2;
+  stroke-width: var(--system-group-toggle-icon-stroke-width);
 }
 
 .message__system-group-toggle-count {
   display: inline-flex;
-  min-width: 6px;
+  min-width: var(--system-group-toggle-count-min-inline-size);
   height: 100%;
   align-items: center;
   justify-content: center;
-  font-size: 0.5rem;
-  line-height: 1;
+  font-size: var(--system-group-toggle-count-font-size);
+  line-height: var(--system-group-toggle-count-line-height);
 }
 
 .chat-message-list.chat-message-list--overlay .message__system-row .message__swipe-reply-hint-wrapper,
 #overlayMessages .message__system-row .message__swipe-reply-hint-wrapper {
-  right: -15px;
+  right: var(--system-row-overlay-hint-offset);
 }
 
 #overlayMessages .message__system-row {
@@ -104,18 +167,24 @@
 
 #messages .message.message--system .message__system-bubble,
 #overlayMessages .message.message--system .message__system-bubble {
-  max-width: min(calc(100% - 48px), 560px);
+  max-width: min(
+    calc(100% - var(--system-group-bubble-inline-inset)),
+    var(--system-group-bubble-max-inline-size)
+  );
 }
 
 /* En el panel, el ancho disponible debe contar también el espacio visual de
    las dos líneas decorativas. Así una racha multilínea no deja una reserva
    lateral extra que aleje los separadores del texto. */
 #messages .message.message--system .message__system-bubble {
-  max-width: min(calc(100% - 72px), 560px);
+  max-width: min(
+    calc(100% - var(--system-group-panel-bubble-inline-inset)),
+    var(--system-group-bubble-max-inline-size)
+  );
 }
 
 .message--system-group-member .message__system-text {
-  transition: filter 140ms ease;
+  transition: filter var(--system-group-transition-duration) ease;
 }
 
 .message--system-group-member {
@@ -130,7 +199,9 @@
 }
 
 .message--system-group-member .message__system-bubble {
-  transition: color 140ms ease, filter 140ms ease;
+  transition:
+    color var(--system-group-member-transition-duration) ease,
+    filter var(--system-group-member-transition-duration) ease;
 }
 
 .message--system-group-member.u-transitioning .message__system-bubble,
@@ -141,7 +212,7 @@
 
 .message.message--system:not(.message--mine) .message__system-row .message__swipe-reply-hint-wrapper {
   right: auto;
-  left: -18px;
+  left: var(--system-row-hint-offset);
 }
 
 /* Los grupos del overlay usan el ancho completo igual que el chat externo.
@@ -158,14 +229,17 @@
 }
 
 #overlayMessages .message.message--system.message--system-group-member .message__system-bubble {
-  max-width: min(calc(100% - 72px), 420px);
+  max-width: min(
+    calc(100% - var(--system-group-overlay-bubble-inline-inset)),
+    var(--system-group-overlay-bubble-max-inline-size)
+  );
   transform: none;
 }
 
 #overlayMessages .message.message--system.message--system-group-member .message__system-group-toggle {
-  min-width: 24px;
-  width: 24px;
-  height: 16px;
+  min-width: var(--system-group-overlay-toggle-inline-size);
+  width: var(--system-group-overlay-toggle-inline-size);
+  height: var(--system-group-overlay-toggle-block-size);
 }
 
 #messages .message.message--system.message--system-group-collapsed-item,
@@ -175,17 +249,20 @@
 
 .chat-message-list.chat-message-list--overlay .message__system-row,
 #overlayMessages .message.message--system .message__system-row {
-  max-width: min(100%, 420px);
+  max-width: min(100%, var(--system-overlay-row-max-inline-size));
 }
 
 .chat-message-list.chat-message-list--overlay .message.message--system:not(.message--mine) .message__system-row .message__swipe-reply-hint-wrapper,
 #overlayMessages .message.message--system:not(.message--mine) .message__system-row .message__swipe-reply-hint-wrapper {
   right: auto;
-  left: -15px;
+  left: var(--system-row-overlay-hint-offset);
 }
 
 #overlayMessages .message.message--system .message__system-bubble {
-  max-width: min(calc(100% - 36px), 420px);
+  max-width: min(
+    calc(100% - var(--system-group-overlay-message-bubble-inline-inset)),
+    var(--system-group-overlay-message-bubble-max-inline-size)
+  );
 }
 
 /* Los avisos de sincronización se realzan apenas al pasar el mouse. El
@@ -199,12 +276,12 @@
 
 .message--system-group-member:not(.u-transitioning):hover .message__system-text,
 .message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-text {
-  filter: brightness(1.18);
+  filter: brightness(var(--system-group-hover-brightness));
 }
 
 .message--system-group-member:not(.u-transitioning):hover .message__system-line,
 .message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-line {
-  background: linear-gradient(90deg, transparent, rgba(165, 176, 184, 0.82), transparent);
+  background: linear-gradient(90deg, transparent, var(--system-group-line-hover-color), transparent);
 }
 
 .message__system-group-toggle:hover,
@@ -220,7 +297,7 @@
 .player-frame[data-chat-style="panel"] .message__system-group-toggle:focus-visible,
 .player-frame[data-chat-style="panel"] .message__system-group-toggle.u-transitioning {
   border-color: var(--accent-2);
-  background: rgba(24, 73, 70, 0.92);
+  background: var(--system-group-toggle-panel-active-background);
   color: var(--text);
 }
 

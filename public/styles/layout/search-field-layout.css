@@ -84,7 +84,7 @@
 .chat-name-editor__confirm-button.chat-name-confirm-button--valid,
 .chat-name-editor__confirm-button.chat-name-confirm-button--valid:hover,
 .chat-name-editor__confirm-button.chat-name-confirm-button--valid:focus-visible {
-  color: #38d879;
+  color: var(--status-success-color);
 }
 
 .chat-name-editor__confirm-button.chat-name-confirm-button--invalid,

@@ -1,17 +1,82 @@
 
 
 .o-field {
+  --form-field-gap: 6px;
+  --form-field-label-font-size: 0.76rem;
+  --form-field-label-font-weight: 700;
+  --form-field-label-icon-gap: 4px;
+  --form-field-room-width: 190px;
+  --form-field-help-button-size: 22px;
+  --form-field-help-icon-size: 16px;
+}
+
+.session-toolbar {
+  --session-toolbar-gap: 10px;
+  --session-toolbar-padding: 11px;
+  --session-toolbar-border-width: var(--border-width-thin);
+  --session-toolbar-radius: 8px;
+  --session-toolbar-surface-gradient:
+    linear-gradient(180deg, rgba(20, 24, 28, 0.75), rgba(12, 15, 18, 0.7));
+  --session-toolbar-inset-highlight: inset 0 var(--border-width-thin) 0 var(--white-alpha-06);
+  --session-toolbar-under-shadow: 0 -4px 16px var(--black-alpha-18);
+  --session-toolbar-backdrop-blur: 14px;
+  --session-toolbar-content-layer: 1;
+  --session-toolbar-body-gap: 10px;
+  --session-toolbar-field-gap: 4px;
+  --session-toolbar-label-font-size: 0.68rem;
+  --session-toolbar-label-font-weight: 700;
+  --session-toolbar-label-letter-spacing: 0.06em;
+  --session-toolbar-label-row-gap: 4px;
+  --session-toolbar-label-row-margin: 5px;
+  --session-toolbar-focus-outline-width: 2px;
+  --session-toolbar-focus-outline-offset: 2px;
+  --session-toolbar-help-button-inset: 4px;
+  --session-toolbar-input-min-height: 36px;
+  --session-toolbar-input-padding-inline-end: 42px;
+  --session-toolbar-input-padding-inline-start: 12px;
+  --session-toolbar-input-border-width: var(--border-width-thin);
+  --session-toolbar-input-radius: 6px;
+  --session-toolbar-input-background: rgba(6, 8, 10, 0.4);
+  --session-toolbar-input-focus-background: rgba(6, 8, 10, 0.6);
+  --session-toolbar-input-font-size: 0.78rem;
+  --session-toolbar-transition-duration: 0.2s;
+  --session-toolbar-primary-min-height: 38px;
+  --session-toolbar-primary-min-width: 100px;
+  --session-toolbar-primary-padding-inline: 16px;
+  --session-toolbar-primary-radius: 20px;
+  --session-toolbar-primary-font-size: 0.82rem;
+  --session-toolbar-primary-font-weight: 800;
+  --session-toolbar-primary-letter-spacing: 0.06em;
+  --session-toolbar-primary-shadow: 0 6px 16px var(--black-alpha-18);
+  --session-toolbar-primary-hover-shadow: 0 8px 18px var(--black-alpha-22);
+  --session-toolbar-primary-active-shadow: 0 4px 12px var(--black-alpha-16);
+  --session-toolbar-tooltip-focus-outline-offset: 3px;
+  --session-toolbar-primary-label-offset: 1px;
+}
+
+.video-hosting-help-button {
+  --video-hosting-help-button-size: 28px;
+  --video-hosting-help-button-center-position: 50%;
+  --video-hosting-help-button-transition-duration: 140ms;
+  --video-hosting-help-button-before-inset: 2px;
+  --video-hosting-help-button-outline-width: var(--border-width-thin);
+  --video-hosting-help-button-focus-outline-width: var(--session-toolbar-focus-outline-width);
+  --video-hosting-help-button-focus-outline-offset: var(--session-toolbar-focus-outline-offset);
+  --video-hosting-help-icon-size: 16px;
+}
+
+.o-field {
   display: grid;
   min-width: 0;
   flex: 1 1 auto;
-  gap: 6px;
+  gap: var(--form-field-gap);
 }
 
 .o-field span {
   color: var(--text-bright);
-  text-shadow: 0 0 7px var(--white-alpha-16);
-  font-size: 0.76rem;
-  font-weight: 700;
+  text-shadow: var(--text-shadow-soft-glow);
+  font-size: var(--form-field-label-font-size);
+  font-weight: var(--form-field-label-font-weight);
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -19,14 +84,14 @@
 .o-field__label-row {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--form-field-label-icon-gap);
   padding-inline-start: 0;
   color: var(--text-bright);
-  text-shadow: 0 0 7px var(--white-alpha-16);
+  text-shadow: var(--text-shadow-soft-glow);
 }
 
 .o-field--room {
-  flex: 0 1 190px;
+  flex: 0 1 var(--form-field-room-width);
 }
 
 .session-toolbar {
@@ -34,35 +99,33 @@
   flex-direction: row;
   align-items: center;
   width: 100%;
-  gap: 10px;
-  padding: 11px;
-  border: 1px solid var(--glass-border);
+  gap: var(--session-toolbar-gap);
+  padding: var(--session-toolbar-padding);
+  border: var(--session-toolbar-border-width) solid var(--glass-border);
   border-bottom: none;
-  border-radius: 8px 8px 0 0;
-  background:
-    linear-gradient(180deg, rgba(20, 24, 28, 0.75), rgba(12, 15, 18, 0.7)),
-    var(--glass-bg);
+  border-radius: var(--session-toolbar-radius) var(--session-toolbar-radius) 0 0;
+  background: var(--session-toolbar-surface-gradient), var(--glass-bg);
   box-shadow:
-    inset 0 1px 0 var(--white-alpha-06),
-    0 -4px 16px var(--black-alpha-18);
-  backdrop-filter: blur(14px);
+    var(--session-toolbar-inset-highlight),
+    var(--session-toolbar-under-shadow);
+  backdrop-filter: blur(var(--session-toolbar-backdrop-blur));
   margin-bottom: 0;
 }
 
 /* Input de URL + boton de carga */
 .session-toolbar__body {
   position: relative;
-  z-index: 1;
+  z-index: var(--session-toolbar-content-layer);
   display: flex;
   align-items: flex-end;
-  gap: 10px;
+  gap: var(--session-toolbar-body-gap);
   width: 100%;
 }
 
 .session-toolbar__field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--session-toolbar-field-gap);
   flex: 1;
   min-width: 0;
 }
@@ -71,19 +134,19 @@
   display: inline-flex;
   align-items: center;
   color: var(--text-bright);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: var(--session-toolbar-label-font-size);
+  font-weight: var(--session-toolbar-label-font-weight);
+  letter-spacing: var(--session-toolbar-label-letter-spacing);
   text-transform: uppercase;
-  text-shadow: 0 0 7px var(--white-alpha-16);
+  text-shadow: var(--text-shadow-soft-glow);
   user-select: none;
 }
 
 .session-toolbar__label-row {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-bottom: 5px;
+  gap: var(--session-toolbar-label-row-gap);
+  margin-bottom: var(--session-toolbar-label-row-margin);
 }
 
 .session-toolbar__input-shell {
@@ -93,15 +156,14 @@
 }
 
 .o-field .help-button {
-  width: 22px;
-  height: 22px;
-  min-height: 22px;
+  width: var(--form-field-help-button-size);
+  height: var(--form-field-help-button-size);
+  min-height: var(--form-field-help-button-size);
 }
 
 .o-field .help-button svg {
-  width: 16px;
-  height: 16px;
-  aspect-ratio: 1 / 1;
+  width: var(--form-field-help-icon-size);
+  height: var(--form-field-help-icon-size);
 }
 
 .session-toolbar__body input {
@@ -109,53 +171,60 @@
   width: 100%;
   margin: 0;
   min-width: 0;
-  min-height: 36px;
-  padding: 0 42px 0 12px;
-  border: 1px solid var(--white-alpha-08);
-  border-radius: 6px;
-  background: rgba(6, 8, 10, 0.4);
+  min-height: var(--session-toolbar-input-min-height);
+  padding: 0 var(--session-toolbar-input-padding-inline-end) 0 var(--session-toolbar-input-padding-inline-start);
+  border: var(--session-toolbar-input-border-width) solid var(--white-alpha-08);
+  border-radius: var(--session-toolbar-input-radius);
+  background: var(--session-toolbar-input-background);
   color: var(--text);
   font-family: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: var(--session-toolbar-input-font-size);
   outline: none;
   box-shadow: none;
-  transition: border-color 0.2s, background 0.2s;
+  transition:
+    border-color var(--session-toolbar-transition-duration),
+    background var(--session-toolbar-transition-duration);
 }
 
 .video-hosting-help-button {
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: 4px;
+  inset-block-start: var(--video-hosting-help-button-center-position);
+  inset-inline-end: var(--session-toolbar-help-button-inset);
   display: grid;
-  width: 28px;
-  height: 28px;
-  min-height: 28px;
+  width: var(--video-hosting-help-button-size);
+  height: var(--video-hosting-help-button-size);
+  min-height: var(--video-hosting-help-button-size);
   place-items: center;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: 50%;
+  border: var(--video-hosting-help-button-outline-width) solid transparent;
+  border-radius: 999px;
   background: transparent;
   color: var(--muted-2);
   cursor: pointer;
   transform: translateY(-50%);
-  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition:
+    background var(--video-hosting-help-button-transition-duration) ease,
+    border-color var(--video-hosting-help-button-transition-duration) ease,
+    color var(--video-hosting-help-button-transition-duration) ease;
 }
 
 .video-hosting-help-button::before {
   position: absolute;
-  inset: 2px;
-  border: 1px solid transparent;
+  inset: var(--video-hosting-help-button-before-inset);
+  border: var(--video-hosting-help-button-outline-width) solid transparent;
   border-radius: inherit;
   background: transparent;
   content: "";
   pointer-events: none;
-  transition: background 140ms ease, border-color 140ms ease;
+  transition:
+    background var(--video-hosting-help-button-transition-duration) ease,
+    border-color var(--video-hosting-help-button-transition-duration) ease;
 }
 
 .video-hosting-help-button svg {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: var(--video-hosting-help-icon-size);
+  height: var(--video-hosting-help-icon-size);
 }
 
 .video-hosting-help-button:hover {
@@ -172,8 +241,8 @@
 .video-hosting-help-button:focus-visible {
   border-color: var(--glass-border-strong);
   background: var(--glass-highlight);
-  outline: 2px solid var(--teal);
-  outline-offset: 2px;
+  outline: var(--video-hosting-help-button-focus-outline-width) solid var(--teal);
+  outline-offset: var(--video-hosting-help-button-focus-outline-offset);
 }
 
 .session-toolbar__body input::placeholder {
@@ -182,27 +251,30 @@
 
 .session-toolbar__body input:focus {
   border-color: var(--teal);
-  background: rgba(6, 8, 10, 0.6);
+  background: var(--session-toolbar-input-focus-background);
   box-shadow: none;
 }
 
 .session-toolbar__body .button.button--primary {
   flex-shrink: 0;
-  min-height: 38px;
-  min-width: 100px;
-  padding: 0 16px;
-  border: 1px solid rgba(240, 140, 58, 0.3);
-  border-radius: 20px;
-  background: #d4762a;
-  color: var(--pure-black) !important;
-  -webkit-text-fill-color: var(--pure-black) !important;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  min-height: var(--session-toolbar-primary-min-height);
+  min-width: var(--session-toolbar-primary-min-width);
+  padding: 0 var(--session-toolbar-primary-padding-inline);
+  border: var(--session-toolbar-border-width) solid var(--amber-outline);
+  border-radius: var(--session-toolbar-primary-radius);
+  background: var(--amber-fill-strong);
+  color: var(--pure-black);
+  -webkit-text-fill-color: var(--pure-black);
+  font-size: var(--session-toolbar-primary-font-size);
+  font-weight: var(--session-toolbar-primary-font-weight);
+  letter-spacing: var(--session-toolbar-primary-letter-spacing);
   text-transform: uppercase;
   text-shadow: none;
-  box-shadow: 0 6px 16px var(--black-alpha-18);
-  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  box-shadow: var(--session-toolbar-primary-shadow);
+  transition:
+    background var(--session-toolbar-transition-duration),
+    border-color var(--session-toolbar-transition-duration),
+    box-shadow var(--session-toolbar-transition-duration);
 }
 
 .session-toolbar__load-button-tooltip {
@@ -216,32 +288,21 @@
 }
 
 .session-toolbar__load-button-tooltip:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 3px;
-}
-
-.session-toolbar__body .button.button--primary > .button__label,
-.session-toolbar__body .button.button--primary > svg {
-  color: var(--pure-black) !important;
-  -webkit-text-fill-color: var(--pure-black) !important;
+  outline: var(--session-toolbar-focus-outline-width) solid var(--teal);
+  outline-offset: var(--session-toolbar-tooltip-focus-outline-offset);
 }
 
 .session-toolbar__body .button.button--primary > .button__label {
   position: relative;
-  top: 1px;
-}
-
-.session-toolbar__body .button.button--primary > svg {
-  color: var(--pure-black) !important;
-  -webkit-text-fill-color: var(--pure-black) !important;
+  top: var(--session-toolbar-primary-label-offset);
 }
 
 .session-toolbar__body .button.button--primary:hover {
-  background: #de7d31;
-  border-color: rgba(240, 140, 58, 0.38);
-  box-shadow: 0 8px 18px var(--black-alpha-22);
+  background: var(--amber-fill-hover);
+  border-color: var(--amber-outline-strong);
+  box-shadow: var(--session-toolbar-primary-hover-shadow);
 }
 
 .session-toolbar__body .button.button--primary:active {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--session-toolbar-primary-active-shadow);
 }

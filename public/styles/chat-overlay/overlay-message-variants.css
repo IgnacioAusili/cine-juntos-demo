@@ -1,7 +1,7 @@
 
 
 .chat-message-list.chat-message-list--overlay .message__reply-name {
-  color: var(--reply-participant-accent, var(--participant-accent, #7ff5e5));
+  color: var(--reply-participant-accent, var(--participant-accent, var(--teal-highlight)));
 }
 
 .chat-message-list.chat-message-list--overlay .message__media-strip {
@@ -241,12 +241,12 @@
 }
 
 .player-frame[data-chat-style="panel"] #overlayMessages .message.message--mine .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
-  border-color: rgba(47, 184, 164, 0.42);
-  background: rgba(47, 184, 164, 0.32);
+  border-color: var(--teal-outline-strong);
+  background: var(--teal-alpha-32);
 }
 
 .player-frame[data-chat-style="panel"] #overlayMessages .message:not(.message--mine) .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
-  border-color: rgba(240, 140, 58, 0.38);
+  border-color: var(--amber-outline-strong);
   background: rgba(240, 140, 58, 0.26);
 }
 
@@ -256,7 +256,7 @@
 }
 
 .player-frame[data-chat-style="float"] #overlayMessages .message:not(.message--mine) .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
-  border-color: rgba(240, 140, 58, 0.3);
+  border-color: var(--amber-outline);
   background: rgba(240, 140, 58, 0.2);
 }
 

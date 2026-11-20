@@ -1,17 +1,21 @@
 :root {
-  background: var(--ink-deep);
+  --mini-player-window-background: var(--ink-deep);
+  --mini-player-window-min-inline-size: 320px;
+  --mini-player-window-min-block-size: 210px;
+  --mini-player-window-block-size: 100dvh;
+  background: var(--mini-player-window-background);
 }
 
 body.page-context--ready {
-  min-width: 320px;
-  min-height: 210px;
+  min-width: var(--mini-player-window-min-inline-size);
+  min-height: var(--mini-player-window-min-block-size);
   overflow: hidden;
-  background: var(--ink-deep);
+  background: var(--mini-player-window-background);
 }
 
 .mini-player-surface {
   width: 100%;
-  height: 100dvh;
+  height: var(--mini-player-window-block-size);
   min-height: 0;
   border: 0;
   border-radius: 0;

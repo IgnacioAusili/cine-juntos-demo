@@ -15,7 +15,7 @@ body:not(.page-context--lobby)
   transform: none;
   clip-path: inset(0);
   overflow: hidden;
-  background: var(--right-chat-overlay-background);
+  background: var(--surface-dark);
   transition: clip-path var(--right-chat-overlay-transition-duration) cubic-bezier(0.22, 1, 0.36, 1);
   will-change: clip-path;
 }

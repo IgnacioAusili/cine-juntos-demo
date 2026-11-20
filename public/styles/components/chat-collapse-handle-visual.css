@@ -10,12 +10,10 @@
   width: var(--chat-collapse-icon-anchor-size);
   height: var(--chat-collapse-icon-anchor-size);
   flex-basis: var(--chat-collapse-icon-anchor-size);
-  border: 1px solid var(--white-alpha-20);
+  border: var(--border-width-thin) solid var(--white-alpha-20);
   border-radius: 999px;
   background: var(--surface-dark-alpha-90);
-  box-shadow:
-    0 4px 14px var(--black-alpha-35),
-    inset 0 1px 0 var(--white-alpha-08);
+  box-shadow: var(--shadow-floating-control);
 }
 
 .session-view[data-chat-dock] .chat-area__collapse-handle svg {

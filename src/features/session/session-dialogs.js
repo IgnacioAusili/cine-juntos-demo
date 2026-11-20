@@ -23,11 +23,35 @@ function getResumeDialogAvailableHeight(popup) {
   return Math.max(0, popup.clientHeight - verticalPadding);
 }
 
+function syncResumeVideoDialogBounds(popup) {
+  const playerFrame = dom.playerFrame;
+  const playerFrameRect = playerFrame?.getBoundingClientRect();
+  if (!playerFrame || !playerFrameRect?.height) return;
+
+  const frameTop = playerFrameRect.top + playerFrame.clientTop;
+  const frameBottom = frameTop + playerFrame.clientHeight;
+  const viewportTop = window.visualViewport?.offsetTop || 0;
+  const viewportBottom = viewportTop + (window.visualViewport?.height || window.innerHeight);
+  const visibleTop = Math.max(frameTop, viewportTop);
+  const visibleBottom = Math.min(frameBottom, viewportBottom);
+  if (visibleBottom <= visibleTop) {
+    popup.style.removeProperty("top");
+    popup.style.removeProperty("bottom");
+    popup.style.removeProperty("height");
+    return;
+  }
+
+  popup.style.top = `${visibleTop - frameTop}px`;
+  popup.style.bottom = "auto";
+  popup.style.height = `${visibleBottom - visibleTop}px`;
+}
+
 function syncResumeVideoDialogFit() {
   const popup = dom.resumeVideoPopup;
   const card = popup?.querySelector(".player-inline-dialog__card");
   if (!popup || popup.hidden || !card) return;
 
+  syncResumeVideoDialogBounds(popup);
   popup.classList.remove(RESUME_DIALOG_COMPACT_CLASS);
   popup.style.removeProperty("--player-inline-dialog-card-max-height");
   if (card.getBoundingClientRect().height <= getResumeDialogAvailableHeight(popup) + 1) return;
@@ -49,6 +73,7 @@ function wireResumeVideoDialogFit() {
 
   window.addEventListener("resize", syncResumeVideoDialogFit, { passive: true });
   window.visualViewport?.addEventListener("resize", syncResumeVideoDialogFit, { passive: true });
+  window.visualViewport?.addEventListener("scroll", syncResumeVideoDialogFit, { passive: true });
 }
 
 export function showErrorDialog(message) {
@@ -329,6 +354,9 @@ function dismissResumeVideoDialog() {
   if (dom.resumeVideoPopup) {
     dom.resumeVideoPopup.hidden = true;
     dom.resumeVideoPopup.classList.remove(RESUME_DIALOG_COMPACT_CLASS);
+    dom.resumeVideoPopup.style.removeProperty("top");
+    dom.resumeVideoPopup.style.removeProperty("bottom");
+    dom.resumeVideoPopup.style.removeProperty("height");
     dom.resumeVideoPopup.style.removeProperty("--player-inline-dialog-card-max-height");
   }
 }

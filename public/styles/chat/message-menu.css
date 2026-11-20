@@ -7,7 +7,7 @@
   border: 1px solid var(--white-alpha-12);
   border-radius: 7px;
   background: rgba(12, 15, 17, 0.98);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 18px 44px var(--black-alpha-34);
   padding: 3px;
 }
 
@@ -38,6 +38,14 @@
 }
 
 .message-menu button:hover,
+.message-menu button.u-touch-hover,
+.message-menu button.u-touch-hover:hover,
 .message-menu button:focus-visible {
   background: var(--white-alpha-08);
+}
+
+@media (hover: none) {
+  body:not(.page-context--lobby) .message-menu button:hover:not(.u-touch-hover):not(:focus-visible) {
+    background: transparent;
+  }
 }

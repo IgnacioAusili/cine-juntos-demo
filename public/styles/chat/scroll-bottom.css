@@ -1,6 +1,6 @@
 .scroll-bottom-btn {
   position: absolute;
-  bottom: calc(var(--chat-message-bottom-reserve, 132px) - 2px);
+  bottom: calc(var(--chat-message-bottom-reserve, var(--chat-message-bottom-reserve-default)) - 2px);
   left: 50%;
   z-index: 20;
   display: inline-flex;
@@ -61,8 +61,18 @@
   pointer-events: auto;
 }
 
-.scroll-bottom-btn:hover {
+.scroll-bottom-btn:hover,
+.scroll-bottom-btn.u-touch-hover,
+.scroll-bottom-btn.u-touch-hover:hover {
   background: rgba(35, 43, 44, 0.84);
-  border-color: rgba(47, 184, 164, 0.5);
+  border-color: var(--teal-alpha-50);
   color: var(--teal);
+}
+
+@media (hover: none) {
+  .session-view .scroll-bottom-btn:hover:not(.u-touch-hover):not(:focus-visible) {
+    background: rgba(25, 29, 32, 0.56);
+    border-color: var(--white-alpha-22);
+    color: var(--text-soft);
+  }
 }

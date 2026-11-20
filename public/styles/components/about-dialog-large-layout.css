@@ -81,7 +81,7 @@
 @media (min-width: 681px) {
   .about-dialog {
     max-height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 
@@ -171,10 +171,10 @@
   .about-dialog {
     box-sizing: border-box;
     height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
     max-height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 
@@ -281,10 +281,10 @@
 @media (min-width: 1024px) and (max-width: 1600px) and (orientation: landscape) and (max-aspect-ratio: 8 / 5) {
   .about-dialog {
     height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
     max-height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 
@@ -316,10 +316,10 @@
 @media (min-width: 681px) and (orientation: portrait) {
   .about-dialog {
     height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
     max-height: calc(
-      var(--app-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
+      var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
   }
 

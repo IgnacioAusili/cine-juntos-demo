@@ -1,4 +1,46 @@
 /* Los mensajes con texto e imagen deben crecer con todo su contenido. */
+.message__bubble {
+  --message-media-time-order: 2;
+  --message-media-content-order: 1;
+  --message-media-overlay-order: -1;
+  --message-media-block-end-gap: 8px;
+  --message-media-overlay-layer: 1;
+}
+
+.image-lightbox {
+  --dialog-close-icon-size: 20px;
+  --image-lightbox-overlay-background: rgba(4, 7, 9, 0.48);
+  --image-lightbox-inline-size: 100vw;
+  --image-lightbox-block-size: var(--app-visible-viewport-height, 100dvh);
+  --image-lightbox-backdrop-background: var(--black-alpha-26);
+  --image-lightbox-toolbar-layer: 2;
+  --image-lightbox-toolbar-top: 14px;
+  --image-lightbox-zoom-column-count: 3;
+  --image-lightbox-zoom-controls-width: 112px;
+  --image-lightbox-zoom-controls-height: 36px;
+  --image-lightbox-glass-blur: 16px;
+  --image-lightbox-circular-radius: 50%;
+  --image-lightbox-button-size: 26px;
+  --image-lightbox-button-color: rgba(255, 255, 255, 0.86);
+  --image-lightbox-button-font-size: 1rem;
+  --image-lightbox-button-line-height: 1;
+  --image-lightbox-button-transition: color 140ms ease, background 140ms ease, transform 140ms ease;
+  --image-lightbox-icon-size: 20px;
+  --image-lightbox-icon-stroke-width: 2.25;
+  --image-lightbox-close-layer: 3;
+  --image-lightbox-close-top: 14px;
+  --image-lightbox-close-right: 18px;
+  --image-lightbox-close-size: 34px;
+  --image-lightbox-close-hover-color: var(--danger-highlight);
+  --image-lightbox-close-icon-stroke-width: 1.8;
+  --image-lightbox-zoom-label-font-size: 0.76rem;
+  --image-lightbox-zoom-label-color: var(--white-alpha-78);
+  --image-lightbox-viewport-padding: 68px 24px 28px;
+  --image-lightbox-hover-scale: 0.94;
+  --image-lightbox-mobile-control-inset: 10px;
+  --image-lightbox-mobile-viewport-padding: 60px 12px 20px;
+}
+
 .message__bubble:has(> .message__content > .message__media-strip-shell),
 .message__bubble:has(> .message__content > .message__media-link > .message__media) {
   display: flex;
@@ -14,8 +56,8 @@
 }
 
 .message__bubble:has(> .message__content > .message__media-strip-shell) > .message__time-anchor,
-.message__bubble:has(> .message__content > .message__media-link > .message__media) > .message__time-anchor {
-  order: 2;
+.message__bubble:has(> .message__content .message__media) > .message__time-anchor {
+  order: var(--message-media-time-order);
   float: none;
   height: auto;
   align-self: flex-end;
@@ -27,11 +69,11 @@
 
 .message__content:has(> .message__media-strip-shell) > .message__media-strip-shell,
 .message__content:has(> .message__media-link > .message__media) > .message__media-link {
-  order: -1;
+  order: var(--message-media-overlay-order);
   min-width: 0;
   max-width: 100%;
   margin-top: 0;
-  margin-bottom: 8px;
+  margin-bottom: var(--message-media-block-end-gap);
 }
 
 /* Una sola imagen usa todo el ancho útil; dos imágenes mantienen su grilla. */
@@ -42,7 +84,7 @@
 
 .message__content:has(> .message__media-strip-shell) > .message__text,
 .message__content:has(> .message__media-link > .message__media) > .message__text {
-  order: 1;
+  order: var(--message-media-content-order);
 }
 
 .message__media-link,
@@ -62,12 +104,10 @@
 
 /* El visor vive en la capa superior del navegador y no dentro del chat. */
 .image-lightbox {
-  --dialog-close-icon-size: 20px;
-  --image-lightbox-overlay-background: rgba(4, 7, 9, 0.48);
   box-sizing: border-box;
-  width: 100vw;
+  width: var(--image-lightbox-inline-size);
   max-width: none;
-  height: 100dvh;
+  height: var(--image-lightbox-block-size);
   max-height: none;
   margin: 0;
   padding: 0;
@@ -79,7 +119,7 @@
 }
 
 .image-lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.26);
+  background: var(--image-lightbox-backdrop-background);
 }
 
 .image-lightbox__surface {
@@ -90,28 +130,28 @@
 
 .image-lightbox__toolbar {
   position: absolute;
-  z-index: 2;
-  top: 14px;
+  z-index: var(--image-lightbox-toolbar-layer);
+  top: var(--image-lightbox-toolbar-top);
   left: 50%;
   transform: translateX(-50%);
 }
 
 .image-lightbox__zoom-controls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--image-lightbox-zoom-column-count), minmax(0, 1fr));
   align-items: stretch;
   gap: 0;
-  width: 112px;
-  height: 36px;
+  width: var(--image-lightbox-zoom-controls-width);
+  height: var(--image-lightbox-zoom-controls-height);
   box-sizing: border-box;
   padding: 0;
   border: 0;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--white-alpha-045);
   box-shadow: none;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(var(--image-lightbox-glass-blur));
+  -webkit-backdrop-filter: blur(var(--image-lightbox-glass-blur));
 }
 
 .image-lightbox__button {
@@ -175,7 +215,7 @@
   border-radius: 50%;
   border: 0;
   color: var(--white-alpha-82);
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--white-alpha-045);
   box-sizing: border-box;
   box-shadow: none;
   backdrop-filter: blur(16px);
@@ -240,6 +280,8 @@
 }
 
 .image-lightbox__button:hover,
+.image-lightbox__button.u-touch-hover,
+.image-lightbox__button.u-touch-hover:hover,
 .image-lightbox__button:focus-visible {
   color: var(--pure-white);
   background: var(--white-alpha-06);
@@ -248,17 +290,37 @@
 }
 
 .image-lightbox__zoom-controls .image-lightbox__button:hover,
+.image-lightbox__zoom-controls .image-lightbox__button.u-touch-hover,
+.image-lightbox__zoom-controls .image-lightbox__button.u-touch-hover:hover,
 .image-lightbox__zoom-controls .image-lightbox__button:focus-visible {
   background: var(--white-alpha-06);
   transform: none;
 }
 
 .image-lightbox__close:hover,
+.image-lightbox__close.u-touch-hover,
+.image-lightbox__close.u-touch-hover:hover,
 .image-lightbox__close:focus-visible {
   color: #ff6b6b;
   border: 0;
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--white-alpha-045);
   transform: none;
+}
+
+@media (hover: none) {
+  body:not(.page-context--lobby) .image-lightbox__button:hover:not(.u-touch-hover):not(:focus-visible) {
+    color: var(--white-alpha-78);
+    background: transparent;
+    transform: none;
+  }
+
+  body:not(.page-context--lobby) .image-lightbox__zoom-controls .image-lightbox__button:hover:not(.u-touch-hover):not(:focus-visible) {
+    background: transparent;
+  }
+
+  body:not(.page-context--lobby) .image-lightbox__close:hover:not(.u-touch-hover):not(:focus-visible) {
+    color: var(--white-alpha-78);
+  }
 }
 
 @media (max-width: 680px) {

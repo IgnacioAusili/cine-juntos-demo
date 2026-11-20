@@ -1,6 +1,7 @@
 .chat-message-list-shell {
+  --chat-message-bottom-reserve-default: 132px;
   --chat-message-padding-block-start: 8px;
-  --chat-scrollbar-visual-end: calc(100% - var(--chat-message-bottom-reserve, 132px) + 2px);
+  --chat-scrollbar-visual-end: calc(100% - var(--chat-message-bottom-reserve, var(--chat-message-bottom-reserve-default)) + 2px);
   --chat-scrollbar-visual-gap: 8px;
   --chat-scrollbar-visual-inset: 5px;
 }
@@ -9,7 +10,7 @@
   min-block-size: calc(
     1lh
     + var(--chat-message-padding-block-start)
-    + var(--chat-message-bottom-reserve, 132px)
+    + var(--chat-message-bottom-reserve, var(--chat-message-bottom-reserve-default))
   );
 }
 
