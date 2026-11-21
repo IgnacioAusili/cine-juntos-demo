@@ -12,21 +12,13 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 
 ![Portada de Cine Juntos](docs/screenshots/lobby.gif)
 
-| Sala en escritorio |
-| --- |
-| ![Reproductor de video y chat dentro de una sala](docs/screenshots/sala.png) |
+![Reproductor de video y chat dentro de una sala](docs/screenshots/sala.png)
 
-| Portada móvil (iPhone 15) | Portada en tablet (iPad Pro de 11 pulgadas) |
-| --- | --- |
-| ![Cine Juntos en un iPhone 15](docs/screenshots/movil.png) | ![Cine Juntos en un iPad Pro de 11 pulgadas](docs/screenshots/tablet.png) |
+![Cine Juntos en un iPhone 15](docs/screenshots/movil.png) ![Cine Juntos en un iPad Pro de 11 pulgadas](docs/screenshots/tablet.png)
 
-| Diálogo para retomar un video | Chat con una imagen |
-| --- | --- |
-| ![Diálogo que pregunta si se quiere retomar el video desde el tiempo guardado](docs/screenshots/dialogo-retomar.png) | ![Mensaje de chat con una imagen adjunta](docs/screenshots/chat-imagen.png) |
+![Diálogo que pregunta si se quiere retomar el video desde el tiempo guardado](docs/screenshots/dialogo-retomar.png) ![Mensaje de chat con una imagen adjunta](docs/screenshots/chat-imagen.png)
 
-| Respuesta a un mensaje | Cita y emojis |
-| --- | --- |
-| ![Respuesta que cita el mensaje con la imagen y muestra emojis](docs/screenshots/chat-respuesta.png) | ![Mensaje con formato de cita y conversación con emojis](docs/screenshots/chat-cita-emojis.png) |
+![Respuesta que cita el mensaje con la imagen y muestra emojis](docs/screenshots/chat-respuesta.png) ![Mensaje con formato de cita y conversación con emojis](docs/screenshots/chat-cita-emojis.png)
 
 ## Cómo usarla
 

@@ -174,7 +174,11 @@ export function publishState(action, overrides = {}) {
 
   if (state.player.remoteStateActive) return;
 
-  const { suppressActivityMessage = false, ...transportOverrides } = overrides;
+  const {
+    suppressActivityMessage = false,
+    bypassThrottle = false,
+    ...transportOverrides
+  } = overrides;
 
   const localNow = Date.now();
 
@@ -214,6 +218,7 @@ export function publishState(action, overrides = {}) {
   }
 
   if (
+    !bypassThrottle &&
     localNow - state.player.lastStateSentAt < SEND_THROTTLE_MS &&
     action !== "video" &&
     action !== "video-restore" &&

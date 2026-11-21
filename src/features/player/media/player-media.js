@@ -2,7 +2,7 @@ import { dom } from "../../../core/dom.js";
 import { state, logEvent } from "../../../core/state.js";
 import { formatSeconds, formatClockTime, PLAYBACK_ERROR_CONFIRMATION_MS } from "../../../core/utils.js";
 import { showErrorDialog, showResumeVideoDialog, showSlowLoadDialog } from "../../session/session-ui.js";
-import { pauseRoomForPlaybackIssue } from "../sync/player-sync-logic.js";
+import { pauseRoomForPlaybackIssue, publishState } from "../sync/player-sync-logic.js";
 import { playerRuntimeState } from "../runtime/player-runtime-state.js";
 import { getVideoUrlValidationMessage } from "./video-url-validation.js";
 
@@ -189,6 +189,7 @@ function jumpToResumeTime(resumeTime) {
     dom.videoPlayer.currentTime = safeTime;
     state.player.lastKnownTime = safeTime;
     syncPlayerControlsNow(true);
+    publishState("seek", { time: safeTime, bypassThrottle: true });
     logEvent("video", `Reanudación local en ${formatSeconds(safeTime)}.`);
   } finally {
     window.setTimeout(() => {
