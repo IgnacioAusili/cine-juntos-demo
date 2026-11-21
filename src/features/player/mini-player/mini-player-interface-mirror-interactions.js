@@ -1,4 +1,5 @@
 import { dom } from "../../../core/dom.js";
+import { getVideoMutedForControls, getVideoVolumeForControls, setVideoMutedFromControls, setVideoVolumeFromControls } from "../media/chat-audio-ducking.js";
 import {
   animateMiniSystemGroupTransition,
   captureMiniEmojiSelection,
@@ -189,11 +190,11 @@ export function wireMiniPlayerMirrorInteractions({ source, element, sync, syncSt
     event.stopPropagation();
     const step = 0.05;
     const delta = event.deltaY < 0 ? step : -step;
-    const currentVolume = dom.videoPlayer.muted ? 0 : dom.videoPlayer.volume;
+    const currentVolume = getVideoMutedForControls() ? 0 : getVideoVolumeForControls();
     const nextVolume = Math.min(1, Math.max(0, currentVolume + delta));
     volumeGroup.classList.add('player-volume-group--hovered');
-    dom.videoPlayer.volume = nextVolume;
-    if (nextVolume > 0 && dom.videoPlayer.muted) dom.videoPlayer.muted = false;
+    setVideoVolumeFromControls(nextVolume);
+    if (nextVolume > 0 && getVideoMutedForControls()) setVideoMutedFromControls(false);
     syncState();
   }, { passive: false });
 

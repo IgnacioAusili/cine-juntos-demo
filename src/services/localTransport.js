@@ -1,4 +1,9 @@
-import { MAX_ROOM_PARTICIPANTS, STALE_MEMBER_TIMEOUT_MS } from "../core/utils.js";
+import {
+  getChatAudioMimeType,
+  MAX_CHAT_AUDIO_SIZE_BYTES,
+  MAX_ROOM_PARTICIPANTS,
+  STALE_MEMBER_TIMEOUT_MS,
+} from "../core/utils.js";
 import { createRandomId } from "../core/random-id.js";
 import { state, getDisplayName, logEvent } from "../core/state.js";
 
@@ -102,6 +107,18 @@ export function createLocalTransport(roomCode, firebaseError = null) {
       postLocalEvent(channel, storageKey, "message", payload);
       logEvent("local", "Mensaje enviado.");
     },
+    async uploadAudio(file) {
+      if (!file || !Number.isFinite(file.size) || file.size <= 0) {
+        throw new Error("El archivo de audio está vacío o no se pudo leer.");
+      }
+      if (file.size > MAX_CHAT_AUDIO_SIZE_BYTES) {
+        throw new Error("El audio supera el límite de 10 MB.");
+      }
+      if (!getChatAudioMimeType(file)) {
+        throw new Error("El formato del audio no es compatible.");
+      }
+      return { url: await readFileAsDataUrl(file) };
+    },
     async updateMessageReaction(message, emoji) {
       const messageId = message?.id;
       if (!messageId || typeof emoji !== "string" || !emoji) return;
@@ -138,7 +155,20 @@ function postLocalEvent(channel, storageKey, kind, payload) {
     createdAt: Date.now(),
   };
   channel?.postMessage(packet);
-  localStorage.setItem(storageKey, JSON.stringify(packet));
+  const inlineAudioMessage = kind === "message"
+    && String(payload?.audio?.url || "").startsWith("data:audio/");
+  if (!channel || !inlineAudioMessage) {
+    localStorage.setItem(storageKey, JSON.stringify(packet));
+  }
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => resolve(String(reader.result || "")), { once: true });
+    reader.addEventListener("error", () => reject(reader.error || new Error("No se pudo leer el audio.")), { once: true });
+    reader.readAsDataURL(file);
+  });
 }
 
 function postLocalMember(channel, storageKey, memberKey, requestRoster) {

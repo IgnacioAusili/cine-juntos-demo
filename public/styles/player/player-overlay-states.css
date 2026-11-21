@@ -12,7 +12,6 @@
   --player-chat-toggle-icon-stroke-width: 2.25;
   --player-chat-toggle-icon-shadow: drop-shadow(0 var(--border-width-thin) 4px var(--black-alpha-45));
   --player-chat-toggle-icon-hover-shadow: drop-shadow(0 var(--border-width-thin) 5px var(--black-alpha-55));
-  --player-line-bottom-actions-min-block-size: 112px;
   --player-line-bottom-actions-padding: 10px 18px 10px;
   --player-line-bottom-actions-background:
     radial-gradient(ellipse 32% 72% at 10% 100%, var(--black-alpha-50) 0%, transparent 78%),
@@ -43,14 +42,6 @@
   --player-gesture-volume-label-font-weight: 750;
   --player-line-progress-track-center-adjustment: calc(50% - var(--border-width-thin));
   --player-line-progress-track-block-size: 3px;
-  --player-line-progress-track-background:
-    linear-gradient(
-      90deg,
-      var(--amber) 0,
-      var(--accent) var(--player-progress, 0%),
-      var(--white-alpha-22) var(--player-progress, 0%),
-      var(--white-alpha-22) 100%
-    );
   --player-line-progress-track-transition-duration: 180ms;
   --player-line-progress-track-rest-scale: 1;
   --player-line-progress-input-block-size: 14px;
@@ -112,10 +103,31 @@
 
 /* Línea: controles desnudos, sin panel. El progreso se vuelve la única guía visual. */
 .player-frame[data-control-style="line"] .player-frame__bottom-actions {
-  min-height: var(--player-line-bottom-actions-min-block-size);
   box-sizing: border-box;
   padding: var(--player-line-bottom-actions-padding);
+  background: transparent;
+}
+
+.player-frame[data-control-style="line"]::after {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 20%;
   background: var(--player-line-bottom-actions-background);
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--player-actions-transition-duration) ease;
+}
+
+.player-frame[data-control-style="line"].player-frame--overlay-visible:not(.player-frame--overlay-suppressed)::after,
+.player-frame[data-control-style="line"].player-frame--no-content:not(.player-frame--overlay-suppressed)::after,
+.player-frame[data-control-style="line"].player-frame--volume-control-dragging::after,
+.player-frame[data-control-style="line"].player-frame--seek-control-dragging::after,
+.player-frame[data-control-style="line"]:has(.player-volume-group__input:active)::after {
+  opacity: 1;
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar {
@@ -225,6 +237,14 @@ body:not(.page-context--lobby) .player-frame:has(.player-volume-group__input:act
 }
 
 .player-frame[data-control-style="line"] .player-progress-group::before {
+  --player-line-progress-track-background:
+    linear-gradient(
+      90deg,
+      var(--amber) 0,
+      var(--accent) var(--player-progress, 0%),
+      var(--white-alpha-22) var(--player-progress, 0%),
+      var(--white-alpha-22) 100%
+    );
   position: absolute;
   /* El input de 14px queda un pixel por encima del centro del contenedor de
      16px; alineamos la barra con el centro real del thumb. */

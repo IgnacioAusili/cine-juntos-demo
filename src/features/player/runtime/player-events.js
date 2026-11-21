@@ -10,6 +10,12 @@ import { playerRuntimeState } from "./player-runtime-state.js";
 import { wireMobilePlayerControlPlacement } from "../mobile/player-control-placement.js";
 import { handleGlobalPlayerKeydown, togglePlaybackFromControls, seekVideoBy, previewSeekPosition, commitSeekPosition, isSyncControlCoolingDown, registerSyncControlPress, syncPlayerControls, persistVolume } from "../controls/player-control-actions.js";
 import { wireVideoContextMenu } from "../video-ui/video-context-menu.js";
+import {
+  getVideoMutedForControls,
+  getVideoVolumeForControls,
+  setVideoMutedFromControls,
+  setVideoVolumeFromControls,
+} from "../media/chat-audio-ducking.js";
 
 export function wirePlayerCoreEvents() {
   configurePlayerMedia({ syncPlayerControls });
@@ -70,13 +76,13 @@ export function wirePlayerCoreEvents() {
 
   dom.playerMuteButton?.addEventListener("click", (event) => {
     if (!shouldToggleMuteFromVolumeButton(dom.playerVolumeGroup, event)) return;
-    const isEffectivelyMuted = dom.videoPlayer.muted || dom.videoPlayer.volume === 0;
+    const isEffectivelyMuted = getVideoMutedForControls() || getVideoVolumeForControls() === 0;
     if (isEffectivelyMuted) {
-      dom.videoPlayer.volume = playerRuntimeState.lastAudibleVolume > 0 ? playerRuntimeState.lastAudibleVolume : 1;
-      dom.videoPlayer.muted = false;
+      setVideoVolumeFromControls(playerRuntimeState.lastAudibleVolume > 0 ? playerRuntimeState.lastAudibleVolume : 1);
+      setVideoMutedFromControls(false);
     } else {
-      playerRuntimeState.lastAudibleVolume = dom.videoPlayer.volume;
-      dom.videoPlayer.muted = true;
+      playerRuntimeState.lastAudibleVolume = getVideoVolumeForControls();
+      setVideoMutedFromControls(true);
     }
     syncPlayerControls();
   });
@@ -84,10 +90,10 @@ export function wirePlayerCoreEvents() {
   dom.playerVolumeInput?.addEventListener("input", () => {
     const vol = Number(dom.playerVolumeInput.value);
     if (Number.isFinite(vol)) {
-      dom.videoPlayer.volume = vol;
+      setVideoVolumeFromControls(vol);
       if (vol > 0) playerRuntimeState.lastAudibleVolume = vol;
-      if (vol > 0 && dom.videoPlayer.muted) {
-        dom.videoPlayer.muted = false;
+      if (vol > 0 && getVideoMutedForControls()) {
+        setVideoMutedFromControls(false);
       }
       const progress = `${vol * 100}%`;
       dom.playerVolumeInput.style.setProperty("--volume-progress", progress);
@@ -124,17 +130,18 @@ export function wirePlayerCoreEvents() {
     e.preventDefault();
     const step = 0.05;
     const delta = e.deltaY < 0 ? step : -step;
-    const currentVol = dom.videoPlayer.muted ? 0 : dom.videoPlayer.volume;
+    const currentVol = getVideoMutedForControls() ? 0 : getVideoVolumeForControls();
     const newVol = Math.min(1, Math.max(0, currentVol + delta));
-    dom.videoPlayer.volume = newVol;
+    setVideoVolumeFromControls(newVol);
     if (newVol > 0) playerRuntimeState.lastAudibleVolume = newVol;
-    if (newVol > 0 && dom.videoPlayer.muted) dom.videoPlayer.muted = false;
+    if (newVol > 0 && getVideoMutedForControls()) setVideoMutedFromControls(false);
     syncPlayerControls();
   }, { passive: false });
 
   dom.videoPlayer.addEventListener("volumechange", () => {
-    if (dom.videoPlayer.volume > 0) playerRuntimeState.lastAudibleVolume = dom.videoPlayer.volume;
-    persistVolume(dom.videoPlayer.volume);
+    const volume = getVideoVolumeForControls();
+    if (volume > 0) playerRuntimeState.lastAudibleVolume = volume;
+    persistVolume(volume);
     const isVolumeInputActive = document.activeElement === dom.playerVolumeInput
       || dom.playerVolumeGroup?.classList.contains('u-dragging');
     if (!isVolumeInputActive) syncPlayerControls();

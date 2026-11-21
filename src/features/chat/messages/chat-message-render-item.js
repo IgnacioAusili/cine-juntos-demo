@@ -4,6 +4,7 @@ import { formatTime, formatClockTime } from "../../../core/utils.js";
 import { getPreviousRenderableMessage, getFirstRenderableMessage, removeContinuationAuthorName } from "./chat-message-flow.js";
 import { getSystemMessageText, normalizeOwnSystemBody, isEmojiOnlyText, countEmojiGlyphs } from "../system-messages/chat-system-message-text.js";
 import { getRenderableMessageImages, getStandaloneRemoteMediaKind, isStandaloneImageText, appendMessageMedia } from "./chat-message-media.js";
+import { appendMessageAudio, getRenderableMessageAudio } from "./message-audio-player.js";
 import { extendMessageHitArea, wireMessageInteractions } from "./chat-message-interactions.js";
 import { appendMessageContent, truncateText } from "./chat-content-parser.js";
 import { isQuoteOnlyMessage } from "./chat-inline-formatting.js";
@@ -30,6 +31,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
   const messageText = String(message?.text || "").trim();
   const standaloneMediaKind = getStandaloneRemoteMediaKind(messageText);
   const messageImages = getRenderableMessageImages(message, messageText);
+  const messageAudio = getRenderableMessageAudio(message, messageText);
   const isContinuation = Boolean(
     !message.system &&
     !previousMessage?.classList.contains('message--system') &&
@@ -39,15 +41,17 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
   const hasRenderableText = Boolean(messageText)
     && !isStandaloneImageText(messageText)
     && standaloneMediaKind !== "image"
-    && standaloneMediaKind !== "video";
+    && standaloneMediaKind !== "video"
+    && standaloneMediaKind !== "audio";
   const hasReply = Boolean(
     message.replyTo?.text ||
     message.replyTo?.image ||
-    (Array.isArray(message.replyTo?.images) && message.replyTo.images.length),
+    (Array.isArray(message.replyTo?.images) && message.replyTo.images.length) ||
+    message.replyTo?.audio,
   );
   const isStandaloneVideo = !message.system && standaloneMediaKind === "video";
   const isMediaOnly = !message.system
-    && Boolean(messageImages.length)
+    && Boolean(messageImages.length || messageAudio)
     && !hasReply
     && !hasRenderableText
     && !isStandaloneVideo;
@@ -96,6 +100,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     !message.system &&
     !hasReply &&
     !messageImages.length &&
+    !messageAudio &&
     isEmojiOnlyText(messageText);
   if (isEmojiOnly) {
     bubble.classList.add('message__bubble--emoji-only');
@@ -104,6 +109,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
   if (
     !message.system &&
     !messageImages.length &&
+    !messageAudio &&
     !hasReply &&
     hasRenderableText &&
     isQuoteOnlyMessage(messageText)
@@ -192,7 +198,10 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     content.append(replyTextRow);
   }
 
-  if (!isMediaOnly) appendMessageMedia(content, messageImages);
+  if (!isMediaOnly) {
+    appendMessageMedia(content, messageImages);
+    if (messageAudio) appendMessageAudio(content, messageAudio);
+  }
   if (message.system) {
     const lineBefore = document.createElement("span");
     lineBefore.className = 'message__system-line message__system-line--before';
@@ -237,6 +246,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     hintWrapper.append(hint);
 
     const mediaStrip = appendMessageMedia(mediaRow, messageImages, true);
+    if (messageAudio) appendMessageAudio(mediaRow, messageAudio);
     mediaRow.append(hintWrapper);
     if (shouldRenderAuthorName || tsBtn) item.append(meta);
     item.append(mediaRow);

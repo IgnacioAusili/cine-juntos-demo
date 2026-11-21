@@ -1,5 +1,6 @@
 import { dom } from "../../../core/dom.js";
 import { toggleMiniChatOverlay } from "./mini-player-chat-mirror.js";
+import { getVideoMutedForControls, getVideoVolumeForControls, setVideoMutedFromControls, setVideoVolumeFromControls } from "../media/chat-audio-ducking.js";
 
 const SEEK_STEP_SECONDS = 5;
 const VOLUME_STEP = 0.05;
@@ -30,8 +31,9 @@ export function wireMiniPlayerShortcuts(targetDocument, surface) {
     } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       event.preventDefault();
       const direction = event.key === "ArrowUp" ? 1 : -1;
-      dom.videoPlayer.volume = Math.min(1, Math.max(0, dom.videoPlayer.volume + direction * VOLUME_STEP));
-      if (dom.videoPlayer.volume > 0) dom.videoPlayer.muted = false;
+      const nextVolume = Math.min(1, Math.max(0, getVideoVolumeForControls() + direction * VOLUME_STEP));
+      setVideoVolumeFromControls(nextVolume);
+      if (nextVolume > 0 && getVideoMutedForControls()) setVideoMutedFromControls(false);
     }
   };
 

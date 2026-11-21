@@ -54,7 +54,7 @@ export function getSpamCooldownRemaining() {
   return Math.max(0, spamCooldownUntil - Date.now());
 }
 
-function getSpamKey(text, attachedImage) {
+function getSpamKey(text, attachedImage, attachedAudio) {
   const normalizedText = String(text || "")
     .trim()
     .replace(/\s+/g, " ")
@@ -64,7 +64,7 @@ function getSpamKey(text, attachedImage) {
     : attachedImage
       ? 1
       : 0;
-  return `${normalizedText}|images:${imageCount}`;
+  return `${normalizedText}|images:${imageCount}|audio:${attachedAudio ? 1 : 0}`;
 }
 
 function getAttachedImages(attachedImage) {
@@ -202,7 +202,7 @@ function startSpamCooldown(durationMs = TEXT_SPAM_COOLDOWN_MS, reason = "Envío 
   logEvent("chat", reason);
 }
 
-export function registerMessageForSpamCheck(text, attachedImage) {
+export function registerMessageForSpamCheck(text, attachedImage, attachedAudio = null) {
   const imageCheck = evaluateImageSpamCheck(attachedImage);
   if (!imageCheck.allowed) return false;
 
@@ -215,7 +215,7 @@ export function registerMessageForSpamCheck(text, attachedImage) {
     return false;
   }
 
-  const spamKey = getSpamKey(text, attachedImage);
+  const spamKey = getSpamKey(text, attachedImage, attachedAudio);
   if (
     spamKey === lastMessageSpamKey &&
     now - lastMessageSentAt <= SAME_MESSAGE_WINDOW_MS

@@ -8,6 +8,12 @@ import { updateSeekTooltipForValue } from "./player-seek-tooltip-view.js";
 import { renderPlayerControls, showPlaybackGestureIndicator, updateSeekVisuals } from "./player-control-display.js";
 import { playerRuntimeState } from "../runtime/player-runtime-state.js";
 import { traceMiniPlayer } from "../mini-player/mini-player-debug.js";
+import {
+  getVideoMutedForControls,
+  getVideoVolumeForControls,
+  setVideoMutedFromControls,
+  setVideoVolumeFromControls,
+} from "../media/chat-audio-ducking.js";
 
 const PLAYER_VOLUME_STORAGE_KEY = "cine-juntos-player-volume";
 const COOLDOWN_REFRESH_INTERVAL_MS = 250;
@@ -150,7 +156,7 @@ export function handleGlobalPlayerKeydown(event) {
 
   if (key === "m" || key === "M") {
     event.preventDefault();
-    dom.videoPlayer.muted = !dom.videoPlayer.muted;
+    setVideoMutedFromControls(!getVideoMutedForControls());
     syncPlayerControls();
     return;
   }
@@ -211,11 +217,11 @@ export function seekVideoBy(deltaSeconds, source = "main-player") {
 }
 
 function adjustVolumeBy(delta) {
-  const nextVolume = Math.min(1, Math.max(0, Number(dom.videoPlayer.volume || 0) + delta));
-  dom.videoPlayer.volume = nextVolume;
+  const nextVolume = Math.min(1, Math.max(0, getVideoVolumeForControls() + delta));
+  setVideoVolumeFromControls(nextVolume);
   if (nextVolume > 0) playerRuntimeState.lastAudibleVolume = nextVolume;
-  if (nextVolume > 0 && dom.videoPlayer.muted) {
-    dom.videoPlayer.muted = false;
+  if (nextVolume > 0 && getVideoMutedForControls()) {
+    setVideoMutedFromControls(false);
   }
   syncPlayerControls();
 }

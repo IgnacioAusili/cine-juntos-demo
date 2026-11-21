@@ -1,22 +1,20 @@
-# Cine Juntos
+# ![Cine Juntos — Mirar, chatear y compartir.](docs/readme-header.svg)
 
-![Ícono de Cine Juntos](public/favicon.svg)
+Cine Juntos nace como un proyecto de código abierto (open source) que propone una de tantas formas de ofrecer un espacio en el que distintas personas puedan compartir videos, ver lo mismo en tiempo real y conversar mientras lo ven, a través de una plataforma web.
 
-**Mirar, chatear y compartir.**
+La experiencia se basa en salas que pueden crearse libremente mediante un código de acceso. Este código permite que otras personas se sumen y participen en esa sala. Una vez dentro, pueden cargar el contenido que deseen reproducir o ver el que ya fue compartido.
 
-## Descripción
+La interfaz se adapta razonablemente a diferentes dispositivos y tamaños. Además, también está disponible para instalar como aplicación web desde un navegador compatible, tanto en PC como en móvil.
 
-Cine Juntos es una aplicación web para ver videos en grupo y conversar en una sala compartida. Cada persona puede crear una sala o entrar con un código, cargar un enlace directo a un video y seguir la reproducción sincronizada con los demás.
+El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archivos de video aportados por los usuarios.
 
-La aplicación no aloja videos: reproduce enlaces aportados por sus usuarios. También se puede instalar como aplicación web progresiva (PWA) desde un navegador compatible.
+&nbsp;
 
-**Probar la aplicación:** [ignacioausili.github.io/cine-juntos-demo](https://ignacioausili.github.io/cine-juntos-demo/)
+![Portada de Cine Juntos](docs/screenshots/lobby.gif)
 
-## Capturas
-
-| Portada de escritorio | Sala en escritorio |
-| --- | --- |
-| ![Portada de Cine Juntos](docs/screenshots/portada.png) | ![Reproductor de video y chat dentro de una sala](docs/screenshots/sala.png) |
+| Sala en escritorio |
+| --- |
+| ![Reproductor de video y chat dentro de una sala](docs/screenshots/sala.png) |
 
 | Portada móvil (iPhone 15) | Portada en tablet (iPad Pro de 11 pulgadas) |
 | --- | --- |

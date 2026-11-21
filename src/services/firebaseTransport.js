@@ -1,4 +1,10 @@
-import { FIREBASE_VERSION, MAX_ROOM_PARTICIPANTS, STALE_MEMBER_TIMEOUT_MS } from "../core/utils.js";
+import {
+  FIREBASE_VERSION,
+  getChatAudioMimeType,
+  MAX_CHAT_AUDIO_SIZE_BYTES,
+  MAX_ROOM_PARTICIPANTS,
+  STALE_MEMBER_TIMEOUT_MS,
+} from "../core/utils.js";
 import { state, makeMemberPayload, logEvent } from "../core/state.js";
 
 const INITIAL_CHAT_HISTORY_PAGE_SIZE = 8;
@@ -316,6 +322,29 @@ export async function createFirebaseTransport(roomCode, config) {
         serverTime: dbModule.serverTimestamp(),
       });
       logEvent("firebase", `Estado enviado: ${payload.action}.`);
+    },
+    async uploadAudio(file, messageId) {
+      if (!config.storageBucket) {
+        throw new Error("La configuración de Firebase no incluye Cloud Storage.");
+      }
+      if (!file || !Number.isFinite(file.size) || file.size <= 0) {
+        throw new Error("El archivo de audio está vacío o no se pudo leer.");
+      }
+      if (file.size > MAX_CHAT_AUDIO_SIZE_BYTES) {
+        throw new Error("El audio supera el límite de 10 MB.");
+      }
+
+      const contentType = getChatAudioMimeType(file);
+      if (!contentType) throw new Error("El formato del audio no es compatible.");
+
+      const storageModule = await import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-storage.js`);
+      const storage = storageModule.getStorage(app);
+      const audioRef = storageModule.ref(
+        storage,
+        `rooms/${roomCode}/audio/${state.session.clientId}/${messageId}`,
+      );
+      const upload = await storageModule.uploadBytes(audioRef, file, { contentType });
+      return { url: await storageModule.getDownloadURL(upload.ref) };
     },
     async sendMessage(payload) {
       await dbModule.push(messagesRef, {

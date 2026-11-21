@@ -1,6 +1,8 @@
 import { addPendingImageFile } from "./chat-message-input.js";
+import { addPendingChatAudio } from "../messages/chat-audio.js";
 import { addPendingImageDataUrl } from "../messages/image-compress.js";
 import { getRichEditorTextLength, insertRichEditorText, setRichEditorSelection } from "./chat-rich-editor.js";
+import { getChatAudioMimeType } from "../../../core/utils.js";
 
 const IMAGE_URL_EXTENSION = /\.(?:avif|gif|jpe?g|png|webp|bmp|svg)$/i;
 const INTERNAL_PREVIEW_DRAG_TYPE = "application/x-cine-juntos-preview";
@@ -36,21 +38,38 @@ export function canAcceptDrop(dataTransfer, isBlocked = () => false) {
 }
 
 export function readDropPayload(dataTransfer) {
-  if (!dataTransfer) return { files: [], urls: [], text: "" };
-  const files = Array.from(dataTransfer.files || []).filter(isImageFile);
-  if (files.length) return { files, urls: [], text: "" };
+  if (!dataTransfer) return { files: [], audioFiles: [], urls: [], text: "" };
+  const files = Array.from(dataTransfer.files || []);
   const itemFiles = Array.from(dataTransfer.items || [])
     .filter((item) => item.kind === "file")
     .map((item) => item.getAsFile())
-    .filter(isImageFile);
-  if (itemFiles.length) return { files: itemFiles, urls: [], text: "" };
+    .filter(Boolean);
+  const supportedFiles = [...files, ...itemFiles].filter((file, index, allFiles) => (
+    (isImageFile(file) || isAudioFile(file))
+    && allFiles.findIndex((candidate) => candidate === file) === index
+  ));
+  if (supportedFiles.length) {
+    return {
+      files: supportedFiles.filter(isImageFile),
+      audioFiles: supportedFiles.filter(isAudioFile).slice(0, 1),
+      urls: [],
+      text: "",
+    };
+  }
   const urls = readDroppedUrls(dataTransfer);
-  if (urls.length) return { files: [], urls, text: "" };
-  return { files: [], urls: [], text: getTransferData(dataTransfer, "text/plain").trim() };
+  if (urls.length) return { files: [], audioFiles: [], urls, text: "" };
+  return { files: [], audioFiles: [], urls: [], text: getTransferData(dataTransfer, "text/plain").trim() };
 }
 
 function isImageFile(file) {
-  return Boolean(file?.type?.startsWith("image/") || /\.(?:avif|gif|jpe?g|png|webp|bmp|svg)$/i.test(file?.name || ""));
+  const type = String(file?.type || "").toLowerCase();
+  if (type.startsWith("image/")) return true;
+  if (type && type !== "application/octet-stream") return false;
+  return /\.(?:avif|gif|jpe?g|png|webp|bmp|svg)$/i.test(file?.name || "");
+}
+
+function isAudioFile(file) {
+  return Boolean(getChatAudioMimeType(file));
 }
 
 function readDroppedUrls(dataTransfer) {
@@ -174,6 +193,7 @@ function appendDroppedText(input, text) {
 
 export function applyDropPayload(payload, isOverlay, input) {
   payload.files.forEach((file) => addPendingImageFile(file, isOverlay));
+  payload.audioFiles?.[0] && addPendingChatAudio(payload.audioFiles[0], isOverlay);
   addDroppedUrls(payload.urls, isOverlay, input);
   if (payload.text) appendDroppedText(input, payload.text);
 }

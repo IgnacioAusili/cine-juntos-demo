@@ -4,6 +4,7 @@ import { state } from "../../../core/state.js";
 import { dom } from "../../../core/dom.js";
 import { createSwipeReply } from "./swipe-reply.js";
 import { hideMessageMenu, showMessageMenu } from "./message-menu.js";
+import { revealMessageReactionPicker } from "./chat-reactions.js";
 
 const LONG_PRESS_DELAY = 560;
 let messageSelectionWatcherBound = false;
@@ -71,6 +72,7 @@ export function wireMessageInteractions(
   let longPressStart = null;
   let longPressTriggered = false;
   let textSelectionPointerId = null;
+  let touchTapCandidate = null;
 
   function clearLongPress() {
     window.clearTimeout(state.chat.longPressTimer);
@@ -140,10 +142,18 @@ export function wireMessageInteractions(
   }, true);
 
   interactionTarget.addEventListener("pointerdown", (event) => {
+    touchTapCandidate = null;
     if (event.button && event.button !== 0) return;
     if (!isWithinInteractionBand(event)) return;
-    if (event.target instanceof HTMLElement && event.target.closest("button, input, textarea, select, [contenteditable='true']")) {
+    if (event.target instanceof Element && event.target.closest("button, input, textarea, select, [contenteditable='true']")) {
       return;
+    }
+    if (event.pointerType === "touch") {
+      touchTapCandidate = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+      };
     }
     if (event.pointerType !== "touch" && event.target instanceof Element) {
       const contentTarget = event.target.closest(".message__content");
@@ -185,6 +195,11 @@ export function wireMessageInteractions(
   });
 
   interactionTarget.addEventListener("pointermove", (event) => {
+    if (touchTapCandidate?.pointerId === event.pointerId) {
+      const movedX = event.clientX - touchTapCandidate.x;
+      const movedY = event.clientY - touchTapCandidate.y;
+      if (Math.hypot(movedX, movedY) > 10) touchTapCandidate = null;
+    }
     if (longPressStart && longPressPointerId === event.pointerId) {
       const movedX = event.clientX - longPressStart.x;
       const movedY = event.clientY - longPressStart.y;
@@ -198,6 +213,11 @@ export function wireMessageInteractions(
   });
 
   interactionTarget.addEventListener("pointerup", (event) => {
+    const isTouchTap = touchTapCandidate?.pointerId === event.pointerId
+      && Math.hypot(event.clientX - touchTapCandidate.x, event.clientY - touchTapCandidate.y) <= 10
+      && !longPressTriggered
+      && !swipe.blockClick;
+    touchTapCandidate = null;
     clearLongPress();
     if (textSelectionPointerId === event.pointerId) {
       textSelectionPointerId = null;
@@ -214,11 +234,12 @@ export function wireMessageInteractions(
         }
       }
     }
-    if (event.pointerId !== swipe.pointerId) return;
-    swipe.endSwipe();
+    if (event.pointerId === swipe.pointerId) swipe.endSwipe();
+    if (isTouchTap) revealMessageReactionPicker(interactionTarget.closest(".message") || interactionTarget);
   });
 
   interactionTarget.addEventListener("pointercancel", (event) => {
+    if (touchTapCandidate?.pointerId === event.pointerId) touchTapCandidate = null;
     clearLongPress();
     if (textSelectionPointerId === event.pointerId) textSelectionPointerId = null;
     if (event.pointerId !== swipe.pointerId) return;
@@ -226,6 +247,7 @@ export function wireMessageInteractions(
   });
 
   interactionTarget.addEventListener("lostpointercapture", () => {
+    touchTapCandidate = null;
     clearLongPress();
     textSelectionPointerId = null;
     if (swipe.tracking) {

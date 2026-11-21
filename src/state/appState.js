@@ -119,6 +119,8 @@ export const chatState = {
   replyPreviewScope: "both",
   pendingImage: [],
   pendingOverlayImage: [],
+  pendingAudio: null,
+  pendingOverlayAudio: null,
   menuMessage: null,
   menuReplyInput: null,
   messageMenuOpenedAt: 0,

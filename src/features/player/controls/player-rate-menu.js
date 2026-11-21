@@ -19,6 +19,16 @@ export function initializeRateSelectMenu() {
   trigger.setAttribute("aria-haspopup", "listbox");
   trigger.setAttribute("aria-expanded", "false");
 
+  const content = document.createElement("span");
+  content.className = 'player-rate-select__content';
+  const label = document.createElement("span");
+  label.className = 'player-rate-select__label';
+  const chevron = document.createElement("span");
+  chevron.className = 'player-rate-select__chevron';
+  chevron.setAttribute("aria-hidden", "true");
+  content.append(label, chevron);
+  trigger.append(content);
+
   const menu = document.createElement("div");
   menu.className = 'player-rate-select__menu';
   menu.hidden = true;
@@ -91,7 +101,7 @@ export function syncRateSelectMenu(rateSelectWrap) {
 
   const selectedValue = select.value;
   const selectedLabel = select.selectedOptions?.[0]?.textContent?.trim() || "";
-  trigger.textContent = selectedLabel;
+  trigger.querySelector('.player-rate-select__label').textContent = selectedLabel;
   trigger.disabled = select.disabled;
   trigger.setAttribute("aria-label", rateSelectWrap.dataset.tooltip || "Velocidad de reproduccion");
   menu.querySelectorAll('.player-rate-select__option').forEach((option) => {
@@ -221,8 +231,12 @@ function getRateSelectChromeWidth(rateSelectWrap, trigger) {
   const paddingWidth = triggerStyles
     ? parseFloat(triggerStyles.paddingLeft) + parseFloat(triggerStyles.paddingRight)
     : 28;
+  const content = trigger?.querySelector('.player-rate-select__content');
+  const chevron = trigger?.querySelector('.player-rate-select__chevron');
+  const contentGap = content ? Number.parseFloat(getComputedStyle(content).columnGap) || 0 : 0;
+  const chevronWidth = chevron ? Number.parseFloat(getComputedStyle(chevron).width) || 0 : 0;
   const borderStyles = getComputedStyle(rateSelectWrap);
   const borderWidth = parseFloat(borderStyles.borderLeftWidth)
     + parseFloat(borderStyles.borderRightWidth);
-  return paddingWidth + borderWidth;
+  return paddingWidth + contentGap + chevronWidth + borderWidth;
 }

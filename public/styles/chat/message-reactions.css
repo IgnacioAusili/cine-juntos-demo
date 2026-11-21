@@ -320,6 +320,18 @@
     outline: var(--reaction-focus-size) solid var(--reaction-amber);
     outline-offset: var(--reaction-focus-size);
   }
+
+  .message--reaction-touch-revealed .message__reaction-tools:not(.message__reaction-tools--has-reactions) {
+    pointer-events: auto;
+  }
+
+  .message:not(.message--system).message--reaction-touch-revealed .message__reaction-picker {
+    visibility: visible;
+    opacity: var(--reaction-visible-opacity);
+    filter: blur(var(--reaction-clear-blur));
+    pointer-events: auto;
+    transition-delay: 0ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

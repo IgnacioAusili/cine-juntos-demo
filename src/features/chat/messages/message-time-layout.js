@@ -1,7 +1,7 @@
 import { dom } from "../../../core/dom.js";
 
 const TIME_GAP_PX = 8;
-const STANDALONE_TIME_GAP_PX = 3;
+const STANDALONE_TIME_GAP_PX = 5;
 const LINE_TOLERANCE_PX = 1;
 
 let scheduledFrame = 0;

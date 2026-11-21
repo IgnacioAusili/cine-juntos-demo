@@ -61,6 +61,31 @@ const EMOJI_SHORTCUT_PATTERN = new RegExp(
 );
 export const REMOTE_IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif", ".bmp", ".svg"];
 export const REMOTE_VIDEO_EXTENSIONS = [".mp4", ".webm", ".ogg", ".mov", ".m4v"];
+export const REMOTE_AUDIO_EXTENSIONS = [".mp3", ".m4a", ".aac", ".wav", ".ogg", ".oga", ".opus", ".flac", ".aiff", ".weba"];
+export const MAX_CHAT_AUDIO_SIZE_BYTES = 10 * 1024 * 1024;
+const CHAT_AUDIO_MIME_TYPES_BY_EXTENSION = {
+  aac: "audio/aac",
+  aif: "audio/aiff",
+  aiff: "audio/aiff",
+  flac: "audio/flac",
+  m4a: "audio/mp4",
+  mp3: "audio/mpeg",
+  oga: "audio/ogg",
+  ogg: "audio/ogg",
+  opus: "audio/opus",
+  wav: "audio/wav",
+  weba: "audio/webm",
+};
+
+export function getChatAudioMimeType(file) {
+  const declaredType = String(file?.type || "").toLowerCase();
+  if (declaredType.startsWith("audio/")) return declaredType;
+  if (declaredType && declaredType !== "application/octet-stream") return "";
+
+  const extension = String(file?.name || "").split(".").pop()?.toLowerCase();
+  return CHAT_AUDIO_MIME_TYPES_BY_EXTENSION[extension] || "";
+}
+
 export const CHAT_VIDEO_PREVIEW_MAX_SECONDS = 5 * 60;
 export const MAX_RENDERED_MESSAGES = 100;
 export const MAX_ROOM_PARTICIPANTS = 8;

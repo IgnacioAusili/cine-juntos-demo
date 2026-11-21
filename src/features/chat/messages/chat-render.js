@@ -47,7 +47,7 @@ export function renderMessage(message, options = {}) {
   const messageText = String(message?.text || "").trim();
   const messageImages = getRenderableMessageImages(message, messageText);
   if (
-    (!messageText && !message?.image && !messageImages.length) ||
+    (!messageText && !message?.image && !message?.audio && !messageImages.length) ||
     state.chat.lastMessageIds.has(message.id)
   )
     return;

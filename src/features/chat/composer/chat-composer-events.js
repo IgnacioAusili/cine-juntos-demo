@@ -182,7 +182,7 @@ dom.overlayMessageForm.addEventListener("submit", (event) => {
   );
   input.addEventListener("paste", (event) => {
     const items = Array.from(event.clipboardData?.items || []);
-    if (items.some((item) => item.type.includes("image"))) return;
+    if (items.some((item) => item.type.includes("image") || item.type.startsWith("audio/"))) return;
     const text = event.clipboardData?.getData("text/plain");
     if (!text) return;
     event.preventDefault();

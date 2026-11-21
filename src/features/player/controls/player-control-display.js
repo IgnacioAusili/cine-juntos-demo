@@ -1,4 +1,5 @@
 import { dom } from "../../../core/dom.js";
+import { getVideoMutedForControls, getVideoVolumeForControls } from "../media/chat-audio-ducking.js";
 import { state } from "../../../core/state.js";
 import { formatSeconds, withShortcutHint } from "../../../core/utils.js";
 import { refreshTooltipForTarget, setControlIcon } from "../../icons-tooltips.js";
@@ -22,6 +23,7 @@ export function renderPlayerControls(forceSliderSync = false, controls) {
     ? duration
     : Number.isFinite(dom.videoPlayer.currentTime) ? Math.max(0, dom.videoPlayer.currentTime) : 0;
   const hasMedia = hasMediaForPlaybackControls();
+  const volume = getVideoVolumeForControls();
   const seekInputTime = Number(dom.playerSeekInput?.value);
   // En táctil el range puede no recibir foco. Mientras el dedo lo arrastra,
   // su valor es la previsualización y no debe ser pisado por `timeupdate`.
@@ -147,9 +149,9 @@ export function renderPlayerControls(forceSliderSync = false, controls) {
 
   if (dom.playerMuteButton) {
     const icon = dom.playerMuteButton.querySelector("[data-lucide]");
-    const isMuted = dom.videoPlayer.muted || dom.videoPlayer.volume === 0;
+    const isMuted = getVideoMutedForControls() || volume === 0;
     const opensVolumeSlider = dom.playerVolumeGroup?.dataset.volumeSliderLayout === "vertical";
-    const nextIcon = isMuted ? "volume-x" : dom.videoPlayer.volume < 0.5 ? "volume-1" : "volume-2";
+    const nextIcon = isMuted ? "volume-x" : volume < 0.5 ? "volume-1" : "volume-2";
     if (icon && icon.getAttribute("data-lucide") !== nextIcon) {
       setControlIcon(dom.playerMuteButton, nextIcon);
     }
@@ -166,9 +168,9 @@ export function renderPlayerControls(forceSliderSync = false, controls) {
   if (dom.playerVolumeInput) {
     const isFocused = document.activeElement === dom.playerVolumeInput;
     if (!isFocused) {
-      dom.playerVolumeInput.value = String(dom.videoPlayer.muted ? 0 : dom.videoPlayer.volume);
+      dom.playerVolumeInput.value = String(getVideoMutedForControls() ? 0 : volume);
     }
-    const currentVol = dom.videoPlayer.muted ? 0 : dom.videoPlayer.volume;
+    const currentVol = getVideoMutedForControls() ? 0 : volume;
     const progress = `${currentVol * 100}%`;
     dom.playerVolumeInput.style.setProperty("--volume-progress", progress);
     dom.playerVolumeInput.closest('.player-volume-group__slider')?.style.setProperty("--volume-progress", progress);

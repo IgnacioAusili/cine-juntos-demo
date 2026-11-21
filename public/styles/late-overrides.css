@@ -176,12 +176,6 @@
   }
 }
 
-/* Cuando ambos paneles caben, quitar la reserva extra del riel mantiene su
-   alineación con el borde del reproductor. */
-  .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-frame__bottom-actions {
-  min-height: 0;
-}
-
   .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-progress-group {
   right: 0;
   bottom: 100%;

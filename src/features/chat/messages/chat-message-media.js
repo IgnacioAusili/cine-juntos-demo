@@ -1,5 +1,5 @@
 import { enableHorizontalWheelScroll } from "./horizontal-wheel-scroll.js";
-import { REMOTE_IMAGE_EXTENSIONS, REMOTE_VIDEO_EXTENSIONS } from "../../../core/utils.js";
+import { REMOTE_AUDIO_EXTENSIONS, REMOTE_IMAGE_EXTENSIONS, REMOTE_VIDEO_EXTENSIONS } from "../../../core/utils.js";
 
 export function getRenderableMessageImages(message, messageText = "") {
   const images = Array.isArray(message?.images)
@@ -36,10 +36,11 @@ export function getStandaloneRemoteMediaKind(value) {
   const path = url.pathname.toLowerCase();
   if (REMOTE_IMAGE_EXTENSIONS.some((extension) => path.endsWith(extension))) return "image";
   if (REMOTE_VIDEO_EXTENSIONS.some((extension) => path.endsWith(extension))) return "video";
+  if (REMOTE_AUDIO_EXTENSIONS.some((extension) => path.endsWith(extension))) return "audio";
   return "";
 }
 
-function getStandaloneLinkUrl(text) {
+export function getStandaloneLinkUrl(text) {
   const match = text.match(/^\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)$/i);
   if (!match) return text;
 

@@ -4,6 +4,10 @@ import { openEmojiPickerForReaction } from "../composer/emoji-picker.js";
 
 let nextReactionPickerId = 0;
 let reactionHoverTrackingBound = false;
+let touchRevealTimer = null;
+let touchRevealItem = null;
+
+const TOUCH_REACTION_REVEAL_DURATION = 3000;
 
 function bindReactionHoverTracking() {
   if (reactionHoverTrackingBound) return;
@@ -78,6 +82,31 @@ export function createMessageReactionControls(item) {
   tools.append(hoverSensor, pickerButton, reactions);
   renderMessageReactionList(item, tools);
   return tools;
+}
+
+export function revealMessageReactionPicker(item) {
+  if (!item?.querySelector(".message__reaction-picker")) return;
+
+  window.clearTimeout(touchRevealTimer);
+  touchRevealItem?.classList.remove("message--reaction-touch-revealed");
+  touchRevealItem = item;
+  item.classList.remove("message--reaction-button-dismissed");
+  item.classList.add("message--reaction-touch-revealed");
+
+  touchRevealTimer = window.setTimeout(() => {
+    touchRevealItem?.classList.remove("message--reaction-touch-revealed");
+    touchRevealItem = null;
+    touchRevealTimer = null;
+  }, TOUCH_REACTION_REVEAL_DURATION);
+}
+
+function clearTouchReactionReveal(item) {
+  item?.classList.remove("message--reaction-touch-revealed");
+  if (touchRevealItem !== item) return;
+
+  window.clearTimeout(touchRevealTimer);
+  touchRevealItem = null;
+  touchRevealTimer = null;
 }
 
 export function updateMessageReactionControls(item) {
@@ -178,6 +207,7 @@ function toggleMessageReaction(item, emoji) {
 }
 
 function selectMessageReaction(item, emoji) {
+  clearTouchReactionReveal(item);
   item?.classList.add("message--reaction-button-dismissed");
   toggleMessageReaction(item, emoji);
 }

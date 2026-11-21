@@ -42,6 +42,7 @@ function getReplyLabel(message) {
   if (message?.image || (Array.isArray(message?.images) && message.images.length)) {
     return "(Imagen)";
   }
+  if (message?.audio) return "(Audio)";
   return "";
 }
 

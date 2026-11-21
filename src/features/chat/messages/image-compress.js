@@ -7,6 +7,7 @@ import {
 import { hashImageFingerprint } from "../composer/chat-spam-guard.js";
 import { createForeignDocumentIcon } from "../../foreign-lucide-icon.js";
 import { enableHorizontalWheelScroll } from "./horizontal-wheel-scroll.js";
+import { wireChatAudioDucking } from "../../player/media/chat-audio-ducking.js";
 
 const pendingImageFingerprints = {
   main: [],
@@ -96,6 +97,7 @@ export function compressImageBase64(base64Str, maxWidth, maxHeight, quality, cal
 export function renderImagePreview(isOverlay) {
   const container = isOverlay ? dom.overlayImagePreview : dom.imagePreview;
   const images = isOverlay ? state.chat.pendingOverlayImage : state.chat.pendingImage;
+  const pendingAudio = isOverlay ? state.chat.pendingOverlayAudio : state.chat.pendingAudio;
   const messagesContainer = isOverlay ? dom.overlayMessages : dom.messages;
   const wasPinnedToBottom = isPinnedToBottom(messagesContainer);
 
@@ -103,8 +105,9 @@ export function renderImagePreview(isOverlay) {
   enableHorizontalWheelScroll(container);
 
   const pendingImages = Array.isArray(images) ? images.slice(0, 2) : [];
-  if (!pendingImages.length) {
+  if (!pendingImages.length && !pendingAudio) {
     container.hidden = true;
+    container.querySelectorAll("audio").forEach((audio) => audio.pause());
     container.replaceChildren();
     queuePinnedChatScrollSync(messagesContainer, isOverlay, wasPinnedToBottom);
     return;
@@ -113,6 +116,7 @@ export function renderImagePreview(isOverlay) {
   container.hidden = false;
 
   const documentRef = container.ownerDocument;
+  container.querySelectorAll("audio").forEach((audio) => audio.pause());
   container.replaceChildren();
   pendingImages.forEach((image, index) => {
     const item = documentRef.createElement("div");
@@ -134,12 +138,50 @@ export function renderImagePreview(isOverlay) {
     container.append(item);
   });
 
+  if (pendingAudio) {
+    const item = documentRef.createElement("div");
+    item.className = "image-preview-container__item image-preview-container__audio-item";
+
+    const details = documentRef.createElement("div");
+    details.className = "image-preview-container__audio-details";
+    const name = documentRef.createElement("span");
+    name.className = "image-preview-container__audio-name";
+    name.textContent = pendingAudio.name || "Audio adjunto";
+    const size = documentRef.createElement("span");
+    size.className = "image-preview-container__audio-size";
+    size.textContent = formatAudioFileSize(pendingAudio.size);
+    details.append(name, size);
+
+    const audio = documentRef.createElement("audio");
+    audio.controls = true;
+    audio.preload = "metadata";
+    audio.src = pendingAudio.previewUrl;
+    audio.setAttribute("aria-label", `Escuchar ${pendingAudio.name || "audio adjunto"}`);
+    wireChatAudioDucking(audio);
+
+    item.append(
+      details,
+      audio,
+      createRemoveButton(documentRef, "Quitar audio adjunto", "data-remove-audio", "true"),
+    );
+    container.append(item);
+  }
+
   hydrateImagePreviewIcons(container);
 
   container.querySelectorAll("[data-image-index]").forEach((button) => {
     button.addEventListener("click", () => {
       removePendingImage(isOverlay, Number.parseInt(button.dataset.imageIndex || "0", 10));
     });
+  });
+
+  container.querySelector("[data-remove-audio]")?.addEventListener("click", () => {
+    const stateKey = isOverlay ? "pendingOverlayAudio" : "pendingAudio";
+    const audio = state.chat[stateKey];
+    container.querySelectorAll("audio").forEach((element) => element.pause());
+    if (audio?.previewUrl) URL.revokeObjectURL(audio.previewUrl);
+    state.chat[stateKey] = null;
+    renderImagePreview(isOverlay);
   });
 
   queuePinnedChatScrollSync(messagesContainer, isOverlay, wasPinnedToBottom);
@@ -158,13 +200,31 @@ function createRemoveButton(documentRef, label, dataAttribute, index) {
   return button;
 }
 
-export function clearPendingImage(isOverlay) {
-  if (isOverlay) {
-    state.chat.pendingOverlayImage = [];
+function formatAudioFileSize(size) {
+  const megabytes = size / (1024 * 1024);
+  return megabytes < 1
+    ? `${Math.max(1, Math.round(size / 1024))} KB`
+    : `${megabytes.toFixed(1)} MB`;
+}
+
+export function clearPendingImage(isOverlay, expectedImages = null) {
+  const stateKey = isOverlay ? "pendingOverlayImage" : "pendingImage";
+  const fingerprintKey = isOverlay ? "overlay" : "main";
+  if (expectedImages === null) {
+    state.chat[stateKey] = [];
+    pendingImageFingerprints[fingerprintKey] = [];
   } else {
-    state.chat.pendingImage = [];
+    const sentImages = Array.isArray(expectedImages)
+      ? expectedImages.filter(Boolean)
+      : expectedImages
+        ? [expectedImages]
+        : [];
+    const currentImages = state.chat[stateKey];
+    const retainedImages = currentImages.filter((image) => !sentImages.includes(image));
+    pendingImageFingerprints[fingerprintKey] = pendingImageFingerprints[fingerprintKey]
+      .filter((_, index) => !sentImages.includes(currentImages[index]));
+    state.chat[stateKey] = retainedImages;
   }
-  pendingImageFingerprints[isOverlay ? "overlay" : "main"] = [];
   renderImagePreview(isOverlay);
 }
 

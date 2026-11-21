@@ -68,7 +68,7 @@ function wireDropTarget(form, input, isOverlay) {
     const payload = readDropPayload(event.dataTransfer);
     form.classList.remove("message-form--drag-hover");
     if (canAcceptDrop(event.dataTransfer, hasBlockingDialog)) event.preventDefault();
-    if (!payload.files.length && !payload.urls.length && !payload.text) return;
+    if (!payload.files.length && !payload.audioFiles?.length && !payload.urls.length && !payload.text) return;
 
     applyDropPayload(payload, isOverlay, input);
   });

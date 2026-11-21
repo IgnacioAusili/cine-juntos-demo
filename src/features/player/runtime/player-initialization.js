@@ -9,6 +9,7 @@ import { setVideoStatus } from "../media/player-video-source.js";
 import { clearSlowLoadPromptTracking } from "../media/player-media.js";
 import { playerRuntimeState } from "./player-runtime-state.js";
 import { resetSyncControlCooldown, readPersistedVolume, syncPlayerControls } from "../controls/player-control-actions.js";
+import { getVideoVolumeForControls, setVideoVolumeFromControls } from "../media/chat-audio-ducking.js";
 
 const PLAYER_CONTROL_STYLES = new Set(["line"]);
 
@@ -26,10 +27,10 @@ export function initializePlayer() {
   clearSlowLoadPromptTracking();
   const persistedVolume = readPersistedVolume();
   if (persistedVolume !== null) {
-    dom.videoPlayer.volume = persistedVolume;
+    setVideoVolumeFromControls(persistedVolume);
     if (persistedVolume > 0) playerRuntimeState.lastAudibleVolume = persistedVolume;
-  } else if (dom.videoPlayer.volume > 0) {
-    playerRuntimeState.lastAudibleVolume = dom.videoPlayer.volume;
+  } else if (getVideoVolumeForControls() > 0) {
+    playerRuntimeState.lastAudibleVolume = getVideoVolumeForControls();
   }
   setVideoStatus("empty", "Sin contenido");
   configureRateSelectMenu({ hideSeekTooltip });

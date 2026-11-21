@@ -16,9 +16,8 @@
     border-color 0.18s;
 }
 
-.player-frame[data-control-style="line"] .player-controls-bar .video-control-button > svg,
-.player-frame[data-control-style="line"] .player-controls-bar .player-rate-select__trigger {
-  --player-player-control-line-layout-player-rate-select-trigger-transition: top 0.1s ease;
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button > svg {
+  --player-player-control-line-layout-video-control-icon-transition: top 0.1s ease;
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button > .video-control-button__cooldown {
@@ -32,9 +31,8 @@
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button:not(:disabled):is(:hover, :focus-visible) > svg,
-.player-frame[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > svg,
-.player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within) .player-rate-select__trigger {
-  --player-player-control-line-layout-player-rate-select-trigger-top: -1px;
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > svg {
+  --player-player-control-line-layout-video-control-icon-top: -1px;
 }
 
 [data-control-style="line"] .player-controls-bar .video-control-button:not(:disabled):is(:hover, :focus-visible) > .video-control-button__cooldown,
@@ -49,10 +47,6 @@
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select::after {
   --player-player-control-line-layout-player-select-right: 4px;
-}
-
-.player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within)::after {
-  --player-player-control-line-layout-player-select-top: calc(50% - 1px);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select select {
@@ -115,11 +109,15 @@
     var(--player-player-control-line-layout-video-control-button-transition);
 }
 
-.player-frame[data-control-style="line"] .player-controls-bar .video-control-button > svg,
-.player-frame[data-control-style="line"] .player-controls-bar .player-rate-select__trigger {
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button > svg {
   position: relative;
   top: 0;
-  transition: var(--player-player-control-line-layout-player-rate-select-trigger-transition);
+  transition: var(--player-player-control-line-layout-video-control-icon-transition);
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .player-rate-select__content {
+  transform: translateY(0);
+  transition: transform 0.1s ease;
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button > .video-control-button__cooldown {
@@ -137,9 +135,12 @@
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button:not(:disabled):is(:hover, :focus-visible) > svg,
-.player-frame[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > svg,
-.player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within) .player-rate-select__trigger {
-  top: var(--player-player-control-line-layout-player-rate-select-trigger-top);
+.player-frame[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > svg {
+  top: var(--player-player-control-line-layout-video-control-icon-top);
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within) .player-rate-select__content {
+  transform: translateY(-1px);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button--primary {
@@ -200,6 +201,12 @@
   transform: none;
 }
 
+:root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing .player-rate-select__content,
+:root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:hover .player-rate-select__content,
+:root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:focus-within .player-rate-select__content {
+  transform: none;
+}
+
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing::after,
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:hover::after,
 .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:focus-within::after {
@@ -210,10 +217,6 @@
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select::after {
   right: var(--player-player-control-line-layout-player-select-right);
-}
-
-.player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within)::after {
-  top: var(--player-player-control-line-layout-player-select-top);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-select select {

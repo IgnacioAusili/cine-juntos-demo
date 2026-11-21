@@ -1,6 +1,6 @@
 import { dom } from "../../../core/dom.js";
 import { state, getDisplayName, getTransportNow, logEvent } from "../../../core/state.js";
-import { replaceEmojiShortcodes } from "../../../core/utils.js";
+import { getChatAudioMimeType, MAX_CHAT_AUDIO_SIZE_BYTES, replaceEmojiShortcodes } from "../../../core/utils.js";
 import { createRandomId } from "../../../core/random-id.js";
 import { setSyncStatus } from "../../session/session-ui.js";
 import { markParticipantActive } from "../../presence/index.js";
@@ -15,8 +15,11 @@ import { getMessageCharLimit, getSpamCooldownRemaining, registerMessageForSpamCh
 import { autoResizeMessageInput } from "./chat-input-layout.js";
 import { getRichEditorTextLength } from "./chat-rich-editor.js";
 import { getLeadingTimecodeSeconds } from "../messages/chat-timecode-links.js";
+import { addPendingChatAudio, clearPendingChatAudio } from "../messages/chat-audio.js";
 
-export function sendMessage(text, attachedImage) {
+const pendingSubmissions = new WeakSet();
+
+export function sendMessage(text, attachedImage, attachedAudio = null) {
   if (!state.session.activeRoom || !state.session.transport) {
     setSyncStatus("Primero entra a una sala.");
     logEvent("chat", "Mensaje no enviado: falta sala.");
@@ -57,6 +60,11 @@ export function sendMessage(text, attachedImage) {
   }
 
   markParticipantActive(state.session.clientId, message.name);
+  if (attachedAudio) {
+    setSyncStatus("Subiendo audio al chat…");
+    return uploadAndSendAudio(message, attachedAudio, state.session.transport);
+  }
+
   state.session.transport.sendMessage(message).catch((error) => {
     console.error(error);
     logEvent("error", `No se pudo enviar mensaje: ${error.message || error}`);
@@ -69,15 +77,49 @@ export function sendMessage(text, attachedImage) {
   return true;
 }
 
-export function submitMessageFrom(input) {
+async function uploadAndSendAudio(message, attachedAudio, transport) {
+  try {
+    if (!attachedAudio.file || attachedAudio.size > MAX_CHAT_AUDIO_SIZE_BYTES) {
+      throw new Error("El audio supera el límite de 10 MB.");
+    }
+    if (typeof transport.uploadAudio !== "function") {
+      throw new Error("El almacenamiento de audio no está disponible para esta sala.");
+    }
+
+    const uploadedAudio = await transport.uploadAudio(attachedAudio.file, message.id);
+    if (!uploadedAudio?.url) throw new Error("No se pudo guardar el audio.");
+    message.audio = {
+      url: uploadedAudio.url,
+      name: attachedAudio.name,
+      type: attachedAudio.type,
+      size: attachedAudio.size,
+    };
+    await transport.sendMessage(message);
+    if (transport.mode === "local") renderMessage(message);
+    clearReplyTarget();
+    logEvent("chat:send", `Audio enviado por ${message.name}.`);
+    setSyncStatus("");
+    return true;
+  } catch (error) {
+    console.error(error);
+    logEvent("error", `No se pudo enviar el audio: ${error.message || error}`);
+    setSyncStatus(error.message || "No se pudo enviar el audio.");
+    return false;
+  }
+}
+
+export async function submitMessageFrom(input) {
+  if (pendingSubmissions.has(input)) return;
   const isOverlay = input === dom.overlayMessageInput;
   logMobileInteraction("submit:start", input, { isOverlay, triggerActiveElement: document.activeElement?.id || null });
   normalizeEmojiShortcodesInput(input);
   const text = input.value.trim();
+  const submittedInputValue = input.value;
   const img = isOverlay ? state.chat.pendingOverlayImage : state.chat.pendingImage;
+  const audio = isOverlay ? state.chat.pendingOverlayAudio : state.chat.pendingAudio;
   const hasImages = Array.isArray(img) ? img.length > 0 : Boolean(img);
 
-  if (!text && !hasImages) {
+  if (!text && !hasImages && !audio) {
     logMobileInteraction("submit:ignored-empty", input, { isOverlay });
     return;
   }
@@ -101,25 +143,32 @@ export function submitMessageFrom(input) {
   if (
     state.session.activeRoom &&
     state.session.transport &&
-    !registerMessageForSpamCheck(text, img)
+    !registerMessageForSpamCheck(text, img, audio)
   ) {
     if (!isMobileLayout()) focusChatInput(input);
     return;
   }
 
-  const wasQueued = sendMessage(text, img);
+  pendingSubmissions.add(input);
+  let wasQueued = false;
+  try {
+    wasQueued = await sendMessage(text, img, audio);
+  } finally {
+    pendingSubmissions.delete(input);
+  }
   if (!wasQueued) {
     logMobileInteraction("submit:not-queued", input, { isOverlay });
     return;
   }
 
-  input.value = "";
+  if (input.value === submittedInputValue) input.value = "";
   updateCharCounter(input, isOverlay);
   if (isOverlay) {
-    clearPendingImage(true);
+    clearPendingImage(true, img);
   } else {
-    clearPendingImage(false);
+    clearPendingImage(false, img);
   }
+  clearPendingChatAudio(isOverlay, audio);
   completeAutoOpenedChatResponse(isOverlay);
   autoResizeMessageInput(input);
   if (!isMobileLayout()) {
@@ -136,8 +185,8 @@ export function handlePasteEvent(event, isOverlay) {
   if (Array.isArray(pending) && pending.length >= 2) {
     if (Array.from(items).some((item) => item.type.indexOf("image") !== -1)) {
       event.preventDefault();
+      return;
     }
-    return;
   }
 
   for (const item of items) {
@@ -145,6 +194,12 @@ export function handlePasteEvent(event, isOverlay) {
       event.preventDefault();
       const file = item.getAsFile();
       if (file) addPendingImageFile(file, isOverlay);
+      break;
+    }
+    const file = item.getAsFile();
+    if (file && getChatAudioMimeType(file)) {
+      event.preventDefault();
+      addPendingChatAudio(file, isOverlay);
       break;
     }
   }
