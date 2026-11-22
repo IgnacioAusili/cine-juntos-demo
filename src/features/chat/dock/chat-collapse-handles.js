@@ -33,11 +33,15 @@ export function syncExternalChatCollapseHandleOffset() {
   if ((dom.sessionView.dataset.chatDock || "right") !== "bottom") {
     const isRightDock = dom.sessionView.dataset.chatDock === "right";
     const isExpanded = !dom.sessionView.classList.contains('session-view--chat-collapsed');
+    const isMobileLandscapeRightDockViewport =
+      isRightDock
+      && window.matchMedia("(hover: none) and (pointer: coarse) and (orientation: landscape)").matches;
     const chatHeader = dom.chatArea.querySelector(".chat-tools");
     const chatRect = dom.chatArea.getBoundingClientRect();
     const isHeaderAnchoredLayout = Boolean(
       isRightDock
         && isExpanded
+        && !isMobileLandscapeRightDockViewport
         && shouldAnchorChatCollapseHandleInHeader({
           workspace: dom.workspace,
           chatArea: dom.chatArea,
@@ -89,12 +93,11 @@ export function syncExternalChatCollapseHandleOffset() {
       dom.sessionView.style.removeProperty("--chat-right-collapse-handle-size");
     }
 
-    const isMobileRightDock =
-      isRightDock
-      && isStackedSessionLayout();
+    const isMobileRightDock = isRightDock
+      && (isStackedSessionLayout() || isMobileLandscapeRightDockViewport);
     const isPortraitMobileRightDock =
       isMobileRightDock
-      && !isMobileLandscapeRightDock();
+      && !isMobileLandscapeRightDockViewport;
     if (isMobileRightDock && dom.videoArea) {
       const workspaceRect = dom.workspace.getBoundingClientRect();
       const videoRect = dom.videoArea.getBoundingClientRect();

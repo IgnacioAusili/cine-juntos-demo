@@ -1,4 +1,4 @@
-# ![Cine Juntos — Mirar, chatear y compartir.](docs/readme-header.svg)
+# ![Cine Juntos — Mirar, chatear y compartir](docs/readme-header.svg)
 
 Cine Juntos nace como un proyecto de código abierto (open source) que propone una de tantas formas de ofrecer un espacio en el que distintas personas puedan compartir videos, ver lo mismo en tiempo real y conversar mientras lo ven, a través de una plataforma web.
 
@@ -12,13 +12,13 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 
 ![Portada de Cine Juntos](docs/screenshots/lobby.gif)
 
-![Reproductor de video y chat dentro de una sala](docs/screenshots/sala.png)
+![Sala de Cine Juntos sin contenido](docs/screenshots/sala-fila-mas-ancha.png) ![Sala de Cine Juntos con un video](docs/screenshots/sala_con_video-fila-mas-ancha.png)
 
-![Cine Juntos en un iPhone 15](docs/screenshots/movil.png) ![Cine Juntos en un iPad Pro de 11 pulgadas](docs/screenshots/tablet.png)
+&emsp;&nbsp;![Cine Juntos en un móvil](docs/screenshots/lobby_movil.gif) ![Sala de Cine Juntos en un móvil](docs/screenshots/sala_movil.png)
 
-![Diálogo que pregunta si se quiere retomar el video desde el tiempo guardado](docs/screenshots/dialogo-retomar.png) ![Mensaje de chat con una imagen adjunta](docs/screenshots/chat-imagen.png)
+![Sala de Cine Juntos en una pantalla horizontal](docs/screenshots/sala_horizontal.png)
 
-![Respuesta que cita el mensaje con la imagen y muestra emojis](docs/screenshots/chat-respuesta.png) ![Mensaje con formato de cita y conversación con emojis](docs/screenshots/chat-cita-emojis.png)
+![Chat con un mensaje citado y reacciones con emojis](docs/screenshots/chat-cita-emojis.png)
 
 ## Cómo usarla
 

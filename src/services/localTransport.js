@@ -16,14 +16,36 @@ export function createLocalTransport(roomCode, firebaseError = null) {
   let heartbeat = null;
   let messageHandler = null;
   let storageHandler = null;
+  let relaySource = null;
+  let relayReady = false;
+  let relayFailureLogged = false;
   let localMembers = readLocalMembers(roomCode);
+
+  const relayPacket = (packet) => {
+    if (!relayReady) return Promise.resolve();
+    const url = new URL("/__local-relay", window.location.origin);
+    url.searchParams.set("room", roomCode);
+    url.searchParams.set("client", state.session.clientId);
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(packet),
+    }).then((response) => {
+      if (!response.ok) throw new Error(`Servidor local respondió ${response.status}.`);
+    }).catch((error) => {
+      if (!relayFailureLogged) {
+        relayFailureLogged = true;
+        logEvent("local", `Se perdió el puente entre navegadores: ${error.message || error}.`);
+      }
+    });
+  };
 
   const renderLocalMembers = () => {
     handlers.onMembers?.(localMembers);
   };
 
   const publishLocalMember = (requestRoster) => {
-    const member = postLocalMember(channel, storageKey, memberKey, requestRoster);
+    const member = postLocalMember(channel, storageKey, memberKey, requestRoster, relayPacket);
     localMembers[member.id] = member;
     renderLocalMembers();
   };
@@ -90,6 +112,37 @@ export function createLocalTransport(roomCode, firebaseError = null) {
       channel?.addEventListener("message", messageHandler);
       window.addEventListener("storage", storageHandler);
 
+      if (window.CINE_JUNTOS_LOCAL_RELAY && "EventSource" in window) {
+        const relayUrl = new URL("/__local-relay", window.location.origin);
+        relayUrl.searchParams.set("room", roomCode);
+        relayUrl.searchParams.set("client", state.session.clientId);
+        relayUrl.searchParams.set("name", getDisplayName());
+        relaySource = new EventSource(relayUrl);
+        relaySource.onopen = () => {
+          relayReady = true;
+          relayFailureLogged = false;
+          handlers.onConnection?.("local", "Modo local compartido");
+          handlers.onStatus?.("Puente local activo; la sala se comparte entre navegadores.");
+          logEvent("local", "Puente local entre navegadores conectado.");
+          publishLocalMember(false);
+        };
+        relaySource.onmessage = (event) => {
+          try {
+            receive(JSON.parse(event.data));
+          } catch (error) {
+            logEvent("error", `Evento del puente local inválido: ${error.message || error}.`);
+          }
+        };
+        relaySource.onerror = () => {
+          const wasReady = relayReady;
+          relayReady = false;
+          if (wasReady) {
+            handlers.onStatus?.("El puente local se desconectó; esperando al servidor local.");
+            logEvent("local", "Puente local entre navegadores desconectado.");
+          }
+        };
+      }
+
       publishLocalMember(true);
       heartbeat = window.setInterval(() => {
         publishLocalMember(false);
@@ -100,11 +153,11 @@ export function createLocalTransport(roomCode, firebaseError = null) {
       return { messages: [], hasMore: false };
     },
     async sendState(payload) {
-      postLocalEvent(channel, storageKey, "state", payload);
+      await postLocalEvent(channel, storageKey, "state", payload, relayPacket);
       logEvent("local", `Estado enviado: ${payload.action}.`);
     },
     async sendMessage(payload) {
-      postLocalEvent(channel, storageKey, "message", payload);
+      await postLocalEvent(channel, storageKey, "message", payload, relayPacket);
       logEvent("local", "Mensaje enviado.");
     },
     async uploadAudio(file) {
@@ -125,7 +178,7 @@ export function createLocalTransport(roomCode, firebaseError = null) {
       const userId = state.session.clientId;
       const nextEmoji = message.reactions?.[userId] === emoji ? null : emoji;
       const reaction = { userId, emoji: nextEmoji };
-      postLocalEvent(channel, storageKey, "message-reaction", { id: messageId, reaction });
+      await postLocalEvent(channel, storageKey, "message-reaction", { id: messageId, reaction }, relayPacket);
       handlers.onMessageUpdated?.({ id: messageId, reaction });
       logEvent("local", "Reacción de mensaje actualizada.");
     },
@@ -136,17 +189,19 @@ export function createLocalTransport(roomCode, firebaseError = null) {
       publishLocalMember(false);
     },
     async close() {
-      if (heartbeat) window.clearTimeout(heartbeat);
+      if (heartbeat) window.clearInterval(heartbeat);
       if (messageHandler) channel?.removeEventListener("message", messageHandler);
       if (storageHandler) window.removeEventListener("storage", storageHandler);
       localStorage.removeItem(memberKey);
-      postLocalEvent(channel, storageKey, "member-left", { id: state.session.clientId });
+      await postLocalEvent(channel, storageKey, "member-left", { id: state.session.clientId }, relayPacket);
+      relayReady = false;
+      relaySource?.close();
       channel?.close();
     },
   };
 }
 
-function postLocalEvent(channel, storageKey, kind, payload) {
+function postLocalEvent(channel, storageKey, kind, payload, relayPacket = null) {
   const packet = {
     id: createRandomId(),
     kind,
@@ -160,6 +215,7 @@ function postLocalEvent(channel, storageKey, kind, payload) {
   if (!channel || !inlineAudioMessage) {
     localStorage.setItem(storageKey, JSON.stringify(packet));
   }
+  return relayPacket?.(packet) || Promise.resolve();
 }
 
 function readFileAsDataUrl(file) {
@@ -171,12 +227,12 @@ function readFileAsDataUrl(file) {
   });
 }
 
-function postLocalMember(channel, storageKey, memberKey, requestRoster) {
+function postLocalMember(channel, storageKey, memberKey, requestRoster, relayPacket) {
   const member = writeLocalMember(memberKey);
   postLocalEvent(channel, storageKey, "member", {
     ...member,
     requestRoster,
-  });
+  }, relayPacket);
   return member;
 }
 

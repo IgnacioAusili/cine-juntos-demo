@@ -14,5 +14,5 @@
   <text x="52" y="38" fill="#f1f1f1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" textLength="60" lengthAdjust="spacingAndGlyphs">Cine</text>
   <text x="122" y="38" fill="#ffb66b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">Juntos</text>
   <path d="M234 15v24" stroke="#777" stroke-width="1" />
-  <text x="248" y="32" fill="#a4a4a4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Mirar, chatear y compartir.</text>
+  <text x="248" y="32" fill="#a4a4a4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Mirar, chatear y compartir</text>
 </svg>

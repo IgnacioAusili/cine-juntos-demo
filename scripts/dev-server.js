@@ -44,6 +44,116 @@ const mimeTypes = {
   ".webm": "video/webm",
 };
 
+const LOCAL_RELAY_MAX_BODY_BYTES = 15 * 1024 * 1024;
+const LOCAL_RELAY_STALE_MEMBER_TIMEOUT_MS = 35 * 1000;
+const localRelayRooms = new Map();
+
+function getLocalRelayRoom(roomCode, create = false) {
+  if (!localRelayRooms.has(roomCode) && create) localRelayRooms.set(roomCode, new Map());
+  return localRelayRooms.get(roomCode);
+}
+
+function sendLocalRelayPacket(response, packet) {
+  if (response.destroyed || response.writableEnded) return;
+  response.write(`data: ${JSON.stringify(packet)}\n\n`);
+}
+
+function broadcastLocalRelayPacket(roomCode, packet, excludedClientId = "") {
+  const members = getLocalRelayRoom(roomCode);
+  if (!members) return;
+  members.forEach((member, clientId) => {
+    if (clientId !== excludedClientId) sendLocalRelayPacket(member.response, packet);
+  });
+}
+
+function handleLocalRelayStream(url, req, res) {
+  const roomCode = url.searchParams.get("room") || "";
+  const clientId = url.searchParams.get("client") || "";
+  const name = (url.searchParams.get("name") || "Invitado").slice(0, 40);
+  if (!/^[A-Z0-9]{1,12}$/i.test(roomCode) || !/^[\w-]{1,80}$/.test(clientId)) {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Invalid room or client");
+    return;
+  }
+
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream; charset=utf-8",
+    "Cache-Control": "no-cache, no-transform",
+    Connection: "keep-alive",
+    "X-Accel-Buffering": "no",
+  });
+  res.flushHeaders?.();
+  res.write(": connected\n\n");
+
+  const members = getLocalRelayRoom(roomCode, true);
+  const previous = members.get(clientId);
+  if (previous && previous.response !== res) previous.response.end();
+
+  const existingMembers = [...members.entries()].filter(([id]) => id !== clientId);
+  const member = { id: clientId, name, response: res, lastSeenAt: Date.now() };
+  members.set(clientId, member);
+
+  existingMembers.forEach(([, existing]) => {
+    sendLocalRelayPacket(res, {
+      kind: "member",
+      from: existing.id,
+      payload: { id: existing.id, name: existing.name, lastSeenAt: existing.lastSeenAt },
+    });
+  });
+  broadcastLocalRelayPacket(roomCode, {
+    kind: "member",
+    from: clientId,
+    payload: { id: clientId, name, lastSeenAt: member.lastSeenAt },
+  }, clientId);
+
+  res.on("close", () => {
+    if (members.get(clientId) !== member) return;
+    members.delete(clientId);
+    if (members.size === 0) localRelayRooms.delete(roomCode);
+    broadcastLocalRelayPacket(roomCode, {
+      kind: "member-left",
+      from: clientId,
+      payload: { id: clientId },
+      createdAt: Date.now(),
+    });
+  });
+}
+
+async function handleLocalRelayPost(url, req, res) {
+  const roomCode = url.searchParams.get("room") || "";
+  const clientId = url.searchParams.get("client") || "";
+  const members = getLocalRelayRoom(roomCode);
+  const member = members?.get(clientId);
+  if (!member) {
+    res.writeHead(409, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Local relay session is not connected");
+    return;
+  }
+
+  try {
+    const body = await readBody(req, LOCAL_RELAY_MAX_BODY_BYTES);
+    const packet = JSON.parse(body);
+    const allowedKinds = new Set(["state", "message", "message-reaction", "member", "member-left"]);
+    if (!packet || packet.from !== clientId || !allowedKinds.has(packet.kind)) {
+      res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Invalid relay packet");
+      return;
+    }
+    member.lastSeenAt = Date.now();
+    if (packet.kind === "member" && packet.payload?.id === clientId) {
+      member.name = String(packet.payload.name || member.name).slice(0, 40);
+      packet.payload.lastSeenAt = member.lastSeenAt;
+    }
+    broadcastLocalRelayPacket(roomCode, packet, clientId);
+    res.writeHead(204);
+    res.end();
+  } catch (error) {
+    const statusCode = error.code === "BODY_TOO_LARGE" ? 413 : 400;
+    res.writeHead(statusCode, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end(statusCode === 413 ? "Relay packet is too large" : "Invalid relay packet");
+  }
+}
+
 function setSecurityHeaders(res) {
   res.setHeader("Content-Security-Policy", csp);
   res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
@@ -56,23 +166,50 @@ function setSecurityHeaders(res) {
   res.setHeader("Expires", "0");
 }
 
-function readBody(req) {
-  return new Promise((resolve) => {
-    let body = "";
+function readBody(req, maximumBytes = 20_000) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let bodyBytes = 0;
+    let tooLarge = false;
     req.on("data", (chunk) => {
-      body += chunk;
-      if (body.length > 20_000) req.destroy();
+      if (tooLarge) return;
+      const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      bodyBytes += buffer.length;
+      if (bodyBytes > maximumBytes) {
+        tooLarge = true;
+        chunks.length = 0;
+        return;
+      }
+      chunks.push(buffer);
     });
-    req.on("end", () => resolve(body));
-    req.on("error", () => resolve(""));
+    req.on("end", () => {
+      if (tooLarge) {
+        const error = new Error("Request body is too large");
+        error.code = "BODY_TOO_LARGE";
+        reject(error);
+        return;
+      }
+      resolve(Buffer.concat(chunks).toString("utf8"));
+    });
+    req.on("error", reject);
   });
 }
 
 const server = http.createServer(async (req, res) => {
   setSecurityHeaders(res);
 
+  const requestUrl = new URL(req.url, "http://localhost");
+  if (requestUrl.pathname === "/__local-relay" && req.method === "GET") {
+    handleLocalRelayStream(requestUrl, req, res);
+    return;
+  }
+  if (requestUrl.pathname === "/__local-relay" && req.method === "POST") {
+    await handleLocalRelayPost(requestUrl, req, res);
+    return;
+  }
+
   if (req.method === "POST" && req.url === "/__client-log") {
-    const body = await readBody(req);
+    const body = await readBody(req).catch(() => "");
     try {
       const log = JSON.parse(body);
       const room = log.room ? ` room=${log.room}` : "";
@@ -113,7 +250,7 @@ const server = http.createServer(async (req, res) => {
       "Content-Type": "text/javascript; charset=utf-8",
       "Cache-Control": "no-store",
     });
-    res.end("window.CINE_JUNTOS_TERMINAL_LOGS = true;\n");
+    res.end("window.CINE_JUNTOS_TERMINAL_LOGS = true;\nwindow.CINE_JUNTOS_LOCAL_RELAY = true;\n");
     return;
   }
 
@@ -158,6 +295,25 @@ const server = http.createServer(async (req, res) => {
   }
   fs.createReadStream(resolved).pipe(res);
 });
+
+const localRelayHeartbeat = setInterval(() => {
+  const now = Date.now();
+  localRelayRooms.forEach((members, roomCode) => {
+    members.forEach((member, clientId) => {
+      if (now - member.lastSeenAt <= LOCAL_RELAY_STALE_MEMBER_TIMEOUT_MS) return;
+      members.delete(clientId);
+      member.response.end();
+      broadcastLocalRelayPacket(roomCode, {
+        kind: "member-left",
+        from: clientId,
+        payload: { id: clientId },
+        createdAt: now,
+      });
+    });
+    if (members.size === 0) localRelayRooms.delete(roomCode);
+  });
+}, 10_000);
+localRelayHeartbeat.unref();
 
 server.listen(port, () => {
   console.log(`Cine Juntos dev server: http://localhost:${port}`);

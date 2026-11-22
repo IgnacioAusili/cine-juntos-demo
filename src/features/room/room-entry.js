@@ -162,7 +162,7 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
     setInviteCopyFeedback(false);
     renderPresence();
     roomFeatures.resetRoomPlayerState();
-    updateUrlRoom(roomCode);
+    updateUrlRoom(roomCode, nextTransport.mode);
 
     showSession();
     roomFeatures.syncComponentAspectLayoutNow();

@@ -14,14 +14,17 @@ export function isRoomOperationCurrent(operationId) {
   return operationId === roomOperationId;
 }
 
-export function updateUrlRoom(roomCode) {
+export function updateUrlRoom(roomCode, transportMode) {
   const url = new URL(window.location.href);
   url.searchParams.set("room", roomCode);
+  if (transportMode === "local") url.searchParams.set("offline", "1");
+  else url.searchParams.delete("offline");
   window.history.replaceState({}, "", url);
 }
 
 export function clearUrlRoom() {
   const url = new URL(window.location.href);
   url.searchParams.delete("room");
+  url.searchParams.delete("offline");
   window.history.replaceState({}, "", url);
 }
