@@ -131,7 +131,9 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     const replyLabel =
       rawReplyLabel && !(rawReplyLabel.startsWith("data:image/") && rawReplyLabel.includes("base64,"))
         ? rawReplyLabel
-        : "(Imagen)";
+        : message.replyTo.audio
+          ? "(Audio)"
+          : "(Imagen)";
     const replyName = document.createElement("span");
     replyName.className = "message__reply-name";
     replyName.textContent = message.replyTo.name || "Invitado";
@@ -237,6 +239,8 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     item.classList.add("message--media-only");
     const mediaRow = document.createElement("div");
     mediaRow.className = 'message__media-row';
+    const mediaSwipeRow = document.createElement("div");
+    mediaSwipeRow.className = 'message__media-swipe-row';
     const hintWrapper = document.createElement("div");
     hintWrapper.className = 'message__swipe-reply-hint-wrapper';
     const hint = document.createElement("span");
@@ -247,9 +251,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
 
     const mediaStrip = appendMessageMedia(mediaRow, messageImages, true);
     if (messageAudio) appendMessageAudio(mediaRow, messageAudio);
-    mediaRow.append(hintWrapper);
     if (shouldRenderAuthorName || tsBtn) item.append(meta);
-    item.append(mediaRow);
 
     const timeAnchor = document.createElement("div");
     timeAnchor.className = 'message__time-anchor';
@@ -259,12 +261,17 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     timeAnchor.append(time);
     reactionTimeAnchor = timeAnchor;
     mediaRow.append(timeAnchor);
+    mediaSwipeRow.append(mediaRow, hintWrapper);
+    item.append(mediaSwipeRow);
 
     const replyInput = container === dom.overlayMessages ? dom.overlayMessageInput : dom.messageInput;
-    wireMessageInteractions(mediaStrip || mediaRow, message, hint, {
+    const swipeTarget = mediaStrip || mediaRow;
+    const swipeCompanions = [meta];
+    if (!swipeTarget.contains(timeAnchor)) swipeCompanions.push(timeAnchor);
+    wireMessageInteractions(swipeTarget, message, hint, {
       setReplyTarget,
       replyInput,
-      companions: [meta, timeAnchor],
+      companions: swipeCompanions,
       interactionTarget: item,
       interactionBand: item,
       allowSwipeInsideBubble: true,

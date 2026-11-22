@@ -1,10 +1,10 @@
 .message__reply {
   --chat-message-reply-gap: 1px;
   --chat-message-reply-margin-bottom: 5px;
-  --chat-message-reply-border-left: 2px solid var(--white-alpha-28);
+  --chat-message-reply-border-left: 2px solid var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
   --chat-message-reply-border-radius: 5px 5px 0 5px;
   --chat-message-reply-line-height: 1.25;
-  --chat-message-reply-padding: 3px 7px;
+  --chat-message-reply-padding: 2px 7px 4px;
   --chat-message-reply-transition: background 0.15s ease, border-color 0.15s ease;
 }
 
@@ -15,6 +15,7 @@
 
 .message__reply-body {
   --chat-message-reply-body-font-size: 0.74rem;
+  --chat-message-reply-body-line-height: 1.45;
 }
 
 .reply-quote-mark {
@@ -30,7 +31,7 @@
 }
 
 .message.message--mine .message__reply {
-  --chat-message-reply-border-left-2: 2px solid var(--white-alpha-28);
+  --chat-message-reply-border-left-2: 2px solid var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
   --chat-message-reply-border-radius-2: 5px 5px 0 5px;
 }
 
@@ -70,6 +71,7 @@
 
 .message__reply-body {
   font-size: var(--chat-message-reply-body-font-size);
+  line-height: var(--chat-message-reply-body-line-height);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -122,9 +124,9 @@
 
 .message__reply:hover {
   background: var(--chat-message-reply-background);
-  border-left-color: var(--accent-2);
+  border-left-color: var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
 }
 
 .message.message--mine .message__reply:hover {
-  border-left-color: var(--accent-2);
+  border-left-color: var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
 }

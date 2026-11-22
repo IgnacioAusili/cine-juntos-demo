@@ -3,8 +3,9 @@ import { LAST_ROOM_KEY } from "../../core/state.js";
 import {
   ROOM_CREATE_ATTEMPT_LIMIT,
   ROOM_CREATE_ATTEMPT_WINDOW_MS,
-  normalizeRoomCode,
-} from "../../core/utils.js";
+  ROOM_CREATION_RATE_LIMIT_ENABLED,
+} from "../../core/anti-spam-config.js";
+import { normalizeRoomCode } from "../../core/utils.js";
 
 const ROOM_CREATE_ATTEMPTS_KEY = "cine-juntos-room-create-attempts";
 
@@ -85,6 +86,8 @@ export function resetRoomEntryButtons() {
 }
 
 export function consumeRoomCreationAttempt() {
+  if (!ROOM_CREATION_RATE_LIMIT_ENABLED) return true;
+
   const now = Date.now();
   let attempts;
   try {

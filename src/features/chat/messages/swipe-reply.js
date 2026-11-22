@@ -8,6 +8,7 @@ export function createSwipeReply(
   const swipeTargets = [bubble, ...companions].filter(Boolean);
   const defaultCaptureTarget = pointerCaptureTarget || bubble;
   let activeCaptureTarget = defaultCaptureTarget;
+  const messageItem = bubble.closest(".message");
   // El rail reservado por el layout permite deslizar sin que la burbuja toque el borde.
   const THRESHOLD = 34, MAX_DRAG = 48, LOCK_DIST = 10, V_BIAS = 12;
   const RESTORE_MS = 340, EPS = 2;
@@ -16,7 +17,8 @@ export function createSwipeReply(
   // mensaje. Todo el cálculo del gesto usa esta misma dirección para que los
   // umbrales, la animación y la flecha permanezcan sincronizados.
   const swipeDirection = 1;
-  const messageOnLeft = !(hint.closest(".message")?.classList.contains('message--mine') ?? false);
+  const isMediaSwipeRow = Boolean(hint.closest(".message__media-swipe-row"));
+  const messageOnLeft = isMediaSwipeRow || !(hint.closest(".message")?.classList.contains('message--mine') ?? false);
 
   let state = "idle", pointerId = null, tracking = false, directionLocked = false;
   let startX = 0, startY = 0, currentDx = 0, currentDy = 0;
@@ -107,6 +109,7 @@ export function createSwipeReply(
     pointerId = null;
     startX = startY = currentDx = currentDy = offset = progress = 0;
     animationCleanup = null;
+    messageItem?.classList.remove("message--reply-gesture-active");
     setState("idle");
   }
   function triggerReply() {
@@ -134,6 +137,7 @@ export function createSwipeReply(
     pointerId = event.pointerId;
     tracking = true;
     directionLocked = false;
+    messageItem?.classList.add("message--reply-gesture-active");
     startX = event.clientX;
     startY = event.clientY;
     currentDx = currentDy = offset = progress = 0;

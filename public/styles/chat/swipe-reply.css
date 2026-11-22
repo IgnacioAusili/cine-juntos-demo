@@ -150,10 +150,53 @@
   transform: var(--chat-swipe-reply-message-hint-transform-4);
 }
 
+/* La flecha queda fija en el rail mientras el audio y la hora se desplazan. */
+.message__media-swipe-row {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  isolation: isolate;
+}
+
+.message:not(.message--mine) .message__media-swipe-row > .message__swipe-reply-hint-wrapper,
+.message.message--mine .message__media-swipe-row > .message__swipe-reply-hint-wrapper {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin: 0;
+  flex: 0 0 auto;
+  align-self: auto;
+  order: 0;
+}
+
+.message:not(.message--mine) .message__media-swipe-row > .message__swipe-reply-hint-wrapper {
+  right: auto;
+  left: 0;
+}
+
+.message.message--mine .message__media-swipe-row > .message__swipe-reply-hint-wrapper {
+  right: auto;
+  left: 0;
+}
+
+.message__media-swipe-row > .message__swipe-reply-hint-wrapper > .message__swipe-reply-hint {
+  right: auto;
+  left: 0;
+  transform: translate(-13px, -50%) scale(0.72);
+}
+
 .message__bubble.message--swipe-ready + .message__swipe-reply-hint-wrapper .message__swipe-reply-hint {
   color: var(--accent-2);
 }
 
 .message__bubble.message--swipe-confirmed + .message__swipe-reply-hint-wrapper .message__swipe-reply-hint {
+  color: var(--accent-2);
+}
+
+.message__media-row.message--swipe-ready .message__swipe-reply-hint,
+.message__media-row.message--swipe-confirmed .message__swipe-reply-hint {
   color: var(--accent-2);
 }

@@ -2,11 +2,14 @@
 import { dom } from "../../../core/dom.js";
 import { state, logEvent } from "../../../core/state.js";
 import { openChatLinkInNewWindow } from "./chat-link-confirmation.js";
+import { openMediaPreviewTab } from "./media-preview-tab.js";
 
 let currentLinkHref = "";
 let currentQuoteSelection = null;
+let currentImageSource = "";
+let currentImageAlt = "";
 
-export function showMessageMenu(message, x, y, replyInput = null, linkHref = "") {
+export function showMessageMenu(message, x, y, replyInput = null, linkHref = "", imageSource = "", imageAlt = "") {
   if (dom.messageMenu.dataset.contextToggleBound !== "true") {
     dom.messageMenu.dataset.contextToggleBound = "true";
     dom.messageMenu.addEventListener("contextmenu", (event) => {
@@ -17,12 +20,17 @@ export function showMessageMenu(message, x, y, replyInput = null, linkHref = "")
   clearMessageMenuSourceState();
   state.chat.menuMessage = message;
   state.chat.menuReplyInput = replyInput;
-  currentLinkHref = getOpenableLinkHref(linkHref);
+  currentLinkHref = imageSource ? "" : getOpenableLinkHref(linkHref);
   currentQuoteSelection = getSelectedQuoteFragment(message, replyInput);
+  const renderedImage = getMessageMenuSource(message, replyInput)?.querySelector(".message__media");
+  currentImageSource = imageSource || renderedImage?.currentSrc || renderedImage?.src || "";
+  currentImageAlt = imageAlt || renderedImage?.alt || "Imagen adjunta";
   const quoteButton = dom.messageMenu.querySelector('[data-action="quote-selection"]');
   if (quoteButton) quoteButton.hidden = !currentQuoteSelection;
   const openLinkButton = dom.messageMenu.querySelector('[data-action="open-link"]');
   if (openLinkButton) openLinkButton.hidden = !currentLinkHref;
+  const openImageButton = dom.messageMenu.querySelector('[data-action="open-image"]');
+  if (openImageButton) openImageButton.hidden = !currentImageSource;
   const reactionButton = dom.messageMenu.querySelector('[data-action="react"]');
   if (reactionButton) reactionButton.hidden = Boolean(message.system);
   state.chat.messageMenuOpenedAt = Date.now();
@@ -41,6 +49,8 @@ export function hideMessageMenu() {
   state.chat.menuReplyInput = null;
   currentLinkHref = "";
   currentQuoteSelection = null;
+  currentImageSource = "";
+  currentImageAlt = "";
   dom.messageMenu.hidden = true;
 }
 
@@ -52,6 +62,17 @@ export function openMessageMenuLink() {
   if (!currentLinkHref) return;
   openChatLinkInNewWindow(currentLinkHref);
   hideMessageMenu();
+}
+
+export function openMessageMenuImage() {
+  if (!currentImageSource) return;
+  const opened = openMediaPreviewTab({
+    kind: "image",
+    src: currentImageSource,
+    title: currentImageAlt,
+    alt: currentImageAlt,
+  });
+  if (opened) hideMessageMenu();
 }
 
 function getOpenableLinkHref(value) {

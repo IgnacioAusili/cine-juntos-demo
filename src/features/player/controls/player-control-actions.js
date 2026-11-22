@@ -1,6 +1,12 @@
 import { dom } from "../../../core/dom.js";
 import { state, logEvent } from "../../../core/state.js";
 import { formatSeconds } from "../../../core/utils.js";
+import {
+  PLAYER_RATE_CONTROL_BURST_LIMIT,
+  PLAYER_RATE_CONTROL_BURST_WINDOW_MS,
+  PLAYER_RATE_CONTROL_COOLDOWN_ENABLED,
+  PLAYER_RATE_CONTROL_COOLDOWN_MS,
+} from "../../../core/anti-spam-config.js";
 import { setInsideChatVisible } from "../../chat/index.js";
 import { togglePageFullscreen } from "../fullscreen/fullscreen.js";
 import { getFiniteDuration, hasMediaForPlaybackControls } from "../media/player-media.js";
@@ -17,9 +23,6 @@ import {
 
 const PLAYER_VOLUME_STORAGE_KEY = "cine-juntos-player-volume";
 const COOLDOWN_REFRESH_INTERVAL_MS = 250;
-const RATE_CONTROL_BURST_WINDOW_MS = 1000;
-const RATE_CONTROL_BURST_LIMIT = 3;
-const SYNC_CONTROL_COOLDOWN_MS = 30000;
 const KEYBOARD_SEEK_STEP_SECONDS = 10;
 const KEYBOARD_VOLUME_STEP = 0.05;
 const MOBILE_PLAYER_CONTROLS_QUERY = "(max-width: 980px) and (hover: none) and (pointer: coarse)";
@@ -79,29 +82,32 @@ function getSyncControlCooldownState(kind) {
 }
 
 export function isSyncControlCoolingDown(kind, now = Date.now()) {
+  if (!PLAYER_RATE_CONTROL_COOLDOWN_ENABLED) return false;
   const { untilKey } = getSyncControlCooldownState(kind);
   return now < Number(state.player[untilKey] || 0);
 }
 
 function getSyncControlCooldownSeconds(kind, now = Date.now()) {
+  if (!PLAYER_RATE_CONTROL_COOLDOWN_ENABLED) return 0;
   const { untilKey } = getSyncControlCooldownState(kind);
   return Math.max(1, Math.ceil((Number(state.player[untilKey] || 0) - now) / 1000));
 }
 
 export function registerSyncControlPress(kind, now = Date.now()) {
+  if (!PLAYER_RATE_CONTROL_COOLDOWN_ENABLED) return;
   const { pressTimesKey } = getSyncControlCooldownState(kind);
   const pressTimes = (state.player[pressTimesKey] || [])
-    .filter((pressedAt) => now - pressedAt <= RATE_CONTROL_BURST_WINDOW_MS);
+    .filter((pressedAt) => now - pressedAt <= PLAYER_RATE_CONTROL_BURST_WINDOW_MS);
   pressTimes.push(now);
   state.player[pressTimesKey] = pressTimes;
-  if (pressTimes.length >= RATE_CONTROL_BURST_LIMIT) {
+  if (pressTimes.length >= PLAYER_RATE_CONTROL_BURST_LIMIT) {
     activateSyncControlCooldown(kind, now);
   }
 }
 
 function activateSyncControlCooldown(kind, now = Date.now()) {
   const { pressTimesKey, untilKey, timeoutKey } = getSyncControlCooldownState(kind);
-  state.player[untilKey] = now + SYNC_CONTROL_COOLDOWN_MS;
+  state.player[untilKey] = now + PLAYER_RATE_CONTROL_COOLDOWN_MS;
   state.player[pressTimesKey] = [];
   window.clearInterval(state.player[timeoutKey]);
   state.player[timeoutKey] = window.setInterval(() => {

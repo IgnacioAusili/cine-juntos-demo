@@ -2,6 +2,7 @@ import { dom } from "../../core/dom.js";
 import { tooltipState } from "./tooltip-state.js";
 import { state } from "../../core/state.js";
 import { setTooltipChromeTransition } from "./tooltip-bubble-chrome.js";
+import { getTooltipAnchorRect } from "./tooltip-anchor-geometry.js";
 import { TOOLTIP_ANCHOR_SELECTOR, TOOLTIP_VIEWPORT_PADDING, TOOLTIP_GAP, TOOLTIP_BORDER_WIDTH_PX, TOOLTIP_RADIUS_PX, TOOLTIP_TAIL_WIDTH_PX, TOOLTIP_TAIL_HEIGHT_PX, TOOLTIP_SHOW_DELAY_MS, HELP_TOOLTIP_SHOW_DELAY_MS, PRESENCE_TOOLTIP_SHOW_DELAY_MS, TOOLTIP_HIDE_ANIMATION_MS } from "./tooltip-constants.js";
 
 
@@ -74,29 +75,6 @@ export function getTooltipContext(target) {
 export function getTooltipAnchor(source) {
   if (source.classList?.contains('chat-area__collapse-icon-anchor')) return source;
   return source.closest?.(TOOLTIP_ANCHOR_SELECTOR) || source;
-}
-
-function getTooltipAnchorRect(anchor) {
-  const anchorRect = anchor.getBoundingClientRect();
-  if (!anchor.classList?.contains("presence-pill")) return anchorRect;
-
-  const visibleParts = [...anchor.querySelectorAll('.presence-pill__dot, .presence-pill__self-label, #participantCount, #overlayParticipantCount')]
-    .map((part) => part.getBoundingClientRect())
-    .filter((rect) => rect.width > 0 && rect.height > 0);
-  if (!visibleParts.length) return anchorRect;
-
-  const top = Math.min(...visibleParts.map((rect) => rect.top));
-  const right = Math.max(...visibleParts.map((rect) => rect.right));
-  const bottom = Math.max(...visibleParts.map((rect) => rect.bottom));
-  const left = Math.min(...visibleParts.map((rect) => rect.left));
-  return {
-    top,
-    right,
-    bottom,
-    left,
-    width: right - left,
-    height: bottom - top,
-  };
 }
 
 export function isButtonTooltipContext(context) {

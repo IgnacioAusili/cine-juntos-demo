@@ -4,7 +4,7 @@ import {
   getDisplayName,
   logEvent,
 } from "../../core/state.js";
-import { MAX_ROOM_PARTICIPANTS } from "../../core/utils.js";
+import { MAX_ROOM_PARTICIPANTS } from "../../core/anti-spam-config.js";
 import { createTransport } from "../../services/transportFactory.js";
 import {
   renderMembers,

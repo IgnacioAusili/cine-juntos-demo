@@ -14,6 +14,10 @@ export function wireTooltipEvents() {
     if (tooltipState.suppressRestoredPointerover) {
       return;
     }
+    if (context && tooltipState.suppressedMouseTooltipTargets.has(context.anchor)) {
+      cancelScheduledTooltip();
+      return;
+    }
     if (event.target.closest?.('.player-rate-select__menu')) {
       cancelScheduledTooltip();
       hideTooltip();
@@ -29,6 +33,7 @@ export function wireTooltipEvents() {
     const context = getTooltipContext(event.target);
     if (!context) return;
     if (event.relatedTarget instanceof Node && context.anchor.contains(event.relatedTarget)) return;
+    tooltipState.suppressedMouseTooltipTargets.delete(context.anchor);
     if (context.anchor === tooltipState.tooltipShowContext?.anchor) cancelScheduledTooltip();
     if (context.anchor === state.ui.tooltipTarget) hideTooltip();
   });
@@ -60,7 +65,8 @@ export function wireTooltipEvents() {
       return;
     }
     if (event.pointerType === "mouse" && isButtonTooltipContext(context)) {
-      if (isHelpButton || isPresenceButton || isStatusButton) return;
+      if (event.button !== 0) return;
+      tooltipState.suppressedMouseTooltipTargets.add(context.anchor);
       tooltipState.suppressFocusTooltipUntil = performance.now() + TOOLTIP_SHOW_DELAY_MS;
       hideTooltip();
       return;
@@ -106,10 +112,7 @@ export function wireTooltipEvents() {
 
   document.addEventListener("pointerup", (event) => {
     const context = getTooltipContext(event.target);
-    const isHelpButton = context?.anchor.classList?.contains("help-button");
-    const isStatusButton = isStatusTooltipContext(context);
     if (event.pointerType === "mouse" && isButtonTooltipContext(context)) {
-      if (isHelpButton || isPresenceTooltipContext(context) || isStatusButton) return;
       tooltipState.suppressFocusTooltipUntil = performance.now() + TOOLTIP_SHOW_DELAY_MS;
       hideTooltip();
       return;
@@ -176,6 +179,7 @@ export function wireTooltipEvents() {
       }
       return;
     }
+    if (context.anchor.classList?.contains("help-button")) return;
     if (state.ui.tooltipTarget === context.anchor && !dom.tooltipLayer.hidden) return;
     showTooltip(context);
   });
@@ -190,6 +194,7 @@ export function wireTooltipEvents() {
   document.addEventListener("focusin", (event) => {
     const context = getTooltipContext(event.target);
     if (!context) return;
+    if (tooltipState.suppressedMouseTooltipTargets.has(context.anchor)) return;
     if (event.__skipTooltipForRestoredFocus) {
       return;
     }
@@ -213,6 +218,11 @@ export function wireTooltipEvents() {
   });
 
   document.addEventListener("focusout", (event) => {
+    const nextContext = getTooltipContext(event.relatedTarget);
+    if (
+      performance.now() < tooltipState.suppressFocusTooltipUntil
+      && nextContext?.anchor.classList?.contains("help-button")
+    ) return;
     if (getTooltipContext(event.target)) hideTooltip();
   });
 

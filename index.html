@@ -434,6 +434,17 @@
                 <div class="session-toolbar__field">
                   <span class="session-toolbar__label-row">
                     <span class="session-toolbar__label">Enlace del video</span>
+                    <button
+                      id="videoHostingHelpButton"
+                      class="help-button video-hosting-help-button"
+                      type="button"
+                      aria-label="Cómo alojar y compartir un video"
+                      aria-haspopup="dialog"
+                      aria-controls="videoHostingDialog"
+                      title="Cómo alojar y compartir un video"
+                    >
+                      <span data-lucide="circle-help" aria-hidden="true"></span>
+                    </button>
                   </span>
                   <div class="session-toolbar__input-shell">
                     <input
@@ -446,17 +457,6 @@
                       data-lpignore="true"
                       placeholder="https://servidor.com/video.mp4"
                     />
-                    <button
-                      id="videoHostingHelpButton"
-                      class="video-hosting-help-button"
-                      type="button"
-                      aria-label="Cómo alojar y compartir un video"
-                      aria-haspopup="dialog"
-                      aria-controls="videoHostingDialog"
-                      title="Cómo alojar y compartir un video"
-                    >
-                      <span data-lucide="circle-help" aria-hidden="true"></span>
-                    </button>
                   </div>
                 </div>
                 <span
@@ -1051,6 +1051,10 @@
         <button type="button" data-action="open-link" hidden>
           <span data-lucide="external-link" aria-hidden="true"></span>
           <span>Abrir en ventana nueva</span>
+        </button>
+        <button type="button" data-action="open-image" hidden>
+          <span data-lucide="external-link" aria-hidden="true"></span>
+          <span>Abrir imagen en pestaña nueva</span>
         </button>
       </div>
       <div class="tooltip-layer" id="tooltipLayer" hidden></div>

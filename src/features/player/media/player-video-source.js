@@ -1,5 +1,9 @@
 import { dom } from "../../../core/dom.js";
 import { state, getDisplayName, logEvent } from "../../../core/state.js";
+import {
+  VIDEO_LOAD_COOLDOWN_ENABLED,
+  VIDEO_LOAD_COOLDOWN_MS,
+} from "../../../core/anti-spam-config.js";
 import { sendVideoEventMessage, scrollToVideoPosition } from "../../chat/index.js";
 import { showLoadReplaceDialog } from "../../session/session-ui.js";
 import { showErrorDialog } from "../../session/session-dialogs.js";
@@ -9,7 +13,6 @@ import { configurePlayerMediaSourcePort, SKIP_LOAD_REPLACE_DIALOG_KEY, getLoaded
 import { getVideoUrlValidationMessage } from "./video-url-validation.js";
 import { createPlayerSourceReplacementController } from "./player-source-replacement.js";
 
-const VIDEO_LOAD_COOLDOWN_MS = 3000;
 const VIDEO_STATUS_TOOLTIPS = Object.freeze({
   empty: "Todavía no hay un video cargado en la sala",
   loading: "El video se está cargando. Los controles se habilitarán cuando esté listo",
@@ -175,12 +178,17 @@ export function setVideoSource(source, shouldAnnounce, options = {}) {
     }
   }
   window.clearTimeout(state.player.videoLoadCooldownTimeoutId);
-  state.player.videoLoadCooldownUntil = Date.now() + VIDEO_LOAD_COOLDOWN_MS;
-  state.player.videoLoadCooldownTimeoutId = window.setTimeout(() => {
+  if (VIDEO_LOAD_COOLDOWN_ENABLED) {
+    state.player.videoLoadCooldownUntil = Date.now() + VIDEO_LOAD_COOLDOWN_MS;
+    state.player.videoLoadCooldownTimeoutId = window.setTimeout(() => {
+      state.player.videoLoadCooldownUntil = 0;
+      state.player.videoLoadCooldownTimeoutId = null;
+      updateLoadButtonState();
+    }, VIDEO_LOAD_COOLDOWN_MS);
+  } else {
     state.player.videoLoadCooldownUntil = 0;
     state.player.videoLoadCooldownTimeoutId = null;
-    updateLoadButtonState();
-  }, VIDEO_LOAD_COOLDOWN_MS);
+  }
   updateLoadButtonState();
 
   if (shouldStageReplacement) {

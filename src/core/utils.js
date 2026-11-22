@@ -88,7 +88,6 @@ export function getChatAudioMimeType(file) {
 
 export const CHAT_VIDEO_PREVIEW_MAX_SECONDS = 5 * 60;
 export const MAX_RENDERED_MESSAGES = 100;
-export const MAX_ROOM_PARTICIPANTS = 8;
 export const GUEST_ANIMALS = [
   "Lobo",
   "Jaguar",
@@ -190,10 +189,7 @@ export const MAX_DRIFT_SECONDS = 0.45;
 export const SOFT_DRIFT_SECONDS = 0.9;
 export const HARD_DRIFT_SECONDS = 1.8;
 export const PLAYBACK_ERROR_CONFIRMATION_MS = 900;
-export const SEND_THROTTLE_MS = 650;
 export const MAX_CHARS = 300;
-export const ROOM_CREATE_ATTEMPT_LIMIT = 5;
-export const ROOM_CREATE_ATTEMPT_WINDOW_MS = 60 * 1000;
 export const STALE_MEMBER_TIMEOUT_MS = 35 * 1000;
 
 export function hasFirebaseConfig(config) {

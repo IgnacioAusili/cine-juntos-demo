@@ -13,9 +13,12 @@ import {
 import {
   DISPLAY_NAME_MAX_LENGTH,
   DISPLAY_NAME_MIN_LENGTH,
-  NAME_CHANGE_LIMIT,
   normalizeDisplayName,
 } from "../../core/name-policy.js";
+import {
+  NAME_CHANGE_LIMIT,
+  NAME_CHANGE_LIMIT_ENABLED,
+} from "../../core/anti-spam-config.js";
 import { makeGuestName } from "../../core/utils.js";
 import {
   hideTooltip,
@@ -107,6 +110,10 @@ function consumeSuppressedConfirmNameClick() {
   return shouldSuppress;
 }
 
+function isNameChangeLimitReached() {
+  return NAME_CHANGE_LIMIT_ENABLED && state.chat.nameChangeCount >= NAME_CHANGE_LIMIT;
+}
+
 function startConfirmNameLongPress(event) {
   if (
     !isTouchPointer(event)
@@ -150,7 +157,7 @@ function cancelConfirmNameLongPress() {
 
 function syncEditNameButtonState() {
   if (!dom.editNameButton) return;
-  const limitReached = state.chat.nameChangeCount >= NAME_CHANGE_LIMIT;
+  const limitReached = isNameChangeLimitReached();
   dom.editNameButton.disabled = limitReached;
   if (limitReached) {
     dom.editNameButton.dataset.tooltip = `Alcanzaste el límite de ${NAME_CHANGE_LIMIT} cambios de nombre en esta sesión`;
@@ -168,7 +175,7 @@ export function updateDisplayName(value, sourceInput, { allowLobbyEdit = false }
   const lockedName = normalizeDisplayName(localStorage.getItem("cine-juntos-name"))
     || makeGuestName();
 
-  if (state.chat.nameChangeCount >= NAME_CHANGE_LIMIT && !allowLobbyEdit) {
+  if (isNameChangeLimitReached() && !allowLobbyEdit) {
     if (dom.nameInput) dom.nameInput.value = lockedName;
     if (dom.lobbyNameInput) dom.lobbyNameInput.value = lockedName;
     state.session.knownMembers.set(state.session.clientId, lockedName);
@@ -202,7 +209,7 @@ function setIdentityEditing(
 ) {
   const editor = dom.chatNameField;
   if (!editor) return;
-  if (isEditing && state.chat.nameChangeCount >= NAME_CHANGE_LIMIT) return;
+  if (isEditing && isNameChangeLimitReached()) return;
 
   if (
     isEditing
@@ -260,7 +267,7 @@ export function cancelIdentityEditing() {
 
 function commitDisplayNameChange() {
   delete dom.nameInput.dataset.commitOnBlur;
-  if (state.chat.nameChangeCount >= NAME_CHANGE_LIMIT) {
+  if (isNameChangeLimitReached()) {
     setIdentityEditing(false);
     return;
   }
@@ -307,7 +314,7 @@ export function wireIdentityEvents() {
   syncEditNameButtonState();
 
   dom.editNameButton?.addEventListener("click", () => {
-    if (state.chat.nameChangeCount >= NAME_CHANGE_LIMIT) return;
+    if (isNameChangeLimitReached()) return;
     setIdentityEditing(true);
   });
 

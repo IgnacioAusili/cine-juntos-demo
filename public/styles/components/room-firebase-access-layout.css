@@ -126,6 +126,7 @@
 }
 
 .room-firebase-access__actions .button {
+  min-height: var(--rf-size-44px);
   white-space: nowrap;
 }
 

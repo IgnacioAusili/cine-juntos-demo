@@ -239,18 +239,6 @@ body:not(.page-context--lobby) .live-badge {
       height: var(--lobby-help-icon-size);
   }
 
-  .lobby-screen__fields .help-button:focus-visible {
-    background: var(--white-alpha-07);
-    color: var(--text);
-  }
-
-  @media (hover: hover) {
-    .lobby-screen__fields .help-button:hover {
-      background: var(--white-alpha-07);
-      color: var(--text);
-    }
-  }
-
   .lobby-screen__ticket {
     transform-origin: right center;
   }

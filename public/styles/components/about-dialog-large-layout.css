@@ -25,7 +25,7 @@
     --about-dialog-header-inline-inset: 24px;
     --about-dialog-content-inline-inset: 24px;
     --about-dialog-wide-header-block-start-padding: 18px;
-    --about-dialog-wide-header-block-end-padding: 12px;
+    --about-dialog-wide-header-block-end-padding: 0px;
     --about-dialog-wide-header-content-gap: 14px;
     --about-dialog-wide-content-block-end-padding: 20px;
     --about-dialog-section-gap: 20px;

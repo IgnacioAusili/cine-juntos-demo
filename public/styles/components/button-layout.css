@@ -63,7 +63,7 @@
 .icon-button--dock svg {
   --components-button-layout-icon-button-dock-width-2: 24px;
   --components-button-layout-icon-button-dock-height-2: 24px;
-  --components-button-layout-icon-button-dock-stroke-width: 2.5;
+  --components-button-layout-icon-button-dock-stroke-width: 2;
 }
 
 .button,

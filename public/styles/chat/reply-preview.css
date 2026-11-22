@@ -41,7 +41,7 @@
   max-width: calc(100% - var(--reply-preview-inline-size-inset));
   align-self: center;
   box-sizing: border-box;
-  border-left: var(--reply-preview-accent-border-width) solid var(--accent-2);
+  border-left: var(--reply-preview-accent-border-width) solid var(--reply-participant-accent, var(--accent-2));
   border-radius: var(--reply-preview-radius);
   background: var(--reply-preview-surface-background);
   border-top: var(--reply-preview-border-width) solid var(--reply-preview-border-color);

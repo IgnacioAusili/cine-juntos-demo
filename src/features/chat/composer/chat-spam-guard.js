@@ -2,29 +2,26 @@ import { dom } from "../../../core/dom.js";
 import { getRichEditorTextLength } from "./chat-rich-editor.js";
 import { logEvent } from "../../../core/state.js";
 import { MAX_CHARS, withShortcutHint } from "../../../core/utils.js";
+import {
+  CHAT_DUPLICATE_IMAGE_GUARD_ENABLED,
+  CHAT_DUPLICATE_MESSAGE_GUARD_ENABLED,
+  CHAT_IMAGE_RATE_LIMIT_ENABLED,
+  CHAT_MESSAGE_RATE_LIMIT_ENABLED,
+  IMAGE_FINGERPRINT_CACHE_LIMIT,
+  IMAGE_RAPID_LIMIT,
+  IMAGE_RAPID_WINDOW_MS,
+  IMAGE_SPAM_COOLDOWN_MS,
+  RAPID_MESSAGE_LIMIT,
+  RAPID_MESSAGE_WINDOW_MS,
+  SAME_MESSAGE_LIMIT,
+  SAME_MESSAGE_WINDOW_MS,
+  TEXT_SPAM_COOLDOWN_MS,
+} from "../../../core/anti-spam-config.js";
 import { refreshTooltipForTarget } from "../../icons-tooltips.js";
 import { setSyncStatus } from "../../session/session-ui.js";
 
 const QUOTE_EXTRA_CHARS = 60;
 const sendButtonMarkup = new WeakMap();
-
-const SAME_MESSAGE_LIMIT = 4;
-
-const SAME_MESSAGE_WINDOW_MS = 2500;
-
-const RAPID_MESSAGE_LIMIT = 5;
-
-const RAPID_MESSAGE_WINDOW_MS = 1000;
-
-const TEXT_SPAM_COOLDOWN_MS = 15000;
-
-const IMAGE_RAPID_LIMIT = 4;
-
-const IMAGE_RAPID_WINDOW_MS = 2500;
-
-const IMAGE_SPAM_COOLDOWN_MS = 30000;
-
-const IMAGE_FINGERPRINT_CACHE_LIMIT = 100;
 
 const PROGRESS_APPEAR_THRESHOLD = 150;
 
@@ -124,22 +121,24 @@ function evaluateImageSpamCheck(attachedImage) {
   const now = Date.now();
   const duplicateWithinMessage = fingerprints.length !== getAttachedImages(attachedImage).length;
   const alreadySent = fingerprints.some((fingerprint) => sentImageFingerprintSet.has(fingerprint));
-  if (duplicateWithinMessage || alreadySent) {
+  if (CHAT_DUPLICATE_IMAGE_GUARD_ENABLED && (duplicateWithinMessage || alreadySent)) {
     setSyncStatus("Esa imagen ya se envió antes.");
     logEvent("chat", "Imagen bloqueada: duplicada.");
     return { allowed: false, fingerprints: [], now };
   }
 
-  const recentImageCount = recentImageSentAt.filter(
-    (sentAt) => now - sentAt < IMAGE_RAPID_WINDOW_MS,
-  ).length;
-  if (recentImageCount >= IMAGE_RAPID_LIMIT) {
-    startSpamCooldown(
-      IMAGE_SPAM_COOLDOWN_MS,
-      "Envío pausado temporalmente por muchas imágenes seguidas.",
-    );
-    setSyncStatus("Demasiadas imágenes seguidas. Esperá 30 segundos.");
-    return { allowed: false, fingerprints: [], now };
+  if (CHAT_IMAGE_RATE_LIMIT_ENABLED) {
+    const recentImageCount = recentImageSentAt.filter(
+      (sentAt) => now - sentAt < IMAGE_RAPID_WINDOW_MS,
+    ).length;
+    if (recentImageCount >= IMAGE_RAPID_LIMIT) {
+      startSpamCooldown(
+        IMAGE_SPAM_COOLDOWN_MS,
+        "Envío pausado temporalmente por muchas imágenes seguidas.",
+      );
+      setSyncStatus("Demasiadas imágenes seguidas. Esperá 30 segundos.");
+      return { allowed: false, fingerprints: [], now };
+    }
   }
 
   return { allowed: true, fingerprints, now };
@@ -207,33 +206,39 @@ export function registerMessageForSpamCheck(text, attachedImage, attachedAudio =
   if (!imageCheck.allowed) return false;
 
   const now = Date.now();
-  recentMessageSentAt = recentMessageSentAt.filter(
-    (sentAt) => now - sentAt < RAPID_MESSAGE_WINDOW_MS,
-  );
-  if (recentMessageSentAt.length >= RAPID_MESSAGE_LIMIT) {
-    startSpamCooldown(TEXT_SPAM_COOLDOWN_MS);
-    return false;
+  if (CHAT_MESSAGE_RATE_LIMIT_ENABLED) {
+    recentMessageSentAt = recentMessageSentAt.filter(
+      (sentAt) => now - sentAt < RAPID_MESSAGE_WINDOW_MS,
+    );
+    if (recentMessageSentAt.length >= RAPID_MESSAGE_LIMIT) {
+      startSpamCooldown(TEXT_SPAM_COOLDOWN_MS);
+      return false;
+    }
+    recentMessageSentAt.push(now);
   }
 
-  const spamKey = getSpamKey(text, attachedImage, attachedAudio);
-  if (
-    spamKey === lastMessageSpamKey &&
-    now - lastMessageSentAt <= SAME_MESSAGE_WINDOW_MS
-  ) {
-    sameMessageCount += 1;
-  } else {
-    lastMessageSpamKey = spamKey;
-    sameMessageCount = 1;
-  }
-  lastMessageSentAt = now;
-  recentMessageSentAt.push(now);
+  if (CHAT_DUPLICATE_MESSAGE_GUARD_ENABLED) {
+    const spamKey = getSpamKey(text, attachedImage, attachedAudio);
+    if (
+      spamKey === lastMessageSpamKey &&
+      now - lastMessageSentAt <= SAME_MESSAGE_WINDOW_MS
+    ) {
+      sameMessageCount += 1;
+    } else {
+      lastMessageSpamKey = spamKey;
+      sameMessageCount = 1;
+    }
+    lastMessageSentAt = now;
 
-  if (sameMessageCount > SAME_MESSAGE_LIMIT) {
-    startSpamCooldown(TEXT_SPAM_COOLDOWN_MS);
-    return false;
+    if (sameMessageCount > SAME_MESSAGE_LIMIT) {
+      startSpamCooldown(TEXT_SPAM_COOLDOWN_MS);
+      return false;
+    }
   }
 
-  commitImageSpamState(imageCheck.fingerprints, imageCheck.now);
+  if (CHAT_DUPLICATE_IMAGE_GUARD_ENABLED || CHAT_IMAGE_RATE_LIMIT_ENABLED) {
+    commitImageSpamState(imageCheck.fingerprints, imageCheck.now);
+  }
   return true;
 }
 

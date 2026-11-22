@@ -1,9 +1,12 @@
 import {
   getChatAudioMimeType,
   MAX_CHAT_AUDIO_SIZE_BYTES,
-  MAX_ROOM_PARTICIPANTS,
   STALE_MEMBER_TIMEOUT_MS,
 } from "../core/utils.js";
+import {
+  MAX_ROOM_PARTICIPANTS,
+  ROOM_PARTICIPANT_LIMIT_ENABLED,
+} from "../core/anti-spam-config.js";
 import { createRandomId } from "../core/random-id.js";
 import { state, getDisplayName, logEvent } from "../core/state.js";
 
@@ -86,7 +89,11 @@ export function createLocalTransport(roomCode, firebaseError = null) {
     async connect(nextHandlers) {
       handlers = nextHandlers;
       localMembers = readLocalMembers(roomCode);
-      if (!localMembers[state.session.clientId] && Object.keys(localMembers).length >= MAX_ROOM_PARTICIPANTS) {
+      if (
+        ROOM_PARTICIPANT_LIMIT_ENABLED &&
+        !localMembers[state.session.clientId] &&
+        Object.keys(localMembers).length >= MAX_ROOM_PARTICIPANTS
+      ) {
         const roomFullError = new Error("Sala completa.");
         roomFullError.code = "ROOM_FULL";
         throw roomFullError;

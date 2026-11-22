@@ -2,8 +2,7 @@
   --reaction-row-size: 24px;
   --reaction-anchor-overlap: 10px;
   --reaction-hover-sensor-height: calc(var(--reaction-row-size) - var(--reaction-anchor-overlap) + var(--reaction-picker-lower-offset));
-  --reaction-chip-height: 18px;
-  --reaction-chip-emoji-offset: 0.4375px;
+  --reaction-chip-height: 17px;
   --reaction-gap: 2px;
   --reaction-pill-radius: 999px;
   --reaction-control-width: 26px;
@@ -150,7 +149,6 @@
   font-family: var(--emoji-font-family);
   font-size: var(--reaction-emoji-size);
   line-height: var(--reaction-line-height);
-  transform: translateY(var(--reaction-chip-emoji-offset));
 }
 
 .message__reaction-count {
@@ -339,4 +337,19 @@
   .message__reaction-chip {
     transition: none;
   }
+}
+
+.message:not(.message--system).message--reply-gesture-active .message__reaction-picker {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  filter: blur(var(--reaction-reveal-blur)) !important;
+  pointer-events: none !important;
+  transition-delay: 0ms !important;
+}
+
+.message.message--audio-menu-open .message__reaction-picker {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition-delay: 0ms !important;
 }

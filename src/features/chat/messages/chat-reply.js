@@ -39,10 +39,10 @@ export function setReplyTarget(message, focusInput = dom.messageInput, quote = n
 function getReplyLabel(message) {
   const text = String(message?.text || "").trim();
   if (text && !(text.startsWith("data:image/") && text.includes("base64,"))) return text;
+  if (message?.audio) return "(Audio)";
   if (message?.image || (Array.isArray(message?.images) && message.images.length)) {
     return "(Imagen)";
   }
-  if (message?.audio) return "(Audio)";
   return "";
 }
 

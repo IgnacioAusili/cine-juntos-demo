@@ -1,5 +1,6 @@
 import { dom } from "../../core/dom.js";
 import { scheduleLobbyContentCenter } from "./lobby-content-layout.js";
+import { wireLobbyTicketDiagnostics } from "./lobby-ticket-diagnostics.js";
 import { wireLobbyMarqueeContent } from "./lobby-marquee.js";
 
 const STORAGE_KEY = "cine-juntos-lobby-layout-variant";
@@ -52,6 +53,7 @@ export function wireLobbyLayoutVariants() {
 
   const screen = dom.lobbyScreen;
   if (screen) {
+    wireLobbyTicketDiagnostics(screen);
     wireLobbyMarqueeContent(screen);
     window.addEventListener("resize", () => {
       syncLobbyViewportOrientation();

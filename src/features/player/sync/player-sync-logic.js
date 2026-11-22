@@ -9,9 +9,16 @@ import {
 import {
   MAX_DRIFT_SECONDS,
   HARD_DRIFT_SECONDS,
-  SEND_THROTTLE_MS,
   formatSeconds,
 } from "../../../core/utils.js";
+import {
+  PLAYER_PLAYBACK_ACTION_THROTTLE_ENABLED,
+  PLAYER_PLAYBACK_ACTION_THROTTLE_MS,
+  PLAYER_RATE_ACTION_THROTTLE_ENABLED,
+  PLAYER_RATE_ACTION_THROTTLE_MS,
+  PLAYER_STATE_SEND_THROTTLE_ENABLED,
+  PLAYER_STATE_SEND_THROTTLE_MS,
+} from "../../../core/anti-spam-config.js";
 import { markParticipantActive, rememberParticipant } from "../../presence/index.js";
 import { sendVideoEventMessage } from "../../chat/index.js";
 import { setSyncStatus } from "../../session/session-ui.js";
@@ -217,9 +224,21 @@ export function publishState(action, overrides = {}) {
     return;
   }
 
+  const actionThrottleEnabled = action === "play" || action === "pause"
+    ? PLAYER_PLAYBACK_ACTION_THROTTLE_ENABLED
+    : action === "rate"
+      ? PLAYER_RATE_ACTION_THROTTLE_ENABLED
+      : PLAYER_STATE_SEND_THROTTLE_ENABLED;
+  const actionThrottleMs = action === "play" || action === "pause"
+    ? PLAYER_PLAYBACK_ACTION_THROTTLE_MS
+    : action === "rate"
+      ? PLAYER_RATE_ACTION_THROTTLE_MS
+      : PLAYER_STATE_SEND_THROTTLE_MS;
+
   if (
+    actionThrottleEnabled &&
     !bypassThrottle &&
-    localNow - state.player.lastStateSentAt < SEND_THROTTLE_MS &&
+    localNow - state.player.lastStateSentAt < actionThrottleMs &&
     action !== "video" &&
     action !== "video-restore" &&
     action !== "sync" &&

@@ -30,7 +30,6 @@
   --session-toolbar-label-row-margin: 5px;
   --session-toolbar-focus-outline-width: 2px;
   --session-toolbar-focus-outline-offset: 2px;
-  --session-toolbar-help-button-inset: 4px;
   --session-toolbar-input-min-height: 36px;
   --session-toolbar-input-padding-inline-end: 42px;
   --session-toolbar-input-padding-inline-start: 12px;
@@ -52,17 +51,6 @@
   --session-toolbar-primary-active-shadow: 0 4px 12px var(--black-alpha-16);
   --session-toolbar-tooltip-focus-outline-offset: 3px;
   --session-toolbar-primary-label-offset: 1px;
-}
-
-.video-hosting-help-button {
-  --video-hosting-help-button-size: 28px;
-  --video-hosting-help-button-center-position: 50%;
-  --video-hosting-help-button-transition-duration: 140ms;
-  --video-hosting-help-button-before-inset: 2px;
-  --video-hosting-help-button-outline-width: var(--border-width-thin);
-  --video-hosting-help-button-focus-outline-width: var(--session-toolbar-focus-outline-width);
-  --video-hosting-help-button-focus-outline-offset: var(--session-toolbar-focus-outline-offset);
-  --video-hosting-help-icon-size: 16px;
 }
 
 .o-field {
@@ -186,63 +174,8 @@
     background var(--session-toolbar-transition-duration);
 }
 
-.video-hosting-help-button {
-  position: absolute;
-  inset-block-start: var(--video-hosting-help-button-center-position);
-  inset-inline-end: var(--session-toolbar-help-button-inset);
-  display: grid;
-  width: var(--video-hosting-help-button-size);
-  height: var(--video-hosting-help-button-size);
-  min-height: var(--video-hosting-help-button-size);
-  place-items: center;
-  padding: 0;
-  border: var(--video-hosting-help-button-outline-width) solid transparent;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--muted-2);
+.video-hosting-help-button.help-button {
   cursor: pointer;
-  transform: translateY(-50%);
-  transition:
-    background var(--video-hosting-help-button-transition-duration) ease,
-    border-color var(--video-hosting-help-button-transition-duration) ease,
-    color var(--video-hosting-help-button-transition-duration) ease;
-}
-
-.video-hosting-help-button::before {
-  position: absolute;
-  inset: var(--video-hosting-help-button-before-inset);
-  border: var(--video-hosting-help-button-outline-width) solid transparent;
-  border-radius: inherit;
-  background: transparent;
-  content: "";
-  pointer-events: none;
-  transition:
-    background var(--video-hosting-help-button-transition-duration) ease,
-    border-color var(--video-hosting-help-button-transition-duration) ease;
-}
-
-.video-hosting-help-button svg {
-  display: block;
-  width: var(--video-hosting-help-icon-size);
-  height: var(--video-hosting-help-icon-size);
-}
-
-.video-hosting-help-button:hover {
-  border-color: transparent;
-  background: transparent;
-  color: var(--text);
-}
-
-.video-hosting-help-button:hover::before {
-  border-color: var(--glass-border-strong);
-  background: var(--glass-highlight);
-}
-
-.video-hosting-help-button:focus-visible {
-  border-color: var(--glass-border-strong);
-  background: var(--glass-highlight);
-  outline: var(--video-hosting-help-button-focus-outline-width) solid var(--teal);
-  outline-offset: var(--video-hosting-help-button-focus-outline-offset);
 }
 
 .session-toolbar__body input::placeholder {

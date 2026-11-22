@@ -29,6 +29,16 @@ function watchMessageTextSelection() {
   });
 }
 
+function getContextImage(event) {
+  const image = event.target instanceof Element
+    ? event.target.closest(".message__media-link")?.querySelector(":scope > .message__media")
+    : null;
+  return {
+    source: image?.currentSrc || image?.src || "",
+    alt: image?.alt || "",
+  };
+}
+
 export function extendMessageHitArea(item, container) {
   const containerStyle = window.getComputedStyle(container);
   const startInset = Number.parseFloat(containerStyle.paddingInlineStart) || 0;
@@ -96,7 +106,8 @@ export function wireMessageInteractions(
         && longPressStart
       ) {
         longPressTriggered = true;
-        showMessageMenu(message, event.clientX, event.clientY, replyInput, linkHref);
+        const image = getContextImage(event);
+        showMessageMenu(message, event.clientX, event.clientY, replyInput, linkHref, image.source, image.alt);
       }
     }, LONG_PRESS_DELAY);
   }
@@ -120,7 +131,8 @@ export function wireMessageInteractions(
     }
     const link = event.target.closest?.("a[href]");
     const linkHref = link && bubble.contains(link) ? link.href : "";
-    showMessageMenu(message, event.clientX, event.clientY, replyInput, linkHref);
+    const image = getContextImage(event);
+    showMessageMenu(message, event.clientX, event.clientY, replyInput, linkHref, image.source, image.alt);
   });
 
   interactionTarget.addEventListener("dragstart", (event) => {

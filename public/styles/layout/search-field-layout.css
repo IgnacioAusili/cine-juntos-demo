@@ -56,7 +56,7 @@
 .chat-name-editor__edit-button:not(:disabled):hover,
 .chat-name-editor__edit-button:not(:disabled):focus-visible,
 .chat-name-editor__edit-button:not(:disabled).u-touch-hover {
-  --layout-search-field-layout-u-touch-hover-filter-2: brightness(1.08) drop-shadow(0 0 3px var(--white-alpha-82));
+  --layout-search-field-layout-u-touch-hover-filter-2: brightness(1.06) drop-shadow(0 0 2px var(--white-alpha-42));
 }
 
 @media (hover: none) {
@@ -73,7 +73,7 @@
 
   .chat-name-editor__edit-button:not(:disabled).u-touch-hover,
   .chat-name-editor__edit-button:not(:disabled).u-touch-hover:hover {
-    --layout-search-field-layout-u-touch-hover-filter-4: brightness(1.08) drop-shadow(0 0 3px var(--white-alpha-82));
+    --layout-search-field-layout-u-touch-hover-filter-4: brightness(1.06) drop-shadow(0 0 2px var(--white-alpha-42));
   }
 }
 

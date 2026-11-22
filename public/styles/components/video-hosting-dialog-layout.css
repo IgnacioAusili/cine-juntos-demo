@@ -10,14 +10,14 @@
     inset 0 1px 0 var(--white-alpha-28);
   --video-hosting-dialog-header-layer: 2;
   --video-hosting-dialog-header-gap: 12px;
-  --video-hosting-dialog-header-padding: 16px 24px;
+  --video-hosting-dialog-header-padding: 16px 24px 0;
   --video-hosting-dialog-title-size: 1.35rem;
   --video-hosting-dialog-title-weight: 700;
   --video-hosting-dialog-title-line-height: 1.2;
   --video-hosting-dialog-close-target-size: 40px;
   --video-hosting-dialog-close-inline-end-offset: -6px;
   --video-hosting-dialog-close-icon-size: 36px;
-  --video-hosting-dialog-content-padding: 12px 24px 8px;
+  --video-hosting-dialog-content-padding: 0 24px 8px;
   --video-hosting-dialog-scrollbar-size: 12px;
   --video-hosting-dialog-scrollbar-thumb-border: 3px solid transparent;
   --video-hosting-dialog-scrollbar-thumb-radius: 999px;
@@ -63,9 +63,9 @@
     --video-hosting-dialog-inline-inset: var(--video-hosting-dialog-mobile-inline-inset);
     --video-hosting-dialog-block-inset: var(--video-hosting-dialog-mobile-block-inset);
     --video-hosting-dialog-header-gap: 8px;
-    --video-hosting-dialog-header-padding: 12px 14px;
+    --video-hosting-dialog-header-padding: 12px 14px 0;
     --video-hosting-dialog-title-size: 1.15rem;
-    --video-hosting-dialog-content-padding: 10px 14px 8px;
+    --video-hosting-dialog-content-padding: 0 14px 8px;
     --video-hosting-dialog-footer-padding: 6px 14px 0;
   }
 }

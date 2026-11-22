@@ -95,17 +95,25 @@ async function uploadAndSendAudio(message, attachedAudio, transport) {
       size: attachedAudio.size,
     };
     await transport.sendMessage(message);
-    if (transport.mode === "local") renderMessage(message);
-    clearReplyTarget();
-    logEvent("chat:send", `Audio enviado por ${message.name}.`);
-    setSyncStatus("");
-    return true;
   } catch (error) {
     console.error(error);
     logEvent("error", `No se pudo enviar el audio: ${error.message || error}`);
     setSyncStatus(error.message || "No se pudo enviar el audio.");
     return false;
   }
+
+  if (transport.mode === "local") {
+    try {
+      renderMessage(message);
+    } catch (error) {
+      console.error(error);
+      logEvent("error", `Audio enviado, pero no se pudo mostrar: ${error.message || error}`);
+    }
+  }
+  clearReplyTarget();
+  logEvent("chat:send", `Audio enviado por ${message.name}.`);
+  setSyncStatus("");
+  return true;
 }
 
 export async function submitMessageFrom(input) {

@@ -36,8 +36,9 @@
   --player-rate-select-width: 48px;
   --player-rate-select-width-transition-duration: 320ms;
   --player-rate-select-font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
-  --player-rate-select-trigger-font-size: 0.86rem;
-  --player-rate-select-chevron-size: 8px;
+  --player-rate-select-trigger-font-size: 1rem;
+  --player-select-trigger-font-weight: 500;
+  --player-rate-select-chevron-size: 9px;
 }
 
 .player-frame__tool {
@@ -78,6 +79,7 @@
 }
 
 .player-rate-select {
+  top: -2px;
   flex: 0 0 auto;
   width: var(--player-rate-layout-width, var(--player-rate-select-width));
   min-width: var(--player-rate-select-width);
@@ -143,6 +145,8 @@
 }
 
 .player-rate-select__label {
+  position: relative;
+  top: 1px;
   white-space: nowrap;
 }
 
@@ -172,8 +176,8 @@
 .player-controls-bar .player-rate-select__chevron {
   width: var(--player-rate-select-chevron-size);
   height: var(--player-rate-select-chevron-size);
-  border-right-width: var(--player-select-large-chevron-border-width);
-  border-bottom-width: var(--player-select-large-chevron-border-width);
+  border-right-width: 2.5px;
+  border-bottom-width: 2.5px;
 }
 
 .player-rate-select__trigger {

@@ -2,10 +2,13 @@ import {
   FIREBASE_VERSION,
   getChatAudioMimeType,
   MAX_CHAT_AUDIO_SIZE_BYTES,
-  MAX_ROOM_PARTICIPANTS,
   STALE_MEMBER_TIMEOUT_MS,
 } from "../core/utils.js";
 import { state, makeMemberPayload, logEvent } from "../core/state.js";
+import {
+  MAX_ROOM_PARTICIPANTS,
+  ROOM_PARTICIPANT_LIMIT_ENABLED,
+} from "../core/anti-spam-config.js";
 
 const INITIAL_CHAT_HISTORY_PAGE_SIZE = 8;
 const CHAT_HISTORY_PAGE_SIZE = 12;
@@ -215,7 +218,11 @@ export async function createFirebaseTransport(roomCode, config) {
           (currentMembers) => {
             const members = getActiveMembers(currentMembers);
             const participantCount = Object.keys(members).length;
-            if (!members[state.session.clientId] && participantCount >= MAX_ROOM_PARTICIPANTS) {
+            if (
+              ROOM_PARTICIPANT_LIMIT_ENABLED &&
+              !members[state.session.clientId] &&
+              participantCount >= MAX_ROOM_PARTICIPANTS
+            ) {
               return;
             }
             return {
