@@ -73,7 +73,7 @@ function closeAudioLightbox() {
   audioLightbox.close();
   hideTooltip(true);
   restoreTooltipLayers();
-  player?.querySelector(".message__audio-more")?.focus({ preventScroll: true });
+  player?.querySelector(".message__audio-play")?.focus({ preventScroll: true });
   activePlayer = null;
   playerPlaceholder = null;
 }

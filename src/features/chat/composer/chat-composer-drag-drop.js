@@ -1,11 +1,12 @@
 import { dom } from "../../../core/dom.js";
+import { createForeignDocumentIcon } from "../../foreign-lucide-icon.js";
 import { applyDropPayload, canAcceptDrop, isInternalPreviewDrag, markInternalPreviewDrag, readDropPayload } from "./chat-composer-drop-payload.js";
 
 const DRAG_SCROLL_EDGE = 64;
 const DRAG_SCROLL_MAX_SPEED = 18;
 const DRAG_IDLE_TIMEOUT_MS = 750;
 
-const dropTargetForms = new Set();
+const dropTargetPanels = new Set();
 let documentDropEventsBound = false;
 let dragIsActive = false;
 let dragWatchdogTimer = 0;
@@ -24,56 +25,59 @@ export function wireChatComposerDropTargets() {
 function wireDropTarget(form, input, isOverlay) {
   if (!form || !input || form.dataset.chatDropBound === "true") return;
   form.dataset.chatDropBound = "true";
-  dropTargetForms.add(form);
+  const panel = form.closest(isOverlay ? ".player-chat" : ".chat-area") || form;
+  dropTargetPanels.add(panel);
 
-  const inputWrapper = form.querySelector(".message-form__input-wrapper");
-  if (inputWrapper) {
-    const hint = form.ownerDocument.createElement("div");
-    hint.className = "message-form__drop-overlay";
-    hint.textContent = "Arrastra aquí";
-    hint.setAttribute("aria-hidden", "true");
-    inputWrapper.append(hint);
-  }
+  const hint = form.ownerDocument.createElement("div");
+  hint.className = "chat-drop-overlay";
+  hint.setAttribute("aria-hidden", "true");
+  const icon = createForeignDocumentIcon(form.ownerDocument, "upload");
+  icon.classList.add("chat-drop-overlay__icon");
+  const label = form.ownerDocument.createElement("span");
+  label.className = "chat-drop-overlay__label";
+  label.textContent = "Arrastrá acá para adjuntar el contenido";
+  hint.append(icon, label);
+  panel.append(hint);
 
-  form.addEventListener("dragenter", (event) => {
+  panel.addEventListener("dragenter", (event) => {
     if (!canAcceptDrop(event.dataTransfer, hasBlockingDialog)) return;
     event.preventDefault();
-    form.classList.add("message-form--drag-hover");
+    panel.classList.add("chat-drop-target--drag-hover");
   });
 
-  form.addEventListener("dragover", (event) => {
+  panel.addEventListener("dragover", (event) => {
     if (!canAcceptDrop(event.dataTransfer, hasBlockingDialog)) return;
     event.preventDefault();
     if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
-    form.classList.add("message-form--drag-hover");
+    panel.classList.add("chat-drop-target--drag-hover");
   });
 
-  form.addEventListener("dragleave", (event) => {
-    const rect = form.getBoundingClientRect();
+  panel.addEventListener("dragleave", (event) => {
+    const rect = panel.getBoundingClientRect();
     const pointerStillInside = event.clientX >= rect.left
       && event.clientX <= rect.right
       && event.clientY >= rect.top
       && event.clientY <= rect.bottom;
-    if (!pointerStillInside) form.classList.remove("message-form--drag-hover");
+    if (!pointerStillInside) panel.classList.remove("chat-drop-target--drag-hover");
   });
 
-  form.addEventListener("drop", (event) => {
+  panel.addEventListener("drop", (event) => {
     if (isInternalPreviewDrag(event.dataTransfer)) {
       event.preventDefault();
-      form.classList.remove("message-form--drag-hover");
+      panel.classList.remove("chat-drop-target--drag-hover");
       clearDragState();
       return;
     }
 
     const payload = readDropPayload(event.dataTransfer);
-    form.classList.remove("message-form--drag-hover");
+    panel.classList.remove("chat-drop-target--drag-hover");
     if (canAcceptDrop(event.dataTransfer, hasBlockingDialog)) event.preventDefault();
     if (!payload.files.length && !payload.audioFiles?.length && !payload.urls.length && !payload.text) return;
 
     applyDropPayload(payload, isOverlay, input);
   });
 
-  form.addEventListener("dragend", () => {
+  panel.addEventListener("dragend", () => {
     clearDragState();
   });
 }
@@ -129,8 +133,8 @@ function setDropReady(isReady) {
   }
 
   dragIsActive = isReady;
-  dropTargetForms.forEach((form) => {
-    form.classList.toggle("message-form--drag-ready", isReady);
+  dropTargetPanels.forEach((panel) => {
+    panel.classList.toggle("chat-drop-target--drag-ready", isReady);
   });
 
   window.clearTimeout(dragWatchdogTimer);
@@ -147,7 +151,7 @@ function setDropReady(isReady) {
 
 function clearDropReady() {
   setDropReady(false);
-  dropTargetForms.forEach((form) => form.classList.remove("message-form--drag-hover"));
+  dropTargetPanels.forEach((panel) => panel.classList.remove("chat-drop-target--drag-hover"));
 }
 
 function clearDragState() {

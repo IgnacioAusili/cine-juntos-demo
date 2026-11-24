@@ -8,7 +8,8 @@
     --about-dialog-header-gap: 12px;
     --about-dialog-section-gap: 14px;
     --about-dialog-medium-header-block-start-padding: 12px;
-    --about-dialog-medium-header-block-end-padding: 8px;
+    --about-dialog-medium-header-block-end-padding: 10px;
+    --about-dialog-close-vertical-offset: -1px;
     --about-dialog-medium-content-block-end-padding: 12px;
     --about-dialog-details-list-gap: 9px;
     --about-dialog-details-row-gap: 12px;
@@ -25,7 +26,8 @@
     --about-dialog-header-inline-inset: 24px;
     --about-dialog-content-inline-inset: 24px;
     --about-dialog-wide-header-block-start-padding: 18px;
-    --about-dialog-wide-header-block-end-padding: 0px;
+    --about-dialog-wide-header-block-end-padding: 4px;
+    --about-dialog-close-vertical-offset: -7px;
     --about-dialog-wide-header-content-gap: 14px;
     --about-dialog-wide-content-block-end-padding: 20px;
     --about-dialog-section-gap: 20px;
@@ -72,6 +74,7 @@
     --about-dialog-details-row-block-end-padding: 12px;
     --about-dialog-details-label-column-size: clamp(76px, 11vw, 92px);
     --about-dialog-detail-label-font-size: clamp(0.88rem, 1.15vw, 0.96rem);
+    --about-dialog-close-vertical-offset: -7px;
     --about-dialog-intro-size: clamp(1.16rem, 1.7vw, 1.3rem);
     --about-dialog-details-value-size: clamp(1.02rem, 1.4vw, 1.1rem);
     --about-dialog-disclaimer-size: clamp(0.94rem, 1.25vw, 1.02rem);
@@ -80,6 +83,7 @@
 
 @media (min-width: 681px) {
   .about-dialog {
+    --about-dialog-viewport-inset: 28px;
     max-height: calc(
       var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
@@ -115,11 +119,13 @@
   }
 
   .about-dialog__fixed-header .o-dialog-close {
-    position: static;
+    position: relative;
+    inset-block-start: var(--about-dialog-close-vertical-offset);
     flex: 0 0 var(--about-dialog-close-target-size);
     width: var(--about-dialog-close-target-size);
     height: var(--about-dialog-close-target-size);
     margin-left: auto;
+    inset-inline-end: -12px;
   }
 
   .about-dialog__fixed-header .o-dialog-close svg {
@@ -145,6 +151,51 @@
     display: none;
     width: 0;
     height: 0;
+  }
+
+  .about-dialog__content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .about-dialog__scrollbar {
+    position: absolute;
+    top: var(--about-dialog-scrollbar-top, 0px);
+    right: 0;
+    bottom: var(--about-dialog-scrollbar-end-inset);
+    display: block;
+    width: 12px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    overflow: hidden;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: var(--about-dialog-scrollbar-layer);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--about-dialog-scrollbar-transition-duration) ease;
+  }
+
+  .about-dialog__scrollbar[hidden] {
+    display: none;
+  }
+
+  .about-dialog__scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--about-dialog-scrollbar-thumb-height);
+    border: 3px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--scrollbar-thumb-color);
+    background-clip: padding-box;
+    transition: background-color 160ms ease;
+    will-change: transform;
+  }
+
+  .about-dialog__scrollbar:hover .about-dialog__scrollbar-thumb {
+    background-color: var(--white-alpha-22);
   }
 
   .about-dialog__intro {
@@ -375,4 +426,8 @@
     font-size: var(--about-dialog-disclaimer-size);
     line-height: var(--about-dialog-copy-line-height);
   }
+}
+
+.about-dialog__content > .about-dialog__intro {
+  margin-block-start: 0;
 }

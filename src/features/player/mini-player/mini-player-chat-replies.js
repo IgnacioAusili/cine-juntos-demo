@@ -1,8 +1,7 @@
-import { clearReplyTarget, setReplyTarget } from "../../chat/messages/chat-reply.js";
+import { clearReplyTarget, getReplyTarget, setReplyTarget } from "../../chat/messages/chat-reply.js";
 import { wireMessageInteractions } from "../../chat/messages/chat-message-interactions.js";
 import { setMiniSystemGroupVisibility, animateMiniSystemGroupTransition } from "./mini-player-chat-groups.js";
 import { dom } from "../../../core/dom.js";
-import { state } from "../../../core/state.js";
 
 export function wireMiniMessageReplies(sourceMessages, mirrorMessages, surfaceElement) {
   const mirrorInput = surfaceElement.querySelector("#overlayMessageInput, [data-proxy-for=\"overlayMessageInput\"]");
@@ -55,13 +54,13 @@ function syncMiniReplyPreview(sourceMessages, mirrorMessages, surfaceElement) {
   mirrorPreview.innerHTML = sourcePreview.innerHTML;
   mirrorPreview.hidden = sourcePreview.hidden;
   mirrorPreview.querySelector('.reply-preview__close')?.addEventListener("click", () => {
-    clearReplyTarget();
+    clearReplyTarget("overlay");
     mirrorPreview.hidden = true;
   }, { once: true });
   mirrorPreview.querySelector('.reply-preview__text')?.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
-    const messageId = state.chat.replyTarget?.id;
+    const messageId = getReplyTarget("overlay")?.id;
     if (messageId) scrollMiniMirrorToMessage(messageId, mirrorMessages);
   });
 }

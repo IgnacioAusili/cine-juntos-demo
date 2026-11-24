@@ -7,7 +7,7 @@ import {
 import { hashImageFingerprint } from "../composer/chat-spam-guard.js";
 import { createForeignDocumentIcon } from "../../foreign-lucide-icon.js";
 import { enableHorizontalWheelScroll } from "./horizontal-wheel-scroll.js";
-import { wireChatAudioDucking } from "../../player/media/chat-audio-ducking.js";
+import { appendMessageAudio } from "./message-audio-player.js";
 
 const pendingImageFingerprints = {
   main: [],
@@ -141,27 +141,15 @@ export function renderImagePreview(isOverlay) {
   if (pendingAudio) {
     const item = documentRef.createElement("div");
     item.className = "image-preview-container__item image-preview-container__audio-item";
-
-    const details = documentRef.createElement("div");
-    details.className = "image-preview-container__audio-details";
-    const name = documentRef.createElement("span");
-    name.className = "image-preview-container__audio-name";
-    name.textContent = pendingAudio.name || "Audio adjunto";
-    const size = documentRef.createElement("span");
-    size.className = "image-preview-container__audio-size";
-    size.textContent = formatAudioFileSize(pendingAudio.size);
-    details.append(name, size);
-
-    const audio = documentRef.createElement("audio");
-    audio.controls = true;
-    audio.preload = "metadata";
-    audio.src = pendingAudio.previewUrl;
-    audio.setAttribute("aria-label", `Escuchar ${pendingAudio.name || "audio adjunto"}`);
-    wireChatAudioDucking(audio);
-
+    const player = appendMessageAudio(item, {
+      src: pendingAudio.previewUrl,
+      name: pendingAudio.name,
+      type: pendingAudio.type,
+      size: pendingAudio.size,
+      waveform: pendingAudio.waveform,
+    });
+    player?.classList.add("message__audio-player--composer-preview");
     item.append(
-      details,
-      audio,
       createRemoveButton(documentRef, "Quitar audio adjunto", "data-remove-audio", "true"),
     );
     container.append(item);
@@ -198,13 +186,6 @@ function createRemoveButton(documentRef, label, dataAttribute, index) {
   icon.setAttribute("aria-hidden", "true");
   button.append(icon);
   return button;
-}
-
-function formatAudioFileSize(size) {
-  const megabytes = size / (1024 * 1024);
-  return megabytes < 1
-    ? `${Math.max(1, Math.round(size / 1024))} KB`
-    : `${megabytes.toFixed(1)} MB`;
 }
 
 export function clearPendingImage(isOverlay, expectedImages = null) {

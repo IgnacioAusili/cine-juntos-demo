@@ -95,14 +95,10 @@
 }
 
 .message.message--mine .message__bubble--emoji-only .message__time-anchor {
-  border-color: var(--teal-glow-bright);
-  background: var(--teal-glow-soft);
   border-radius: var(--chat-system-message-exit-message-time-anchor-border-radius);
 }
 
 .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
-  border-color: var(--amber-glow-medium);
-  background: var(--amber-glow-subtle);
   border-radius: var(--chat-system-message-exit-message-time-anchor-border-radius-2);
 }
 

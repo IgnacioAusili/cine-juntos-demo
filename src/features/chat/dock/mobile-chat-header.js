@@ -159,7 +159,7 @@ function hasPersistentActivity() {
 
   return Boolean(
     composingMessage
-      || state.chat.replyTarget
+      || state.chat.replyTargets.external
       || state.chat.menuMessage
       || state.chat.longPressStart
       || state.chat.pendingImage?.length

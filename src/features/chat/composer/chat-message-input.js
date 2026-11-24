@@ -4,7 +4,7 @@ import { getChatAudioMimeType, MAX_CHAT_AUDIO_SIZE_BYTES, replaceEmojiShortcodes
 import { createRandomId } from "../../../core/random-id.js";
 import { setSyncStatus } from "../../session/session-ui.js";
 import { markParticipantActive } from "../../presence/index.js";
-import { clearReplyTarget } from "../messages/chat-reply.js";
+import { clearReplyTarget, getReplyScope, getReplyTarget } from "../messages/chat-reply.js";
 import { renderMessage } from "../messages/chat-render.js";
 import { completeAutoOpenedChatResponse } from "../chat-layout.js";
 import { focusChatInput } from "./chat-input-focus.js";
@@ -16,10 +16,11 @@ import { autoResizeMessageInput } from "./chat-input-layout.js";
 import { getRichEditorTextLength } from "./chat-rich-editor.js";
 import { getLeadingTimecodeSeconds } from "../messages/chat-timecode-links.js";
 import { addPendingChatAudio, clearPendingChatAudio } from "../messages/chat-audio.js";
+import { createAudioWaveform } from "../messages/audio-waveform.js";
 
 const pendingSubmissions = new WeakSet();
 
-export function sendMessage(text, attachedImage, attachedAudio = null) {
+export function sendMessage(text, attachedImage, attachedAudio = null, input = dom.messageInput) {
   if (!state.session.activeRoom || !state.session.transport) {
     setSyncStatus("Primero entra a una sala.");
     logEvent("chat", "Mensaje no enviado: falta sala.");
@@ -34,6 +35,8 @@ export function sendMessage(text, attachedImage, attachedAudio = null) {
     Number.isFinite(videoEl.currentTime) &&
     videoEl.currentTime > 0;
 
+  const replyScope = getReplyScope(input);
+  const replyTarget = getReplyTarget(replyScope);
   const message = {
     id: createRandomId(),
     from: state.session.clientId,
@@ -41,14 +44,14 @@ export function sendMessage(text, attachedImage, attachedAudio = null) {
     text: replaceEmojiShortcodes(text || ""),
     image: Array.isArray(attachedImage) && attachedImage.length ? attachedImage[0] : attachedImage || null,
     images: Array.isArray(attachedImage) ? attachedImage.slice(0, 2) : attachedImage ? [attachedImage] : [],
-    replyTo: state.chat.replyTarget
+    replyTo: replyTarget
       ? {
-          id: state.chat.replyTarget.id,
-          from: state.chat.replyTarget.from || null,
-          name: state.chat.replyTarget.name,
-          text: state.chat.replyTarget.text,
-          quote: state.chat.replyTarget.quote
-            ? { ...state.chat.replyTarget.quote }
+          id: replyTarget.id,
+          from: replyTarget.from || null,
+          name: replyTarget.name,
+          text: replyTarget.text,
+          quote: replyTarget.quote
+            ? { ...replyTarget.quote }
             : null,
         }
       : null,
@@ -62,7 +65,7 @@ export function sendMessage(text, attachedImage, attachedAudio = null) {
   markParticipantActive(state.session.clientId, message.name);
   if (attachedAudio) {
     setSyncStatus("Subiendo audio al chat…");
-    return uploadAndSendAudio(message, attachedAudio, state.session.transport);
+    return uploadAndSendAudio(message, attachedAudio, state.session.transport, replyScope);
   }
 
   state.session.transport.sendMessage(message).catch((error) => {
@@ -72,12 +75,12 @@ export function sendMessage(text, attachedImage, attachedAudio = null) {
   });
 
   if (state.session.transport.mode === "local") renderMessage(message);
-  clearReplyTarget();
+  if (replyTarget) clearReplyTarget(replyScope, replyTarget.id);
   logEvent("chat:send", `Mensaje de ${message.name}.`);
   return true;
 }
 
-async function uploadAndSendAudio(message, attachedAudio, transport) {
+async function uploadAndSendAudio(message, attachedAudio, transport, replyScope) {
   try {
     if (!attachedAudio.file || attachedAudio.size > MAX_CHAT_AUDIO_SIZE_BYTES) {
       throw new Error("El audio supera el límite de 10 MB.");
@@ -86,7 +89,11 @@ async function uploadAndSendAudio(message, attachedAudio, transport) {
       throw new Error("El almacenamiento de audio no está disponible para esta sala.");
     }
 
-    const uploadedAudio = await transport.uploadAudio(attachedAudio.file, message.id);
+    const waveformPromise = attachedAudio.waveformPromise || createAudioWaveform(attachedAudio.file);
+    const [uploadedAudio, waveform] = await Promise.all([
+      transport.uploadAudio(attachedAudio.file, message.id),
+      waveformPromise,
+    ]);
     if (!uploadedAudio?.url) throw new Error("No se pudo guardar el audio.");
     message.audio = {
       url: uploadedAudio.url,
@@ -94,6 +101,7 @@ async function uploadAndSendAudio(message, attachedAudio, transport) {
       type: attachedAudio.type,
       size: attachedAudio.size,
     };
+    if (waveform.length) message.audio.waveform = waveform;
     await transport.sendMessage(message);
   } catch (error) {
     console.error(error);
@@ -110,7 +118,7 @@ async function uploadAndSendAudio(message, attachedAudio, transport) {
       logEvent("error", `Audio enviado, pero no se pudo mostrar: ${error.message || error}`);
     }
   }
-  clearReplyTarget();
+  if (message.replyTo) clearReplyTarget(replyScope, message.replyTo.id);
   logEvent("chat:send", `Audio enviado por ${message.name}.`);
   setSyncStatus("");
   return true;
@@ -160,7 +168,7 @@ export async function submitMessageFrom(input) {
   pendingSubmissions.add(input);
   let wasQueued = false;
   try {
-    wasQueued = await sendMessage(text, img, audio);
+    wasQueued = await sendMessage(text, img, audio, input);
   } finally {
     pendingSubmissions.delete(input);
   }

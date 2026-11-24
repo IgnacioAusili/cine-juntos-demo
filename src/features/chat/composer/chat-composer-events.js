@@ -4,7 +4,7 @@ import { getDisplayName, logEvent, state } from "../../../core/state.js";
 import { autoResizeMessageInput, handlePasteEvent, hideEmojiPicker, normalizeEmojiShortcodesInput, repositionEmojiPicker, submitMessageFrom, toggleEmojiPicker, updateCharCounter, wireComposerScrollbar } from "./chat-input.js";
 import { setReplyTarget } from "../messages/chat-reply.js";
 import { openMessageReactionPicker } from "../messages/chat-reactions.js";
-import { copyMessageText, getCurrentMessageMenuQuoteSelection, hideMessageMenu, openMessageMenuImage, openMessageMenuLink, selectMessageText } from "../messages/message-menu.js";
+import { copyMessageText, getCurrentMessageMenuQuoteSelection, hideMessageMenu, openMessageMenuAudioAction, openMessageMenuImage, openMessageMenuImageAction, openMessageMenuLink, selectMessageText } from "../messages/message-menu.js";
 import { focusChatInput } from "./chat-input-focus.js";
 import { isMobileChatLayout } from "../chat-event-helpers.js";
 import { wireChatFormatMenu } from "./chat-format-menu.js";
@@ -148,6 +148,14 @@ dom.messageMenu.addEventListener("click", (event) => {
   }
   if (action === "open-image") {
     openMessageMenuImage();
+    return;
+  }
+  if (["download-image", "expand-image"].includes(action)) {
+    openMessageMenuImageAction(action);
+    return;
+  }
+  if (["download-audio", "open-audio", "expand-audio"].includes(action)) {
+    openMessageMenuAudioAction(action);
     return;
   }
   hideMessageMenu();

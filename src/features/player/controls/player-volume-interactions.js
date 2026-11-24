@@ -1,42 +1,28 @@
 const VOLUME_OPEN_CLASS = 'player-volume-group--slider-open';
 export const VOLUME_VERTICAL_DENSITIES = new Set(["volume", "compact", "scroll"]);
 export const MOBILE_VIEWPORT_QUERY = "(max-width: 680px), (hover: none) and (pointer: coarse)";
-const VOLUME_BUTTON_ACTION_DELAY_MS = 350;
-const VOLUME_HIDE_DELAY_MS = 3200;
+const VOLUME_SHOW_DELAY_MS = 500;
+const VOLUME_DESKTOP_HIDE_DELAY_MS = 250;
+const VOLUME_MOBILE_HIDE_DELAY_MS = 3200;
 
 const observedDocuments = new WeakSet();
 const hideTimers = new WeakMap();
-const pendingVolumeButtonActions = new WeakMap();
+const showTimers = new WeakMap();
 const groupLayoutCallbacks = new WeakMap();
 
-export function shouldToggleMuteFromVolumeButton(group, event) {
+export function shouldToggleMuteFromVolumeButton(group) {
   if (!isVolumeSliderVertical(group)) return true;
 
   const view = group.ownerDocument.defaultView || window;
-  const pendingAction = pendingVolumeButtonActions.get(group);
-  const isKeyboardActivation = event?.detail === 0;
-  const isDoubleClick = Number(event?.detail) >= 2;
-
-  if (isKeyboardActivation) {
-    cancelPendingVolumeButtonAction(group);
-    if (group.classList.contains(VOLUME_OPEN_CLASS)) closeVolumeSlider(group);
-    else openVolumeSlider(group);
-    return false;
-  }
-
-  if (pendingAction || isDoubleClick) {
-    cancelPendingVolumeButtonAction(group);
+  const isDesktopHover = view.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  cancelPendingVolumeButtonAction(group);
+  if (isDesktopHover) {
     closeVolumeSlider(group);
     return true;
   }
 
-  const shouldClose = group.classList.contains(VOLUME_OPEN_CLASS);
-  const timer = view.setTimeout(() => {
-    pendingVolumeButtonActions.delete(group);
-    if (shouldClose) closeVolumeSlider(group);
-    else openVolumeSlider(group);
-  }, VOLUME_BUTTON_ACTION_DELAY_MS);
-  pendingVolumeButtonActions.set(group, { timer, view });
+  if (group.classList.contains(VOLUME_OPEN_CLASS)) closeVolumeSlider(group);
+  else openVolumeSlider(group);
   return false;
 }
 
@@ -150,20 +136,45 @@ export function wirePlayerVolumeDocumentInteractions(doc) {
     doc.querySelectorAll?.(".player-volume-group").forEach(cancelPendingVolumeButtonAction);
     doc.querySelectorAll?.(`.${VOLUME_OPEN_CLASS}`).forEach(closeVolumeSlider);
   }, true);
+  const repositionOpenPopups = () => {
+    doc.querySelectorAll?.(`.player-volume-group.${VOLUME_OPEN_CLASS}[data-volume-slider-layout="vertical"]`)
+      .forEach(positionVolumeSlider);
+  };
+  doc.addEventListener("scroll", repositionOpenPopups, true);
+  (doc.defaultView || window).addEventListener("resize", repositionOpenPopups, { passive: true });
 }
 
 export function wirePlayerVolumeGroupInteractions(group, { scheduleLayout, syncArrowVisibility }) {
   const input = group.querySelector('.player-volume-group__input');
   groupLayoutCallbacks.set(group, { scheduleLayout, syncArrowVisibility });
   let activeSliderPointerId = null;
+  const button = group.querySelector(".video-control-button");
+  const slider = group.querySelector(".player-volume-group__slider");
 
   group.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "mouse") return;
     clearHideTimer(group);
+    if (isVolumeSliderVertical(group)) scheduleShow(group);
   });
   group.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    clearShowTimer(group);
+    if (activeSliderPointerId != null) return;
+    if (group.classList.contains(VOLUME_OPEN_CLASS)) {
+      scheduleHide(group, VOLUME_DESKTOP_HIDE_DELAY_MS);
+    }
+  });
+  button?.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") clearHideTimer(group);
+  });
+  slider?.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") clearHideTimer(group);
+  });
+  slider?.addEventListener("pointerleave", (event) => {
     if (event.pointerType !== "mouse" || activeSliderPointerId != null) return;
-    if (group.classList.contains(VOLUME_OPEN_CLASS)) scheduleHide(group);
+    if (group.classList.contains(VOLUME_OPEN_CLASS)) {
+      scheduleHide(group, VOLUME_DESKTOP_HIDE_DELAY_MS);
+    }
   });
   group.addEventListener("focusout", (event) => {
     if (!isVolumeSliderVertical(group)) return;
@@ -226,7 +237,10 @@ export function wirePlayerVolumeGroupInteractions(group, { scheduleLayout, syncA
 }
 
 function openVolumeSlider(group) {
+  if (!isVolumeSliderVertical(group)) return;
+  clearShowTimer(group);
   clearHideTimer(group);
+  positionVolumeSlider(group);
   group.classList.add(VOLUME_OPEN_CLASS);
   group.querySelector(".video-control-button")?.setAttribute("aria-expanded", "true");
   syncGroupArrowVisibility(group);
@@ -241,13 +255,11 @@ function openVolumeSlider(group) {
 }
 
 export function cancelPendingVolumeButtonAction(group) {
-  const pending = pendingVolumeButtonActions.get(group);
-  if (!pending) return;
-  pending.view.clearTimeout(pending.timer);
-  pendingVolumeButtonActions.delete(group);
+  clearShowTimer(group);
 }
 
 export function closeVolumeSlider(group) {
+  clearShowTimer(group);
   clearHideTimer(group);
   group.classList.remove(VOLUME_OPEN_CLASS);
   syncGroupArrowVisibility(group);
@@ -274,10 +286,32 @@ export function syncVolumeButtonLabel(group) {
   button.removeAttribute("title");
 }
 
-function scheduleHide(group) {
+function scheduleHide(group, delay = getVolumeHideDelay(group)) {
   clearHideTimer(group);
   const view = group.ownerDocument.defaultView || window;
-  hideTimers.set(group, view.setTimeout(() => closeVolumeSlider(group), VOLUME_HIDE_DELAY_MS));
+  hideTimers.set(group, view.setTimeout(() => closeVolumeSlider(group), delay));
+}
+
+function getVolumeHideDelay(group) {
+  const view = group.ownerDocument.defaultView || window;
+  const isMobileInteraction = view.matchMedia?.(MOBILE_VIEWPORT_QUERY).matches;
+  return isMobileInteraction ? VOLUME_MOBILE_HIDE_DELAY_MS : VOLUME_DESKTOP_HIDE_DELAY_MS;
+}
+
+function scheduleShow(group) {
+  clearShowTimer(group);
+  const view = group.ownerDocument.defaultView || window;
+  showTimers.set(group, view.setTimeout(() => {
+    showTimers.delete(group);
+    openVolumeSlider(group);
+  }, VOLUME_SHOW_DELAY_MS));
+}
+
+function clearShowTimer(group) {
+  const timer = showTimers.get(group);
+  if (timer == null) return;
+  (group.ownerDocument.defaultView || window).clearTimeout(timer);
+  showTimers.delete(group);
 }
 
 function clearHideTimer(group) {
@@ -286,6 +320,35 @@ function clearHideTimer(group) {
   const view = group.ownerDocument.defaultView || window;
   view.clearTimeout(timer);
   hideTimers.delete(group);
+}
+
+function positionVolumeSlider(group) {
+  if (!isVolumeSliderVertical(group)) return;
+  const view = group.ownerDocument.defaultView || window;
+  const popup = group.querySelector(".player-volume-group__slider");
+  const groupRect = group.getBoundingClientRect();
+  const popupHeight = popup?.getBoundingClientRect().height || 74;
+  const popupGap = 8;
+  let clipTop = 0;
+  let clipBottom = view.innerHeight;
+
+  for (let ancestor = group.parentElement; ancestor && ancestor !== group.ownerDocument.body; ancestor = ancestor.parentElement) {
+    const style = view.getComputedStyle(ancestor);
+    if (!/^(auto|scroll|hidden|clip)$/.test(style.overflowY)) continue;
+    const rect = ancestor.getBoundingClientRect();
+    const contentTop = rect.top + ancestor.clientTop;
+    clipTop = Math.max(clipTop, contentTop);
+    clipBottom = Math.min(clipBottom, contentTop + ancestor.clientHeight);
+  }
+
+  const spaceAbove = groupRect.top - clipTop - popupGap;
+  const spaceBelow = clipBottom - groupRect.bottom - popupGap;
+  const placement = spaceAbove >= popupHeight
+    ? "top"
+    : spaceBelow >= popupHeight
+      ? "bottom"
+      : spaceAbove >= spaceBelow ? "top" : "bottom";
+  group.dataset.volumeSliderPlacement = placement;
 }
 
 export function isVolumeSliderOpen(group) {

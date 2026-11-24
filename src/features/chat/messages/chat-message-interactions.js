@@ -72,17 +72,46 @@ export function wireMessageInteractions(
   },
 ) {
   watchMessageTextSelection();
+  const messageItem = interactionTarget.closest(".message");
   const swipeBands = [interactionBand, ...interactionBands].filter(Boolean);
   const swipe = createSwipeReply(bubble, hint, {
     onReply: () => setReplyTarget?.(message, replyInput),
     companions,
     pointerCaptureTarget: interactionTarget,
   });
+  const imageClickSuppressionClass = "message--image-click-suppressed";
+  let imagePressCandidate = null;
+  let imageClickSuppressionTimer = null;
   let longPressPointerId = null;
   let longPressStart = null;
   let longPressTriggered = false;
   let textSelectionPointerId = null;
   let touchTapCandidate = null;
+
+  function clearImageClickSuppression() {
+    window.clearTimeout(imageClickSuppressionTimer);
+    imageClickSuppressionTimer = null;
+    messageItem?.classList.remove(imageClickSuppressionClass);
+  }
+
+  function suppressImageClick() {
+    messageItem?.classList.add(imageClickSuppressionClass);
+  }
+
+  function trackImagePressMovement(event, finish = false) {
+    if (imagePressCandidate?.pointerId === event.pointerId) {
+      const movedX = event.clientX - imagePressCandidate.x;
+      const movedY = event.clientY - imagePressCandidate.y;
+      if (Math.hypot(movedX, movedY) > 10) suppressImageClick();
+      if (finish) imagePressCandidate = null;
+    }
+  }
+
+  function scheduleImageClickSuppressionClear() {
+    if (!messageItem?.classList.contains(imageClickSuppressionClass)) return;
+    window.clearTimeout(imageClickSuppressionTimer);
+    imageClickSuppressionTimer = window.setTimeout(clearImageClickSuppression, 700);
+  }
 
   function clearLongPress() {
     window.clearTimeout(state.chat.longPressTimer);
@@ -106,6 +135,7 @@ export function wireMessageInteractions(
         && longPressStart
       ) {
         longPressTriggered = true;
+        if (imagePressCandidate?.pointerId === event.pointerId) suppressImageClick();
         const image = getContextImage(event);
         showMessageMenu(message, event.clientX, event.clientY, replyInput, linkHref, image.source, image.alt);
       }
@@ -141,8 +171,9 @@ export function wireMessageInteractions(
   });
 
   interactionTarget.addEventListener("click", (event) => {
-    if (longPressTriggered) {
+    if (longPressTriggered || messageItem?.classList.contains(imageClickSuppressionClass)) {
       longPressTriggered = false;
+      clearImageClickSuppression();
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -154,10 +185,26 @@ export function wireMessageInteractions(
   }, true);
 
   interactionTarget.addEventListener("pointerdown", (event) => {
+    longPressTriggered = false;
+    clearImageClickSuppression();
     touchTapCandidate = null;
     if (event.button && event.button !== 0) return;
     if (!isWithinInteractionBand(event)) return;
     if (event.target instanceof Element && event.target.closest("button, input, textarea, select, [contenteditable='true']")) {
+      return;
+    }
+    imagePressCandidate = event.target instanceof Element && event.target.closest(".message__media-link")
+      ? { pointerId: event.pointerId, x: event.clientX, y: event.clientY }
+      : null;
+    if (event.target instanceof Element && event.target.closest(".message__audio-player")) {
+      if (event.pointerType === "touch") {
+        touchTapCandidate = {
+          pointerId: event.pointerId,
+          x: event.clientX,
+          y: event.clientY,
+        };
+        armLongPress(event);
+      }
       return;
     }
     if (event.pointerType === "touch") {
@@ -207,6 +254,7 @@ export function wireMessageInteractions(
   });
 
   interactionTarget.addEventListener("pointermove", (event) => {
+    trackImagePressMovement(event);
     if (touchTapCandidate?.pointerId === event.pointerId) {
       const movedX = event.clientX - touchTapCandidate.x;
       const movedY = event.clientY - touchTapCandidate.y;
@@ -225,6 +273,7 @@ export function wireMessageInteractions(
   });
 
   interactionTarget.addEventListener("pointerup", (event) => {
+    trackImagePressMovement(event, true);
     const isTouchTap = touchTapCandidate?.pointerId === event.pointerId
       && Math.hypot(event.clientX - touchTapCandidate.x, event.clientY - touchTapCandidate.y) <= 10
       && !longPressTriggered
@@ -248,22 +297,26 @@ export function wireMessageInteractions(
     }
     if (event.pointerId === swipe.pointerId) swipe.endSwipe();
     if (isTouchTap) revealMessageReactionPicker(interactionTarget.closest(".message") || interactionTarget);
+    scheduleImageClickSuppressionClear();
   });
 
   interactionTarget.addEventListener("pointercancel", (event) => {
+    trackImagePressMovement(event, true);
     if (touchTapCandidate?.pointerId === event.pointerId) touchTapCandidate = null;
     clearLongPress();
     if (textSelectionPointerId === event.pointerId) textSelectionPointerId = null;
-    if (event.pointerId !== swipe.pointerId) return;
-    swipe.cancelSwipe(swipe.offset > 0);
+    if (event.pointerId === swipe.pointerId) swipe.cancelSwipe(swipe.offset > 0);
+    scheduleImageClickSuppressionClear();
   });
 
-  interactionTarget.addEventListener("lostpointercapture", () => {
+  interactionTarget.addEventListener("lostpointercapture", (event) => {
+    trackImagePressMovement(event, true);
     touchTapCandidate = null;
     clearLongPress();
     textSelectionPointerId = null;
     if (swipe.tracking) {
       swipe.cancelSwipe(swipe.offset > 0);
     }
+    scheduleImageClickSuppressionClear();
   });
 }

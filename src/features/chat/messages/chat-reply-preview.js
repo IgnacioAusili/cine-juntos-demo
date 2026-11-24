@@ -8,9 +8,9 @@ import { createForeignDocumentIcon } from "../../foreign-lucide-icon.js";
 
 let clearReplyTargetCallback = null;
 export function configureReplyPreviewOperations({ clearReplyTarget } = {}) { clearReplyTargetCallback = clearReplyTarget || null; }
-function clearReplyTargetFromPreview() {
+function clearReplyTargetFromPreview(scope) {
   if (!clearReplyTargetCallback) throw new Error("La vista previa de respuesta requiere la operación de cierre.");
-  clearReplyTargetCallback();
+  clearReplyTargetCallback(scope);
 }
 
 const pendingReplyPreviewHides = new WeakMap();
@@ -37,7 +37,7 @@ function hideReplyPreviewContainer(container) {
   container.style.removeProperty("--reply-participant-accent");
 }
 
-function createReplyPreviewContent(container) {
+function createReplyPreviewContent(replyTarget, scope) {
   const replyIcon = document.createElement("span");
   replyIcon.className = 'reply-preview__icon';
   replyIcon.innerHTML =
@@ -48,16 +48,16 @@ function createReplyPreviewContent(container) {
   textBtn.className = 'reply-preview__text';
   const replyName = document.createElement("span");
   replyName.className = "reply-preview__name";
-  replyName.textContent = state.chat.replyTarget.previewName
-    || state.chat.replyTarget.name
+  replyName.textContent = replyTarget.previewName
+    || replyTarget.name
     || "Invitado";
 
   const replyText = String(
-    state.chat.replyTarget.previewText ?? state.chat.replyTarget.text ?? "",
+    replyTarget.previewText ?? replyTarget.text ?? "",
   ).trim();
   const replyBody = document.createElement("span");
   replyBody.className = "reply-preview__body";
-  const quote = state.chat.replyTarget.quote;
+  const quote = replyTarget.quote;
   if (quote?.text) {
     replyBody.classList.add("reply-preview__body--quote");
     replyBody.dataset.tooltip = "Fragmento citado";
@@ -69,19 +69,21 @@ function createReplyPreviewContent(container) {
     appendInlineFormattingPreview(replyBody, replyText, appendEmojiGraphemes);
   }
   textBtn.append(replyName, replyBody);
-  const preferredScrollContainer = container === dom.overlayReplyPreview ? dom.overlayMessages : dom.messages;
+  const preferredScrollContainer = scope === "overlay" ? dom.overlayMessages : dom.messages;
   textBtn.addEventListener("click", () => {
-    const currentQuote = state.chat.replyTarget?.quote;
+    const currentTarget = state.chat.replyTargets[scope];
+    if (!currentTarget) return;
+    const currentQuote = currentTarget.quote;
     if (currentQuote && Number.isFinite(currentQuote.start) && Number.isFinite(currentQuote.end)) {
       scrollToMessageFragment(
-        state.chat.replyTarget.id,
+        currentTarget.id,
         currentQuote.start,
         currentQuote.end,
         preferredScrollContainer,
       );
       return;
     }
-    scrollToMessage(state.chat.replyTarget.id, preferredScrollContainer);
+    scrollToMessage(currentTarget.id, preferredScrollContainer);
   });
 
   const close = document.createElement("button");
@@ -89,7 +91,7 @@ function createReplyPreviewContent(container) {
   close.className = 'reply-preview__close';
   close.innerHTML = '<span data-lucide="x" aria-hidden="true"></span>';
   close.setAttribute("aria-label", "Cancelar respuesta");
-  close.addEventListener("click", clearReplyTargetFromPreview);
+  close.addEventListener("click", () => clearReplyTargetFromPreview(scope));
 
   const replyContent = document.createElement("div");
   replyContent.className = 'reply-preview__content';
@@ -130,7 +132,7 @@ function hydrateReplyPreviewIcons(container) {
   });
 }
 
-export function renderReplyPreview({ animate = true, preserveHeight = false } = {}) {
+export function renderReplyPreview({ animate = true, preserveHeight = false, scope = null } = {}) {
   const getExpandedReplyHeight = (container) => Math.max(container.scrollHeight, 42);
   const cancelPreviewAnimation = (container) => {
     const animation = pendingReplyPreviewAnimations.get(container);
@@ -175,8 +177,13 @@ export function renderReplyPreview({ animate = true, preserveHeight = false } = 
     pendingReplyPreviewShow.set(container, showFrame);
   };
 
-  [dom.replyPreview, dom.overlayReplyPreview].forEach((container) => {
+  [
+    { container: dom.replyPreview, scope: "external" },
+    { container: dom.overlayReplyPreview, scope: "overlay" },
+  ].forEach(({ container, scope: containerScope }) => {
+    if (scope && scope !== containerScope) return;
     if (!container) return;
+    const replyTarget = state.chat.replyTargets[containerScope];
     const previousHideTimer = pendingReplyPreviewHides.get(container);
     if (previousHideTimer != null) {
       window.clearTimeout(previousHideTimer);
@@ -189,21 +196,12 @@ export function renderReplyPreview({ animate = true, preserveHeight = false } = 
       pendingReplyPreviewShow.delete(container);
     }
 
-    if (
-      state.chat.replyTarget
-      && state.chat.replyPreviewScope !== "both"
-      && ((state.chat.replyPreviewScope === "overlay") !== (container === dom.overlayReplyPreview))
-    ) {
-      hideReplyPreviewContainer(container);
-      return;
-    }
-
     const visibleHeight =
       !container.hidden && container.classList.contains("reply-preview--visible")
         ? container.getBoundingClientRect().height
         : 0;
     const currentHeight = preserveHeight ? visibleHeight : 0;
-    if (!state.chat.replyTarget) {
+    if (!replyTarget) {
       const hideReplyPreview = () => {
         hideReplyPreviewContainer(container);
       };
@@ -253,7 +251,7 @@ export function renderReplyPreview({ animate = true, preserveHeight = false } = 
       pendingReplyPreviewAnimations.set(container, animation);
       let hideTimer = null;
       const finishClose = () => {
-        if (state.chat.replyTarget) return;
+        if (state.chat.replyTargets[containerScope]) return;
         if (hideTimer != null) {
           window.clearTimeout(hideTimer);
           pendingReplyPreviewHides.delete(container);
@@ -280,9 +278,9 @@ export function renderReplyPreview({ animate = true, preserveHeight = false } = 
     container.style.removeProperty("transition");
     container.style.setProperty(
       "--reply-participant-accent",
-      getParticipantAccent(state.chat.replyTarget.name),
+      getParticipantAccent(replyTarget.name),
     );
-    const nextReplyContent = createReplyPreviewContent(container);
+    const nextReplyContent = createReplyPreviewContent(replyTarget, containerScope);
     container.hidden = false;
 
     if (!animate) {
@@ -320,7 +318,7 @@ export function renderReplyPreview({ animate = true, preserveHeight = false } = 
         if (pendingReplyPreviewAnimations.get(container) !== exitAnimation) return;
         pendingReplyPreviewAnimations.delete(container);
         exitAnimation.cancel();
-        if (!state.chat.replyTarget) return;
+        if (!state.chat.replyTargets[containerScope]) return;
         showReplyPreview(container, nextReplyContent);
       };
       exitAnimation.oncancel = () => {

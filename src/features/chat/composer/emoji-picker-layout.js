@@ -141,9 +141,12 @@ export function positionEmojiPopover(popover, anchor) {
     EMOJI_POPOVER_EDGE_PX,
     viewportWidth - popoverWidth - EMOJI_POPOVER_EDGE_PX,
   );
+  const desiredLeft = popover.dataset.mode === "reaction"
+    ? anchorRect.left + (anchorRect.width - popoverWidth) / 2
+    : anchorRect.left;
   const left = Math.min(
     maxLeft,
-    Math.max(EMOJI_POPOVER_EDGE_PX, anchorRect.left),
+    Math.max(EMOJI_POPOVER_EDGE_PX, desiredLeft),
   );
   const spaceAbove = anchorRect.top - EMOJI_POPOVER_GAP_PX;
   const spaceBelow = viewportHeight - anchorRect.bottom - EMOJI_POPOVER_GAP_PX;

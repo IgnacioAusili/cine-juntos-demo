@@ -57,13 +57,6 @@
   gap: 0;
 }
 
-.message--reaction-near-time .message__reaction-hover-sensor {
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  height: var(--reaction-row-size);
-  transform: none;
-}
-
 .message--reaction-near-time .message__reaction-tools .message__reaction-picker {
   position: absolute;
   inset-block-start: 0;
@@ -116,54 +109,35 @@
   z-index: var(--reaction-layer);
 }
 
-.message--media-only .message__audio-player ~ .message__time-row .message__reaction-picker {
-  inset-inline-start: var(--reaction-audio-picker-offset);
+.message--media-only .message__audio-player > .message__audio-reactions-overlay {
+  position: absolute;
+  z-index: var(--reaction-layer);
+  inset: 0;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  gap: 0;
+  pointer-events: none;
+}
+
+.message--media-only .message__audio-player > .message__audio-reactions-overlay .message__reaction-tools {
+  position: absolute;
+  inset-block-start: calc(100% - var(--reaction-audio-picker-bottom-overlap));
+  inset-inline-start: var(--reaction-audio-picker-inline-offset);
+  inset-inline-end: auto;
+  width: var(--reaction-control-width);
+  min-width: var(--reaction-control-width);
+  height: var(--reaction-row-size);
+  transform: none;
+}
+
+.message--media-only .message__audio-player > .message__audio-reactions-overlay .message__reaction-tools--has-reactions {
+  width: max-content;
 }
 
 .message--media-only {
-  --reaction-audio-picker-offset: 6px;
-}
-
-.message.message--mine.message--media-only {
-  --reaction-audio-picker-offset: 32px;
-}
-
-.message--media-only .message__audio-player ~ .message__time-row .message__reaction-tools--has-reactions .message__reaction-list {
-  margin-inline-start: calc(var(--reaction-panel-offset) + var(--reaction-audio-picker-offset));
-}
-
-.message.message--mine.message--media-only .message__audio-player ~ .message__time-row .message__reaction-picker {
-  inset-inline-start: var(--reaction-audio-picker-offset);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .message--media-only:not(.message--reaction-button-dismissed, .message--text-selected) {
-    .message__media-strip-shell:hover ~ .message__time-row .message__reaction-picker {
-      visibility: visible;
-      opacity: var(--reaction-visible-opacity);
-      filter: blur(var(--reaction-clear-blur));
-      pointer-events: auto;
-      transform: none;
-      transition-delay: var(--reaction-reveal-delay);
-    }
-
-    .message__audio-player:hover ~ .message__time-row .message__reaction-picker,
-    .message__audio-player:has(:focus-visible) ~ .message__time-row .message__reaction-picker {
-      visibility: visible;
-      opacity: var(--reaction-visible-opacity);
-      filter: blur(var(--reaction-clear-blur));
-      pointer-events: auto;
-      transform: none;
-      transition-delay: var(--reaction-reveal-delay);
-    }
-  }
-
-  .message--reaction-near-time .message__reaction-tools:hover .message__reaction-picker {
-    visibility: visible;
-    opacity: var(--reaction-visible-opacity);
-    filter: blur(var(--reaction-clear-blur));
-    pointer-events: auto;
-    transform: none;
-    transition-delay: 0ms;
-  }
+  --reaction-audio-picker-bottom-overlap: 8px;
+  --reaction-audio-picker-inline-offset: 6px;
 }

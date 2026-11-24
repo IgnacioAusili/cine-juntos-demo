@@ -41,7 +41,7 @@
   --player-player-volume-layout-group-slider-webkit-backdrop-filter: blur(14px) saturate(1.08);
   --player-player-volume-layout-group-slider-box-shadow: 0 10px 24px var(--black-alpha-42), 0 0 0 1px rgba(216, 255, 249, 0.05);
   --player-player-volume-layout-group-slider-clip-path: inset(100% 0 0 0);
-  --player-player-volume-layout-group-slider-transition: clip-path 180ms ease, opacity 150ms ease;
+  --player-player-volume-layout-group-slider-transition: clip-path 150ms ease, opacity 120ms ease, visibility 0s linear 150ms;
 }
 .player-frame[data-control-style="line"] .player-controls-bar > .player-volume-group > .video-control-button {
   --player-player-volume-layout-video-control-button-flex-basis: var(--player-control-button-size, 27px);
@@ -142,6 +142,13 @@
   transition: var(--player-player-volume-layout-group-slider-transition);
 }
 
+.player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="vertical"][data-volume-slider-placement="bottom"] .player-volume-group__slider {
+  top: calc(100% + 8px);
+  bottom: auto;
+  /* Debajo de la barra, la cortina nace en el borde superior y se extiende hacia abajo. */
+  clip-path: inset(0 0 100% 0);
+}
+
 .player-frame[data-control-style="line"] .player-controls-bar > .player-volume-group > .video-control-button {
   flex-basis: var(--player-player-volume-layout-video-control-button-flex-basis);
   width: var(--player-player-volume-layout-video-control-button-width-2);
@@ -206,7 +213,7 @@
   margin: 0;
   box-sizing: border-box;
   touch-action: none;
-  cursor: ns-resize;
+  cursor: default;
   transform: translate(-50%, -50%) rotate(-90deg);
   transform-origin: center;
 }
@@ -235,6 +242,7 @@
   opacity: 1;
   pointer-events: auto;
   clip-path: inset(0);
+  transition-delay: 0s;
 }
 
 #sessionView[data-chat-dock] .chat-area__collapse-hover-zone.player-volume-group--popup-overlapping {

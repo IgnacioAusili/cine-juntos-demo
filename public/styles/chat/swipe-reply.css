@@ -81,11 +81,6 @@
   z-index: var(--chat-swipe-reply-message-hint-z-index);
 }
 
-.message__bubble.message--swipe-dragging,
-.message__bubble.message--swipe-settling {
-  will-change: transform;
-}
-
 .message__bubble.message--swipe-dragging {
   user-select: none;
 }

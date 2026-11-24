@@ -35,7 +35,7 @@ export async function leaveRoom() {
   state.session.knownMembers = new Map([[state.session.clientId, getDisplayName()]]);
   state.chat.lastMessageIds = new Set();
   chat.resetPageUnread();
-  state.chat.replyTarget = null;
+  state.chat.replyTargets = { external: null, overlay: null };
   state.player.lastRemoteState = null;
   state.player.remoteStateActive = false;
 

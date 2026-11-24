@@ -105,7 +105,7 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
     dom.overlayMessages.innerHTML = "";
     state.chat.lastMessageIds = new Set();
     roomFeatures.chat.resetPageUnread();
-    state.chat.replyTarget = null;
+    state.chat.replyTargets = { external: null, overlay: null };
     if (!isRoomOperationCurrent(operationId)) {
       await closeTransport(nextTransport);
       return;

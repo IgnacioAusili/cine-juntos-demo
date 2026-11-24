@@ -66,7 +66,6 @@
 
 .message-form.message-form--overlay .reply-preview {
   background: var(--overlay-composer-reply-preview-background);
-  border-left-color: var(--teal-alpha-32);
   border-top-color: var(--teal-glow-faint);
   border-right-color: var(--teal-glow-faint);
   border-bottom-color: var(--teal-glow-faint);
@@ -95,6 +94,10 @@
 .player-frame[data-chat-style="panel"] .message-form.message-form--overlay .message-form__input-wrapper {
   background: var(--overlay-composer-panel-background);
   border-color: var(--white-alpha-06);
+}
+
+.player-frame[data-chat-style="panel"] .message-form.message-form--overlay {
+  --overlay-composer-reply-preview-background: rgba(18, 24, 27, 0.58);
 }
 
 .message-form.message-form--overlay::after {

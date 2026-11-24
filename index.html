@@ -208,7 +208,6 @@
               <div class="lobby-screen__ticket-head">
                 <div class="lobby-screen__ticket-meta">
                   <span class="lobby-screen__ticket-label">
-                    <span class="lobby-screen__ticket-mark" data-lucide="clapperboard" aria-hidden="true"></span>
                     Boleto de entrada
                   </span>
                   <span class="lobby-screen__ticket-hint">
@@ -1054,7 +1053,27 @@
         </button>
         <button type="button" data-action="open-image" hidden>
           <span data-lucide="external-link" aria-hidden="true"></span>
-          <span>Abrir imagen en pestaña nueva</span>
+          <span>Abrir en pestaña nueva</span>
+        </button>
+        <button type="button" data-action="download-image" hidden>
+          <span data-lucide="download" aria-hidden="true"></span>
+          <span>Descargar</span>
+        </button>
+        <button type="button" data-action="expand-image" hidden>
+          <span data-lucide="maximize" aria-hidden="true"></span>
+          <span>Expandir</span>
+        </button>
+        <button type="button" data-action="download-audio" hidden>
+          <span data-lucide="download" aria-hidden="true"></span>
+          <span>Descargar</span>
+        </button>
+        <button type="button" data-action="open-audio" hidden>
+          <span data-lucide="external-link" aria-hidden="true"></span>
+          <span>Abrir en pestaña nueva</span>
+        </button>
+        <button type="button" data-action="expand-audio" hidden>
+          <span data-lucide="maximize" aria-hidden="true"></span>
+          <span>Expandir</span>
         </button>
       </div>
       <div class="tooltip-layer" id="tooltipLayer" hidden></div>
@@ -1217,7 +1236,7 @@
         <div class="about-dialog__content">
           <div id="aboutDialogDescription" class="about-dialog__intro">
             <p>Cine Juntos nace como un proyecto de código abierto (open source) que propone una de tantas formas de ofrecer un espacio en el que distintas personas puedan compartir videos, ver lo mismo en tiempo real y conversar mientras lo ven, a través de una plataforma web.</p>
-            <p class="about-dialog__description-lead">La experiencia se basa en salas que pueden crearse libremente mediante un código de acceso. Este código permite que otras personas se sumen y participen en esa sala. Una vez dentro, pueden cargar el contenido que deseen reproducir o ver el que ya fue compartido.</p>
+            <p class="about-dialog__description-lead">La experiencia se basa en salas que pueden crearse libremente mediante un código de acceso. Este código permite que otras personas se sumen y participen en esa sala. Una vez dentro, pueden ver el contenido que se está compartiendo en ese momento o cargar el contenido que deseen.</p>
             <div class="about-dialog__disclosure">
               <button class="about-dialog__disclosure-toggle" type="button" aria-expanded="false" aria-controls="aboutDialogDescriptionRest">
                 <span class="about-dialog__disclosure-label   about-dialog__disclosure-label-more">Mostrar la descripción completa</span>

@@ -21,7 +21,6 @@
   --lobby-ticket-label-font-size: 0.96rem;
   --lobby-ticket-strong-font-weight: 800;
   --lobby-ticket-label-letter-spacing: -0.01em;
-  --lobby-ticket-mark-size: 15px;
   --lobby-ticket-icon-stroke-width: 2;
   --lobby-ticket-code-inset: 1px;
   --lobby-ticket-code-inline-size: clamp(48px, calc(100% - 202px), 128px);
@@ -130,21 +129,6 @@
   font-size: var(--lobby-ticket-label-font-size);
   font-weight: var(--lobby-ticket-strong-font-weight);
   letter-spacing: var(--lobby-ticket-label-letter-spacing);
-}
-
-.lobby-screen__ticket-mark {
-  display: inline-flex;
-  width: var(--lobby-ticket-mark-size);
-  height: var(--lobby-ticket-mark-size);
-  flex: 0 0 var(--lobby-ticket-mark-size);
-  color: var(--amber);
-}
-
-.lobby-screen__ticket-mark svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  stroke-width: var(--lobby-ticket-icon-stroke-width);
 }
 
 .lobby-screen__ticket-code {

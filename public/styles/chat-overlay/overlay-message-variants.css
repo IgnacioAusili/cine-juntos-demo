@@ -19,9 +19,7 @@
   --chat-overlay-overlay-message-variants-message-time-anchor-order: 2;
   --chat-overlay-overlay-message-variants-message-time-anchor-margin: 1px 0 0;
   --chat-overlay-overlay-message-variants-message-time-anchor-padding: 4px 6px 2px;
-  --chat-overlay-overlay-message-variants-message-time-anchor-border: 1px solid var(--white-alpha-08);
   --chat-overlay-overlay-message-variants-message-time-anchor-border-radius: 14px;
-  --chat-overlay-overlay-message-variants-message-time-anchor-background: rgba(9, 12, 14, 0.12);
 }
 
 .chat-message-list.chat-message-list--overlay .message__bubble--emoji-only .message__time {
@@ -30,9 +28,7 @@
 
 #overlayMessages .message__bubble--quote-only > .message__time-row > .message__time-anchor--quote-only {
   --chat-overlay-overlay-message-variants-message-time-anchor-quote-only-padding: 2px 6px 1px;
-  --chat-overlay-overlay-message-variants-message-time-anchor-quote-only-border: 1px solid var(--white-alpha-08);
   --chat-overlay-overlay-message-variants-message-time-anchor-quote-only-border-radius: 14px;
-  --chat-overlay-overlay-message-variants-message-time-anchor-quote-only-background: rgba(9, 12, 14, 0.12);
 }
 
 .chat-message-list.chat-message-list--overlay .message:not(.message--mine) .message__bubble {
@@ -64,27 +60,13 @@
   --chat-overlay-overlay-message-variants-message-media-row-max-width: min(100%, 320px);
 }
 
-.chat-message-list.chat-message-list--overlay .message--media-only .message__time-anchor {
+.chat-message-list.chat-message-list--overlay .message--media-only .message__time-anchor:not(.message__audio-time-anchor) {
   --chat-overlay-overlay-message-variants-message-time-anchor-padding-2: 4px 6px 2px;
-  --chat-overlay-overlay-message-variants-message-time-anchor-border-2: 1px solid var(--white-alpha-08);
   --chat-overlay-overlay-message-variants-message-time-anchor-border-radius-2: 14px;
-  --chat-overlay-overlay-message-variants-message-time-anchor-background-2: rgba(9, 12, 14, 0.12);
 }
 
-.chat-message-list.chat-message-list--overlay .message--media-only .message__time {
+.chat-message-list.chat-message-list--overlay .message--media-only .message__time-anchor:not(.message__audio-time-anchor) .message__time {
   --chat-overlay-overlay-message-variants-message-time-line-height-2: 1;
-}
-
-[data-chat-style="panel"] #overlayMessages .message:not(.message--mine) .message__bubble:not(.message__bubble--emoji-only, .message__bubble--quote-only) {
-  --chat-overlay-overlay-message-variants-message-bubble-quote-only-background: rgba(240, 140, 58, 0.26);
-}
-
-.player-frame[data-chat-style="float"] #overlayMessages .message.message--mine .message__bubble:not(.message__bubble--emoji-only, .message__bubble--quote-only) {
-  --chat-overlay-overlay-message-variants-message-bubble-quote-only-background-2: rgba(47, 184, 164, 0.24);
-}
-
-[data-chat-style="float"] #overlayMessages .message:not(.message--mine) .message__bubble:not(.message__bubble--emoji-only, .message__bubble--quote-only) {
-  --chat-overlay-overlay-message-variants-message-bubble-quote-only-background-3: rgba(240, 140, 58, 0.2);
 }
 
 .chat-message-list.chat-message-list--overlay .message.message--system {
@@ -148,9 +130,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--chat-overlay-overlay-message-variants-message-time-anchor-padding);
-  border: var(--chat-overlay-overlay-message-variants-message-time-anchor-border);
   border-radius: var(--chat-overlay-overlay-message-variants-message-time-anchor-border-radius);
-  background: var(--chat-overlay-overlay-message-variants-message-time-anchor-background);
 }
 
 .chat-message-list.chat-message-list--overlay .message__bubble--emoji-only .message__time {
@@ -205,19 +185,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--chat-overlay-overlay-message-variants-message-time-anchor-quote-only-padding);
-  border: var(--chat-overlay-overlay-message-variants-message-time-anchor-quote-only-border);
   border-radius: var(--chat-overlay-overlay-message-variants-message-time-anchor-quote-only-border-radius);
-  background: var(--chat-overlay-overlay-message-variants-message-time-anchor-quote-only-background);
-}
-
-#overlayMessages .message:not(.message--mine) .message__time-anchor--quote-only {
-  border-color: var(--amber-glow-low);
-  background: var(--amber-glow-faint);
-}
-
-#overlayMessages .message.message--mine .message__time-anchor--quote-only {
-  border-color: var(--teal-glow-medium);
-  background: var(--teal-glow-faint);
 }
 
 .chat-message-list.chat-message-list--overlay .message:not(.message--mine) .message__bubble {
@@ -264,7 +232,7 @@
 }
 
 .chat-message-list.chat-message-list--overlay .message.message--mine.message--media-only {
-  align-items: flex-start;
+  align-items: flex-end;
   margin-inline-start: auto;
 }
 
@@ -275,6 +243,7 @@
 .chat-message-list.chat-message-list--overlay .message--media-only .message__media-row {
   align-self: flex-start;
   max-width: var(--chat-overlay-overlay-message-variants-message-media-row-max-width);
+  gap: 0;
 }
 
 .chat-message-list.chat-message-list--overlay .message.message--mine.message--media-only .message__media-row {
@@ -285,7 +254,7 @@
   margin-top: 0;
 }
 
-.chat-message-list.chat-message-list--overlay .message--media-only .message__time-anchor {
+.chat-message-list.chat-message-list--overlay .message--media-only .message__time-anchor:not(.message__audio-time-anchor) {
   position: static;
   z-index: auto;
   float: none;
@@ -298,58 +267,44 @@
   align-items: center;
   justify-content: center;
   padding: var(--chat-overlay-overlay-message-variants-message-time-anchor-padding-2);
-  border: var(--chat-overlay-overlay-message-variants-message-time-anchor-border-2);
   border-radius: var(--chat-overlay-overlay-message-variants-message-time-anchor-border-radius-2);
-  background: var(--chat-overlay-overlay-message-variants-message-time-anchor-background-2);
 }
 
-.chat-message-list.chat-message-list--overlay .message--media-only .message__time {
+.chat-message-list.chat-message-list--overlay .message--media-only .message__time-anchor:not(.message__audio-time-anchor) .message__time {
   line-height: var(--chat-overlay-overlay-message-variants-message-time-line-height-2);
   text-align: center;
 }
 
-.chat-message-list.chat-message-list--overlay .message:not(.message--mine).message--media-only .message__time-anchor {
+.chat-message-list.chat-message-list--overlay .message:not(.message--mine).message--media-only .message__time-anchor:not(.message__audio-time-anchor) {
   align-self: flex-start;
-  border-color: var(--amber-glow-low);
-  background: var(--amber-glow-faint);
 }
 
-.chat-message-list.chat-message-list--overlay .message.message--mine.message--media-only .message__time-anchor {
+.chat-message-list.chat-message-list--overlay .message.message--mine.message--media-only .message__time-anchor:not(.message__audio-time-anchor) {
   align-self: flex-end;
-  border-color: var(--teal-glow-medium);
-  background: var(--teal-glow-faint);
 }
 
-#overlayMessages .message.message--mine .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
-  border-color: var(--teal-glow-medium);
-  background: var(--teal-glow-faint);
-  margin-left: auto;
+#overlayMessages .message.message--mine:not(.message--system):not(.message--media-only) .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
+  border-color: transparent;
+  background-color: var(--panel-2);
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--panel-2) 70%, var(--accent-2) 30%),
+    var(--panel-2) 72%
+  );
+  box-shadow: 0 8px 22px var(--black-alpha-18), inset 0 1px 0 var(--white-alpha-04);
+  margin-left: 0;
 }
 
-#overlayMessages .message:not(.message--mine) .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
-  border-color: var(--amber-glow-low);
-  background: var(--amber-glow-faint);
+#overlayMessages .message:not(.message--mine):not(.message--system):not(.message--media-only) .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
+  border-color: transparent;
+  background-color: var(--panel-2);
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--panel-2) 84%, var(--accent) 16%),
+    var(--panel-2) 68%
+  );
+  box-shadow: 0 8px 22px var(--black-alpha-18), inset 0 1px 0 var(--white-alpha-04);
   margin-right: auto;
-}
-
-.player-frame[data-chat-style="panel"] #overlayMessages .message.message--mine .message__bubble:not(.message__bubble--emoji-only, .message__bubble--quote-only) {
-  border-color: var(--teal-outline-strong);
-  background: var(--teal-alpha-32);
-}
-
-[data-chat-style="panel"] #overlayMessages .message:not(.message--mine) .message__bubble:not(.message__bubble--emoji-only, .message__bubble--quote-only) {
-  border-color: var(--amber-outline-strong);
-  background: var(--chat-overlay-overlay-message-variants-message-bubble-quote-only-background);
-}
-
-.player-frame[data-chat-style="float"] #overlayMessages .message.message--mine .message__bubble:not(.message__bubble--emoji-only, .message__bubble--quote-only) {
-  border-color: var(--teal-glow-bright);
-  background: var(--chat-overlay-overlay-message-variants-message-bubble-quote-only-background-2);
-}
-
-[data-chat-style="float"] #overlayMessages .message:not(.message--mine) .message__bubble:not(.message__bubble--emoji-only, .message__bubble--quote-only) {
-  border-color: var(--amber-outline);
-  background: var(--chat-overlay-overlay-message-variants-message-bubble-quote-only-background-3);
 }
 
 .chat-message-list.chat-message-list--overlay .message.message--system {

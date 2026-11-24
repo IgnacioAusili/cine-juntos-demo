@@ -150,6 +150,10 @@
   line-height: var(--about-dialog-relaxed-copy-line-height);
 }
 
+.about-dialog__intro > p:first-child {
+  margin-block-start: 0;
+}
+
 .about-dialog__description-lead {
   margin: 0;
   -webkit-mask-image: var(--about-dialog-description-mask);

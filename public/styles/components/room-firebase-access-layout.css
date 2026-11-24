@@ -184,17 +184,37 @@
   .room-firebase-access__footer {
     align-items: stretch;
     flex-direction: column;
-    gap: var(--rf-gap-medium);
+    gap: var(--rf-size-8px);
+    padding: var(--rf-size-12px) var(--rf-size-8px) var(--rf-size-8px);
+  }
+
+  .room-firebase-access__local-icon svg {
+    width: var(--rf-size-16px);
+    height: var(--rf-size-16px);
+  }
+
+  .room-firebase-access__local-title {
+    font-size: var(--rf-size-0-78rem);
+    line-height: var(--rf-line-card);
+  }
+
+  .room-firebase-access__local-description {
+    margin-top: var(--rf-size-2px);
+    font-size: var(--rf-size-0-72rem);
+    line-height: var(--rf-compact-line-height);
   }
 
   .room-firebase-access__actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, var(--rf-grid-unit)));
+    gap: var(--rf-size-6px);
   }
 
   .room-firebase-access__actions .button {
     min-width: 0;
+    min-height: var(--rf-size-36px);
     padding-inline: var(--rf-size-10px);
+    font-size: var(--rf-size-0-82rem);
     white-space: normal;
   }
 

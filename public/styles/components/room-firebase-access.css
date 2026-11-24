@@ -21,6 +21,16 @@
   box-shadow: var(--rf-dialog-shadow);
 }
 
+@media (max-width: 680px) {
+  .app-dialog.room-firebase-access {
+    position: fixed;
+    inset-inline: var(--rf-size-8px);
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
 .room-firebase-access__card {
   position: relative;
   display: flex;
@@ -51,6 +61,13 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb-color) transparent;
+}
+
+@media (max-width: 680px) {
+  .room-firebase-access__body {
+    margin-right: calc(var(--rf-dialog-padding) * -1);
+    padding-right: var(--rf-dialog-padding);
+  }
 }
 
 .room-firebase-access__body::-webkit-scrollbar {

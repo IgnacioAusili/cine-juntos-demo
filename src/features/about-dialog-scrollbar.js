@@ -33,7 +33,7 @@ function syncScrollArea(card, content) {
     scrollArea.style.overflowY = 'hidden';
   }
 
-  return { isMobileLayout, canScroll, maxScroll };
+  return { isMobileLayout, canScroll, maxScroll, scrollArea };
 }
 
 function syncScrollbar(dialog, card, content, header, track, thumb) {
@@ -49,13 +49,21 @@ function syncScrollbar(dialog, card, content, header, track, thumb) {
   const trackTop = Math.max(0, headerBottom - dialogTop - dialogBorderTop + 2);
   track.style.setProperty('--about-dialog-scrollbar-top', `${trackTop}px`);
 
-  track.hidden = !scrollState.isMobileLayout || !scrollState.canScroll;
+  track.hidden = !scrollState.canScroll;
   if (track.hidden) return;
 
   const trackHeight = track.clientHeight;
-  const thumbHeight = Math.min(128, trackHeight);
+  const thumbHeight = scrollState.isMobileLayout
+    ? Math.min(128, trackHeight)
+    : Math.min(
+      trackHeight,
+      Math.max(
+        24,
+        Math.round(trackHeight * (scrollState.scrollArea.clientHeight / scrollState.scrollArea.scrollHeight))
+      )
+    );
   const travel = Math.max(0, trackHeight - thumbHeight);
-  const progress = Math.min(1, Math.max(0, card.scrollTop / scrollState.maxScroll));
+  const progress = Math.min(1, Math.max(0, scrollState.scrollArea.scrollTop / scrollState.maxScroll));
 
   thumb.style.height = `${thumbHeight}px`;
   thumb.style.transform = `translateY(${travel * progress}px)`;
@@ -88,13 +96,46 @@ export function wireAboutDialogScrollbar() {
     }, 700);
   };
 
+  const scrollToPointer = (event) => {
+    const scrollState = syncScrollArea(card, content);
+    if (!scrollState.canScroll) return;
+
+    const trackRect = track.getBoundingClientRect();
+    const thumbHeight = thumb.getBoundingClientRect().height;
+    const travel = Math.max(0, trackRect.height - thumbHeight);
+    if (!travel) return;
+
+    const progress = Math.min(1, Math.max(0, (event.clientY - trackRect.top - (thumbHeight / 2)) / travel));
+    scrollState.scrollArea.scrollTop = progress * scrollState.maxScroll;
+  };
+
+  const handlePointerDown = (event) => {
+    if (window.matchMedia(MOBILE_LAYOUT_QUERY).matches || track.hidden) return;
+    event.preventDefault();
+    track.setPointerCapture(event.pointerId);
+    scrollToPointer(event);
+    showWhileScrolling();
+  };
+
+  const handlePointerMove = (event) => {
+    if (track.hasPointerCapture(event.pointerId)) scrollToPointer(event);
+  };
+
+  const handlePointerEnd = (event) => {
+    if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
+  };
+
   const handleScroll = () => {
-    if (window.matchMedia(MOBILE_LAYOUT_QUERY).matches) showWhileScrolling();
+    showWhileScrolling();
     scheduleSync();
   };
 
   card.addEventListener("scroll", handleScroll, { passive: true });
   content.addEventListener("scroll", handleScroll, { passive: true });
+  track.addEventListener("pointerdown", handlePointerDown);
+  track.addEventListener("pointermove", handlePointerMove);
+  track.addEventListener("pointerup", handlePointerEnd);
+  track.addEventListener("pointercancel", handlePointerEnd);
   window.addEventListener("resize", scheduleSync, { passive: true });
   dialog.addEventListener("close", () => {
     window.clearTimeout(hideTimer);

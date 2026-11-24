@@ -79,7 +79,7 @@
 .reply-preview__icon {
   flex-shrink: 0;
   display: flex;
-  color: var(--accent-2);
+  color: var(--reply-participant-accent, var(--accent-2));
   opacity: 1;
 }
 

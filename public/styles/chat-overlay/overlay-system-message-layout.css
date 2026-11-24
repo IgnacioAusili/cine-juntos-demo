@@ -42,7 +42,7 @@
 }
 #overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-bubble,
 #overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-bubble {
-  --chat-overlay-overlay-system-message-layout-message-system-bubble-color: rgba(255, 255, 255, 0.72);
+  --chat-overlay-overlay-system-message-layout-message-system-bubble-color: rgba(255, 255, 255, 0.9);
 }
 #overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-text,
 #overlayMessages .message.message--system.message--system-group-member.message-menu--open:not(.u-transitioning) .message__system-text {
@@ -188,14 +188,10 @@
 }
 
 .chat-message-list.chat-message-list--overlay .message.message--mine .message__bubble--emoji-only .message__time-anchor {
-  border-color: var(--teal-glow-medium);
-  background: var(--teal-glow-faint);
   border-radius: var(--chat-overlay-overlay-system-message-layout-message-time-anchor-border-radius);
 }
 
 .chat-message-list.chat-message-list--overlay .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
-  border-color: var(--amber-glow-low);
-  background: var(--amber-glow-faint);
   border-radius: var(--chat-overlay-overlay-system-message-layout-message-time-anchor-border-radius-2);
 }
 
@@ -208,18 +204,6 @@
   background: transparent;
   box-shadow: none;
   padding: 0;
-}
-
-/* La tarjeta de hora de un emoji solo debe conservar el mismo contraste que
-   la burbuja equivalente cuando el chat interno usa panel u overlay flotante. */
-#overlayMessages .message.message--mine .message__bubble--emoji-only .message__time-anchor {
-  border-color: var(--teal-glow-medium);
-  background: var(--teal-glow-faint);
-}
-
-#overlayMessages .message:not(.message--mine) .message__bubble--emoji-only .message__time-anchor {
-  border-color: var(--amber-glow-low);
-  background: var(--amber-glow-faint);
 }
 
 #overlayMessages .message.message--system.message--system-group-member:not(.u-transitioning):hover .message__system-bubble,

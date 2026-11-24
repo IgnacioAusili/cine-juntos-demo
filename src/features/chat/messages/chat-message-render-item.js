@@ -93,6 +93,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
 
   const bubble = document.createElement("div");
   bubble.className = 'message__bubble';
+  if (!isMediaOnly && messageAudio) bubble.classList.add("message__bubble--with-audio");
   const content = document.createElement("div");
   content.className = 'message__content';
   const emojiOnlyCount = countEmojiGlyphs(messageText);
@@ -202,7 +203,12 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
 
   if (!isMediaOnly) {
     appendMessageMedia(content, messageImages);
-    if (messageAudio) appendMessageAudio(content, messageAudio);
+    if (messageAudio) {
+      const audioPlayer = appendMessageAudio(content, messageAudio, message);
+      if (audioPlayer && hasRenderableText && !hasReply) {
+        content.insertBefore(audioPlayer, content.firstChild);
+      }
+    }
   }
   if (message.system) {
     const lineBefore = document.createElement("span");
@@ -250,7 +256,8 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     hintWrapper.append(hint);
 
     const mediaStrip = appendMessageMedia(mediaRow, messageImages, true);
-    if (messageAudio) appendMessageAudio(mediaRow, messageAudio);
+    const audioPlayer = messageAudio ? appendMessageAudio(mediaRow, messageAudio, message) : null;
+    if (audioPlayer && !mediaStrip) mediaSwipeRow.classList.add("message__media-swipe-row--audio-only");
     if (shouldRenderAuthorName || tsBtn) item.append(meta);
 
     const timeAnchor = document.createElement("div");
@@ -260,14 +267,20 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     time.textContent = formatTime(message.createdAt);
     timeAnchor.append(time);
     reactionTimeAnchor = timeAnchor;
-    mediaRow.append(timeAnchor);
+    if (audioPlayer) {
+      timeAnchor.classList.add("message__audio-time-anchor");
+      audioPlayer.append(timeAnchor);
+    } else {
+      mediaRow.append(timeAnchor);
+    }
     mediaSwipeRow.append(mediaRow, hintWrapper);
     item.append(mediaSwipeRow);
 
     const replyInput = container === dom.overlayMessages ? dom.overlayMessageInput : dom.messageInput;
-    const swipeTarget = mediaStrip || mediaRow;
+    // Desplazamos la fila completa: las reacciones y la hora se insertan
+    // después en esa misma fila (o dentro del reproductor de audio).
+    const swipeTarget = mediaRow;
     const swipeCompanions = [meta];
-    if (!swipeTarget.contains(timeAnchor)) swipeCompanions.push(timeAnchor);
     wireMessageInteractions(swipeTarget, message, hint, {
       setReplyTarget,
       replyInput,
@@ -287,6 +300,9 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
 
     if (replyTextRow) {
       replyTextRow.prepend(timeAnchor);
+    } else if (messageAudio && hasRenderableText) {
+      timeAnchor.classList.add("message__time-anchor--audio-text");
+      bubble.insertBefore(timeAnchor, content);
     } else if (isQuoteOnly) {
       timeAnchor.classList.add('message__time-anchor--quote-only');
       bubble.append(timeAnchor);
@@ -334,8 +350,15 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
       item.classList.add("message--reaction-near-time");
       const timeRow = document.createElement("div");
       timeRow.className = "message__time-row";
-      reactionTimeAnchor.replaceWith(timeRow);
-      timeRow.append(reactionTools, reactionTimeAnchor);
+      const audioPlayer = reactionTimeAnchor.closest(".message__audio-player");
+      if (audioPlayer) {
+        timeRow.classList.add("message__audio-reactions-overlay");
+        timeRow.append(reactionTools);
+        audioPlayer.append(timeRow);
+      } else {
+        reactionTimeAnchor.replaceWith(timeRow);
+        timeRow.append(reactionTools, reactionTimeAnchor);
+      }
     } else {
       bubble.append(reactionTools);
     }

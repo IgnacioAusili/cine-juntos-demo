@@ -172,6 +172,20 @@ function openLightbox(image) {
   restoreScrollPositions(scrollPositionsBeforeLightbox);
 }
 
+export function openLightboxForImage({ image = null, src = "", alt = "" } = {}) {
+  if (image) {
+    openLightbox(image);
+    return true;
+  }
+  if (!src) return false;
+
+  const imageElement = document.createElement("img");
+  imageElement.src = src;
+  imageElement.alt = alt || "Imagen ampliada";
+  openLightbox(imageElement);
+  return true;
+}
+
 export function openLightboxForTest({ src, alt = "Imagen ampliada de prueba" } = {}) {
   const modal = ensureLightbox();
   lastTrigger = null;
@@ -222,6 +236,10 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest('.message__media-link');
   const image = link?.querySelector(':scope > .message__media');
   if (!image) return;
+  if (link.closest('.message--reply-gesture-active, .message--swipe-confirmed, .message--image-click-suppressed')) {
+    event.preventDefault();
+    return;
+  }
   event.preventDefault();
   event.stopPropagation();
   if (isGifImage(image)) {

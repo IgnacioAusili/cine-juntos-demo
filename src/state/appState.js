@@ -115,8 +115,10 @@ export const chatState = {
   autoCollapseExternalTimer: null,
   autoOpenedInside: false,
   autoOpenedExternal: false,
-  replyTarget: null,
-  replyPreviewScope: "both",
+  replyTargets: {
+    external: null,
+    overlay: null,
+  },
   pendingImage: [],
   pendingOverlayImage: [],
   pendingAudio: null,

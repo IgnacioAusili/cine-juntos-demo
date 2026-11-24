@@ -14,6 +14,10 @@
   --chat-date-separator-font-size: 0.68rem;
   --chat-date-separator-font-weight: 500;
   --chat-date-separator-line-height: 1.35;
+  --chat-date-separator-padding: 2px 8px;
+  --chat-date-separator-radius: 999px;
+  --chat-date-separator-background: rgba(10, 13, 15, 0.82);
+  --chat-date-separator-shadow: 0 2px 8px var(--black-alpha-26);
   --chat-message-meta-font-size: 0.66rem;
   --chat-message-meta-gap: 6px;
   --chat-message-meta-inline-padding: 12px;
@@ -71,7 +75,16 @@
 }
 
 .chat-date-separator {
+  flex: 0 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-inline: auto;
   margin-block: var(--chat-date-separator-block-start) var(--chat-date-separator-block-end);
+  padding: var(--chat-date-separator-padding);
+  border-radius: var(--chat-date-separator-radius);
+  background: var(--chat-date-separator-background);
+  box-shadow: var(--chat-date-separator-shadow);
   color: var(--muted-2);
   font-size: var(--chat-date-separator-font-size);
   font-weight: var(--chat-date-separator-font-weight);
@@ -105,6 +118,10 @@
 
 .message:last-child {
   margin-bottom: 0;
+}
+
+.message--media-only:has(.message__audio-player) {
+  margin-bottom: var(--message-stream-item-spacing);
 }
 
 .message__meta {

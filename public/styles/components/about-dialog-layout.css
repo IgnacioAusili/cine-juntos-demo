@@ -76,8 +76,9 @@
     --about-dialog-header-inline-inset: 20px;
     --about-dialog-content-inline-inset: 20px;
     --about-dialog-mobile-scrollbar-reservation: 28px;
+    --about-dialog-mobile-header-content-overlap: 10px;
     --about-dialog-mobile-card-padding: var(--about-dialog-card-top-padding) var(--about-dialog-mobile-scrollbar-reservation) 24px var(--about-dialog-content-inline-inset);
-    --about-dialog-mobile-header-margin: calc(0px - var(--about-dialog-card-top-padding)) calc(0px - var(--about-dialog-mobile-scrollbar-reservation)) 0 calc(0px - var(--about-dialog-header-inline-inset));
+    --about-dialog-mobile-header-margin: calc(0px - var(--about-dialog-card-top-padding)) calc(0px - var(--about-dialog-mobile-scrollbar-reservation)) calc(0px - var(--about-dialog-mobile-header-content-overlap)) calc(0px - var(--about-dialog-header-inline-inset));
     --about-dialog-mobile-header-padding: var(--about-dialog-fixed-header-vertical-padding) 12px var(--about-dialog-fixed-header-vertical-padding) var(--about-dialog-header-inline-inset);
     --about-dialog-section-gap: 20px;
     --about-dialog-details-list-gap: 15px;

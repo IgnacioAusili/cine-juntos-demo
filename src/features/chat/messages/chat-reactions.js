@@ -3,44 +3,13 @@ import { dom } from "../../../core/dom.js";
 import { openEmojiPickerForReaction } from "../composer/emoji-picker.js";
 
 let nextReactionPickerId = 0;
-let reactionHoverTrackingBound = false;
 let touchRevealTimer = null;
 let touchRevealItem = null;
 
 const TOUCH_REACTION_REVEAL_DURATION = 3000;
 
-function bindReactionHoverTracking() {
-  if (reactionHoverTrackingBound) return;
-  reactionHoverTrackingBound = true;
-
-  document.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-
-    const pointerTarget = document.elementFromPoint(event.clientX, event.clientY);
-    const isOverMessageText = Boolean(pointerTarget?.closest?.(".message__bubble, .message__meta"))
-      && !pointerTarget?.closest?.(".message__time-row");
-    if (isOverMessageText) {
-      document.querySelectorAll(".message--reaction-zone-hover").forEach((item) => {
-        item.classList.remove("message--reaction-zone-hover");
-      });
-      return;
-    }
-
-    document.querySelectorAll(".message__reaction-hover-sensor").forEach((sensor) => {
-      const item = sensor.closest(".message");
-      const rect = sensor.getBoundingClientRect();
-      const isOverRevealZone = event.clientX >= rect.left
-        && event.clientX <= rect.right
-        && event.clientY >= rect.top
-        && event.clientY <= rect.bottom;
-      item?.classList.toggle("message--reaction-zone-hover", isOverRevealZone);
-    });
-  }, { passive: true });
-}
-
 export function createMessageReactionControls(item) {
   if (!item || item.classList.contains("message--system")) return null;
-  bindReactionHoverTracking();
 
   const tools = document.createElement("div");
   tools.className = "message__reaction-tools";
@@ -55,18 +24,12 @@ export function createMessageReactionControls(item) {
   pickerButton.setAttribute("aria-label", "Agregar reacción");
   pickerButton.setAttribute("aria-haspopup", "dialog");
   pickerButton.setAttribute("aria-expanded", "false");
-  pickerButton.dataset.tooltip = "Agregar reacción";
   pickerButton.innerHTML = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='lucide lucide-smile-plus'><path d='M22 11v1a10 10 0 1 1-9-10'/><path d='M8 14s1.5 2 4 2 4-2 4-2'/><line x1='9' x2='9.01' y1='9' y2='9'/><line x1='15' x2='15.01' y1='9' y2='9'/><path d='M16 5h6'/><path d='M19 2v6'/></svg>";
-
-  const hoverSensor = document.createElement("span");
-  hoverSensor.className = "message__reaction-hover-sensor";
-  hoverSensor.setAttribute("aria-hidden", "true");
 
   pickerButton.addEventListener("click", () => {
     void openEmojiPickerForReaction(pickerButton, (emoji) => selectMessageReaction(item, emoji));
   });
   item.addEventListener("pointerleave", () => {
-    item.classList.remove("message--reaction-zone-hover");
     item.classList.remove("message--reaction-button-dismissed");
   });
   item.addEventListener("pointerenter", () => {
@@ -79,7 +42,7 @@ export function createMessageReactionControls(item) {
   const reactions = document.createElement("div");
   reactions.className = "message__reaction-list";
   reactions.setAttribute("aria-label", "Reacciones al mensaje");
-  tools.append(hoverSensor, pickerButton, reactions);
+  tools.append(pickerButton, reactions);
   renderMessageReactionList(item, tools);
   return tools;
 }

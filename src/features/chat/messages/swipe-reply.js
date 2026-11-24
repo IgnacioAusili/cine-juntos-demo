@@ -18,11 +18,18 @@ export function createSwipeReply(
   // umbrales, la animación y la flecha permanezcan sincronizados.
   const swipeDirection = 1;
   const isMediaSwipeRow = Boolean(hint.closest(".message__media-swipe-row"));
+  const isOverlayTextSwipe = !isMediaSwipeRow
+    && Boolean(hint.closest(".message__bubble-row")?.closest(".chat-message-list--overlay"));
+  const emojiText = bubble.classList.contains("message__bubble--emoji-only")
+    ? bubble.querySelector(".message__text")
+    : null;
+  const hintFollowRatio = isOverlayTextSwipe ? 0.8 : 0.5;
   const messageOnLeft = isMediaSwipeRow || !(hint.closest(".message")?.classList.contains('message--mine') ?? false);
 
   let state = "idle", pointerId = null, tracking = false, directionLocked = false;
   let startX = 0, startY = 0, currentDx = 0, currentDy = 0;
   let offset = 0, progress = 0, renderFrameId = 0, animationCleanup = null;
+  let emojiTextInset = 0;
   let blockClick = false, confirmPulseTimer = null, thresholdReached = false;
   function setSwipeTransform(value) {
     for (const target of swipeTargets) target.style.transform = value;
@@ -45,6 +52,19 @@ export function createSwipeReply(
     if (reached) setState("reply-ready");
     else if (tracking) setState("dragging");
   }
+  function alignMediaHintToImage() {
+    if (!isMediaSwipeRow) return;
+    const mediaSwipeRow = hint.closest(".message__media-swipe-row");
+    const imageStrip = mediaSwipeRow?.querySelector(".message__media-strip");
+    const hintWrapper = hint.parentElement;
+    if (!mediaSwipeRow || !imageStrip || !hintWrapper) return;
+
+    // El renglón también contiene la hora debajo de la imagen. Tomamos el
+    // centro del strip visual para que esa hora no baje el anclaje de la flecha.
+    const rowRect = mediaSwipeRow.getBoundingClientRect();
+    const imageRect = imageStrip.getBoundingClientRect();
+    hintWrapper.style.top = `${imageRect.top + imageRect.height / 2 - rowRect.top}px`;
+  }
   function queueRender() {
     if (!renderFrameId) renderFrameId = window.requestAnimationFrame(() => {
       renderFrameId = 0;
@@ -55,10 +75,12 @@ export function createSwipeReply(
       // La flecha acompaña el hueco que deja la burbuja al desplazarse.
       // En mensajes recibidos queda detrás (a la izquierda); en propios,
       // delante (a la derecha), según el lado del mensaje.
-      const hintX = messageOnLeft ? -13 + offset / 2 : 13 + offset / 2;
+      const hintX = messageOnLeft
+        ? -13 + offset * hintFollowRatio
+        : 13 + offset * hintFollowRatio;
       setSwipeTransform(offset > 0 ? `translateX(${offset * swipeDirection}px)` : "");
       hint.style.opacity = hintOpacity > 0 ? String(hintOpacity) : "0";
-      hint.style.transform = `translate(${hintX}px, -50%) scale(${hintScale})`;
+      hint.style.transform = `translate(${hintX + emojiTextInset}px, -50%) scale(${hintScale})`;
       setThreshold(offset >= THRESHOLD);
     });
   }
@@ -128,6 +150,14 @@ export function createSwipeReply(
   }
   function beginSwipe(event) {
     cancelAnimation();
+    alignMediaHintToImage();
+    if (emojiText) {
+      const bubbleRect = bubble.getBoundingClientRect();
+      const textRect = emojiText.getBoundingClientRect();
+      emojiTextInset = Math.max(0, textRect.left - bubbleRect.left);
+    } else {
+      emojiTextInset = 0;
+    }
     bubble.classList.remove('message--swipe-confirmed');
     window.clearTimeout(confirmPulseTimer);
     // Capturar en el artículo retargetea el click y rompe enlaces internos.

@@ -14,10 +14,26 @@ import {
 export { renderReplyPreview } from "./chat-reply-preview.js";
 export { scrollToMessage, scrollToMessageFragment } from "./chat-message-navigation.js";
 
+export function getReplyScope(input = dom.messageInput) {
+  if (input === "overlay" || input === "external") return input;
+  return input === dom.overlayMessageInput
+    || input?.id === "overlayMessageInput"
+    || input?.dataset?.proxyFor === "overlayMessageInput"
+    || Boolean(input?.closest?.(".player-chat"))
+    ? "overlay"
+    : "external";
+}
+
+export function getReplyTarget(input = dom.messageInput) {
+  return state.chat.replyTargets[getReplyScope(input)];
+}
+
 export function setReplyTarget(message, focusInput = dom.messageInput, quote = null) {
-  const hadReplyTarget = Boolean(state.chat.replyTarget);
-  const isSameReplyTarget = state.chat.replyTarget?.id === message.id;
-  state.chat.replyTarget = {
+  const scope = getReplyScope(focusInput);
+  const previousTarget = state.chat.replyTargets[scope];
+  const hadReplyTarget = Boolean(previousTarget);
+  const isSameReplyTarget = previousTarget?.id === message.id;
+  state.chat.replyTargets[scope] = {
     id: message.id,
     from: message.from || null,
     name: message.name || "Invitado",
@@ -25,10 +41,8 @@ export function setReplyTarget(message, focusInput = dom.messageInput, quote = n
     ...getSystemReplyPreview(message),
     quote: quote ? { text: quote.text, start: quote.start, end: quote.end } : null,
   };
-  state.chat.replyPreviewScope = focusInput?.closest?.(".player-chat")
-    ? "overlay"
-    : "external";
   renderReplyPreview({
+    scope,
     animate: !isSameReplyTarget,
     preserveHeight: hadReplyTarget && !isSameReplyTarget,
   });
@@ -62,10 +76,12 @@ function getSystemReplyPreview(message) {
   };
 }
 
-export function clearReplyTarget() {
-  state.chat.replyTarget = null;
-  state.chat.replyPreviewScope = "both";
-  renderReplyPreview();
+export function clearReplyTarget(input = "external", expectedTargetId = null) {
+  const scope = getReplyScope(input);
+  const currentTarget = state.chat.replyTargets[scope];
+  if (expectedTargetId && currentTarget?.id !== expectedTargetId) return;
+  state.chat.replyTargets[scope] = null;
+  renderReplyPreview({ scope });
 }
 
 configureReplyPreviewOperations({ clearReplyTarget });
