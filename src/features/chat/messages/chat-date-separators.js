@@ -11,9 +11,23 @@ function getLocalDayKey(date) {
   return [date.getFullYear(), date.getMonth(), date.getDate()].join("-");
 }
 
-export function createChatDateSeparator(message, previousMessage) {
-  if (message?.system) return null;
+function getLastDisplayedDate(container) {
+  for (let index = container.children.length - 1; index >= 0; index -= 1) {
+    const child = container.children[index];
+    if (child.classList.contains("chat-date-separator")) {
+      const parts = child.dataset.dateKey?.split("-").map(Number);
+      if (parts?.length === 3 && parts.every(Number.isFinite)) {
+        return new Date(parts[0], parts[1], parts[2]);
+      }
+    }
+    if (!child.classList.contains("message")) continue;
+    const date = getMessageDate(child._chatMessage);
+    if (date) return date;
+  }
+  return null;
+}
 
+export function createChatDateSeparator(message, previousMessage) {
   const date = getMessageDate(message);
   if (!date) return null;
 
@@ -40,4 +54,22 @@ export function createChatDateSeparator(message, previousMessage) {
   separator.setAttribute("aria-label", label);
   separator.textContent = label;
   return separator;
+}
+
+export function appendMissingChatDateSeparators(container, now = new Date()) {
+  if (!container) return 0;
+
+  const previousDate = getLastDisplayedDate(container);
+  if (!previousDate) return 0;
+
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (getLocalDayKey(previousDate) === getLocalDayKey(today)) return 0;
+
+  const separator = createChatDateSeparator(
+    { createdAt: today },
+    { createdAt: previousDate },
+  );
+  if (!separator) return 0;
+  container.append(separator);
+  return 1;
 }

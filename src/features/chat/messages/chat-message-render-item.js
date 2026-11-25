@@ -375,7 +375,12 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     if (dateSeparator) container.insertBefore(dateSeparator, item);
     if (isContinuation) removeContinuationAuthorName(previousMessage);
   } else {
-    if (dateSeparator) container.append(dateSeparator);
+    const trailingDateKey = container.lastElementChild?.classList.contains("chat-date-separator")
+      ? container.lastElementChild.dataset.dateKey
+      : null;
+    if (dateSeparator && dateSeparator.dataset.dateKey !== trailingDateKey) {
+      container.append(dateSeparator);
+    }
     container.append(item);
     if (!message.system) {
       container.querySelector(".message--reaction-latest")?.classList.remove("message--reaction-latest");

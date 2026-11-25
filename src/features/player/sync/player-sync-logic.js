@@ -59,6 +59,10 @@ function markRemoteSeekPending() {
 
 export function handleRemoteState(statePayload) {
   if (!statePayload || statePayload.from === state.session.clientId) return;
+  if (isDuplicateRemoteState(state.player.lastRemoteState, statePayload)) {
+    logEvent("sync:recv", `Estado repetido de ${statePayload.name || "otro usuario"}; se ignora la repetición.`);
+    return;
+  }
   rememberParticipant(statePayload.from, statePayload.name);
   markParticipantActive(statePayload.from, statePayload.name);
   const isInitialRemoteState = !state.player.lastRemoteState;
@@ -72,6 +76,12 @@ export function handleRemoteState(statePayload) {
   state.player.lastActionAuthor = statePayload.from;
 
   applyRemoteState(statePayload, statePayload.action === "hold", { isInitialRemoteState });
+}
+
+function isDuplicateRemoteState(previous, next) {
+  if (!previous) return false;
+  return ["from", "name", "action", "src", "time", "paused", "rate", "sentAt"]
+    .every((key) => previous[key] === next[key]);
 }
 
 async function applyRemoteState(statePayload, force = false, { isInitialRemoteState = false } = {}) {

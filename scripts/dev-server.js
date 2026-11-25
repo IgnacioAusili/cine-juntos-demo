@@ -133,7 +133,7 @@ async function handleLocalRelayPost(url, req, res) {
   try {
     const body = await readBody(req, LOCAL_RELAY_MAX_BODY_BYTES);
     const packet = JSON.parse(body);
-    const allowedKinds = new Set(["state", "message", "message-reaction", "member", "member-left"]);
+    const allowedKinds = new Set(["state", "state-request", "message", "message-reaction", "member", "member-left"]);
     if (!packet || packet.from !== clientId || !allowedKinds.has(packet.kind)) {
       res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("Invalid relay packet");

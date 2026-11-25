@@ -11,16 +11,49 @@ import {
 import { setExternalChatCollapsed, setInsideChatVisible } from "../chat-layout.js";
 import { appendMessageNow } from "./chat-message-render-item.js";
 import { mergeMessageUpdate } from "./chat-reactions.js";
+import { appendMissingChatDateSeparators } from "./chat-date-separators.js";
 
 const SYSTEM_GROUP_MESSAGE_FRESHNESS_MS = 3000;
 const SYSTEM_GROUP_RESUME_GRACE_MS = 250;
 const messageRenderQueues = new WeakMap();
 let systemMessageResumeAt = 0;
+let chatDateBoundaryTimer = 0;
+let chatDateBoundaryDay = new Date().toDateString();
+
+function appendDateBoundariesToContainers(now = new Date()) {
+  const currentDay = now.toDateString();
+  if (currentDay === chatDateBoundaryDay) return;
+
+  [dom.messages, dom.overlayMessages].filter(Boolean).forEach((container) => {
+    const wasNearBottom = !document.hidden
+      && container.scrollHeight - container.scrollTop - container.clientHeight <= 120;
+    const appended = appendMissingChatDateSeparators(container, now);
+    if (appended && wasNearBottom && !document.hidden) {
+      container.scrollTop = container.scrollHeight;
+    }
+  });
+  chatDateBoundaryDay = currentDay;
+}
+
+function scheduleNextChatDateBoundary() {
+  window.clearTimeout(chatDateBoundaryTimer);
+  const now = new Date();
+  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const delay = Math.max(1, nextMidnight.getTime() - Date.now() + 25);
+  chatDateBoundaryTimer = window.setTimeout(() => {
+    appendDateBoundariesToContainers();
+    scheduleNextChatDateBoundary();
+  }, delay);
+}
 
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
   systemMessageResumeAt = state.session.transport?.now?.() ?? Date.now();
+  appendDateBoundariesToContainers();
+  scheduleNextChatDateBoundary();
 });
+
+scheduleNextChatDateBoundary();
 
 export function beginSystemMessageHydration() {
   finishSystemMessageHydration();

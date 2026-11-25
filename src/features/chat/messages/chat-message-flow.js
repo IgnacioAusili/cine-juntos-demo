@@ -24,7 +24,6 @@ export function getAdjacentMessageForDate(container, prepend = false) {
 
   for (const child of children) {
     if (!child.classList.contains("message")) continue;
-    if (child.classList.contains("message--system")) continue;
     return child._chatMessage || null;
   }
   return null;

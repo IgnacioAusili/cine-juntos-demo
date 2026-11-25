@@ -14,15 +14,21 @@ export function createLocalTransport(roomCode, firebaseError = null) {
   const channelName = `cine-juntos:${roomCode}`;
   const channel = "BroadcastChannel" in window ? new BroadcastChannel(channelName) : null;
   const storageKey = `${channelName}:event`;
+  const stateKey = `${channelName}:state`;
   const memberKey = `${channelName}:member:${state.session.clientId}`;
+  const seenPackets = new Set();
   let handlers = {};
   let heartbeat = null;
+  let stateRequestFallbackTimer = null;
   let messageHandler = null;
   let storageHandler = null;
   let relaySource = null;
   let relayReady = false;
   let relayFailureLogged = false;
+  let receivedRoomState = false;
   let localMembers = readLocalMembers(roomCode);
+  let latestState = readLocalState(stateKey);
+  const canUseRelay = Boolean(window.CINE_JUNTOS_LOCAL_RELAY && "EventSource" in window);
 
   const relayPacket = (packet) => {
     if (!relayReady) return Promise.resolve();
@@ -55,8 +61,22 @@ export function createLocalTransport(roomCode, firebaseError = null) {
 
   const receive = (packet) => {
     if (!packet || packet.from === state.session.clientId) return;
+    if (rememberPacket(seenPackets, packet.id)) return;
 
-    if (packet.kind === "state") handlers.onState?.(packet.payload);
+    if (packet.kind === "state") {
+      receivedRoomState = true;
+      if (stateRequestFallbackTimer) window.clearTimeout(stateRequestFallbackTimer);
+      latestState = packet.payload;
+      writeLocalState(stateKey, latestState);
+      handlers.onState?.(latestState);
+    }
+
+    if (packet.kind === "state-request") {
+      const stateSnapshot = latestState || readLocalState(stateKey);
+      if (stateSnapshot) {
+        void postLocalEvent(channel, storageKey, "state", stateSnapshot, relayPacket);
+      }
+    }
 
     if (packet.kind === "message") {
       handlers.onMessage?.(packet.payload);
@@ -119,7 +139,7 @@ export function createLocalTransport(roomCode, firebaseError = null) {
       channel?.addEventListener("message", messageHandler);
       window.addEventListener("storage", storageHandler);
 
-      if (window.CINE_JUNTOS_LOCAL_RELAY && "EventSource" in window) {
+      if (canUseRelay) {
         const relayUrl = new URL("/__local-relay", window.location.origin);
         relayUrl.searchParams.set("room", roomCode);
         relayUrl.searchParams.set("client", state.session.clientId);
@@ -132,6 +152,7 @@ export function createLocalTransport(roomCode, firebaseError = null) {
           handlers.onStatus?.("Puente local activo; la sala se comparte entre navegadores.");
           logEvent("local", "Puente local entre navegadores conectado.");
           publishLocalMember(false);
+          if (!receivedRoomState) requestLocalState();
         };
         relaySource.onmessage = (event) => {
           try {
@@ -151,6 +172,13 @@ export function createLocalTransport(roomCode, firebaseError = null) {
       }
 
       publishLocalMember(true);
+      if (canUseRelay) {
+        stateRequestFallbackTimer = window.setTimeout(() => {
+          if (!relayReady && !receivedRoomState) requestLocalState();
+        }, 750);
+      } else {
+        requestLocalState();
+      }
       heartbeat = window.setInterval(() => {
         publishLocalMember(false);
       }, 10000);
@@ -160,6 +188,8 @@ export function createLocalTransport(roomCode, firebaseError = null) {
       return { messages: [], hasMore: false };
     },
     async sendState(payload) {
+      latestState = payload;
+      writeLocalState(stateKey, latestState);
       await postLocalEvent(channel, storageKey, "state", payload, relayPacket);
       logEvent("local", `Estado enviado: ${payload.action}.`);
     },
@@ -197,6 +227,7 @@ export function createLocalTransport(roomCode, firebaseError = null) {
     },
     async close() {
       if (heartbeat) window.clearInterval(heartbeat);
+      if (stateRequestFallbackTimer) window.clearTimeout(stateRequestFallbackTimer);
       if (messageHandler) channel?.removeEventListener("message", messageHandler);
       if (storageHandler) window.removeEventListener("storage", storageHandler);
       localStorage.removeItem(memberKey);
@@ -206,6 +237,43 @@ export function createLocalTransport(roomCode, firebaseError = null) {
       channel?.close();
     },
   };
+
+  function requestLocalState() {
+    void postLocalEvent(channel, storageKey, "state-request", null, relayPacket);
+  }
+}
+
+function rememberPacket(seenPackets, packetId) {
+  if (!packetId) return false;
+  if (seenPackets.has(packetId)) return true;
+  seenPackets.add(packetId);
+  if (seenPackets.size > 1000) {
+    seenPackets.delete(seenPackets.values().next().value);
+  }
+  return false;
+}
+
+function readLocalState(stateKey) {
+  try {
+    const value = JSON.parse(localStorage.getItem(stateKey) || "null");
+    return value && typeof value === "object" ? value : null;
+  } catch {
+    try {
+      localStorage.removeItem(stateKey);
+    } catch {
+      // El transporte sigue funcionando con BroadcastChannel o el puente local.
+    }
+    return null;
+  }
+}
+
+function writeLocalState(stateKey, payload) {
+  if (!payload || typeof payload !== "object") return;
+  try {
+    localStorage.setItem(stateKey, JSON.stringify(payload));
+  } catch (error) {
+    logEvent("local", `No se pudo guardar el estado de la sala: ${error.message || error}.`);
+  }
 }
 
 function postLocalEvent(channel, storageKey, kind, payload, relayPacket = null) {

@@ -136,6 +136,8 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
     showSession();
     roomFeatures.syncComponentAspectLayoutNow();
     roomEntryVideoFocus = watchRoomEntryVideoFocus(userScrollIntentAtEntry);
+    // Reiniciar antes de conectar para no borrar el primer estado remoto recibido.
+    roomFeatures.resetRoomPlayerState();
     connectStarted = true;
     await nextTransport.connect(connectionHandlers);
     if (!isRoomOperationCurrent(operationId)) {
@@ -161,7 +163,6 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
     dom.roomBadge.textContent = roomCode;
     setInviteCopyFeedback(false);
     renderPresence();
-    roomFeatures.resetRoomPlayerState();
     updateUrlRoom(roomCode, nextTransport.mode);
 
     showSession();
