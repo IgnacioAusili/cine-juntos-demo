@@ -177,6 +177,10 @@
   align-items: center;
 }
 
+.message.message--mine .message__reaction-tools--has-reactions {
+  flex-direction: row-reverse;
+}
+
 .message__reaction-tools--has-reactions .message__reaction-picker {
   position: relative;
   inset-block-start: auto;
@@ -190,6 +194,17 @@
 .message__reaction-tools--has-reactions .message__reaction-list {
   margin-inline-start: var(--reaction-panel-offset);
   transform: translateY(var(--reaction-picker-lower-offset));
+}
+
+.message.message--mine .message__reaction-tools--has-reactions .message__reaction-list {
+  margin-inline-start: 0;
+  margin-inline-end: var(--reaction-panel-offset);
+}
+
+.message.message--mine:not(.message--media-only):not(.message--reaction-near-time) .message__bubble > .message__reaction-tools {
+  inset-inline-start: auto;
+  inset-inline-end: var(--reaction-anchor-inset);
+  transform: none;
 }
 
 .message:not(.message--system).message--text-selected .message__reaction-picker {
@@ -228,6 +243,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   .message__reaction-tools:not(.message__reaction-tools--has-reactions) {
+    pointer-events: auto;
+  }
+
+  .message__reaction-tools--has-reactions .message__reaction-picker {
+    pointer-events: auto;
+  }
+
+  .message.message--reaction-button-dismissed .message__reaction-tools--has-reactions {
     pointer-events: auto;
   }
 

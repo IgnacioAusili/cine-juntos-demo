@@ -88,7 +88,13 @@
   filter: none;
 }
 
-.player-progress-group__seek-input:disabled::-webkit-slider-thumb,
+.player-progress-group__seek-input:disabled::-webkit-slider-thumb {
+  opacity: 1;
+  border-color: var(--player-disabled-seek-thumb-border-color);
+  background: var(--player-disabled-seek-thumb-background);
+  box-shadow: var(--player-disabled-seek-thumb-shadow);
+}
+
 .player-progress-group__seek-input:disabled::-moz-range-thumb {
   opacity: 1;
   border-color: var(--player-disabled-seek-thumb-border-color);

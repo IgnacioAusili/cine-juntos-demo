@@ -1,5 +1,6 @@
 import { focusDialogLabel } from "../../core/dialog-focus.js";
 import { dom } from "../../core/dom.js";
+import { hideTooltip, suppressTooltipForNextFocus } from "../tooltip/tooltip-behavior.js";
 
 export function wireLobbyAppInstall() {
   const card = document.querySelector("#lobbyAppInvite");
@@ -29,7 +30,14 @@ export function wireLobbyAppInstall() {
   });
 
   dialog.querySelectorAll("[data-lobby-install-close]").forEach((closeButton) => {
-    closeButton.addEventListener("click", () => dialog.close());
+    closeButton.addEventListener("click", () => {
+      suppressTooltipForNextFocus(button);
+      dialog.close();
+    });
+  });
+
+  dialog.addEventListener("cancel", () => {
+    suppressTooltipForNextFocus(button);
   });
 
   dialog.addEventListener("click", (event) => {
@@ -41,15 +49,23 @@ export function wireLobbyAppInstall() {
       || event.clientY < bounds.top
       || event.clientY > bounds.bottom;
 
-    if (clickedOutside) dialog.close();
+    if (clickedOutside) {
+      suppressTooltipForNextFocus(button);
+      dialog.close();
+    }
   });
 
   dialog.addEventListener("close", () => {
     button.setAttribute("aria-expanded", "false");
+    suppressTooltipForNextFocus(button);
+    hideTooltip();
   });
 
   window.addEventListener("appinstalled", () => {
     card.hidden = true;
-    if (dialog.open) dialog.close();
+    if (dialog.open) {
+      suppressTooltipForNextFocus(button);
+      dialog.close();
+    }
   });
 }

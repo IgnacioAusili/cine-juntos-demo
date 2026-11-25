@@ -1,8 +1,5 @@
 .message--reaction-near-time {
   --reaction-row-size: 24px;
-  --reaction-time-row-width: 100%;
-  --reaction-time-row-gap: 12px;
-  --reaction-time-row-chip-reserve: 34px;
   --reaction-time-row-compact-size: 18px;
   --reaction-time-row-emoji-offset: 3px;
   --reaction-time-row-quote-offset: 0px;
@@ -14,16 +11,30 @@
   --reaction-row-size: var(--reaction-time-row-compact-size);
 }
 
-.message--reaction-near-time .message__time-row {
+.message--reaction-near-time .message__time-row:not(.message__audio-reactions-overlay) {
   position: relative;
   display: flex;
   box-sizing: border-box;
-  width: var(--reaction-time-row-width);
-  min-width: max-content;
+  width: max-content;
+  min-width: 0;
   min-height: var(--reaction-row-size);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--reaction-time-row-gap);
+  gap: var(--reaction-panel-offset);
+}
+
+.message:not(.message--mine).message--reaction-near-time .message__time-row {
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+
+.message:not(.message--mine).message--reaction-near-time .message__time-row > .message__time-anchor {
+  order: -1;
+  margin-inline-start: 0;
+}
+
+.message.message--mine.message--reaction-near-time .message__time-row {
+  align-self: flex-end;
+  justify-content: flex-end;
 }
 
 .message--reaction-near-time .message__time-row > .message__time-anchor {
@@ -31,14 +42,14 @@
   flex: 0 0 auto;
   width: auto;
   margin-block: 0;
-  margin-inline-start: auto;
+  margin-inline-start: 0;
 }
 
 .message--reaction-near-time .message__reaction-tools {
   position: relative;
   inset: auto;
   width: var(--reaction-control-width);
-  min-width: calc(var(--reaction-control-width) + var(--reaction-panel-offset) + var(--reaction-time-row-chip-reserve));
+  min-width: var(--reaction-control-width);
   height: var(--reaction-row-size);
   flex: 0 0 auto;
   pointer-events: auto;
@@ -113,31 +124,38 @@
   position: absolute;
   z-index: var(--reaction-layer);
   inset: 0;
-  display: block;
+  display: flex;
   width: 100%;
+  box-sizing: border-box;
   min-width: 0;
   min-height: 0;
   height: 100%;
-  gap: 0;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: var(--reaction-panel-offset);
+  padding: 0 9px 3px;
   pointer-events: none;
 }
 
+.message:not(.message--mine).message--media-only .message__audio-player > .message__audio-reactions-overlay {
+  justify-content: flex-start;
+}
+
+.message:not(.message--mine).message--media-only .message__audio-player > .message__audio-reactions-overlay > .message__audio-time-anchor {
+  order: -1;
+}
+
 .message--media-only .message__audio-player > .message__audio-reactions-overlay .message__reaction-tools {
-  position: absolute;
-  inset-block-start: calc(100% - var(--reaction-audio-picker-bottom-overlap));
-  inset-inline-start: var(--reaction-audio-picker-inline-offset);
-  inset-inline-end: auto;
-  width: var(--reaction-control-width);
+  position: relative;
+  inset: auto;
+  width: max-content;
   min-width: var(--reaction-control-width);
   height: var(--reaction-row-size);
+  flex: 0 0 auto;
   transform: none;
+  pointer-events: auto;
 }
 
 .message--media-only .message__audio-player > .message__audio-reactions-overlay .message__reaction-tools--has-reactions {
   width: max-content;
-}
-
-.message--media-only {
-  --reaction-audio-picker-bottom-overlap: 8px;
-  --reaction-audio-picker-inline-offset: 6px;
 }

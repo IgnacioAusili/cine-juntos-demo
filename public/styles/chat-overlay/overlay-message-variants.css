@@ -318,3 +318,7 @@
   align-self: center;
   margin-block: 0;
 }
+
+#overlayMessages .message.message--mine:not(.message--media-only):not(.message--reaction-near-time) .message__bubble > .message__reaction-tools {
+  inset-inline-end: 10px;
+}

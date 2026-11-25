@@ -12,6 +12,8 @@ export function createSwipeReply(
   // El rail reservado por el layout permite deslizar sin que la burbuja toque el borde.
   const THRESHOLD = 34, MAX_DRAG = 48, LOCK_DIST = 10, V_BIAS = 12;
   const RESTORE_MS = 340, EPS = 2;
+  const SHORT_CONTENT_MIN_WIDTH = 48;
+  const SHORT_CONTENT_HINT_OFFSET = 8;
   const EASING = "cubic-bezier(0.4, 0, 0.2, 1)", OPACITY = "opacity 160ms ease";
   // El reply se activa deslizando de izquierda a derecha en ambos tipos de
   // mensaje. Todo el cálculo del gesto usa esta misma dirección para que los
@@ -23,13 +25,14 @@ export function createSwipeReply(
   const emojiText = bubble.classList.contains("message__bubble--emoji-only")
     ? bubble.querySelector(".message__text")
     : null;
+  const contentText = bubble.querySelector(".message__text");
   const hintFollowRatio = isOverlayTextSwipe ? 0.8 : 0.5;
   const messageOnLeft = isMediaSwipeRow || !(hint.closest(".message")?.classList.contains('message--mine') ?? false);
 
   let state = "idle", pointerId = null, tracking = false, directionLocked = false;
   let startX = 0, startY = 0, currentDx = 0, currentDy = 0;
   let offset = 0, progress = 0, renderFrameId = 0, animationCleanup = null;
-  let emojiTextInset = 0;
+  let shortContentInset = 0;
   let blockClick = false, confirmPulseTimer = null, thresholdReached = false;
   function setSwipeTransform(value) {
     for (const target of swipeTargets) target.style.transform = value;
@@ -65,6 +68,27 @@ export function createSwipeReply(
     const imageRect = imageStrip.getBoundingClientRect();
     hintWrapper.style.top = `${imageRect.top + imageRect.height / 2 - rowRect.top}px`;
   }
+  function alignEmojiHintToText() {
+    if (!emojiText) return;
+    const hintWrapper = hint.parentElement;
+    const bubbleRow = hint.closest(".message__bubble-row");
+    if (!hintWrapper || !bubbleRow) return;
+
+    // La burbuja emoji-only también contiene la franja de hora. Centrar la
+    // flecha respecto del mensaje completo la deja unos píxeles debajo del emoji.
+    const textRect = emojiText.getBoundingClientRect();
+    const wrapperRect = hintWrapper.getBoundingClientRect();
+    const textCenterY = textRect.top + textRect.height / 2;
+    const wrapperCenterY = wrapperRect.top + wrapperRect.height / 2;
+    if (getComputedStyle(hintWrapper).position === "absolute") {
+      const rowRect = bubbleRow.getBoundingClientRect();
+      hintWrapper.style.top = `${textCenterY - rowRect.top}px`;
+      return;
+    }
+
+    const currentTop = Number.parseFloat(getComputedStyle(hintWrapper).top) || 0;
+    hintWrapper.style.top = `${currentTop + textCenterY - wrapperCenterY}px`;
+  }
   function queueRender() {
     if (!renderFrameId) renderFrameId = window.requestAnimationFrame(() => {
       renderFrameId = 0;
@@ -80,7 +104,7 @@ export function createSwipeReply(
         : 13 + offset * hintFollowRatio;
       setSwipeTransform(offset > 0 ? `translateX(${offset * swipeDirection}px)` : "");
       hint.style.opacity = hintOpacity > 0 ? String(hintOpacity) : "0";
-      hint.style.transform = `translate(${hintX + emojiTextInset}px, -50%) scale(${hintScale})`;
+      hint.style.transform = `translate(${hintX + shortContentInset}px, -50%) scale(${hintScale})`;
       setThreshold(offset >= THRESHOLD);
     });
   }
@@ -88,6 +112,7 @@ export function createSwipeReply(
     if (renderFrameId) { window.cancelAnimationFrame(renderFrameId); renderFrameId = 0; }
     for (const target of swipeTargets) target.style.transition = target.style.transform = "";
     hint.style.transition = "";
+    if (emojiText && hint.parentElement) hint.parentElement.style.top = "";
     hint.style.opacity = "0";
     hint.style.transform = `translate(${messageOnLeft ? -14 : 14}px, -50%) scale(0.72)`;
     bubble.classList.remove('message--swipe-dragging', 'message--swipe-settling', 'message--swipe-ready', 'message--swipe-confirmed');
@@ -151,12 +176,15 @@ export function createSwipeReply(
   function beginSwipe(event) {
     cancelAnimation();
     alignMediaHintToImage();
-    if (emojiText) {
+    alignEmojiHintToText();
+    if (contentText) {
       const bubbleRect = bubble.getBoundingClientRect();
-      const textRect = emojiText.getBoundingClientRect();
-      emojiTextInset = Math.max(0, textRect.left - bubbleRect.left);
+      const contentRect = contentText.getBoundingClientRect();
+      shortContentInset = contentRect.width < SHORT_CONTENT_MIN_WIDTH
+        ? contentRect.left - bubbleRect.left - SHORT_CONTENT_HINT_OFFSET
+        : 0;
     } else {
-      emojiTextInset = 0;
+      shortContentInset = 0;
     }
     bubble.classList.remove('message--swipe-confirmed');
     window.clearTimeout(confirmPulseTimer);

@@ -380,6 +380,17 @@
   white-space: nowrap;
 }
 
+.message--media-only .message__audio-player > .message__audio-reactions-overlay > .message__audio-time-anchor {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  float: none;
+  min-height: 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
 .message:not(.message--mine).message--media-only .message__audio-time-anchor,
 .message.message--mine.message--media-only .message__audio-time-anchor,
 .message__audio-player--expanded > .message__audio-time-anchor {

@@ -254,7 +254,7 @@
 }
 
 .room-firebase-access__body::-webkit-scrollbar-thumb:hover {
-  background-color: var(--white-alpha-22);
+  background-color: var(--white-alpha-18);
 }
 
 .room-firebase-access__input:focus-visible {

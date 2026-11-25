@@ -32,6 +32,7 @@
 
 .chat-name-editor {
   --layout-source-form-layout-chat-name-editor-min-height: 24px;
+  --layout-source-form-layout-chat-name-editor-name-text-transform: none;
 }
 
 .chat-name-editor__display-row,
@@ -55,11 +56,13 @@
 
 .chat-name-editor__edit-row input[type="text"],
 .chat-name-editor__edit-row input[type="search"] {
-  --layout-source-form-layout-chat-name-editor-edit-row-height: 1.2em;
+  /* Deja margen interno para que el navegador no recorte los descendentes del input. */
+  --layout-source-form-layout-chat-name-editor-edit-row-height: 1.5em;
+  --layout-source-form-layout-chat-name-editor-edit-row-font-family: inherit;
   --layout-source-form-layout-chat-name-editor-edit-row-font-size: 0.9rem;
   --layout-source-form-layout-chat-name-editor-edit-row-font-weight: 600;
   --layout-source-form-layout-chat-name-editor-edit-row-line-height: 1.2;
-  --layout-source-form-layout-chat-name-editor-edit-row-transform: translateY(-1px);
+  --layout-source-form-layout-chat-name-editor-edit-input-transform: none;
 }
 
 .chat-name-editor__edit-button,
@@ -195,6 +198,7 @@
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
+  transform: var(--layout-source-form-layout-chat-name-editor-name-text-transform);
   color: var(--text);
   font-size: var(--layout-source-form-layout-chat-name-editor-display-font-size);
   font-weight: var(--layout-source-form-layout-chat-name-editor-display-font-weight);
@@ -237,15 +241,14 @@
   background: transparent;
   box-shadow: none;
   padding: 0;
+  font-family: var(--layout-source-form-layout-chat-name-editor-edit-row-font-family);
   font-size: var(--layout-source-form-layout-chat-name-editor-edit-row-font-size);
   font-weight: var(--layout-source-form-layout-chat-name-editor-edit-row-font-weight);
   box-sizing: border-box;
   align-self: center;
   overflow-x: auto;
   line-height: var(--layout-source-form-layout-chat-name-editor-edit-row-line-height);
-  /* Chromium dibuja el texto del input de búsqueda 1px por debajo del
-     nombre normal aunque ambas cajas compartan altura e interlineado. */
-  transform: var(--layout-source-form-layout-chat-name-editor-edit-row-transform);
+  transform: var(--layout-source-form-layout-chat-name-editor-edit-input-transform);
   white-space: nowrap;
   /* El ancho del editor se recalcula al entrar en edición. Animarlo hace que
      la fila centrada se desplace horizontalmente durante la transición. */

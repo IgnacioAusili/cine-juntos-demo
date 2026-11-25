@@ -147,7 +147,7 @@
   margin: var(--about-dialog-intro-block-start-gap) 0 var(--about-dialog-intro-block-end-gap);
   color: var(--text-soft);
   font-size: var(--about-dialog-intro-size);
-  line-height: var(--about-dialog-relaxed-copy-line-height);
+  line-height: var(--about-dialog-intro-line-height);
 }
 
 .about-dialog__intro > p:first-child {

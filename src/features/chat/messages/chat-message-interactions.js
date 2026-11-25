@@ -73,6 +73,7 @@ export function wireMessageInteractions(
 ) {
   watchMessageTextSelection();
   const messageItem = interactionTarget.closest(".message");
+  const isEmojiOnlyBubble = bubble.classList.contains("message__bubble--emoji-only");
   const swipeBands = [interactionBand, ...interactionBands].filter(Boolean);
   const swipe = createSwipeReply(bubble, hint, {
     onReply: () => setReplyTarget?.(message, replyInput),
@@ -216,7 +217,8 @@ export function wireMessageInteractions(
     }
     if (event.pointerType !== "touch" && event.target instanceof Element) {
       const contentTarget = event.target.closest(".message__content");
-      if (contentTarget && bubble.contains(contentTarget)) {
+      // El bloque emoji-only también es zona de swipe, incluidos sus espacios vacíos.
+      if (contentTarget && bubble.contains(contentTarget) && !isEmojiOnlyBubble) {
         // Deja que el navegador inicie la selección nativa en el texto del chat.
         textSelectionPointerId = event.pointerId;
         return;

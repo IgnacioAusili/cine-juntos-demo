@@ -18,6 +18,18 @@ export function getFirstRenderableMessage(container) {
   return null;
 }
 
+export function getAdjacentMessageForDate(container, prepend = false) {
+  const children = Array.from(container.children);
+  if (!prepend) children.reverse();
+
+  for (const child of children) {
+    if (!child.classList.contains("message")) continue;
+    if (child.classList.contains("message--system")) continue;
+    return child._chatMessage || null;
+  }
+  return null;
+}
+
 export function removeContinuationAuthorName(message) {
   const name = message?.querySelector('.message__meta-name');
   if (!name) return;

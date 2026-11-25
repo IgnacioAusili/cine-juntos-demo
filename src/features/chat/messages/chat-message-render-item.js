@@ -1,7 +1,12 @@
 import { dom } from "../../../core/dom.js";
 import { state } from "../../../core/state.js";
 import { formatTime, formatClockTime } from "../../../core/utils.js";
-import { getPreviousRenderableMessage, getFirstRenderableMessage, removeContinuationAuthorName } from "./chat-message-flow.js";
+import {
+  getPreviousRenderableMessage,
+  getFirstRenderableMessage,
+  getAdjacentMessageForDate,
+  removeContinuationAuthorName,
+} from "./chat-message-flow.js";
 import { getSystemMessageText, normalizeOwnSystemBody, isEmojiOnlyText, countEmojiGlyphs } from "../system-messages/chat-system-message-text.js";
 import { getRenderableMessageImages, getStandaloneRemoteMediaKind, isStandaloneImageText, appendMessageMedia } from "./chat-message-media.js";
 import { appendMessageAudio, getRenderableMessageAudio } from "./message-audio-player.js";
@@ -353,8 +358,8 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
       const audioPlayer = reactionTimeAnchor.closest(".message__audio-player");
       if (audioPlayer) {
         timeRow.classList.add("message__audio-reactions-overlay");
-        timeRow.append(reactionTools);
-        audioPlayer.append(timeRow);
+        reactionTimeAnchor.replaceWith(timeRow);
+        timeRow.append(reactionTools, reactionTimeAnchor);
       } else {
         reactionTimeAnchor.replaceWith(timeRow);
         timeRow.append(reactionTools, reactionTimeAnchor);
@@ -363,7 +368,8 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
       bubble.append(reactionTools);
     }
   }
-  const dateSeparator = createChatDateSeparator(message, previousMessage?._chatMessage);
+  const previousDateMessage = getAdjacentMessageForDate(container, prepend);
+  const dateSeparator = createChatDateSeparator(message, previousDateMessage);
   if (prepend) {
     container.prepend(item);
     if (dateSeparator) container.insertBefore(dateSeparator, item);

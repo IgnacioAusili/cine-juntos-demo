@@ -6,6 +6,7 @@ export const tooltipState = {
   suppressFocusTooltipUntil: null,
   suppressRestoredPointerover: false,
   suppressedMouseTooltipTargets: new WeakSet(),
+  suppressedFocusTooltipTargets: new WeakSet(),
   touchTooltipPress: null,
   touchTooltipTimer: 0,
   suppressedTouchTooltipClickTargets: new Set(),

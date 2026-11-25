@@ -24,7 +24,7 @@
 
   /* Cuando el video y el chat caben juntos, anclar sólo la pista al pie de
      ancho completo permite que la línea toque el borde del reproductor. */
-  .session-view--bottom-dock-panels-fit-viewport [data-control-style="line"] .player-controls-bar {
+  #sessionView.session-view--bottom-dock-panels-fit-viewport:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] [data-control-style="line"] .player-controls-bar {
     position: static;
   }
 

@@ -253,8 +253,16 @@ function setIdentityEditing(
   syncNameInputWidth();
   window.requestAnimationFrame(() => {
     syncNameInputWidth();
-    dom.nameInput.focus();
+    const pageScrollX = window.scrollX || 0;
+    const pageScrollY = window.scrollY || 0;
+    dom.nameInput.focus({ preventScroll: true });
     dom.nameInput.select();
+    const restorePageScroll = () => {
+      if (window.scrollX === pageScrollX && window.scrollY === pageScrollY) return;
+      window.scrollTo({ left: pageScrollX, top: pageScrollY, behavior: "auto" });
+    };
+    restorePageScroll();
+    window.requestAnimationFrame(restorePageScroll);
   });
 }
 

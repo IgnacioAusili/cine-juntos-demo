@@ -10,6 +10,16 @@ export function suppressTouchTooltipClick(anchor) {
   if (anchor) tooltipState.suppressedTouchTooltipClickTargets.add(anchor);
 }
 
+export function suppressTooltipForNextFocus(anchor) {
+  if (!anchor) return;
+
+  tooltipState.suppressedFocusTooltipTargets.add(anchor);
+  // Dialogs restore focus while closing; clear the marker next task if no focus arrives.
+  window.setTimeout(() => {
+    tooltipState.suppressedFocusTooltipTargets.delete(anchor);
+  }, 0);
+}
+
 export function setTooltipTouchHover(anchor, active) {
   if (!anchor?.classList?.contains("help-button")) return;
   anchor.classList.toggle('u-touch-hover', active);

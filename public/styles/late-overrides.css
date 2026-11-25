@@ -156,6 +156,16 @@
   white-space: nowrap;
 }
 
+/* Reduce el tamaño del nombre solo en el chat lateral de escritorio. */
+.session-view:not(.session-view--layout-stacked)[data-chat-dock="right"] .chat-name-editor__display {
+  --layout-source-form-layout-chat-name-editor-display-font-size: 0.8rem;
+}
+
+.session-view:not(.session-view--layout-stacked)[data-chat-dock="right"] .chat-name-editor__edit-row input[type="text"],
+.session-view:not(.session-view--layout-stacked)[data-chat-dock="right"] .chat-name-editor__edit-row input[type="search"] {
+  --layout-source-form-layout-chat-name-editor-edit-row-font-size: 0.8rem;
+}
+
 .chat-name-editor__field .chat-name-editor__edit-button,
 .chat-name-editor__field .chat-name-editor__confirm-button {
   flex: 0 0 var(--chat-name-control-width);
@@ -246,18 +256,28 @@
    superior del panel; en el estado normal su alineación la da el flujo. */
 #sessionView.session-view--chat-header-collapsed:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-tools {
   overflow: visible;
+  z-index: 2;
+}
+
+#sessionView:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-message-list {
+  transition: padding-block-start var(--mobile-chat-area-transition-duration, 220ms) ease;
 }
 
 #sessionView.session-view--chat-header-collapsed:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] {
+  .chat-message-list {
+    /* Deja un margen breve entre la flecha y el contenido. */
+    --chat-message-padding-block-start: 26px;
+  }
+
   .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
     position: absolute;
-    top: 0;
+    top: 8px;
     right: auto;
     bottom: auto;
     left: 50%;
     grid-column: auto;
-    /* El area táctil empieza en la union y queda completa debajo del video. */
-    transform: translateX(-50%);
+    /* Usa el mismo desplazamiento que con el header visible. */
+    transform: translate(-50%, calc(-50% + var(--mobile-chat-collapse-expanded-offset, 12px)));
   }
 }
 
@@ -306,9 +326,11 @@ body:not(.page-context--lobby) .session-view:not(.session-view--chat-collapsed)[
 }
 
 /* En viewports angostos el dock derecho ocupa el viewport aunque el cálculo
-   estructural no lo marque como layout-stacked. El carril sigue fijo ahí. */
+   estructural no lo marque como layout-stacked. Aplicar el inset compacto
+   desde que abre el overlay evita duplicar el carril al anclar la flecha. */
 @media (max-width: 680px) {
   body:not(.page-context--lobby) .session-view[data-chat-dock="right"] .chat-tools,
+  body:not(.page-context--lobby) .session-view--chat-overlay:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools,
   body:not(.page-context--lobby) .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-tools {
     grid-template-columns: var(--chat-collapse-header-slot-width) auto minmax(0, 1fr) auto;
     padding-inline-start: var(--late-overrides-local-chat-tools-padding-inline-start);

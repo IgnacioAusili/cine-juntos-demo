@@ -12,6 +12,8 @@ function getLocalDayKey(date) {
 }
 
 export function createChatDateSeparator(message, previousMessage) {
+  if (message?.system) return null;
+
   const date = getMessageDate(message);
   if (!date) return null;
 

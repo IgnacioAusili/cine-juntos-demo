@@ -4,10 +4,32 @@
 }
 
 .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-right-2: var(--chat-handle-gap-collapsed, 8px);
+  --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-right-2: 4px;
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-width-2: 44px;
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-height: 44px;
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+/* En el dock lateral el control inactivo permanece montado e invisible. Así,
+   al cambiar entre contraer y expandir, la flecha entrante puede aparecer con
+   la misma transición de opacidad que ya usa la flecha de expansión. */
+.session-view[data-chat-dock="right"] .chat-area__collapse-hover-zone {
+  transition: opacity 160ms ease, visibility 0s linear;
+}
+
+.session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone[data-chat-control="expand"],
+.session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+  display: grid;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+
+#sessionView[data-chat-dock="right"] .chat-area__collapse-hover-zone.u-transitioning {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
 }
 
 .session-view[data-chat-dock="bottom"] .chat-area__collapse-handle {

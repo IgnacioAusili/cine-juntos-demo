@@ -22,7 +22,6 @@
   .about-dialog {
     --about-dialog-close-target-size: 42px;
     --about-dialog-copy-line-height: 1.5;
-    --about-dialog-intro-line-height: 1.55;
     --about-dialog-header-inline-inset: 24px;
     --about-dialog-content-inline-inset: 24px;
     --about-dialog-wide-header-block-start-padding: 18px;
@@ -31,7 +30,6 @@
     --about-dialog-wide-header-content-gap: 14px;
     --about-dialog-wide-content-block-end-padding: 20px;
     --about-dialog-section-gap: 20px;
-    --about-dialog-intro-section-gap: 18px;
     --about-dialog-details-list-gap: 12px;
     --about-dialog-details-row-gap: 18px;
     --about-dialog-details-row-block-end-padding: 8px;
@@ -43,7 +41,6 @@
     --about-dialog-details-label-column-size: 98px;
     --about-dialog-eyebrow-size: 0.82rem;
     --about-dialog-title-size: 1.65rem;
-    --about-dialog-intro-size: 1.06rem;
     --about-dialog-details-value-size: 0.98rem;
     --about-dialog-disclaimer-size: 0.9rem;
     --about-dialog-title-line-height: 1.25;
@@ -53,7 +50,6 @@
 @media (min-width: 1024px) and (max-width: 1600px) and (orientation: landscape) and (max-aspect-ratio: 8 / 5) {
   .about-dialog {
     --about-dialog-section-gap: 22px;
-    --about-dialog-intro-size: clamp(1.12rem, 1.35vw, 1.24rem);
     --about-dialog-detail-label-font-size: 0.88rem;
     --about-dialog-details-value-size: clamp(1.02rem, 1.2vw, 1.12rem);
     --about-dialog-disclaimer-size: clamp(0.94rem, 1.05vw, 1rem);
@@ -63,19 +59,16 @@
 @media (min-width: 681px) and (orientation: portrait) {
   .about-dialog {
     --about-dialog-copy-line-height: 1.5;
-    --about-dialog-intro-line-height: 1.55;
     --about-dialog-header-inline-inset: clamp(20px, 3vw, 32px);
     --about-dialog-content-inline-inset: clamp(20px, 3vw, 32px);
     --about-dialog-portrait-content-block-end-padding: 22px;
     --about-dialog-section-gap: 20px;
-    --about-dialog-intro-section-gap: 18px;
     --about-dialog-details-list-gap: 16px;
     --about-dialog-details-row-gap: clamp(12px, 2vw, 18px);
     --about-dialog-details-row-block-end-padding: 12px;
     --about-dialog-details-label-column-size: clamp(76px, 11vw, 92px);
     --about-dialog-detail-label-font-size: clamp(0.88rem, 1.15vw, 0.96rem);
     --about-dialog-close-vertical-offset: -7px;
-    --about-dialog-intro-size: clamp(1.16rem, 1.7vw, 1.3rem);
     --about-dialog-details-value-size: clamp(1.02rem, 1.4vw, 1.1rem);
     --about-dialog-disclaimer-size: clamp(0.94rem, 1.25vw, 1.02rem);
   }
@@ -168,11 +161,58 @@
     background: transparent;
     overflow: hidden;
     pointer-events: auto;
-    cursor: pointer;
+    cursor: default;
     z-index: var(--about-dialog-scrollbar-layer);
     opacity: 1;
     visibility: visible;
     transition: opacity var(--about-dialog-scrollbar-transition-duration) ease;
+    --about-dialog-scrollbar-arrow-space: 12px;
+  }
+
+  .about-dialog__scrollbar-arrow {
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    width: 100%;
+    height: var(--about-dialog-scrollbar-arrow-space);
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--scrollbar-thumb-color);
+    cursor: default;
+    opacity: 0.8;
+    transition: opacity 120ms ease, color 120ms ease;
+  }
+
+  .about-dialog__scrollbar-arrow::before {
+    width: 0;
+    height: 0;
+    border-right: 3px solid transparent;
+    border-left: 3px solid transparent;
+    content: "";
+  }
+
+  .about-dialog__scrollbar-arrow--up {
+    top: 0;
+  }
+
+  .about-dialog__scrollbar-arrow--up::before {
+    border-bottom: 4px solid currentColor;
+  }
+
+  .about-dialog__scrollbar-arrow--down {
+    bottom: 0;
+  }
+
+  .about-dialog__scrollbar-arrow--down::before {
+    border-top: 4px solid currentColor;
+  }
+
+  .about-dialog__scrollbar-arrow:hover {
+    color: var(--white-alpha-22);
+    opacity: 1;
   }
 
   .about-dialog__scrollbar[hidden] {
@@ -196,11 +236,6 @@
 
   .about-dialog__scrollbar:hover .about-dialog__scrollbar-thumb {
     background-color: var(--white-alpha-22);
-  }
-
-  .about-dialog__intro {
-    margin: 0 0 var(--about-dialog-section-gap);
-    line-height: var(--about-dialog-copy-line-height);
   }
 
   .about-dialog__details {
@@ -279,12 +314,6 @@
       var(--about-dialog-wide-content-block-end-padding);
   }
 
-  .about-dialog__intro {
-    margin-bottom: var(--about-dialog-intro-section-gap);
-    font-size: var(--about-dialog-intro-size);
-    line-height: var(--about-dialog-intro-line-height);
-  }
-
   .about-dialog__disclosure-toggle {
     min-height: var(--about-dialog-disclosure-toggle-min-block-size);
   }
@@ -344,11 +373,6 @@
     max-height: 100%;
   }
 
-  .about-dialog__intro {
-    font-size: var(--about-dialog-intro-size);
-    line-height: var(--about-dialog-copy-line-height);
-  }
-
   .about-dialog__details dt {
     font-size: var(--about-dialog-detail-label-font-size);
   }
@@ -390,12 +414,6 @@
     padding: 0
       var(--about-dialog-content-inline-inset)
       var(--about-dialog-portrait-content-block-end-padding);
-  }
-
-  .about-dialog__intro {
-    margin: var(--about-dialog-intro-section-gap) 0;
-    font-size: var(--about-dialog-intro-size);
-    line-height: var(--about-dialog-intro-line-height);
   }
 
   .about-dialog__details {

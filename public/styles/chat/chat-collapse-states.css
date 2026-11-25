@@ -52,7 +52,7 @@ body.page-context--fullscreen
 }
 
 .session-view[data-chat-dock="right"] .chat-name-editor__field {
-  --chat-chat-collapse-states-chat-name-editor-field-transform: translateY(-1px);
+  --chat-chat-collapse-states-chat-name-editor-field-transform: none;
 }
 
 body.page-context--fullscreen .session-view[data-chat-dock="right"] .player-frame__actions {
@@ -229,8 +229,7 @@ body.page-context--fullscreen .session-view[data-chat-dock="right"] .chat-messag
   border-radius: 0;
 }
 
-/* El nombre queda alineado 1px por encima del centro matemático de la fila,
-   tanto en el dock lateral normal como en pantalla completa. */
+/* Mantiene el editor centrado en la fila en dock lateral y pantalla completa. */
 .session-view[data-chat-dock="right"] .chat-name-editor__field {
   transform: var(--chat-chat-collapse-states-chat-name-editor-field-transform);
 }

@@ -194,6 +194,7 @@ export function wireTooltipEvents() {
   document.addEventListener("focusin", (event) => {
     const context = getTooltipContext(event.target);
     if (!context) return;
+    if (tooltipState.suppressedFocusTooltipTargets.delete(context.anchor)) return;
     if (tooltipState.suppressedMouseTooltipTargets.has(context.anchor)) return;
     if (event.__skipTooltipForRestoredFocus) {
       return;

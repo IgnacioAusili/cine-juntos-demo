@@ -2,6 +2,7 @@ import { dom } from "../core/dom.js";
 
 const TRACK_SELECTOR = '.about-dialog__scrollbar';
 const THUMB_SELECTOR = '.about-dialog__scrollbar-thumb';
+const ARROW_SELECTOR = '.about-dialog__scrollbar-arrow';
 const HEADER_SELECTOR = '.about-dialog__fixed-header';
 const CONTENT_SELECTOR = '.about-dialog__content';
 const MOBILE_LAYOUT_QUERY = '(max-width: 680px)';
@@ -53,18 +54,23 @@ function syncScrollbar(dialog, card, content, header, track, thumb) {
   if (track.hidden) return;
 
   const trackHeight = track.clientHeight;
+  const arrowSpace = Number.parseFloat(
+    getComputedStyle(track).getPropertyValue('--about-dialog-scrollbar-arrow-space')
+  ) || 0;
+  const availableTrackHeight = Math.max(0, trackHeight - (arrowSpace * 2));
   const thumbHeight = scrollState.isMobileLayout
-    ? Math.min(128, trackHeight)
+    ? Math.min(128, availableTrackHeight)
     : Math.min(
-      trackHeight,
+      availableTrackHeight,
       Math.max(
         24,
-        Math.round(trackHeight * (scrollState.scrollArea.clientHeight / scrollState.scrollArea.scrollHeight))
+        Math.round(availableTrackHeight * (scrollState.scrollArea.clientHeight / scrollState.scrollArea.scrollHeight))
       )
     );
-  const travel = Math.max(0, trackHeight - thumbHeight);
+  const travel = Math.max(0, availableTrackHeight - thumbHeight);
   const progress = Math.min(1, Math.max(0, scrollState.scrollArea.scrollTop / scrollState.maxScroll));
 
+  thumb.style.top = `${arrowSpace}px`;
   thumb.style.height = `${thumbHeight}px`;
   thumb.style.transform = `translateY(${travel * progress}px)`;
 }
@@ -102,14 +108,18 @@ export function wireAboutDialogScrollbar() {
 
     const trackRect = track.getBoundingClientRect();
     const thumbHeight = thumb.getBoundingClientRect().height;
-    const travel = Math.max(0, trackRect.height - thumbHeight);
+    const arrowSpace = Number.parseFloat(
+      getComputedStyle(track).getPropertyValue('--about-dialog-scrollbar-arrow-space')
+    ) || 0;
+    const travel = Math.max(0, trackRect.height - (arrowSpace * 2) - thumbHeight);
     if (!travel) return;
 
-    const progress = Math.min(1, Math.max(0, (event.clientY - trackRect.top - (thumbHeight / 2)) / travel));
+    const progress = Math.min(1, Math.max(0, (event.clientY - trackRect.top - arrowSpace - (thumbHeight / 2)) / travel));
     scrollState.scrollArea.scrollTop = progress * scrollState.maxScroll;
   };
 
   const handlePointerDown = (event) => {
+    if (event.target.closest?.(ARROW_SELECTOR)) return;
     if (window.matchMedia(MOBILE_LAYOUT_QUERY).matches || track.hidden) return;
     event.preventDefault();
     track.setPointerCapture(event.pointerId);
@@ -130,12 +140,25 @@ export function wireAboutDialogScrollbar() {
     scheduleSync();
   };
 
+  const handleArrowClick = (event) => {
+    const arrow = event.target.closest?.(ARROW_SELECTOR);
+    if (!arrow || track.hidden || window.matchMedia(MOBILE_LAYOUT_QUERY).matches) return;
+
+    const scrollState = syncScrollArea(card, content);
+    if (!scrollState.canScroll) return;
+
+    const direction = arrow.classList.contains('about-dialog__scrollbar-arrow--up') ? -1 : 1;
+    scrollState.scrollArea.scrollTop += direction * 40;
+    showWhileScrolling();
+  };
+
   card.addEventListener("scroll", handleScroll, { passive: true });
   content.addEventListener("scroll", handleScroll, { passive: true });
   track.addEventListener("pointerdown", handlePointerDown);
   track.addEventListener("pointermove", handlePointerMove);
   track.addEventListener("pointerup", handlePointerEnd);
   track.addEventListener("pointercancel", handlePointerEnd);
+  track.addEventListener("click", handleArrowClick);
   window.addEventListener("resize", scheduleSync, { passive: true });
   dialog.addEventListener("close", () => {
     window.clearTimeout(hideTimer);

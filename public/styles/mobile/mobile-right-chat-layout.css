@@ -138,9 +138,10 @@
       }
     }
 
-    /* El chat expandido ocupa el video; la flecha mantiene la misma pieza
-       circular del estado contraído y queda separada del borde. */
-    .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"] {
+    /* Durante la cortina, usar desde el inicio el anclaje final del header.
+       La medición JS confirma el mismo punto al terminar la apertura. */
+    .session-view.session-view--chat-collapse-in-header:not(.session-view--chat-collapsed)[data-chat-dock="right"],
+    .session-view.session-view--chat-overlay:not(.session-view--chat-collapsed)[data-chat-dock="right"] {
       .chat-area__collapse-hover-zone {
         top: var(--chat-right-collapse-handle-top, var(--mobile-right-chat-collapse-handle-top));
         right: auto;

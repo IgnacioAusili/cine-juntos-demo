@@ -7,7 +7,6 @@
     --about-dialog-details-list-gap: 12px;
     --about-dialog-details-row-gap: 14px;
     --about-dialog-details-row-block-end-padding: 10px;
-    --about-dialog-intro-size: clamp(1.1rem, 1.8vw, 1.18rem);
     --about-dialog-detail-label-font-size: 0.84rem;
     --about-dialog-details-value-size: clamp(1rem, 1.7vw, 1.05rem);
     --about-dialog-disclaimer-size: clamp(0.94rem, 1.55vw, 1rem);
@@ -24,12 +23,6 @@
       0
       var(--about-dialog-content-inline-inset)
       var(--about-dialog-content-block-end-padding);
-  }
-
-  .about-dialog__intro {
-    margin: var(--about-dialog-section-gap) 0;
-    font-size: var(--about-dialog-intro-size);
-    line-height: var(--about-dialog-copy-line-height);
   }
 
   .about-dialog__details {

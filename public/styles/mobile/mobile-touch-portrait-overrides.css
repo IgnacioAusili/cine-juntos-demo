@@ -12,7 +12,7 @@
     --mobile-line-progress-layer: 39;
     --mobile-line-collapse-hover-layer: 41;
     --mobile-line-expanded-progress-layer: 42;
-    --mobile-line-control-layer: 2;
+    --mobile-line-control-layer: 3;
     --mobile-line-rate-select-layer: 8;
     --mobile-line-controls-footer-padding: 4px;
     --mobile-line-controls-expanded-min-height: 112px;
@@ -150,6 +150,25 @@
   }
 
   body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"] {
+    &.session-view--bottom-dock-panels-fit-viewport {
+      /* La pista comparte la unión del reproductor y el chat: debe quedar
+         encima del panel inferior cuando ambos caben en pantalla. */
+      --mobile-line-progress-layer: var(--mobile-line-expanded-progress-layer);
+      /* El estado activo engrosa la pista sin levantarla del borde del video. */
+      --mobile-line-track-active-offset: 1px;
+      --mobile-line-progress-active-offset: 0px;
+
+      /* Sin transform, los hijos con z-index pueden superar la capa del video. */
+      .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-frame__bottom-actions {
+        transform: none;
+      }
+
+      #playerFrame.player-frame--seek-control-dragging .player-frame__bottom-actions,
+      #playerFrame.player-frame--volume-control-dragging .player-frame__bottom-actions {
+        transform: none;
+      }
+    }
+
     .player-frame:not(.mini-player-surface) {
       /* La pista sobresale unos píxeles para que su centro quede sobre la unión
          video/chat; el frame no debe recortarla. */
@@ -200,7 +219,7 @@
         z-index: auto;
       }
 
-      /* Estos controles deben quedar sobre el video, pero debajo de la flecha
+      /* Los controles quedan sobre el degradado del video y debajo de la flecha
          del chat. El contenedor no puede recibir z-index porque encerraría la pista. */
       .player-controls-bar > .video-control-button,
       .player-controls-bar > .player-volume-group,
@@ -220,6 +239,36 @@
         bottom: var(--mobile-line-progress-collapse-offset);
         left: var(--mobile-line-progress-inline-inset);
         z-index: var(--mobile-line-progress-layer);
+      }
+
+      /* La pista sigue visible e interactiva aunque desaparezcan los botones. */
+      .player-controls-bar > :not(.player-progress-group) {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity var(--player-actions-transition-duration) ease,
+          transform var(--player-actions-transition-duration) ease;
+      }
+
+      &:not(.player-frame--no-content):not(.player-frame--overlay-visible):not(.player-frame--overlay-suppressed) {
+        .player-frame__bottom-actions {
+          opacity: 1;
+          transform: none;
+          background: transparent;
+          box-shadow: none;
+          pointer-events: none;
+        }
+
+        .player-controls-bar > :not(.player-progress-group) {
+          opacity: 0;
+          transform: translateY(var(--player-bottom-actions-hidden-offset));
+          pointer-events: none;
+        }
+
+        .player-progress-group {
+          opacity: 1;
+          pointer-events: auto;
+        }
       }
 
       .player-progress-group::before {

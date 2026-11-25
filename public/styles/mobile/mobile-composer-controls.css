@@ -67,7 +67,9 @@
     .chat-area {
       gap: var(--mobile-chat-area-control-gap);
       grid-template-rows: var(--mobile-chat-area-header-row-height) minmax(0, 1fr);
-      transition: grid-template-rows var(--mobile-chat-area-transition-duration) ease;
+      transition:
+        grid-template-rows var(--mobile-chat-area-transition-duration) ease,
+        row-gap var(--mobile-chat-area-transition-duration) ease;
     }
 
     .chat-tools {
