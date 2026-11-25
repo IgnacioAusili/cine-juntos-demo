@@ -22,6 +22,7 @@ const VIDEO_STATUS_TOOLTIPS = Object.freeze({
 });
 
 let syncControls = () => {};
+let manualVideoLoadStarting = false;
 
 export function configurePlayerMedia({ syncPlayerControls } = {}) {
   if (typeof syncPlayerControls === "function") {
@@ -40,7 +41,7 @@ const sourceReplacement = createPlayerSourceReplacementController({
   syncPlayerControls: (...args) => syncControls(...args),
 });
 
-export function loadVideoFromUrl(source, origin) {
+export async function loadVideoFromUrl(source, origin) {
   if (!source) {
     setVideoStatus("empty", "Sin contenido");
     playerRuntimeState.pendingLoadCompletionAnnouncement = false;
@@ -58,10 +59,18 @@ export function loadVideoFromUrl(source, origin) {
   const currentSourceKey = getLoadedVideoSourceKey();
   const nextSourceKey = getVideoSourceKey(source);
   const isReload = Boolean(currentSourceKey && currentSourceKey === nextSourceKey);
+  const shouldAnnounce = state.session.activeRoom && state.session.transport;
+  if (shouldAnnounce) {
+    await sendVideoEventMessage("video", {
+      from: state.session.clientId,
+      name: getDisplayName(),
+      time: 0,
+      rate: Number(dom.videoPlayer.playbackRate || 1),
+    });
+  }
   setVideoSource(source, true, { isReload });
   logEvent("video", `Video ${isReload ? "recargado" : `${origin} cargado`}: ${source}`);
-  if (state.session.activeRoom && state.session.transport) {
-    playerRuntimeState.pendingVideoActivityAnnouncement = true;
+  if (shouldAnnounce) {
     publishState("video", { suppressActivityMessage: true });
   }
 }
@@ -90,7 +99,7 @@ export async function handleManualLoadRequest(sourceOverride = null) {
     return;
   }
 
-  if (isVideoLoadCoolingDown()) {
+  if (manualVideoLoadStarting || isVideoLoadCoolingDown()) {
     return;
   }
 
@@ -106,7 +115,12 @@ export async function handleManualLoadRequest(sourceOverride = null) {
     }
   }
 
-  loadVideoFromUrl(source, "manual");
+  manualVideoLoadStarting = true;
+  try {
+    await loadVideoFromUrl(source, "manual");
+  } finally {
+    manualVideoLoadStarting = false;
+  }
   window.requestAnimationFrame(() => {
     if (shouldCenterVideoAfterLoad) {
       dom.videoArea?.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });

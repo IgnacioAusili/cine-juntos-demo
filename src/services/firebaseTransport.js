@@ -52,6 +52,7 @@ export async function createFirebaseTransport(roomCode, config) {
   let heartbeat = null;
   let serverTimeOffset = 0;
   let lastMembers = {};
+  let connectedHandlers = {};
   let roomDisconnectCleanupScheduled = false;
   let roomDisconnectTask = Promise.resolve();
   let closePromise = null;
@@ -148,6 +149,7 @@ export async function createFirebaseTransport(roomCode, config) {
   return {
     mode: "firebase",
     async connect(handlers) {
+      connectedHandlers = handlers;
       const initialMessageIds = new Set();
       const pendingInitialMessages = new Map();
       let initialMessagesReady = false;
@@ -269,11 +271,22 @@ export async function createFirebaseTransport(roomCode, config) {
         }),
       );
 
+      const initialRoomState = await dbModule.get(stateRef).catch(() => null);
+      if (initialRoomState?.exists()) handlers.onState?.(initialRoomState.val());
+
       unsubscribers.push(
         dbModule.onValue(membersRef, (snapshot) => {
           const val = snapshot.val() || {};
           const activeMembers = getActiveMembers(val);
           const staleMemberIds = [];
+          const joinedMemberIds = Object.keys(activeMembers).filter((memberId) => (
+            memberId !== state.session.clientId && !lastMembers[memberId]
+          ));
+          const stateRequestedMemberIds = Object.keys(activeMembers).filter((memberId) => (
+            memberId !== state.session.clientId
+            && Number.isFinite(activeMembers[memberId]?.stateRequestAt)
+            && activeMembers[memberId].stateRequestAt !== lastMembers[memberId]?.stateRequestAt
+          ));
 
           Object.keys(val).forEach((memberId) => {
             if (!activeMembers[memberId]) {
@@ -291,6 +304,8 @@ export async function createFirebaseTransport(roomCode, config) {
             void removeRoomIfEmpty().catch(() => {});
           }
           handlers.onMembers?.(activeMembers);
+          joinedMemberIds.forEach((memberId) => handlers.onMemberJoined?.(memberId));
+          stateRequestedMemberIds.forEach((memberId) => handlers.onStateRequested?.(memberId));
         }),
       );
 
@@ -324,11 +339,16 @@ export async function createFirebaseTransport(roomCode, config) {
       };
     },
     async sendState(payload) {
-      await dbModule.set(stateRef, {
+      await dbModule.update(stateRef, {
         ...payload,
         serverTime: dbModule.serverTimestamp(),
       });
       logEvent("firebase", `Estado enviado: ${payload.action}.`);
+    },
+    async requestState() {
+      await dbModule.update(memberRef, { stateRequestAt: Date.now() + serverTimeOffset });
+      const snapshot = await dbModule.get(stateRef);
+      if (snapshot.exists()) connectedHandlers.onState?.(snapshot.val());
     },
     async uploadAudio(file, messageId) {
       if (!config.storageBucket) {

@@ -49,6 +49,8 @@ export function sendMessage(text, attachedImage, attachedAudio = null, input = d
           id: replyTarget.id,
           from: replyTarget.from || null,
           name: replyTarget.name,
+          system: Boolean(replyTarget.system),
+          videoEvent: replyTarget.videoEvent ? { ...replyTarget.videoEvent } : null,
           text: replyTarget.text,
           quote: replyTarget.quote
             ? { ...replyTarget.quote }

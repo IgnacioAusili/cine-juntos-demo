@@ -278,7 +278,7 @@ export function renderReplyPreview({ animate = true, preserveHeight = false, sco
     container.style.removeProperty("transition");
     container.style.setProperty(
       "--reply-participant-accent",
-      getParticipantAccent(replyTarget.name),
+      getParticipantAccent(replyTarget.system ? "Aviso del sistema" : replyTarget.name),
     );
     const nextReplyContent = createReplyPreviewContent(replyTarget, containerScope);
     container.hidden = false;

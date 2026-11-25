@@ -119,7 +119,9 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
       return undefined;
     };
     const connectionHandlers = {
-      onState: whenCurrent(roomFeatures.player.handleRemoteState),
+      onState: whenCurrent((payload) => roomFeatures.player.handleRemoteState(payload, nextTransport)),
+      onMemberJoined: whenCurrent(roomFeatures.player.publishCurrentRoomState),
+      onStateRequested: whenCurrent(roomFeatures.player.publishCurrentRoomState),
       onMessage: whenCurrent(roomFeatures.chat.renderMessage),
       onMessageUpdated: whenCurrent(roomFeatures.chat.updateRenderedMessage),
       onMembers: whenCurrent(renderMembers),
@@ -138,6 +140,17 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
     roomEntryVideoFocus = watchRoomEntryVideoFocus(userScrollIntentAtEntry);
     // Reiniciar antes de conectar para no borrar el primer estado remoto recibido.
     roomFeatures.resetRoomPlayerState();
+    if (sourceButton !== "create") {
+      const previousEventSuppression = state.player.suppressVideoEvents;
+      state.player.suppressVideoEvents = true;
+      try {
+        // Al entrar, la fuente del reproductor debe venir del estado vigente
+        // de esta sala, no quedarse de una sala anterior en este navegador.
+        roomFeatures.player.clearVideoSource(false);
+      } finally {
+        state.player.suppressVideoEvents = previousEventSuppression;
+      }
+    }
     connectStarted = true;
     await nextTransport.connect(connectionHandlers);
     if (!isRoomOperationCurrent(operationId)) {
@@ -156,6 +169,9 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
     state.session.transport = nextTransport;
     writeActiveTabRecord(roomCode);
     state.session.activeRoom = roomCode;
+    if (sourceButton === "create") {
+      roomFeatures.player.publishCurrentRoomState();
+    }
     roomFeatures.chat.finishSystemMessageHydration();
     rememberLastRoom(roomCode);
     dom.roomInput.value = roomCode;

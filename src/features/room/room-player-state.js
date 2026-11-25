@@ -1,7 +1,9 @@
 import { state } from "../../core/state.js";
 import { playerRuntimeState } from "../player/runtime/player-runtime-state.js";
+import { resetRemoteStateApplicationQueue } from "../player/sync/player-sync-logic.js";
 
 export function resetRoomPlayerState() {
+  resetRemoteStateApplicationQueue();
   const pendingSourceReplacement = playerRuntimeState.pendingSourceReplacement;
   if (pendingSourceReplacement?.cancel) {
     pendingSourceReplacement.cancel();

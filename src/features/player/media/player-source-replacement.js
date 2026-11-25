@@ -286,30 +286,35 @@ export function createPlayerSourceReplacementController({
     return true;
   }
 
-  function waitForVideoMetadata() {
+  function waitForVideoMetadata(timeoutMs = 15000) {
     const pendingReplacement = playerRuntimeState.pendingSourceReplacement;
     if (pendingReplacement?.candidateVideo) {
       return pendingReplacement.readyPromise.then((result) => {
         if (result?.failed || result?.cancelled) return { failed: true };
-        return waitForActiveVideoMetadata();
+        return waitForActiveVideoMetadata(timeoutMs);
       });
     }
-    return waitForActiveVideoMetadata();
+    return waitForActiveVideoMetadata(timeoutMs);
   }
 
-  function waitForActiveVideoMetadata() {
+  function waitForActiveVideoMetadata(timeoutMs) {
     const video = dom.videoPlayer;
     if (video.error || video.readyState >= HTMLMediaElement.HAVE_METADATA) {
       return Promise.resolve({ failed: Boolean(video.error) });
     }
     return new Promise((resolve) => {
-      const done = () => {
-        video.removeEventListener("loadedmetadata", done);
-        video.removeEventListener("error", done);
-        resolve({ failed: Boolean(video.error) });
+      let timeoutId = null;
+      const onReady = () => done();
+      const onError = () => done();
+      const done = (timedOut = false) => {
+        window.clearTimeout(timeoutId);
+        video.removeEventListener("loadedmetadata", onReady);
+        video.removeEventListener("error", onError);
+        resolve({ failed: Boolean(video.error) || timedOut, timedOut });
       };
-      video.addEventListener("loadedmetadata", done, { once: true });
-      video.addEventListener("error", done, { once: true });
+      timeoutId = window.setTimeout(() => done(true), timeoutMs);
+      video.addEventListener("loadedmetadata", onReady, { once: true });
+      video.addEventListener("error", onError, { once: true });
     });
   }
 

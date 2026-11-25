@@ -19,6 +19,8 @@ export {
 export {
   handleRemoteState,
   publishState,
+  publishCurrentRoomState,
+  resetRemoteStateApplicationQueue,
 } from "./sync/player-sync-logic.js";
 export {
   handleFullscreenChange,

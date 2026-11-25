@@ -7,7 +7,7 @@ import {
   getAdjacentMessageForDate,
   removeContinuationAuthorName,
 } from "./chat-message-flow.js";
-import { getSystemMessageText, normalizeOwnSystemBody, isEmojiOnlyText, countEmojiGlyphs } from "../system-messages/chat-system-message-text.js";
+import { getSystemMessageText, getSystemMessageReplyText, normalizeOwnSystemBody, isEmojiOnlyText, countEmojiGlyphs } from "../system-messages/chat-system-message-text.js";
 import { getRenderableMessageImages, getStandaloneRemoteMediaKind, isStandaloneImageText, appendMessageMedia } from "./chat-message-media.js";
 import { appendMessageAudio, getRenderableMessageAudio } from "./message-audio-player.js";
 import { extendMessageHitArea, wireMessageInteractions } from "./chat-message-interactions.js";
@@ -129,11 +129,17 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     const reply = document.createElement("button");
     reply.type = "button";
     reply.className = 'message__reply';
+    const replySystemMessage = message.replyTo.system ? message.replyTo : null;
     reply.style.setProperty(
       "--reply-participant-accent",
-      getParticipantAccent(message.replyTo.name),
+      getParticipantAccent(replySystemMessage ? "Aviso del sistema" : message.replyTo.name),
     );
-    const rawReplyLabel = String(message.replyTo.text || "").trim();
+    const rawReplyLabel = replySystemMessage
+      ? getSystemMessageReplyText(
+          replySystemMessage,
+          replySystemMessage.from === state.session.clientId,
+        )
+      : String(message.replyTo.text || "").trim();
     const replyLabel =
       rawReplyLabel && !(rawReplyLabel.startsWith("data:image/") && rawReplyLabel.includes("base64,"))
         ? rawReplyLabel
@@ -142,7 +148,11 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
           : "(Imagen)";
     const replyName = document.createElement("span");
     replyName.className = "message__reply-name";
-    replyName.textContent = message.replyTo.name || "Invitado";
+    replyName.textContent = replySystemMessage
+      ? "Aviso del sistema"
+      : message.replyTo.from === state.session.clientId
+        ? "Vos"
+        : message.replyTo.name || "Invitado";
     const replyBody = document.createElement("span");
     replyBody.className = "message__reply-body";
     if (message.replyTo.quote?.text) {
@@ -172,8 +182,10 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
 
       const exactName = String(message.name || "Invitado").trim();
       const rawText = getSystemMessageText(message, isMine);
-      if (exactName && rawText.startsWith(exactName)) {
-        const bodyText = rawText.slice(exactName.length).trimStart();
+      const hasIndirectSpeaker = exactName && rawText.startsWith(`A ${exactName} `);
+      const speakerPrefix = hasIndirectSpeaker ? `A ${exactName}` : exactName;
+      if (exactName && rawText.startsWith(speakerPrefix)) {
+        const bodyText = rawText.slice(speakerPrefix.length).trimStart();
         const ownBodyText = isMine ? normalizeOwnSystemBody(bodyText) : "";
         if (ownBodyText) {
           const body = document.createElement("span");
@@ -181,6 +193,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
           body.textContent = ownBodyText;
           systemText.append(body);
         } else {
+          if (hasIndirectSpeaker) systemText.append(document.createTextNode("A "));
           const systemName = document.createElement("span");
           systemName.className = 'message__system-name';
           systemName.textContent = isMine ? "Tu" : exactName;

@@ -217,8 +217,16 @@ export function captureSystemTextSnapshot(item) {
   const bubble = item?.querySelector('.message__system-bubble');
   const row = item?.querySelector('.message__system-row');
   if (!target) return null;
+  const markup = target.cloneNode(true);
+  const originalNames = target.querySelectorAll('.message__system-name');
+  const clonedNames = markup.querySelectorAll('.message__system-name');
+  originalNames.forEach((name, index) => {
+    const color = getComputedStyle(name).color;
+    if (color) clonedNames[index]?.style.setProperty("color", color);
+  });
+
   return {
-    markup: target.cloneNode(true),
+    markup,
     rect: target.getBoundingClientRect(),
     bubbleRect: bubble?.getBoundingClientRect() || null,
     rowRect: row?.getBoundingClientRect() || null,

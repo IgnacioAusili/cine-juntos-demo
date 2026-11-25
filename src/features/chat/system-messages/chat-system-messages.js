@@ -35,7 +35,7 @@ export function sendVideoEventMessage(action, currentState) {
     message.animateSystemGroups = currentState.animateSystemGroups;
   }
 
-  state.session.transport.sendMessage(message).catch((error) => {
+  const sendPromise = state.session.transport.sendMessage(message).catch((error) => {
     console.error(error);
     logEvent(
       "error",
@@ -47,6 +47,7 @@ export function sendVideoEventMessage(action, currentState) {
   // renderizamos manualmente. En Firebase lo renderiza el eco de onChildAdded
   // para evitar que el aviso aparezca dos veces.
   if (state.session.transport.mode === "local") renderMessage(message);
+  return sendPromise;
 }
 
 /**
@@ -75,8 +76,8 @@ function describeVideoEvent(action, currentState) {
   }
   if (action === "video-ready") {
     return currentState.isReload
-      ? `${name} le ha recargado el video`
-      : `${name} le ha cargado el video`;
+      ? `A ${name} le ha recargado el video`
+      : `A ${name} le ha cargado el video`;
   }
   if (action === "hold") return `${name} ${describePlaybackIssue()} en ${time}`;
   return "";

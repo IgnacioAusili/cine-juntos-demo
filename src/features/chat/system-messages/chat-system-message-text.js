@@ -3,13 +3,29 @@ const EMOJI_GLYPH_PATTERN = /[\p{Extended_Pictographic}\p{Emoji_Presentation}]/u
 
 export function getSystemMessageText(message, isMine) {
   const videoEvent = message.videoEvent;
-  if (videoEvent?.action === "video-ready" && videoEvent.isReload) {
-    return isMine
-      ? "Se te ha recargado el video"
-      : `${String(message.name || "Invitado").trim()} le ha recargado el video`;
+  if (videoEvent?.action === "video-ready") {
+    if (isMine) {
+      return videoEvent.isReload
+        ? "Se te ha recargado el video"
+        : "Se te ha cargado el video";
+    }
+    const name = String(message.name || "Invitado").trim();
+    return videoEvent.isReload
+      ? `A ${name} le ha recargado el video`
+      : `A ${name} le ha cargado el video`;
   }
   return String(message.text || "").trim();
 }
+
+export function getSystemMessageReplyText(message, isMine) {
+  const text = getSystemMessageText(message, isMine);
+  const name = String(message.name || "Invitado").trim();
+  if (!isMine || !name || !text.startsWith(name)) return text;
+
+  const body = text.slice(name.length).trimStart();
+  return normalizeOwnSystemBody(body) || text;
+}
+
 export function normalizeOwnSystemBody(bodyText) {
   if (/^tiene inconvenientes en el video\b/i.test(bodyText)) {
     return bodyText.replace(/^tiene\b/i, "Tienes");

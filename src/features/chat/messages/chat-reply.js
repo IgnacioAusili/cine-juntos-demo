@@ -3,8 +3,7 @@ import { state } from "../../../core/state.js";
 import { hideTooltip } from "../../icons-tooltips.js";
 import { focusChatInput } from "../composer/chat-input-focus.js";
 import {
-  getSystemMessageText,
-  normalizeOwnSystemBody,
+  getSystemMessageReplyText,
 } from "../system-messages/chat-system-message-text.js";
 import {
   configureReplyPreviewOperations,
@@ -37,6 +36,11 @@ export function setReplyTarget(message, focusInput = dom.messageInput, quote = n
     id: message.id,
     from: message.from || null,
     name: message.name || "Invitado",
+    previewName: !message.system && message.from === state.session.clientId
+      ? "Vos"
+      : undefined,
+    system: Boolean(message.system),
+    videoEvent: message.videoEvent ? { ...message.videoEvent } : null,
     text: getReplyLabel(message),
     ...getSystemReplyPreview(message),
     quote: quote ? { text: quote.text, start: quote.start, end: quote.end } : null,
@@ -65,14 +69,9 @@ function getSystemReplyPreview(message) {
 
   const isMine = message.from === state.session.clientId;
   const name = String(message.name || "Invitado").trim();
-  const text = getSystemMessageText(message, isMine);
-  const body = name && text.startsWith(name)
-    ? text.slice(name.length).trimStart()
-    : text;
-
   return {
-    previewName: isMine ? "Tú" : name,
-    previewText: isMine ? normalizeOwnSystemBody(body) || body : body,
+    previewName: "Aviso del sistema",
+    previewText: getSystemMessageReplyText(message, isMine),
   };
 }
 

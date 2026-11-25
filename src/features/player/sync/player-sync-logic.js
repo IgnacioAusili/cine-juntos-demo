@@ -26,6 +26,13 @@ import { configurePlaybackRecoveryPort, describePlaybackIssue } from "./player-s
 import { playerRuntimeState } from "../runtime/player-runtime-state.js";
 export { cancelPendingPlaybackIssueDetection, pauseRoomForPlaybackIssue, clearPlaybackRecoveryTracking, attemptPlaybackRecovery } from "./player-sync-recovery.js";
 let playerMediaPort = null;
+let remoteStateApplyQueue = Promise.resolve();
+let remoteStateGeneration = 0;
+let remoteStateApplyToken = 0;
+let failedRemoteSource = "";
+let missingSourceRequestAt = 0;
+const REMOTE_VIDEO_METADATA_TIMEOUT_MS = 15000;
+const MISSING_SOURCE_REQUEST_COOLDOWN_MS = 1500;
 
 export function configurePlayerMediaPort(port) {
   if (!port?.clearVideoSource || !port?.setVideoSource || !port?.waitForVideoMetadata) {
@@ -57,25 +64,51 @@ function markRemoteSeekPending() {
   }, 3000);
 }
 
-export function handleRemoteState(statePayload) {
-  if (!statePayload || statePayload.from === state.session.clientId) return;
-  if (isDuplicateRemoteState(state.player.lastRemoteState, statePayload)) {
+export function handleRemoteState(statePayload, transport = state.session.transport) {
+  if (!statePayload || statePayload.from === state.session.clientId) return Promise.resolve();
+  const previousRemoteState = state.player.lastRemoteState;
+  const effectiveState = statePayload.action !== "video"
+    && !String(statePayload.src || "").trim()
+    && previousRemoteState?.src
+    ? { ...statePayload, src: previousRemoteState.src }
+    : statePayload;
+  if (isDuplicateRemoteState(previousRemoteState, effectiveState)) {
     logEvent("sync:recv", `Estado repetido de ${statePayload.name || "otro usuario"}; se ignora la repetición.`);
     return;
   }
-  rememberParticipant(statePayload.from, statePayload.name);
-  markParticipantActive(statePayload.from, statePayload.name);
-  const isInitialRemoteState = !state.player.lastRemoteState;
-  state.player.lastRemoteState = statePayload;
+  rememberParticipant(effectiveState.from, effectiveState.name);
+  markParticipantActive(effectiveState.from, effectiveState.name);
+  const isInitialRemoteState = !previousRemoteState;
+  state.player.lastRemoteState = effectiveState;
   logEvent(
     "sync:recv",
-    `${statePayload.action || "evento"} de ${statePayload.name || "otro usuario"} en ${formatSeconds(statePayload.time)} (paused=${String(Boolean(statePayload.paused))}, sentAt=${String(statePayload.sentAt || 0)}).`,
+    `${effectiveState.action || "evento"} de ${effectiveState.name || "otro usuario"} en ${formatSeconds(effectiveState.time)} (paused=${String(Boolean(effectiveState.paused))}, sentAt=${String(effectiveState.sentAt || 0)}).`,
   );
 
   state.player.lastActionAt = Date.now();
   state.player.lastActionAuthor = statePayload.from;
 
-  applyRemoteState(statePayload, statePayload.action === "hold", { isInitialRemoteState });
+  const generation = remoteStateGeneration;
+  const applyTask = remoteStateApplyQueue
+    .catch(() => {})
+    .then(() => {
+      if (generation !== remoteStateGeneration) return undefined;
+      return applyRemoteState(effectiveState, effectiveState.action === "hold", {
+        isInitialRemoteState,
+        generation,
+        transport,
+      });
+    });
+  remoteStateApplyQueue = applyTask.catch(() => {});
+  return applyTask;
+}
+
+export function resetRemoteStateApplicationQueue() {
+  remoteStateGeneration += 1;
+  remoteStateApplyToken += 1;
+  remoteStateApplyQueue = Promise.resolve();
+  failedRemoteSource = "";
+  missingSourceRequestAt = 0;
 }
 
 function isDuplicateRemoteState(previous, next) {
@@ -84,9 +117,22 @@ function isDuplicateRemoteState(previous, next) {
     .every((key) => previous[key] === next[key]);
 }
 
-async function applyRemoteState(statePayload, force = false, { isInitialRemoteState = false } = {}) {
-  if (!statePayload.src && !dom.videoPlayer.currentSrc && !dom.videoPlayer.getAttribute("src")) return;
+async function applyRemoteState(
+  statePayload,
+  force = false,
+  {
+    isInitialRemoteState = false,
+    generation = remoteStateGeneration,
+    transport = state.session.transport,
+  } = {},
+) {
+  if (generation !== remoteStateGeneration) return;
+  if (!statePayload.src && !dom.videoPlayer.currentSrc && !dom.videoPlayer.getAttribute("src")) {
+    if (statePayload.action !== "video") requestRoomStateForMissingSource(transport);
+    return;
+  }
   const media = getPlayerMediaPort();
+  const applyToken = ++remoteStateApplyToken;
 
   state.player.suppressVideoEvents = true;
   state.player.remoteStateActive = true;
@@ -109,7 +155,14 @@ async function applyRemoteState(statePayload, force = false, { isInitialRemoteSt
     // reiniciar el reproductor al entrar. Las recargas posteriores siguen
     // aplicándose como antes.
     const isNewVideoEvent = statePayload.action === "video" && !isInitialRemoteState;
-    if (statePayload.src && (sourceIsDifferent || isNewVideoEvent)) {
+    const shouldLoadRemoteSource = Boolean(statePayload.src) && (
+      sourceIsDifferent
+      || isNewVideoEvent
+      || Boolean(dom.videoPlayer.error)
+      || failedRemoteSource === statePayload.src
+    );
+    if (shouldLoadRemoteSource) {
+      failedRemoteSource = "";
       media.setVideoSource(statePayload.src, false, {
         // Cada participante anuncia su propia finalizacion de carga, porque
         // los tiempos pueden ser diferentes en cada navegador.
@@ -117,8 +170,22 @@ async function applyRemoteState(statePayload, force = false, { isInitialRemoteSt
         animateSystemGroups: false,
         skipRollbackBackup: statePayload.action === "video-restore",
       });
-      const videoLoadResult = await media.waitForVideoMetadata().catch(() => ({ failed: true }));
-      if (videoLoadResult?.failed || dom.videoPlayer.error) return;
+    }
+    if (statePayload.src || dom.videoPlayer.getAttribute("src")) {
+      const videoLoadResult = await media.waitForVideoMetadata(REMOTE_VIDEO_METADATA_TIMEOUT_MS)
+        .catch(() => ({ failed: true }));
+      if (generation !== remoteStateGeneration) return;
+      if (
+        videoLoadResult?.failed
+        || dom.videoPlayer.error
+        || dom.videoPlayer.readyState < HTMLMediaElement.HAVE_METADATA
+      ) {
+        failedRemoteSource = statePayload.src || dom.videoPlayer.getAttribute("src") || "";
+        setSyncStatus("No se pudo cargar el video compartido. Se reintentará con la próxima acción.");
+        logEvent("sync:apply", `No se cargó el video compartido para la acción ${statePayload.action || "evento"}; queda pendiente reintentar.`);
+        return;
+      }
+      failedRemoteSource = "";
     }
 
     const targetTime = getRemoteTargetTime(statePayload);
@@ -158,11 +225,26 @@ async function applyRemoteState(statePayload, force = false, { isInitialRemoteSt
   } catch (error) {
     console.error("Error aplicando el estado remoto:", error);
   } finally {
-    window.setTimeout(() => {
-      state.player.suppressVideoEvents = false;
-      state.player.remoteStateActive = false;
-    }, 550);
+    if (generation === remoteStateGeneration) {
+      window.setTimeout(() => {
+        if (generation !== remoteStateGeneration || applyToken !== remoteStateApplyToken) return;
+        state.player.suppressVideoEvents = false;
+        state.player.remoteStateActive = false;
+      }, 550);
+    }
   }
+}
+
+function requestRoomStateForMissingSource(transport) {
+  if (typeof transport?.requestState !== "function") return;
+
+  const now = Date.now();
+  if (now - missingSourceRequestAt < MISSING_SOURCE_REQUEST_COOLDOWN_MS) return;
+  missingSourceRequestAt = now;
+  logEvent("sync:recv", "Acción remota sin URL y reproductor vacío; solicitando el estado vigente de la sala.");
+  Promise.resolve().then(() => transport.requestState()).catch((error) => {
+    logEvent("error", `No se pudo solicitar la fuente actual de la sala: ${error.message || error}.`);
+  });
 }
 
 function getRemoteTargetTime(statePayload) {
@@ -191,15 +273,23 @@ export function publishState(action, overrides = {}) {
 
   if (state.player.remoteStateActive) return;
 
+  const source = getSyncVideoSource();
+  if (!source && action !== "video") {
+    logEvent("sync:send", `Se ignora ${action}: no hay un video cargado en el reproductor.`);
+    return false;
+  }
+
   const {
     suppressActivityMessage = false,
     bypassThrottle = false,
+    bypassAntiLag = false,
     ...transportOverrides
   } = overrides;
 
   const localNow = Date.now();
 
   if (
+    !bypassAntiLag &&
     action !== "hold" &&
     state.player.lastActionAuthor &&
     state.player.lastActionAuthor !== state.session.clientId &&
@@ -275,7 +365,7 @@ export function publishState(action, overrides = {}) {
     // currentSrc puede conservar brevemente la fuente anterior durante un
     // cambio de video. La fuente declarada es la intención actual del usuario
     // y evita publicar nuevamente el video de prueba.
-    src: getSyncVideoSource(),
+    src: source,
     time: payloadTime,
     paused: dom.videoPlayer.paused,
     rate: Number(dom.videoPlayer.playbackRate || 1),
@@ -292,6 +382,25 @@ export function publishState(action, overrides = {}) {
     sendVideoEventMessage(action, payload);
   }
   logEvent("sync:send", `${action} en ${formatSeconds(payload.time)} (${payload.paused ? "pausado" : "play"}).`);
+}
+
+export function publishCurrentRoomState() {
+  if (
+    !state.session.activeRoom
+    || !state.session.transport
+    || state.player.remoteStateActive
+    || !dom.videoPlayer.getAttribute("src")
+  ) return false;
+
+  publishState("sync", {
+    suppressActivityMessage: true,
+    bypassThrottle: true,
+    bypassAntiLag: true,
+    time: getPlaybackSnapshotTime(),
+    paused: dom.videoPlayer.paused,
+    rate: Number(dom.videoPlayer.playbackRate || 1),
+  });
+  return true;
 }
 
 function shouldAnnouncePlaybackIssue(reason) {
@@ -339,7 +448,6 @@ function getSyncVideoSource() {
     playerRuntimeState.pendingSourceReplacement?.source ||
     dom.videoPlayer.getAttribute("src") ||
     dom.videoPlayer.src ||
-    dom.videoUrlInput.value.trim() ||
     "",
   );
 }
