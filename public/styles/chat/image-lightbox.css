@@ -132,6 +132,17 @@
   flex-direction: column;
 }
 
+.message__bubble--media-text:has(> .message__content > .message__media-strip-shell),
+.message__bubble--media-text:has(> .message__content > .message__media-link > .message__media) {
+  display: block;
+}
+
+.message__content--media-text:has(> .message__media-strip-shell),
+.message__content--media-text:has(> .message__media-link > .message__media) {
+  display: block;
+  width: auto;
+}
+
 .message__bubble:has(> .message__content > .message__media-strip-shell) > .message__time-anchor,
 .message__bubble:has(> .message__content .message__media) > .message__time-anchor {
   order: var(--message-media-time-order);

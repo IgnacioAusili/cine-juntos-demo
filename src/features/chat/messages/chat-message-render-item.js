@@ -151,7 +151,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     replyName.textContent = replySystemMessage
       ? "Aviso del sistema"
       : message.replyTo.from === state.session.clientId
-        ? "Vos"
+        ? "(Vos)"
         : message.replyTo.name || "Invitado";
     const replyBody = document.createElement("span");
     replyBody.className = "message__reply-body";
@@ -295,8 +295,8 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     item.append(mediaSwipeRow);
 
     const replyInput = container === dom.overlayMessages ? dom.overlayMessageInput : dom.messageInput;
-    // Desplazamos la fila completa: las reacciones y la hora se insertan
-    // después en esa misma fila (o dentro del reproductor de audio).
+    // La hora y las reacciones siguen la fila de medios; el audio mantiene
+    // la hora anclada al reproductor y pone las reacciones en otra franja.
     const swipeTarget = mediaRow;
     const swipeCompanions = [meta];
     wireMessageInteractions(swipeTarget, message, hint, {
@@ -365,15 +365,14 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
   const reactionTools = createMessageReactionControls(item);
   if (reactionTools) {
     if (reactionTimeAnchor) {
-      item.classList.add("message--reaction-near-time");
-      const timeRow = document.createElement("div");
-      timeRow.className = "message__time-row";
       const audioPlayer = reactionTimeAnchor.closest(".message__audio-player");
       if (audioPlayer) {
-        timeRow.classList.add("message__audio-reactions-overlay");
-        reactionTimeAnchor.replaceWith(timeRow);
-        timeRow.append(reactionTools, reactionTimeAnchor);
+        const mediaRow = audioPlayer.closest(".message__media-row");
+        (mediaRow || item).append(reactionTools);
       } else {
+        item.classList.add("message--reaction-near-time");
+        const timeRow = document.createElement("div");
+        timeRow.className = "message__time-row";
         reactionTimeAnchor.replaceWith(timeRow);
         timeRow.append(reactionTools, reactionTimeAnchor);
       }

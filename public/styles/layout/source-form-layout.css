@@ -62,7 +62,8 @@
   --layout-source-form-layout-chat-name-editor-edit-row-font-size: 0.9rem;
   --layout-source-form-layout-chat-name-editor-edit-row-font-weight: 600;
   --layout-source-form-layout-chat-name-editor-edit-row-line-height: 1.2;
-  --layout-source-form-layout-chat-name-editor-edit-input-transform: none;
+  /* Chromium rasteriza el texto del input un píxel más abajo que el nombre visible. */
+  --layout-source-form-layout-chat-name-editor-edit-input-transform: translateY(-1px);
 }
 
 .chat-name-editor__edit-button,

@@ -4,7 +4,11 @@ import { formatSeconds, formatClockTime, PLAYBACK_ERROR_CONFIRMATION_MS } from "
 import { showErrorDialog, showResumeVideoDialog, showSlowLoadDialog } from "../../session/session-ui.js";
 import { pauseRoomForPlaybackIssue, publishState } from "../sync/player-sync-logic.js";
 import { playerRuntimeState } from "../runtime/player-runtime-state.js";
-import { getVideoUrlValidationMessage } from "./video-url-validation.js";
+import {
+  getVideoUrlValidationMessage,
+  probeVideoUrl,
+  VIDEO_URL_PROBE_UNKNOWN_MESSAGE,
+} from "./video-url-validation.js";
 
 export const SKIP_LOAD_REPLACE_DIALOG_KEY = "cine-juntos-skip-load-replace-dialog";
 const VIDEO_RESUME_STORAGE_KEY = "cine-juntos-video-resume-times";
@@ -12,6 +16,12 @@ const SLOW_LOAD_DIALOG_DELAY_MS = 5 * 60 * 1000;
 const MIN_RESUME_PROMPT_SECONDS = 5;
 const VIDEO_FINGERPRINT_WIDTH = 32;
 const VIDEO_FINGERPRINT_HEIGHT = 18;
+const VIDEO_URL_PROBE_DELAY_MS = 1_000;
+
+let videoUrlProbeState = { source: null, status: "empty", message: "" };
+let videoUrlProbeSequence = 0;
+let videoUrlProbeTimeoutId = null;
+let videoUrlProbeAbortController = null;
 
 let playerMediaSourcePort = null;
 
@@ -46,11 +56,25 @@ export function rememberPlaybackPosition() {
 export function updateLoadButtonState() {
   if (!dom.loadVideoButton) return;
   const coolingDown = isVideoLoadCoolingDown();
-  const validationMessage = getVideoUrlValidationMessage(dom.videoUrlInput?.value);
+  const source = dom.videoUrlInput?.value.trim() || "";
+  const hasSource = Boolean(source);
+  const sourceValidationMessage = getVideoUrlValidationMessage(source);
+  syncVideoUrlProbe(source, sourceValidationMessage);
+  const probeMatchesSource = videoUrlProbeState.source === source;
+  const probeIsChecking = hasSource && probeMatchesSource && videoUrlProbeState.status === "checking";
+  const probeIsValid = hasSource && probeMatchesSource && videoUrlProbeState.status === "valid";
+  const probeIsUnknown = hasSource && probeMatchesSource && videoUrlProbeState.status === "unknown";
+  const validationMessage = sourceValidationMessage
+    || (probeMatchesSource && videoUrlProbeState.status === "invalid" ? videoUrlProbeState.message : "");
   const isInvalid = Boolean(validationMessage);
   const buttonTooltip = validationMessage
-    || (coolingDown ? "Esperá un momento antes de cargar otro video" : "Cargar el video en la sala");
-  const isDisabled = coolingDown || isInvalid;
+    || (!hasSource ? "Pegá un enlace de video para habilitar la carga" : "")
+    || (probeIsChecking ? "Comprobando que el enlace cargue un video…" : "")
+    || (coolingDown ? "Esperá un momento antes de cargar otro video" : "")
+    || (probeIsUnknown ? videoUrlProbeState.message : "")
+    || "Cargar el video en la sala";
+  const isDisabled = coolingDown || !hasSource || isInvalid || probeIsChecking || !(probeIsValid || probeIsUnknown);
+  const isBusy = coolingDown || probeIsChecking;
 
   dom.loadVideoButton.disabled = isDisabled;
   if (isInvalid) {
@@ -62,23 +86,67 @@ export function updateLoadButtonState() {
     dom.loadVideoButtonTooltip.dataset.tooltip = buttonTooltip;
     dom.loadVideoButtonTooltip.removeAttribute("title");
     dom.loadVideoButtonTooltip.classList.toggle("session-toolbar__load-button-tooltip--disabled", isDisabled);
-    if (isInvalid) {
+    if (isInvalid || !hasSource || probeIsChecking) {
       dom.loadVideoButtonTooltip.tabIndex = 0;
       dom.loadVideoButtonTooltip.setAttribute("role", "group");
-      dom.loadVideoButtonTooltip.setAttribute("aria-label", validationMessage);
+      dom.loadVideoButtonTooltip.setAttribute("aria-label", buttonTooltip);
     } else {
       dom.loadVideoButtonTooltip.removeAttribute("tabindex");
       dom.loadVideoButtonTooltip.removeAttribute("role");
       dom.loadVideoButtonTooltip.removeAttribute("aria-label");
     }
   }
-  dom.loadVideoButton.dataset.loading = coolingDown ? "true" : "false";
-  if (!coolingDown) {
+  dom.loadVideoButton.dataset.loading = isBusy ? "true" : "false";
+  if (!isBusy) {
     delete dom.loadVideoButton.dataset.loading;
     dom.loadVideoButton.removeAttribute("aria-busy");
     return;
   }
   dom.loadVideoButton.setAttribute("aria-busy", "true");
+}
+
+function syncVideoUrlProbe(source, validationMessage) {
+  if (videoUrlProbeState.source === source) return;
+
+  videoUrlProbeSequence += 1;
+  const currentSequence = videoUrlProbeSequence;
+  window.clearTimeout(videoUrlProbeTimeoutId);
+  videoUrlProbeTimeoutId = null;
+  videoUrlProbeAbortController?.abort();
+  videoUrlProbeAbortController = null;
+
+  if (!source) {
+    videoUrlProbeState = { source, status: "empty", message: "" };
+    return;
+  }
+
+  if (validationMessage) {
+    videoUrlProbeState = { source, status: "invalid", message: validationMessage };
+    return;
+  }
+
+  videoUrlProbeState = { source, status: "checking", message: "" };
+  videoUrlProbeTimeoutId = window.setTimeout(async () => {
+    videoUrlProbeTimeoutId = null;
+    const controller = new AbortController();
+    videoUrlProbeAbortController = controller;
+
+    let result;
+    try {
+      result = await probeVideoUrl(source, { signal: controller.signal });
+    } catch {
+      result = { status: "unknown", message: VIDEO_URL_PROBE_UNKNOWN_MESSAGE };
+    }
+    if (currentSequence !== videoUrlProbeSequence) return;
+
+    videoUrlProbeAbortController = null;
+    videoUrlProbeState = {
+      source,
+      status: result.status === "aborted" ? "unknown" : result.status,
+      message: result.message,
+    };
+    updateLoadButtonState();
+  }, VIDEO_URL_PROBE_DELAY_MS);
 }
 
 export function hasLoadedMediaSource() {

@@ -155,9 +155,23 @@
   inset-inline-start: var(--reaction-anchor-inset);
 }
 
+.message.message--mine.message--media-only .message__media-row > .message__reaction-tools {
+  inset-inline-start: auto;
+  inset-inline-end: calc(var(--reaction-anchor-inset) + 1px);
+  transform: none;
+}
+
 .message:not(.message--mine) .message__reaction-tools {
   inset-inline-start: var(--reaction-anchor-inset);
   inset-inline-end: auto;
+}
+
+.message--media-only .message__media-row > .message__reaction-tools {
+  inset-block-start: calc(100% - var(--reaction-anchor-overlap) - 1px);
+}
+
+.message:not(.message--mine).message--media-only .message__media-row > .message__reaction-tools {
+  inset-inline-start: calc(var(--reaction-anchor-inset) + 1px);
 }
 
 .message:not(.message--mine) .message__bubble:has(.message__media, .message__video, .message__media-link) .message__reaction-tools {
@@ -242,6 +256,25 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .message:not(.message--system) .message__bubble::after {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: 1;
+    block-size: 8px;
+    content: "";
+    pointer-events: auto;
+  }
+
+  .message:not(.message--system):not(.message--text-selected).message--reaction-hover-pinned .message__reaction-picker {
+    visibility: visible;
+    opacity: var(--reaction-visible-opacity);
+    filter: blur(var(--reaction-clear-blur));
+    pointer-events: auto;
+    transform: translateY(var(--reaction-picker-lower-offset));
+    transition-delay: 0ms;
+  }
+
   .message__reaction-tools:not(.message__reaction-tools--has-reactions) {
     pointer-events: auto;
   }

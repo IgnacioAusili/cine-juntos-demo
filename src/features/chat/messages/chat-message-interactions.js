@@ -1,28 +1,27 @@
 // Cableado de interacciones del mensaje: listeners de puntero, long-press y contextmenu.
 // El motor de gesto vive en swipe-reply.js.
 import { state } from "../../../core/state.js";
-import { dom } from "../../../core/dom.js";
 import { createSwipeReply } from "./swipe-reply.js";
-import { hideMessageMenu, showMessageMenu } from "./message-menu.js";
+import { getActiveMessageMenuElement, hideMessageMenu, showMessageMenu } from "./message-menu.js";
 import { revealMessageReactionPicker } from "./chat-reactions.js";
 
 const LONG_PRESS_DELAY = 560;
-let messageSelectionWatcherBound = false;
+const messageSelectionWatcherDocuments = new WeakSet();
 
-function watchMessageTextSelection() {
-  if (messageSelectionWatcherBound) return;
-  messageSelectionWatcherBound = true;
+function watchMessageTextSelection(targetDocument = document) {
+  if (messageSelectionWatcherDocuments.has(targetDocument)) return;
+  messageSelectionWatcherDocuments.add(targetDocument);
 
-  document.addEventListener("selectionchange", () => {
-    document.querySelectorAll(".message--text-selected").forEach((item) => {
+  targetDocument.addEventListener("selectionchange", () => {
+    targetDocument.querySelectorAll(".message--text-selected").forEach((item) => {
       item.classList.remove("message--text-selected");
     });
 
-    const selection = window.getSelection();
+    const selection = targetDocument.defaultView?.getSelection();
     if (!selection || selection.isCollapsed || !selection.rangeCount) return;
 
     [selection.anchorNode, selection.focusNode].forEach((node) => {
-      const element = node?.nodeType === Node.ELEMENT_NODE ? node : node?.parentElement;
+      const element = node?.nodeType === 1 ? node : node?.parentElement;
       const item = element?.closest?.(".message__bubble")?.closest(".message");
       item?.classList.add("message--text-selected");
     });
@@ -30,7 +29,7 @@ function watchMessageTextSelection() {
 }
 
 function getContextImage(event) {
-  const image = event.target instanceof Element
+  const image = event.target?.nodeType === 1
     ? event.target.closest(".message__media-link")?.querySelector(":scope > .message__media")
     : null;
   return {
@@ -40,7 +39,7 @@ function getContextImage(event) {
 }
 
 export function extendMessageHitArea(item, container) {
-  const containerStyle = window.getComputedStyle(container);
+  const containerStyle = container.ownerDocument.defaultView.getComputedStyle(container);
   const startInset = Number.parseFloat(containerStyle.paddingInlineStart) || 0;
   const endInset = Number.parseFloat(containerStyle.paddingInlineEnd) || 0;
   const totalInset = startInset + endInset;
@@ -71,7 +70,8 @@ export function wireMessageInteractions(
     allowSwipeInsideBubble = false,
   },
 ) {
-  watchMessageTextSelection();
+  watchMessageTextSelection(interactionTarget.ownerDocument);
+  const interactionDocument = interactionTarget.ownerDocument;
   const messageItem = interactionTarget.closest(".message");
   const isEmojiOnlyBubble = bubble.classList.contains("message__bubble--emoji-only");
   const swipeBands = [interactionBand, ...interactionBands].filter(Boolean);
@@ -156,7 +156,8 @@ export function wireMessageInteractions(
   interactionTarget.addEventListener("contextmenu", (event) => {
     if (!isWithinInteractionBand(event)) return;
     event.preventDefault();
-    if (dom.messageMenu && !dom.messageMenu.hidden) {
+    const activeMenu = getActiveMessageMenuElement();
+    if (activeMenu && !activeMenu.hidden && activeMenu.ownerDocument === interactionTarget.ownerDocument) {
       hideMessageMenu();
       return;
     }
@@ -191,13 +192,13 @@ export function wireMessageInteractions(
     touchTapCandidate = null;
     if (event.button && event.button !== 0) return;
     if (!isWithinInteractionBand(event)) return;
-    if (event.target instanceof Element && event.target.closest("button, input, textarea, select, [contenteditable='true']")) {
+    if (event.target?.nodeType === 1 && event.target.closest("button, input, textarea, select, [contenteditable='true']")) {
       return;
     }
-    imagePressCandidate = event.target instanceof Element && event.target.closest(".message__media-link")
+    imagePressCandidate = event.target?.nodeType === 1 && event.target.closest(".message__media-link")
       ? { pointerId: event.pointerId, x: event.clientX, y: event.clientY }
       : null;
-    if (event.target instanceof Element && event.target.closest(".message__audio-player")) {
+    if (event.target?.nodeType === 1 && event.target.closest(".message__audio-player")) {
       if (event.pointerType === "touch") {
         touchTapCandidate = {
           pointerId: event.pointerId,
@@ -215,7 +216,7 @@ export function wireMessageInteractions(
         y: event.clientY,
       };
     }
-    if (event.pointerType !== "touch" && event.target instanceof Element) {
+    if (event.pointerType !== "touch" && event.target?.nodeType === 1) {
       const contentTarget = event.target.closest(".message__content");
       // El bloque emoji-only también es zona de swipe, incluidos sus espacios vacíos.
       if (contentTarget && bubble.contains(contentTarget) && !isEmojiOnlyBubble) {
@@ -229,7 +230,7 @@ export function wireMessageInteractions(
         return;
       }
     }
-    const horizontalMediaStrip = event.target instanceof Element
+    const horizontalMediaStrip = event.target?.nodeType === 1
       ? event.target.closest(".message__media-strip")
       : null;
     if (
@@ -284,13 +285,13 @@ export function wireMessageInteractions(
     clearLongPress();
     if (textSelectionPointerId === event.pointerId) {
       textSelectionPointerId = null;
-      const timeTarget = event.target instanceof Element
+      const timeTarget = event.target?.nodeType === 1
         ? event.target.closest(".message__time-anchor")
         : null;
       if (timeTarget && bubble.contains(timeTarget)) {
-        const selection = window.getSelection();
+        const selection = interactionDocument.defaultView?.getSelection();
         if (selection) {
-          const range = document.createRange();
+          const range = interactionDocument.createRange();
           range.selectNodeContents(bubble);
           selection.removeAllRanges();
           selection.addRange(range);

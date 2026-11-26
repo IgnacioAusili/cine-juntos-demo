@@ -25,7 +25,7 @@
   }
 
   body:not(.page-context--lobby) .player-frame .player-frame__actions {
-    --mobile-player-actions-layer: 13;
+    --mobile-player-actions-layer: 14;
   }
 
   body.page-context--fullscreen .session-view {

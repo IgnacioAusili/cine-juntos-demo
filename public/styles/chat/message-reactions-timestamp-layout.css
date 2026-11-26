@@ -11,7 +11,7 @@
   --reaction-row-size: var(--reaction-time-row-compact-size);
 }
 
-.message--reaction-near-time .message__time-row:not(.message__audio-reactions-overlay) {
+.message--reaction-near-time .message__time-row {
   position: relative;
   display: flex;
   box-sizing: border-box;
@@ -118,44 +118,4 @@
 .message--reaction-near-time .message__time-row .message__reaction-picker,
 .message--reaction-near-time .message__time-row .message__reaction-list {
   z-index: var(--reaction-layer);
-}
-
-.message--media-only .message__audio-player > .message__audio-reactions-overlay {
-  position: absolute;
-  z-index: var(--reaction-layer);
-  inset: 0;
-  display: flex;
-  width: 100%;
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: var(--reaction-panel-offset);
-  padding: 0 9px 3px;
-  pointer-events: none;
-}
-
-.message:not(.message--mine).message--media-only .message__audio-player > .message__audio-reactions-overlay {
-  justify-content: flex-start;
-}
-
-.message:not(.message--mine).message--media-only .message__audio-player > .message__audio-reactions-overlay > .message__audio-time-anchor {
-  order: -1;
-}
-
-.message--media-only .message__audio-player > .message__audio-reactions-overlay .message__reaction-tools {
-  position: relative;
-  inset: auto;
-  width: max-content;
-  min-width: var(--reaction-control-width);
-  height: var(--reaction-row-size);
-  flex: 0 0 auto;
-  transform: none;
-  pointer-events: auto;
-}
-
-.message--media-only .message__audio-player > .message__audio-reactions-overlay .message__reaction-tools--has-reactions {
-  width: max-content;
 }

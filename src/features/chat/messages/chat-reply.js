@@ -14,7 +14,11 @@ export { renderReplyPreview } from "./chat-reply-preview.js";
 export { scrollToMessage, scrollToMessageFragment } from "./chat-message-navigation.js";
 
 export function getReplyScope(input = dom.messageInput) {
-  if (input === "overlay" || input === "external") return input;
+  if (input === "mini" || input === "overlay" || input === "external") return input;
+  if (
+    input?.closest?.(".mini-player-surface")
+    || (input?.ownerDocument && input.ownerDocument !== document)
+  ) return "mini";
   return input === dom.overlayMessageInput
     || input?.id === "overlayMessageInput"
     || input?.dataset?.proxyFor === "overlayMessageInput"
@@ -37,7 +41,7 @@ export function setReplyTarget(message, focusInput = dom.messageInput, quote = n
     from: message.from || null,
     name: message.name || "Invitado",
     previewName: !message.system && message.from === state.session.clientId
-      ? "Vos"
+      ? "(Vos)"
       : undefined,
     system: Boolean(message.system),
     videoEvent: message.videoEvent ? { ...message.videoEvent } : null,
@@ -68,7 +72,6 @@ function getSystemReplyPreview(message) {
   if (!message?.system) return {};
 
   const isMine = message.from === state.session.clientId;
-  const name = String(message.name || "Invitado").trim();
   return {
     previewName: "Aviso del sistema",
     previewText: getSystemMessageReplyText(message, isMine),

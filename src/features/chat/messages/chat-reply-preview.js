@@ -16,12 +16,27 @@ function clearReplyTargetFromPreview(scope) {
 const pendingReplyPreviewHides = new WeakMap();
 const pendingReplyPreviewShow = new WeakMap();
 const pendingReplyPreviewAnimations = new WeakMap();
+const registeredReplyPreviewContainers = new Map();
+
+export function registerReplyPreviewContainer(scope, container, scrollContainer, onTargetClick = null) {
+  if (!scope || !container || !scrollContainer) return () => {};
+  const registration = { scope, container, scrollContainer, onTargetClick };
+  registeredReplyPreviewContainers.set(scope, registration);
+  renderReplyPreview({ scope, animate: false });
+  return () => {
+    if (registeredReplyPreviewContainers.get(scope) === registration) {
+      registeredReplyPreviewContainers.delete(scope);
+    }
+  };
+}
 
 function setReplyPreviewClosing(container, isClosing) {
   const form = container.closest(".message-form");
   if (!form || form.classList.contains('reply-preview--closing') === isClosing) return;
   form.classList.toggle('reply-preview--closing', isClosing);
-  window.dispatchEvent(new Event("chat-reply-preview-layout"));
+  if (container === dom.replyPreview || container === dom.overlayReplyPreview) {
+    window.dispatchEvent(new Event("chat-reply-preview-layout"));
+  }
 }
 
 function hideReplyPreviewContainer(container) {
@@ -37,7 +52,7 @@ function hideReplyPreviewContainer(container) {
   container.style.removeProperty("--reply-participant-accent");
 }
 
-function createReplyPreviewContent(replyTarget, scope) {
+function createReplyPreviewContent(replyTarget, scope, scrollContainer = null, onTargetClick = null) {
   const replyIcon = document.createElement("span");
   replyIcon.className = 'reply-preview__icon';
   replyIcon.innerHTML =
@@ -69,10 +84,15 @@ function createReplyPreviewContent(replyTarget, scope) {
     appendInlineFormattingPreview(replyBody, replyText, appendEmojiGraphemes);
   }
   textBtn.append(replyName, replyBody);
-  const preferredScrollContainer = scope === "overlay" ? dom.overlayMessages : dom.messages;
+  const preferredScrollContainer = scrollContainer
+    || (scope === "overlay" ? dom.overlayMessages : dom.messages);
   textBtn.addEventListener("click", () => {
     const currentTarget = state.chat.replyTargets[scope];
     if (!currentTarget) return;
+    if (onTargetClick) {
+      onTargetClick(currentTarget);
+      return;
+    }
     const currentQuote = currentTarget.quote;
     if (currentQuote && Number.isFinite(currentQuote.start) && Number.isFinite(currentQuote.end)) {
       scrollToMessageFragment(
@@ -178,9 +198,10 @@ export function renderReplyPreview({ animate = true, preserveHeight = false, sco
   };
 
   [
-    { container: dom.replyPreview, scope: "external" },
-    { container: dom.overlayReplyPreview, scope: "overlay" },
-  ].forEach(({ container, scope: containerScope }) => {
+    { container: dom.replyPreview, scope: "external", scrollContainer: dom.messages },
+    { container: dom.overlayReplyPreview, scope: "overlay", scrollContainer: dom.overlayMessages },
+    ...registeredReplyPreviewContainers.values(),
+  ].forEach(({ container, scope: containerScope, scrollContainer, onTargetClick }) => {
     if (scope && scope !== containerScope) return;
     if (!container) return;
     const replyTarget = state.chat.replyTargets[containerScope];
@@ -280,7 +301,12 @@ export function renderReplyPreview({ animate = true, preserveHeight = false, sco
       "--reply-participant-accent",
       getParticipantAccent(replyTarget.system ? "Aviso del sistema" : replyTarget.name),
     );
-    const nextReplyContent = createReplyPreviewContent(replyTarget, containerScope);
+    const nextReplyContent = createReplyPreviewContent(
+      replyTarget,
+      containerScope,
+      scrollContainer,
+      onTargetClick,
+    );
     container.hidden = false;
 
     if (!animate) {

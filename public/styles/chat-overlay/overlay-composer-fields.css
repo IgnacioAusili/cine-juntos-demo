@@ -4,6 +4,7 @@
   --overlay-composer-padding: 0 8px 8px;
   --overlay-composer-reply-preview-background: rgba(18, 24, 27, 0.46);
   --overlay-composer-surface-radius: 18px;
+  --overlay-composer-backdrop-blur: 6px;
   --overlay-composer-background: linear-gradient(180deg, var(--white-alpha-03), rgba(255, 255, 255, 0.005)), var(--ink-alpha-26);
   --overlay-composer-border: 1px solid var(--white-alpha-06);
   --overlay-composer-transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -138,6 +139,11 @@
   background-clip: padding-box;
   overflow: hidden;
   box-shadow: var(--overlay-composer-float-shadow);
+}
+
+.player-frame[data-chat-style="panel"] .message-form.message-form--overlay .message-form__input-wrapper:has(.message-form__rich-editor:focus) {
+  backdrop-filter: blur(var(--overlay-composer-backdrop-blur)) saturate(1.08);
+  -webkit-backdrop-filter: blur(var(--overlay-composer-backdrop-blur)) saturate(1.08);
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {

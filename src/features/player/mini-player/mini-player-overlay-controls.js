@@ -7,7 +7,7 @@ export function wireMiniPlayerOverlayControls(surface, ownerWindow, onToggleMini
   let hideTimer = null;
   let lastTouchPointerAt = 0;
   const isChatInteractionTarget = (target) => Boolean(target?.closest?.(
-    ".player-chat, #playerChatToggleButton, [data-proxy-for=\"playerChatToggleButton\"]",
+    ".player-chat, .emoji-popover--mini, [data-mini-player-message-menu=\"true\"], #playerChatToggleButton, [data-proxy-for=\"playerChatToggleButton\"]",
   ));
   const getPointerTarget = (event) => {
     if (Number.isFinite(event?.clientX) && Number.isFinite(event?.clientY)) {

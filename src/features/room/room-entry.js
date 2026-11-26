@@ -2,6 +2,7 @@ import { dom } from "../../core/dom.js";
 import {
   state,
   getDisplayName,
+  getPreferredVideoUrlInput,
   logEvent,
 } from "../../core/state.js";
 import { MAX_ROOM_PARTICIPANTS } from "../../core/anti-spam-config.js";
@@ -105,7 +106,7 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
     dom.overlayMessages.innerHTML = "";
     state.chat.lastMessageIds = new Set();
     roomFeatures.chat.resetPageUnread();
-    state.chat.replyTargets = { external: null, overlay: null };
+    state.chat.replyTargets = { external: null, overlay: null, mini: null };
     if (!isRoomOperationCurrent(operationId)) {
       await closeTransport(nextTransport);
       return;
@@ -146,7 +147,7 @@ export async function joinRoom(rawRoomCode, sourceButton = "join") {
       try {
         // Al entrar, la fuente del reproductor debe venir del estado vigente
         // de esta sala, no quedarse de una sala anterior en este navegador.
-        roomFeatures.player.clearVideoSource(false);
+        roomFeatures.player.clearVideoSource(false, { inputValue: getPreferredVideoUrlInput() });
       } finally {
         state.player.suppressVideoEvents = previousEventSuppression;
       }

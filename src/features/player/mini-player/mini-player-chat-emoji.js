@@ -1,6 +1,7 @@
 import { dom } from "../../../core/dom.js";
 import { focusChatInput } from "../../chat/composer/chat-input-focus.js";
 import { getRichEditorSelection, insertRichEditorText } from "../../chat/composer/chat-rich-editor.js";
+import { toggleMessageReaction } from "../../chat/messages/chat-reactions.js";
 import { traceMiniPlayer } from "./mini-player-debug.js";
 
 const EMOJI_POPOVER_TAIL_INSET_PX = 12;
@@ -8,6 +9,7 @@ const EMOJI_POPOVER_TRANSITION_MS = 150;
 const MOBILE_CHAT_LAYOUT_QUERY = "(max-width: 980px)";
 const miniEmojiPopoverHideTimers = new WeakMap();
 const miniEmojiSelections = new WeakMap();
+const miniEmojiPopoverStates = new WeakMap();
 
 function isMobileChatLayout() { return Boolean(window.matchMedia && window.matchMedia(MOBILE_CHAT_LAYOUT_QUERY).matches); }
 function getMirrorChatInput(element) { return element.querySelector("#overlayMessageInput, [data-proxy-for=\"overlayMessageInput\"]"); }
@@ -30,6 +32,10 @@ export function toggleMiniEmojiPicker(element) {
     return;
   }
 
+  resetMiniEmojiPopoverPosition(popover);
+  popover.dataset.mode = "insert";
+  popover.setAttribute("aria-label", "Selector de emojis");
+  setMiniEmojiOptionLabels(popover, "Insertar");
   const savedSelection = miniEmojiSelections.get(element)
     || (input.isContentEditable ? getRichEditorSelection(input) : null);
   const selectionStart = savedSelection?.start ?? input.selectionStart ?? input.value.length;
@@ -92,20 +98,44 @@ export function toggleMiniEmojiPicker(element) {
   });
 }
 
-function hideMiniEmojiPopover(popover) {
-  if (popover.hidden || popover.classList.contains('emoji-popover--closing')) return;
+function hideMiniEmojiPopover(popover, { immediate = false } = {}) {
+  if (!popover) return;
+  const isClosing = popover.classList.contains('emoji-popover--closing');
+  if ((popover.hidden && !isClosing) || (isClosing && !immediate)) return;
+  const pickerState = miniEmojiPopoverStates.get(popover);
+  if (pickerState?.anchor) setMiniReactionTriggerState(pickerState.anchor, false);
+  miniEmojiPopoverStates.delete(popover);
   const hideTimer = miniEmojiPopoverHideTimers.get(popover);
-  if (hideTimer) window.clearTimeout(hideTimer);
-  popover.classList.remove('emoji-popover--open');
-  popover.classList.add('emoji-popover--closing');
-  const nextHideTimer = window.setTimeout(() => {
+  if (hideTimer) {
+    window.clearTimeout(hideTimer);
+    miniEmojiPopoverHideTimers.delete(popover);
+  }
+
+  const finishHide = () => {
     popover.hidden = true;
     popover.classList.remove('emoji-popover--closing');
     popover.dataset.placement = "";
+    popover.dataset.mode = "";
     popover.style.removeProperty("--emoji-popover-anchor-x");
+    resetMiniEmojiPopoverPosition(popover);
     miniEmojiPopoverHideTimers.delete(popover);
+  };
+  if (immediate) {
+    popover.classList.remove('emoji-popover--open');
+    finishHide();
+    return;
+  }
+  popover.classList.remove('emoji-popover--open');
+  popover.classList.add('emoji-popover--closing');
+  const nextHideTimer = window.setTimeout(() => {
+    finishHide();
   }, EMOJI_POPOVER_TRANSITION_MS);
   miniEmojiPopoverHideTimers.set(popover, nextHideTimer);
+}
+
+export function closeMiniEmojiPicker(surface) {
+  const popover = surface?.querySelector('.emoji-popover--mini');
+  if (popover) hideMiniEmojiPopover(popover, { immediate: true });
 }
 
 function getMiniEmojiPopover(surface) {
@@ -130,9 +160,127 @@ function getMiniEmojiPopover(surface) {
     popover.append(surface.ownerDocument.importNode(sourceTrack, true));
   }
   popover.addEventListener("mousedown", (event) => event.preventDefault());
-  popover.addEventListener("click", (event) => insertMiniEmoji(surface, event.target));
+  popover.addEventListener("click", (event) => {
+    const option = event.target.closest?.(".emoji-popover__option");
+    const pickerState = miniEmojiPopoverStates.get(popover);
+    if (!option) return;
+    if (pickerState?.mode === "reaction") {
+      toggleMessageReaction(pickerState.sourceMessage, option.textContent);
+      hideMiniEmojiPopover(popover);
+      return;
+    }
+    insertMiniEmoji(surface, option);
+  });
   surface.append(popover);
   return popover;
+}
+
+export function handleMiniMessageReaction(element, target) {
+  const pickerButton = target.closest?.(".message__reaction-picker");
+  if (pickerButton) {
+    toggleMiniMessageReactionPicker(element, pickerButton);
+    return true;
+  }
+
+  const reactionChip = target.closest?.(".message__reaction-chip");
+  if (!reactionChip) return false;
+
+  toggleMessageReaction(
+    findSourceMessage(reactionChip.closest(".message")),
+    reactionChip.dataset.emoji,
+  );
+  return true;
+}
+
+export function openMiniMessageReactionPicker(mirrorMessage) {
+  const anchor = mirrorMessage?.querySelector(".message__reaction-picker");
+  if (!anchor) return;
+  toggleMiniMessageReactionPicker(mirrorMessage, anchor);
+}
+
+function toggleMiniMessageReactionPicker(element, anchor) {
+  const surface = element.closest(".mini-player-surface");
+  const sourceMessage = findSourceMessage(anchor.closest(".message"));
+  if (!surface || !sourceMessage) return;
+
+  const popover = getMiniEmojiPopover(surface);
+  const currentState = miniEmojiPopoverStates.get(popover);
+  if (!popover.hidden && currentState?.anchor === anchor) {
+    hideMiniEmojiPopover(popover);
+    return;
+  }
+
+  const hideTimer = miniEmojiPopoverHideTimers.get(popover);
+  if (hideTimer) {
+    window.clearTimeout(hideTimer);
+    miniEmojiPopoverHideTimers.delete(popover);
+  }
+  if (currentState?.anchor) setMiniReactionTriggerState(currentState.anchor, false);
+
+  popover.hidden = false;
+  popover.classList.remove("emoji-popover--closing");
+  popover.dataset.mode = "reaction";
+  popover.setAttribute("aria-label", "Selector de reacciones");
+  setMiniEmojiOptionLabels(popover, "Reaccionar con");
+  miniEmojiPopoverStates.set(popover, { mode: "reaction", anchor, sourceMessage });
+  setMiniReactionTriggerState(anchor, true);
+  positionMiniReactionPopover(popover, anchor, surface);
+  window.requestAnimationFrame(() => {
+    if (!popover.hidden && !popover.classList.contains("emoji-popover--closing")) {
+      popover.classList.add("emoji-popover--open");
+    }
+  });
+}
+
+function findSourceMessage(mirrorMessage) {
+  const messageId = mirrorMessage?.dataset.messageId;
+  if (!messageId || !dom.overlayMessages) return null;
+  return [...dom.overlayMessages.querySelectorAll(".message")]
+    .find((item) => item.dataset.messageId === messageId) || null;
+}
+
+function setMiniReactionTriggerState(button, active) {
+  button.classList.toggle("message__reaction-picker--open", active);
+  button.setAttribute("aria-expanded", String(active));
+}
+
+function positionMiniReactionPopover(popover, anchor, surface) {
+  const surfaceRect = surface.getBoundingClientRect();
+  const anchorRect = anchor.getBoundingClientRect();
+  const edge = 8;
+  const width = popover.offsetWidth;
+  const height = popover.offsetHeight;
+  const desiredLeft = anchorRect.left - surfaceRect.left + (anchorRect.width - width) / 2;
+  const maxLeft = Math.max(edge, surface.clientWidth - width - edge);
+  const left = Math.min(maxLeft, Math.max(edge, desiredLeft));
+  const aboveTop = anchorRect.top - surfaceRect.top - height - edge;
+  const opensBelow = aboveTop < edge;
+  const desiredTop = opensBelow
+    ? anchorRect.bottom - surfaceRect.top + edge
+    : aboveTop;
+  const maxTop = Math.max(edge, surface.clientHeight - height - edge);
+  const top = Math.min(maxTop, Math.max(edge, desiredTop));
+  const anchorOffset = Math.min(
+    Math.max(edge, width - edge),
+    Math.max(edge, anchorRect.left - surfaceRect.left + anchorRect.width / 2 - left),
+  );
+
+  popover.style.setProperty("--mini-player-reaction-popover-left", `${left}px`);
+  popover.style.setProperty("--mini-player-reaction-popover-top", `${top}px`);
+  popover.style.setProperty("--emoji-popover-anchor-x", `${anchorOffset}px`);
+  popover.dataset.placement = opensBelow ? "bottom" : "top";
+}
+
+function resetMiniEmojiPopoverPosition(popover) {
+  ["--mini-player-reaction-popover-left", "--mini-player-reaction-popover-top"].forEach((property) => {
+    popover.style.removeProperty(property);
+  });
+}
+
+function setMiniEmojiOptionLabels(popover, action) {
+  popover.querySelectorAll(".emoji-popover__option").forEach((option) => {
+    option.setAttribute("aria-label", `${action} ${option.textContent}`);
+  });
 }
 
 function insertMiniEmoji(surface, target) {

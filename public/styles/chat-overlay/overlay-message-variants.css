@@ -322,3 +322,7 @@
 #overlayMessages .message.message--mine:not(.message--media-only):not(.message--reaction-near-time) .message__bubble > .message__reaction-tools {
   inset-inline-end: 10px;
 }
+
+#overlayMessages .message.message--mine.message--media-only .message__media-row > .message__reaction-tools {
+  inset-inline-end: 11px;
+}

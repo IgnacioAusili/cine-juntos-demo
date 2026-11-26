@@ -1,5 +1,10 @@
 import { dom } from "../../../core/dom.js";
-import { state, getDisplayName, logEvent } from "../../../core/state.js";
+import {
+  state,
+  getDisplayName,
+  logEvent,
+  persistVideoUrlInput,
+} from "../../../core/state.js";
 import {
   VIDEO_LOAD_COOLDOWN_ENABLED,
   VIDEO_LOAD_COOLDOWN_MS,
@@ -236,7 +241,7 @@ export function waitForVideoMetadata() {
   return sourceReplacement.waitForVideoMetadata();
 }
 
-export function clearVideoSource(shouldAnnounce = false) {
+export function clearVideoSource(shouldAnnounce = false, { inputValue = "" } = {}) {
   sourceReplacement.cancelPendingSourceReplacement({ result: { cancelled: true } });
   playerRuntimeState.isDurationShowingRemaining = false;
   playerRuntimeState.pendingLoadCompletionAnnouncement = false;
@@ -252,7 +257,9 @@ export function clearVideoSource(shouldAnnounce = false) {
   dom.videoPlayer.pause();
   dom.videoPlayer.removeAttribute("src");
   dom.videoPlayer.load();
-  dom.videoUrlInput.value = "";
+  dom.videoUrlInput.value = inputValue;
+  persistVideoUrlInput(inputValue);
+  updateLoadButtonState();
   setVideoStatus("empty", "Sin contenido");
   syncPlayerControlsNow(true);
   if (shouldAnnounce && state.session.activeRoom && state.session.transport) {

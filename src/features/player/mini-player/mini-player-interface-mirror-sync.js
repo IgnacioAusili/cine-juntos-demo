@@ -36,6 +36,11 @@ export function copyControlState(source, element) {
     proxy.style.cssText = sourceControl.style.cssText;
     proxy.setAttribute("aria-label", sourceControl.getAttribute("aria-label") || "");
     proxy.dataset.tooltip = sourceControl.dataset.tooltip || "";
+    if (sourceControl.dataset.duplicateImage) {
+      proxy.dataset.duplicateImage = sourceControl.dataset.duplicateImage;
+    } else {
+      delete proxy.dataset.duplicateImage;
+    }
   });
 }
 

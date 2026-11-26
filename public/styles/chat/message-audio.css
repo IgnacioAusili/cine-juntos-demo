@@ -2,15 +2,23 @@
   --chat-message-audio-player-width: min(100%, 300px);
   --chat-message-audio-player-max-width: 100%;
   --chat-message-audio-player-min-width: 250px;
+  --chat-message-audio-player-play-column: 38px;
+  --chat-message-audio-player-speed-column: 32px;
+  --chat-message-audio-player-inline-gap: 8px;
+  --chat-message-audio-player-padding-inline-start: 10px;
+  --chat-message-audio-player-padding-inline-end: 9px;
   --chat-message-audio-player-margin-top: 8px;
-  --chat-message-audio-player-padding: 7px 9px 6px 10px;
-  --chat-message-audio-player-gap: 8px;
+  --chat-message-audio-player-padding: 7px var(--chat-message-audio-player-padding-inline-end) 6px var(--chat-message-audio-player-padding-inline-start);
+  --chat-message-audio-player-gap: var(--chat-message-audio-player-inline-gap);
   --chat-message-audio-player-border-radius: 12px;
   --chat-message-audio-player-background: var(--panel-2);
   --chat-message-audio-player-accent: var(--accent);
   position: relative;
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) 32px;
+  grid-template-columns:
+    var(--chat-message-audio-player-play-column)
+    minmax(0, 1fr)
+    var(--chat-message-audio-player-speed-column);
   align-items: center;
   column-gap: var(--chat-message-audio-player-gap);
   width: var(--chat-message-audio-player-width);
@@ -62,6 +70,15 @@
   box-sizing: border-box;
   min-width: min(266px, 100%);
   max-width: 100%;
+}
+
+/* Incoming rows otherwise shrink-wrap mixed audio messages to their text. */
+.message:not(.message--mine) .message__bubble-row:has(> .message__bubble--with-audio) {
+  width: min(266px, 100%);
+}
+
+.message__bubble-row > .message__bubble.message__bubble--with-audio {
+  min-width: min(266px, 100%);
 }
 
 .message .message__bubble--with-audio .message__audio-player {
@@ -380,17 +397,6 @@
   white-space: nowrap;
 }
 
-.message--media-only .message__audio-player > .message__audio-reactions-overlay > .message__audio-time-anchor {
-  position: relative;
-  inset: auto;
-  z-index: 2;
-  float: none;
-  min-height: 0;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-}
-
 .message:not(.message--mine).message--media-only .message__audio-time-anchor,
 .message.message--mine.message--media-only .message__audio-time-anchor,
 .message__audio-player--expanded > .message__audio-time-anchor {
@@ -411,7 +417,15 @@
 
 .audio-lightbox .message__audio-player--expanded {
   width: min(480px, calc(100vw - 32px));
-  grid-template-columns: 38px minmax(0, 1fr) 32px;
+  --chat-message-audio-player-play-column: 38px;
+  --chat-message-audio-player-speed-column: 32px;
+  --chat-message-audio-player-inline-gap: 10px;
+  --chat-message-audio-player-padding-inline-start: 12px;
+  --chat-message-audio-player-padding-inline-end: 12px;
+  grid-template-columns:
+    var(--chat-message-audio-player-play-column)
+    minmax(0, 1fr)
+    var(--chat-message-audio-player-speed-column);
   column-gap: 10px;
   min-height: 64px;
   margin: 0;
@@ -492,9 +506,17 @@
   .message__audio-player {
     --chat-message-audio-player-mobile-width: min(100%, 300px);
     --chat-message-audio-player-mobile-min-width: min(250px, calc(100vw - 32px));
+    --chat-message-audio-player-play-column: 36px;
+    --chat-message-audio-player-speed-column: 30px;
+    --chat-message-audio-player-inline-gap: 6px;
+    --chat-message-audio-player-padding-inline-start: 8px;
+    --chat-message-audio-player-padding-inline-end: 7px;
     width: var(--chat-message-audio-player-mobile-width);
     min-width: var(--chat-message-audio-player-mobile-min-width);
-    grid-template-columns: 36px minmax(0, 1fr) 30px;
+    grid-template-columns:
+      var(--chat-message-audio-player-play-column)
+      minmax(0, 1fr)
+      var(--chat-message-audio-player-speed-column);
     column-gap: 6px;
     padding: 6px 7px 5px 8px;
   }
@@ -514,7 +536,15 @@
 
   .audio-lightbox .message__audio-player--expanded {
     width: min(480px, calc(100vw - 24px));
-    grid-template-columns: 36px minmax(0, 1fr) 30px;
+    --chat-message-audio-player-play-column: 36px;
+    --chat-message-audio-player-speed-column: 30px;
+    --chat-message-audio-player-inline-gap: 8px;
+    --chat-message-audio-player-padding-inline-start: 8px;
+    --chat-message-audio-player-padding-inline-end: 8px;
+    grid-template-columns:
+      var(--chat-message-audio-player-play-column)
+      minmax(0, 1fr)
+      var(--chat-message-audio-player-speed-column);
     column-gap: 8px;
     padding: 8px;
   }

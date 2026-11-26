@@ -1,6 +1,7 @@
 const PLACEMENT_ATTRIBUTE = "data-inside-chat-placement";
 const EDGE_GAP_PX = 8;
-const BUTTON_GAP_PX = 10;
+const BUTTON_GAP_PX = 7;
+const BELOW_PANEL_RIGHT_INSET_PX = 14;
 const CLOSE_PLACEMENT_CLEANUP_DELAY_MS = 220;
 const PLACEMENT_PROPERTIES = [
   "--inside-chat-placement-top",
@@ -68,36 +69,53 @@ export function wireMiniPlayerChatPlacement(surface) {
     const chatRect = chat.getBoundingClientRect();
     const toggleRect = toggle.getBoundingClientRect();
     if (!contentWidth || !contentHeight || !chatRect.width || !toggleRect.width) return;
-    if (!overlapsWithGap(chatRect, toggleRect, BUTTON_GAP_PX)) return;
-
-    const rightEdge = contentLeft + contentWidth;
-    const leftSpace = toggleRect.left - contentLeft - BUTTON_GAP_PX - EDGE_GAP_PX;
-    const rightSpace = rightEdge - toggleRect.right - BUTTON_GAP_PX - EDGE_GAP_PX;
-    const toggleCenter = toggleRect.left + toggleRect.width / 2;
-    const prefersLeftSide = toggleCenter >= contentLeft + contentWidth / 2;
-    const preferredSideSpace = prefersLeftSide ? leftSpace : rightSpace;
-    const alternateSideSpace = prefersLeftSide ? rightSpace : leftSpace;
-    const useLeftSide = preferredSideSpace > 0
-      ? prefersLeftSide
-      : !prefersLeftSide && alternateSideSpace > 0;
-    const availableSideWidth = Math.max(0, useLeftSide ? leftSpace : rightSpace);
-    const panelWidth = Math.min(chatRect.width, availableSideWidth);
     const panelHeight = Math.min(
       readCssPixels(ownerWindow.getComputedStyle(chat).getPropertyValue("--player-chat-max-height"), 330),
       Math.max(0, contentHeight - EDGE_GAP_PX * 2),
     );
-    if (!panelWidth || !panelHeight) return;
+    if (!panelHeight) return;
 
-    const rawLeft = useLeftSide
-      ? toggleRect.left - contentLeft - BUTTON_GAP_PX - panelWidth
-      : toggleRect.right - contentLeft + BUTTON_GAP_PX;
-    const left = clamp(rawLeft, EDGE_GAP_PX, contentWidth - EDGE_GAP_PX - panelWidth);
-    const rawTop = toggleRect.top - contentTop + toggleRect.height / 2 - panelHeight / 2;
+    const belowTop = toggleRect.bottom - contentTop + BUTTON_GAP_PX;
+    const belowWidth = Math.min(
+      chatRect.width,
+      Math.max(0, contentWidth - EDGE_GAP_PX - BELOW_PANEL_RIGHT_INSET_PX),
+    );
+    const useBelow = contentHeight - EDGE_GAP_PX - belowTop >= panelHeight && belowWidth > 0;
+    let panelWidth = belowWidth;
+    let left = contentWidth - BELOW_PANEL_RIGHT_INSET_PX - panelWidth;
+    let rawTop = belowTop;
+    let placement = "below";
+
+    if (!useBelow) {
+      const rightEdge = contentLeft + contentWidth;
+      const leftSpace = Math.max(0, toggleRect.left - contentLeft - BUTTON_GAP_PX - EDGE_GAP_PX);
+      const rightSpace = Math.max(0, rightEdge - toggleRect.right - BUTTON_GAP_PX - EDGE_GAP_PX);
+      const toggleCenter = toggleRect.left + toggleRect.width / 2;
+      const prefersLeftSide = toggleCenter >= contentLeft + contentWidth / 2;
+      const preferredSideSpace = prefersLeftSide ? leftSpace : rightSpace;
+      const alternateSideSpace = prefersLeftSide ? rightSpace : leftSpace;
+      const useLeftSide = preferredSideSpace >= chatRect.width
+        ? prefersLeftSide
+        : alternateSideSpace >= chatRect.width
+          ? !prefersLeftSide
+          : leftSpace >= rightSpace;
+      const availableSideWidth = useLeftSide ? leftSpace : rightSpace;
+      panelWidth = Math.min(chatRect.width, availableSideWidth);
+      if (!panelWidth) return;
+
+      const rawLeft = useLeftSide
+        ? toggleRect.left - contentLeft - BUTTON_GAP_PX - panelWidth
+        : toggleRect.right - contentLeft + BUTTON_GAP_PX;
+      left = clamp(rawLeft, EDGE_GAP_PX, contentWidth - EDGE_GAP_PX - panelWidth);
+      rawTop = toggleRect.top - contentTop;
+      placement = "side";
+    }
+
     const top = clamp(rawTop, EDGE_GAP_PX, contentHeight - EDGE_GAP_PX - panelHeight);
 
-    chat.setAttribute(PLACEMENT_ATTRIBUTE, "side");
+    chat.setAttribute(PLACEMENT_ATTRIBUTE, placement);
     chat.style.setProperty("--inside-chat-placement-top", `${Math.round(top)}px`);
-    chat.style.setProperty("--inside-chat-placement-left", `${useLeftSide ? Math.floor(left) : Math.ceil(left)}px`);
+    chat.style.setProperty("--inside-chat-placement-left", `${Math.round(left)}px`);
     chat.style.setProperty("--inside-chat-placement-width", `${Math.round(panelWidth)}px`);
     chat.style.setProperty("--inside-chat-placement-height", `${Math.round(panelHeight)}px`);
     chat.style.setProperty("--inside-chat-placement-max-height", `${Math.round(panelHeight)}px`);
@@ -112,7 +130,9 @@ export function wireMiniPlayerChatPlacement(surface) {
   // La posición debe actualizarse antes del primer frame de la transición;
   // esperar a requestAnimationFrame provoca un salto durante la entrada.
   const stateObserver = new ownerWindow.MutationObserver(sync);
-  stateObserver.observe(surface, { attributes: true, attributeFilter: ["class"] });
+  // El mini reproductor se mide primero mientras sigue oculto. Repetir el
+  // cálculo al quitar visibility inline evita conservar esa geometría inicial.
+  stateObserver.observe(surface, { attributes: true, attributeFilter: ["class", "style"] });
   ownerWindow.addEventListener("resize", scheduleSync, { passive: true });
   ownerWindow.visualViewport?.addEventListener("resize", scheduleSync, { passive: true });
   sync();
@@ -126,13 +146,6 @@ export function wireMiniPlayerChatPlacement(surface) {
     clearClosePlacementTimer();
     clearPlacement();
   };
-}
-
-function overlapsWithGap(panel, button, gap) {
-  return panel.left < button.right + gap
-    && panel.right > button.left - gap
-    && panel.top < button.bottom + gap
-    && panel.bottom > button.top - gap;
 }
 
 function readCssPixels(value, fallback) {

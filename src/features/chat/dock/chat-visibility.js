@@ -88,6 +88,7 @@ export function setInsideChatVisible(visible, options = {}) {
   }
   if (!visible) cancelIdentityEditing();
   dom.playerFrame.classList.toggle('u-chat-inside-open', visible);
+  syncInsideChatPanelOffset();
   if (visible) {
     syncInsideChatPanelPlacement();
   } else {
@@ -103,7 +104,6 @@ export function setInsideChatVisible(visible, options = {}) {
   if (visible) {
     dom.overlayMessages.scrollTop = dom.overlayMessages.scrollHeight;
   }
-  syncInsideChatPanelOffset();
   if (visible && source !== "auto") {
     window.requestAnimationFrame(() => {
       focusChatInput(dom.overlayMessageInput);

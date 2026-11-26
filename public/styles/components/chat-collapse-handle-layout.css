@@ -8,6 +8,8 @@
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-width-2: 44px;
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-height: 44px;
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* En el dock lateral el control inactivo permanece montado e invisible. Así,
@@ -72,7 +74,9 @@
   min-width: 0;
   transform: translateY(-50%);
   border-radius: 0;
-  transition: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition);
+  transition:
+    var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition),
+    visibility 0s linear 160ms;
 }
 
 .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-handle {
@@ -95,10 +99,36 @@
   opacity: 0;
 }
 
-/* La flecha lateral de expandir comparte el estado de actividad del overlay
-   del reproductor, igual que la flecha del chat acoplado abajo. */
-.session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-handle,
-.session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-icon-anchor {
+/* La flecha lateral sigue los mismos estados visibles que la barra del video,
+   incluidos el estado vacío y los gestos de volumen y búsqueda. */
+.session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(
+  .player-frame.player-frame--overlay-visible:not(.player-frame--overlay-suppressed),
+  .player-frame.player-frame--no-content:not(.player-frame--overlay-suppressed),
+  .player-frame.player-frame--volume-control-dragging,
+  .player-frame.player-frame--seek-control-dragging,
+  .player-frame .player-volume-group__input:active
+) .chat-area__collapse-hover-zone {
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition),
+    visibility 0s linear;
+}
+
+.session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(
+  .player-frame.player-frame--overlay-visible:not(.player-frame--overlay-suppressed),
+  .player-frame.player-frame--no-content:not(.player-frame--overlay-suppressed),
+  .player-frame.player-frame--volume-control-dragging,
+  .player-frame.player-frame--seek-control-dragging,
+  .player-frame .player-volume-group__input:active
+) .chat-area__collapse-handle,
+.session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(
+  .player-frame.player-frame--overlay-visible:not(.player-frame--overlay-suppressed),
+  .player-frame.player-frame--no-content:not(.player-frame--overlay-suppressed),
+  .player-frame.player-frame--volume-control-dragging,
+  .player-frame.player-frame--seek-control-dragging,
+  .player-frame .player-volume-group__input:active
+) .chat-area__collapse-icon-anchor {
   opacity: 1;
   cursor: pointer;
 }

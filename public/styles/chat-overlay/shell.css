@@ -16,8 +16,25 @@
   --chat-overlay-shell-local-player-chat-max-height: calc(
     100% - var(--inside-chat-top-offset, 48px) - var(--player-chat-bottom-inset)
   );
-  --chat-overlay-shell-local-player-chat-transition: opacity 160ms ease;
+  --chat-overlay-shell-local-player-chat-transition:
+    transform 90ms linear,
+    visibility 0s linear 90ms;
   --chat-overlay-shell-local-player-chat-padding-inline: 2px;
+}
+
+.session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"]
+  .player-frame:not(.mini-player-surface) .player-chat {
+  --chat-overlay-shell-local-player-chat-right: 16px;
+}
+
+.session-view.session-view--chat-collapsed[data-chat-dock="right"]
+  .player-frame:not(.mini-player-surface) .player-chat {
+  --chat-overlay-shell-local-player-chat-right: 40px;
+}
+
+.session-view[data-chat-dock="bottom"]
+  .player-frame:not(.mini-player-surface) .player-chat {
+  --chat-overlay-shell-local-player-chat-right: 14px;
 }
 
 .player-frame[data-chat-style="panel"] .player-chat {
@@ -26,7 +43,7 @@
 }
 
 .player-frame[data-chat-style="float"] .player-chat {
-  --chat-overlay-shell-local-player-chat-background: rgba(7, 10, 12, 0.42);
+  --chat-overlay-shell-local-player-chat-background: rgba(7, 10, 12, 0.32);
   --chat-overlay-shell-local-player-chat-box-shadow: 0 10px 28px var(--black-alpha-16);
 }
 
@@ -43,16 +60,36 @@
   grid-template-rows: auto minmax(0, 1fr);
   border-bottom-right-radius: var(--radius-md);
   overflow: hidden;
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
   filter: none;
+  transform: scale(0.96);
+  transform-origin: top right;
+  visibility: hidden;
   transition: var(--chat-overlay-shell-local-player-chat-transition);
   padding-inline: var(--chat-overlay-shell-local-player-chat-padding-inline);
 }
 
 .player-frame.u-chat-inside-open .player-chat {
+  --chat-overlay-shell-local-player-chat-transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
   opacity: 1;
   pointer-events: auto;
+  transform: scale(1);
+  visibility: visible;
+}
+
+/* Mantener estable esta capa evita recomponer el vidrio del chat al contraer el dock. */
+.player-frame[data-chat-style="float"].u-chat-inside-open {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-frame .player-chat {
+    transition: none;
+  }
 }
 
 /* El player crea una capa propia por su backdrop-filter. Cuando el dock
@@ -74,7 +111,8 @@ body:not(.page-context--lobby)
    cuando el alto completo no entra dentro del reproductor. Las variables se
    calculan con los rectángulos reales, por lo que no dependen de un teléfono
    o una altura fija. */
-.player-frame .player-chat[data-inside-chat-placement="side"] {
+.player-frame .player-chat[data-inside-chat-placement="side"],
+.player-frame .player-chat[data-inside-chat-placement="below"] {
   top: var(--inside-chat-placement-top);
   right: auto;
   bottom: auto;

@@ -20,7 +20,7 @@ import { createAudioWaveform } from "../messages/audio-waveform.js";
 
 const pendingSubmissions = new WeakSet();
 
-export function sendMessage(text, attachedImage, attachedAudio = null, input = dom.messageInput) {
+export function sendMessage(text, attachedImage, attachedAudio = null, input = dom.messageInput, replyScopeOverride = null) {
   if (!state.session.activeRoom || !state.session.transport) {
     setSyncStatus("Primero entra a una sala.");
     logEvent("chat", "Mensaje no enviado: falta sala.");
@@ -35,7 +35,7 @@ export function sendMessage(text, attachedImage, attachedAudio = null, input = d
     Number.isFinite(videoEl.currentTime) &&
     videoEl.currentTime > 0;
 
-  const replyScope = getReplyScope(input);
+  const replyScope = replyScopeOverride || getReplyScope(input);
   const replyTarget = getReplyTarget(replyScope);
   const message = {
     id: createRandomId(),
@@ -126,9 +126,14 @@ async function uploadAndSendAudio(message, attachedAudio, transport, replyScope)
   return true;
 }
 
-export async function submitMessageFrom(input) {
+export async function submitMessageFrom(input, {
+  replyScopeOverride = null,
+  isOverlay: overlayOverride = null,
+  composerUi = null,
+  focusInput = true,
+} = {}) {
   if (pendingSubmissions.has(input)) return;
-  const isOverlay = input === dom.overlayMessageInput;
+  const isOverlay = overlayOverride ?? (input === dom.overlayMessageInput);
   logMobileInteraction("submit:start", input, { isOverlay, triggerActiveElement: document.activeElement?.id || null });
   normalizeEmojiShortcodesInput(input);
   const text = input.value.trim();
@@ -144,7 +149,7 @@ export async function submitMessageFrom(input) {
 
   const messageLength = input.isContentEditable ? getRichEditorTextLength(input) : input.value.length;
   if (messageLength >= getMessageCharLimit(input)) {
-    const counter = isOverlay ? dom.overlayCharCounter : dom.mainCharCounter;
+    const counter = composerUi?.counter || (isOverlay ? dom.overlayCharCounter : dom.mainCharCounter);
     if (counter) {
       counter.classList.add("char-counter--shake");
       window.setTimeout(() => counter.classList.remove("char-counter--shake"), 500);
@@ -154,7 +159,7 @@ export async function submitMessageFrom(input) {
 
   if (getSpamCooldownRemaining()) {
     updateSpamCooldownButtons();
-    if (!isMobileLayout()) focusChatInput(input);
+    if (!isMobileLayout() && focusInput) focusChatInput(input);
     return;
   }
 
@@ -168,9 +173,9 @@ export async function submitMessageFrom(input) {
   }
 
   pendingSubmissions.add(input);
-  let wasQueued = false;
+  let wasQueued;
   try {
-    wasQueued = await sendMessage(text, img, audio, input);
+    wasQueued = await sendMessage(text, img, audio, input, replyScopeOverride);
   } finally {
     pendingSubmissions.delete(input);
   }
@@ -180,7 +185,7 @@ export async function submitMessageFrom(input) {
   }
 
   if (input.value === submittedInputValue) input.value = "";
-  updateCharCounter(input, isOverlay);
+  updateCharCounter(input, isOverlay, composerUi || undefined);
   if (isOverlay) {
     clearPendingImage(true, img);
   } else {
@@ -188,8 +193,12 @@ export async function submitMessageFrom(input) {
   }
   clearPendingChatAudio(isOverlay, audio);
   completeAutoOpenedChatResponse(isOverlay);
-  autoResizeMessageInput(input);
-  if (!isMobileLayout()) {
+  autoResizeMessageInput(input, {
+    isOverlay,
+    messagesContainer: composerUi?.messagesContainer,
+    syncPinnedScroll: composerUi?.syncPinnedScroll,
+  });
+  if (!isMobileLayout() && focusInput) {
     focusChatInput(input);
     logMobileInteraction("submit:after-focus", input, { isOverlay });
   }

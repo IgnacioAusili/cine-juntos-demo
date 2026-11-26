@@ -1,4 +1,8 @@
 import { dom } from "../../../core/dom.js";
+import {
+  applyStandaloneTextTimeLayout,
+  prepareMediaTextFlow,
+} from "./message-time-media-layout.js";
 
 const TIME_GAP_PX = 8;
 const STANDALONE_TIME_GAP_PX = 5;
@@ -6,6 +10,7 @@ const LINE_TOLERANCE_PX = 1;
 
 let scheduledFrame = 0;
 const observerRecords = new WeakMap();
+const observedMediaImages = new WeakSet();
 
 export function scheduleMessageTimeAdjustment() {
   if (scheduledFrame) return;
@@ -18,11 +23,25 @@ export function scheduleMessageTimeAdjustment() {
 export function scheduleMessageTimeAdjustmentForBubble(bubble) {
   if (!bubble) return;
   observeMessageTimeBubble(bubble);
+  observeMessageTimeMedia(bubble);
   window.requestAnimationFrame(() => {
     if (!bubble.isConnected) return;
     const container = bubble.closest('.chat-message-list, .chat-message-list.chat-message-list--overlay');
     if (!isMessageBubbleVisible(bubble, container)) return;
     adjustMessageTimeForBubble(bubble);
+  });
+}
+
+function observeMessageTimeMedia(bubble) {
+  bubble.querySelectorAll?.('.message__media').forEach((image) => {
+    if (observedMediaImages.has(image)) return;
+    observedMediaImages.add(image);
+    if (image.complete) return;
+    image.addEventListener(
+      'load',
+      () => scheduleMessageTimeAdjustmentForBubble(bubble),
+      { once: true },
+    );
   });
 }
 
@@ -117,10 +136,28 @@ export function adjustMessageTimeForBubble(bubble) {
   const text = messageBubble.querySelector('.message__text');
   const content = messageBubble.querySelector('.message__content');
   const hasReply = Boolean(content?.querySelector('.message__reply'));
+  const hasAudioText = Boolean(
+    text &&
+    content &&
+    messageBubble.classList.contains('message__bubble--with-audio') &&
+    !hasReply,
+  );
   const textRow = messageBubble.querySelector('.message__reply-text-row');
   const hasMediaContent = Boolean(
     content?.querySelector('.message__media, .message__video, .message__media-link'),
   );
+  const hasStackedImageContent = Boolean(
+    content?.querySelector(
+      ':scope > .message__media-strip-shell, :scope > .message__media-link > .message__media',
+    ),
+  );
+  const hasMediaText = Boolean(
+    text && content && hasMediaContent && hasStackedImageContent && !hasReply,
+  );
+  if (hasMediaText) {
+    messageBubble.classList.add('message__bubble--media-text');
+    content.classList.add('message__content--media-text');
+  }
   const isEmojiOnly = messageBubble.classList.contains('message__bubble--emoji-only');
   const isQuoteOnly = messageBubble.classList.contains('message__bubble--quote-only');
 
@@ -133,7 +170,13 @@ export function adjustMessageTimeForBubble(bubble) {
   }
 
   const layoutKey = getMessageTimeLayoutKey(messageBubble, timeAnchor, text);
-  if (timeAnchor.dataset.layoutKey === layoutKey) return;
+  const usesContentTextFlow = hasMediaText || hasAudioText;
+  if (
+    timeAnchor.dataset.layoutKey === layoutKey &&
+    (!usesContentTextFlow || timeAnchor.parentElement === content)
+  ) {
+    return;
+  }
 
   resetStandaloneTimeLayout(messageBubble, content, timeAnchor);
   resetMessageTimeLayout(timeAnchor);
@@ -144,6 +187,18 @@ export function adjustMessageTimeForBubble(bubble) {
 
   if (hasReply && textRow) {
     stabilizeFloatLayout(textRow, timeAnchor, lineHeight);
+  } else if (hasAudioText) {
+    content.insertBefore(timeAnchor, text);
+    stabilizeFloatLayout(text, timeAnchor, lineHeight);
+    if (!timeFitsLastTextLine(text, timeAnchor)) {
+      applyStandaloneTextTimeLayout(content, text, timeAnchor, STANDALONE_TIME_GAP_PX);
+    }
+  } else if (hasMediaText) {
+    prepareMediaTextFlow(messageBubble, content, text, timeAnchor);
+    stabilizeFloatLayout(text, timeAnchor, lineHeight);
+    if (!timeFitsLastTextLine(text, timeAnchor)) {
+      applyStandaloneTextTimeLayout(content, text, timeAnchor, STANDALONE_TIME_GAP_PX);
+    }
   } else if (text && !hasMediaContent) {
     stabilizeFloatLayout(text, timeAnchor, lineHeight);
     if (!timeFitsLastTextLine(text, timeAnchor)) {
@@ -162,11 +217,16 @@ export function adjustMessageTimeForBubble(bubble) {
 function getMessageTimeLayoutKey(bubble, timeAnchor, text) {
   const bubbleRect = bubble.getBoundingClientRect();
   const textRect = text?.getBoundingClientRect();
+  const mediaRect = bubble
+    .querySelector('.message__media-strip-shell, .message__media, .message__video')
+    ?.getBoundingClientRect();
   const timeRect = timeAnchor.querySelector('.message__time')?.getBoundingClientRect();
   const style = window.getComputedStyle(bubble);
 
   return [
     bubbleRect.width,
+    mediaRect?.width ?? 0,
+    mediaRect?.height ?? 0,
     textRect?.width ?? 0,
     textRect?.height ?? 0,
     timeRect?.width ?? 0,
@@ -249,6 +309,11 @@ function stabilizeFloatLayout(target, timeAnchor, lineHeight) {
   }
 }
 
+function restoreOriginalText(text) {
+  if (!text || !Object.hasOwn(text.dataset, "messageTimeText")) return;
+  text.replaceChildren(document.createTextNode(text.dataset.messageTimeText));
+}
+
 function timeFitsLastTextLine(text, timeAnchor) {
   const lineRects = getTextLineRects(text);
   const time = timeAnchor.querySelector('.message__time')?.getBoundingClientRect();
@@ -279,9 +344,4 @@ function getTextLineRects(text) {
   }
 
   return rows.sort((a, b) => a.top - b.top);
-}
-
-function restoreOriginalText(text) {
-  if (!text || !Object.hasOwn(text.dataset, "messageTimeText")) return;
-  text.replaceChildren(document.createTextNode(text.dataset.messageTimeText));
 }

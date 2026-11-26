@@ -4,6 +4,7 @@ import {
   state,
   getDisplayName,
   getTransportNow,
+  getPreferredVideoUrlInput,
   logEvent,
 } from "../../../core/state.js";
 import {
@@ -141,7 +142,7 @@ async function applyRemoteState(
   }
   try {
     if (statePayload.action === "video" && !statePayload.src) {
-      media.clearVideoSource(false);
+      media.clearVideoSource(false, { inputValue: getPreferredVideoUrlInput() });
       setSyncStatus(getRemoteStatusText(statePayload));
       logEvent("sync:apply", "Video quitado para la sala.");
       return;

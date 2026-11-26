@@ -4,7 +4,7 @@ import {
   isPinnedToBottom,
   queuePinnedChatScrollSync,
 } from "../dock/chat-scroll-sync.js";
-import { hashImageFingerprint } from "../composer/chat-spam-guard.js";
+import { hashImageFingerprint, updateCharCounter } from "../composer/chat-spam-guard.js";
 import { createForeignDocumentIcon } from "../../foreign-lucide-icon.js";
 import { enableHorizontalWheelScroll } from "./horizontal-wheel-scroll.js";
 import { appendMessageAudio } from "./message-audio-player.js";
@@ -100,6 +100,9 @@ export function renderImagePreview(isOverlay) {
   const pendingAudio = isOverlay ? state.chat.pendingOverlayAudio : state.chat.pendingAudio;
   const messagesContainer = isOverlay ? dom.overlayMessages : dom.messages;
   const wasPinnedToBottom = isPinnedToBottom(messagesContainer);
+  const input = isOverlay ? dom.overlayMessageInput : dom.messageInput;
+
+  if (input) updateCharCounter(input, isOverlay);
 
   if (!container) return;
   enableHorizontalWheelScroll(container);

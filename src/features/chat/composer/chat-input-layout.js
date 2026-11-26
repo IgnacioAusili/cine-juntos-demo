@@ -10,9 +10,12 @@ const CHAT_OVERLAY_MESSAGE_BOTTOM_GAP = 4;
 
 const CHAT_RESERVE_TRANSITION_MS = 180;
 
-export function autoResizeMessageInput(input) {
-  const isOverlay = input === dom.overlayMessageInput;
-  const messagesContainer = isOverlay ? dom.overlayMessages : dom.messages;
+export function autoResizeMessageInput(input, options = {}) {
+  const isOverlay = options.isOverlay ?? input === dom.overlayMessageInput;
+  const messagesContainer = options.messagesContainer
+    ?? (isOverlay ? dom.overlayMessages : dom.messages);
+  const syncPinnedScroll = options.syncPinnedScroll ?? true;
+  const inputWindow = input.ownerDocument.defaultView || window;
   const wasPinnedToBottom = isPinnedToBottom(messagesContainer);
 
   const maxHeight = isOverlay ? 86 : 118;
@@ -43,7 +46,7 @@ export function autoResizeMessageInput(input) {
   if (wrapper) {
     wrapper.dataset.expanded = "false";
   }
-  const computedMinHeight = Number.parseFloat(window.getComputedStyle(input).minHeight);
+  const computedMinHeight = Number.parseFloat(inputWindow.getComputedStyle(input).minHeight);
   const minHeight = Number.isFinite(computedMinHeight)
     ? computedMinHeight
     : (isOverlay ? 30 : 36);
@@ -59,7 +62,13 @@ export function autoResizeMessageInput(input) {
   input.style.height = `${Math.min(Math.max(contentHeight, minHeight), maxHeight)}px`;
   input.scrollTop = shouldExpand ? input.scrollHeight : 0;
   syncComposerScrollbar(input);
-  queuePinnedChatScrollSync(messagesContainer, isOverlay, wasPinnedToBottom);
+  if (syncPinnedScroll) {
+    queuePinnedChatScrollSync(messagesContainer, isOverlay, wasPinnedToBottom);
+  } else if (wasPinnedToBottom && messagesContainer) {
+    inputWindow.requestAnimationFrame(() => {
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    });
+  }
 }
 
 export function wireFloatingComposerLayout() {

@@ -348,7 +348,7 @@ async function runEntry(config, mode) {
     setFirebaseConfig(null);
     removeFirebaseUrl();
   }
-  dialog.close();
+  if (dialog.open) dialog.close();
   await entry.start();
 }
 
@@ -365,10 +365,16 @@ export async function requestRoomEntry(rawRoomCode, sourceButton, joinRoom) {
   }
 
   const entry = { start: () => joinRoom(roomCode, sourceButton) };
+  const currentUrl = new URL(window.location.href);
+  if (currentUrl.searchParams.get("offline") === "2") {
+    pendingEntry = entry;
+    await runEntry(null, "local");
+    return;
+  }
+
   let config;
   try {
     const inviteConfig = await getConfigFromInvite(rawRoomCode);
-    const currentUrl = new URL(window.location.href);
     config = inviteConfig || (currentUrl.searchParams.has(URL_PARAM)
       ? await decodeConfig(currentUrl.searchParams.get(URL_PARAM))
       : null);

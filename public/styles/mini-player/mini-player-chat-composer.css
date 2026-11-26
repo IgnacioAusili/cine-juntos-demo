@@ -1,22 +1,28 @@
 
 
-.mini-player-surface {
+.player-frame {
   --mini-player-return-hint-layer: 9;
   --mini-player-return-arrow-color: #ff8d4a;
   --mini-player-return-arrow-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.mini-player-surface {
   --mini-player-emoji-popover-layer: 20;
 }
 
 .mini-player-surface .chat-message-list-shell {
+  --mini-player-chat-message-bottom-gap: 12px;
   --chat-scrollbar-visual-end: calc(100% - var(--chat-composer-reserve, 92px));
   --chat-scrollbar-visual-gap: 8px;
   --chat-scrollbar-visual-inset: 6px;
-  --mini-player-chat-scrollbar-right-inset: 3px;
+  --mini-player-chat-scrollbar-right-inset: 0px;
   --mini-player-chat-scrollbar-width: 4px;
+  margin-right: calc(0px - var(--mini-player-chat-inline-padding));
 }
 
 .mini-player-surface .message-form__input-wrapper {
-  --mini-player-composer-action-icon-size: 15px;
+  --mini-player-composer-action-icon-size: 18px;
+  --mini-player-composer-emoji-icon-size: 18px;
   --mini-player-composer-send-progress-size: 25px;
 }
 
@@ -92,6 +98,11 @@
   :is(.icon-button--emoji-trigger, .icon-button--send) > svg:not(.icon-button__progress-ring) {
   width: var(--mini-player-composer-action-icon-size);
   height: var(--mini-player-composer-action-icon-size);
+}
+
+.mini-player-surface .message-form__input-wrapper .icon-button--emoji-trigger > svg:not(.icon-button__progress-ring) {
+  width: var(--mini-player-composer-emoji-icon-size);
+  height: var(--mini-player-composer-emoji-icon-size);
 }
 
 .mini-player-surface .message-form__input-wrapper .icon-button--send > svg.icon-button__progress-ring {
@@ -195,6 +206,13 @@
   border-radius: var(--emoji-popover-radius);
   background: var(--emoji-popover-background);
   box-shadow: var(--shadow-md);
+}
+
+.mini-player-surface .emoji-popover--mini[data-mode="reaction"] {
+  right: auto;
+  bottom: auto;
+  left: var(--mini-player-reaction-popover-left);
+  top: var(--mini-player-reaction-popover-top);
 }
 
 .mini-player-surface .sync-status {

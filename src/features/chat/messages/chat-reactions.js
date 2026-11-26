@@ -5,8 +5,10 @@ import { openEmojiPickerForReaction } from "../composer/emoji-picker.js";
 let nextReactionPickerId = 0;
 let touchRevealTimer = null;
 let touchRevealItem = null;
+let pinnedReactionHoverItem = null;
 
 const TOUCH_REACTION_REVEAL_DURATION = 3000;
+const REACTION_HOVER_PIN_CLASS = "message--reaction-hover-pinned";
 
 export function createMessageReactionControls(item) {
   if (!item || item.classList.contains("message--system")) return null;
@@ -96,6 +98,39 @@ export function openMessageReactionPicker(message, replyInput) {
   void openEmojiPickerForReaction(pickerButton, (emoji) => selectMessageReaction(item, emoji));
 }
 
+export function pinMessageReactionHoverAtPointer(event) {
+  const popover = dom.emojiPopover;
+  if (popover.hidden || popover.dataset.mode !== "reaction") return;
+
+  const button = document.getElementById(popover.dataset.anchor);
+  const item = button?.closest(".message");
+  const surface = button?.closest(".message__bubble, .message__media-row");
+  if (!item || !surface || item.classList.contains("message--text-selected")) return;
+
+  const rect = surface.getBoundingClientRect();
+  const extension = Number.parseFloat(getComputedStyle(surface, "::after").height) || 0;
+  const pointerIsInsideHoverArea = event.clientX >= rect.left
+    && event.clientX <= rect.right
+    && event.clientY >= rect.top
+    && event.clientY <= rect.bottom + extension;
+  if (!pointerIsInsideHoverArea) return;
+
+  pinnedReactionHoverItem?.classList.remove(REACTION_HOVER_PIN_CLASS);
+  pinnedReactionHoverItem = item;
+  item.classList.add(REACTION_HOVER_PIN_CLASS);
+}
+
+export function releasePinnedMessageReactionHover() {
+  if (!pinnedReactionHoverItem) return;
+
+  const surface = pinnedReactionHoverItem.querySelector(".message__bubble, .message__media-row");
+  const tools = pinnedReactionHoverItem.querySelector(".message__reaction-tools");
+  if (surface?.matches(":hover") || tools?.matches(":hover")) return;
+
+  pinnedReactionHoverItem.classList.remove(REACTION_HOVER_PIN_CLASS);
+  pinnedReactionHoverItem = null;
+}
+
 export function mergeMessageUpdate(item, update) {
   const current = item?._chatMessage;
   if (!current || !update || String(update.id) !== String(current.id)) return;
@@ -159,7 +194,7 @@ function renderMessageReactionList(item, tools) {
   });
 }
 
-function toggleMessageReaction(item, emoji) {
+export function toggleMessageReaction(item, emoji) {
   const message = item?._chatMessage;
   const transport = state.session.transport;
   if (!message?.id || !transport?.updateMessageReaction) return;

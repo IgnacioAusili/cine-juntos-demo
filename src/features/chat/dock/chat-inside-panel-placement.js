@@ -5,12 +5,13 @@ const MOBILE_FULLSCREEN_PORTRAIT_QUERY = "(max-width: 680px) and (orientation: p
 const PLACEMENT_ATTRIBUTE = "data-inside-chat-placement";
 const PLACEMENT_VALUE = "side";
 const EDGE_GAP_PX = 8;
-const BUTTON_GAP_PX = 10;
+const BUTTON_GAP_PX = 7;
 const CLOSE_PLACEMENT_CLEANUP_DELAY_MS = 220;
 
 let syncFrameId = 0;
 let placementWired = false;
 let frameResizeObserver = null;
+let frameAttributeObserver = null;
 let sessionAttributeObserver = null;
 let placementCleanupTimer = 0;
 let preservePlacementWhileClosing = false;
@@ -53,6 +54,13 @@ function rectanglesOverlap(first, second) {
     && first.right > second.left
     && first.top < second.bottom
     && first.bottom > second.top;
+}
+
+function rectanglesOverlapWithGap(first, second, gap) {
+  return first.left < second.right + gap
+    && first.right > second.left - gap
+    && first.top < second.bottom + gap
+    && first.bottom > second.top - gap;
 }
 
 function getExpandedCollapseHandleRect() {
@@ -98,6 +106,8 @@ export function syncInsideChatPanelPlacement() {
   );
   const naturalRect = dom.playerChat.getBoundingClientRect();
   const naturalWidth = Math.max(0, naturalRect.width);
+  const hasCompactHorizontalSpace = frameRect.width
+    <= naturalWidth + buttonRect.width + BUTTON_GAP_PX + EDGE_GAP_PX * 2;
   const topInset = Math.max(0, parseCssPixels(chatStyles.top, 48));
   const bottomInset = Math.max(0, parseCssPixels(chatStyles.bottom, 8));
   const verticalSpace = frameRect.height - topInset - bottomInset;
@@ -105,23 +115,39 @@ export function syncInsideChatPanelPlacement() {
     && buttonRect.width > 0
     && buttonRect.height > 0
     && maxHeight > verticalSpace + 0.5;
+  const overlapsToggle = hasCompactHorizontalSpace
+    && buttonRect.width > 0
+    && buttonRect.height > 0
+    && rectanglesOverlapWithGap(naturalRect, buttonRect, BUTTON_GAP_PX);
+  const needsSidePlacement = needsVerticalPlacement || overlapsToggle;
 
-  // Con espacio suficiente se conserva la posición vertical base. Si el alto
-  // no entra, se busca el lateral con más lugar alrededor del botón interno.
+  // Se conserva el anclaje vertical normal, salvo cuando el panel se cruza
+  // con el disparador. En ese caso se despeja el espacio real del botón.
   let left = naturalRect.left - frameRect.left;
   let top = naturalRect.top - frameRect.top;
   let panelWidth = naturalRect.width;
   let panelHeight = naturalRect.height;
 
-  if (needsVerticalPlacement) {
+  if (needsSidePlacement) {
     const frameButtonLeft = buttonRect.left - frameRect.left;
     const frameButtonRight = buttonRect.right - frameRect.left;
-    const leftSpace = frameButtonLeft - BUTTON_GAP_PX - EDGE_GAP_PX;
-    const rightSpace = frameRect.width - frameButtonRight - BUTTON_GAP_PX - EDGE_GAP_PX;
-    const useLeftSide = leftSpace >= rightSpace;
-    const availableSideWidth = Math.max(0, useLeftSide ? leftSpace : rightSpace);
+    const leftSpace = Math.max(0, frameButtonLeft - BUTTON_GAP_PX - EDGE_GAP_PX);
+    const rightSpace = Math.max(0, frameRect.width - frameButtonRight - BUTTON_GAP_PX - EDGE_GAP_PX);
+    const prefersLeftSide = buttonRect.left + buttonRect.width / 2 >= frameRect.left + frameRect.width / 2;
+    const preferredSpace = prefersLeftSide ? leftSpace : rightSpace;
+    const alternateSpace = prefersLeftSide ? rightSpace : leftSpace;
+    const useLeftSide = preferredSpace >= naturalWidth
+      ? prefersLeftSide
+      : alternateSpace >= naturalWidth
+        ? !prefersLeftSide
+        : leftSpace >= rightSpace;
+    const availableSideWidth = useLeftSide ? leftSpace : rightSpace;
     panelWidth = Math.min(naturalWidth, availableSideWidth);
-    panelHeight = Math.min(maxHeight, Math.max(0, frameRect.height - EDGE_GAP_PX * 2));
+    panelHeight = Math.min(
+      naturalRect.height,
+      maxHeight,
+      Math.max(0, frameRect.height - EDGE_GAP_PX * 2),
+    );
     if (panelWidth <= 0 || panelHeight <= 0) return;
 
     const rawLeft = useLeftSide
@@ -132,15 +158,15 @@ export function syncInsideChatPanelPlacement() {
       EDGE_GAP_PX,
       frameRect.width - EDGE_GAP_PX - panelWidth,
     );
-    const rawTop = buttonRect.top - frameRect.top + buttonRect.height / 2 - panelHeight / 2;
-    top = clamp(
-      rawTop,
-      EDGE_GAP_PX,
-      frameRect.height - EDGE_GAP_PX - panelHeight,
-    );
+    const rawTop = needsVerticalPlacement
+      ? buttonRect.top - frameRect.top + buttonRect.height / 2 - panelHeight / 2
+      : naturalRect.top - frameRect.top;
+    top = clamp(rawTop, EDGE_GAP_PX, frameRect.height - EDGE_GAP_PX - panelHeight);
   }
 
-  const collapseHandleRect = getExpandedCollapseHandleRect();
+  const collapseHandleRect = hasCompactHorizontalSpace
+    ? getExpandedCollapseHandleRect()
+    : null;
   const proposedRect = {
     left: frameRect.left + left,
     right: frameRect.left + left + panelWidth,
@@ -155,8 +181,32 @@ export function syncInsideChatPanelPlacement() {
     panelWidth = Math.min(panelWidth, Math.max(0, availableRight - EDGE_GAP_PX));
     if (panelWidth <= 0) return;
     left = availableRight - panelWidth;
-  } else if (!needsVerticalPlacement) {
+  } else if (!needsSidePlacement) {
     return;
+  }
+
+  const placedRect = {
+    left: frameRect.left + left,
+    right: frameRect.left + left + panelWidth,
+    top: frameRect.top + top,
+    bottom: frameRect.top + top + panelHeight,
+  };
+  if (
+    buttonRect.width > 0
+    && buttonRect.height > 0
+    && rectanglesOverlapWithGap(placedRect, buttonRect, BUTTON_GAP_PX)
+  ) {
+    const frameButtonLeft = buttonRect.left - frameRect.left;
+    const frameButtonRight = buttonRect.right - frameRect.left;
+    const leftSpace = Math.max(0, frameButtonLeft - BUTTON_GAP_PX - EDGE_GAP_PX);
+    const rightSpace = Math.max(0, frameRect.width - frameButtonRight - BUTTON_GAP_PX - EDGE_GAP_PX);
+    const useLeftSide = leftSpace >= rightSpace;
+    const availableSideWidth = useLeftSide ? leftSpace : rightSpace;
+    panelWidth = Math.min(naturalWidth, availableSideWidth);
+    if (panelWidth <= 0) return;
+    left = useLeftSide
+      ? frameButtonLeft - BUTTON_GAP_PX - panelWidth
+      : frameButtonRight + BUTTON_GAP_PX;
   }
 
   dom.playerChat.setAttribute(PLACEMENT_ATTRIBUTE, PLACEMENT_VALUE);
@@ -196,6 +246,15 @@ export function wireInsideChatPanelPlacement() {
   if ("ResizeObserver" in window) {
     frameResizeObserver = new ResizeObserver(schedulePlacementSync);
     frameResizeObserver.observe(dom.playerFrame);
+    if (dom.playerActions) frameResizeObserver.observe(dom.playerActions);
+    frameResizeObserver.observe(dom.playerChatToggleButton);
+  }
+  if ("MutationObserver" in window && dom.playerFrame) {
+    frameAttributeObserver = new MutationObserver(schedulePlacementSync);
+    frameAttributeObserver.observe(dom.playerFrame, {
+      attributes: true,
+      attributeFilter: ["class", "style", "data-control-style"],
+    });
   }
   if ("MutationObserver" in window && dom.sessionView) {
     sessionAttributeObserver = new MutationObserver(schedulePlacementSync);

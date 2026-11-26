@@ -11,19 +11,18 @@ let currentQuoteSelection = null;
 let currentImageSource = "";
 let currentImageAlt = "";
 let currentImageElement = null;
+let currentCopyImage = false;
+let activeMessageMenuElement = dom.messageMenu;
+let currentMessageMenuSource = null;
 
 export function showMessageMenu(message, x, y, replyInput = null, linkHref = "", imageSource = "", imageAlt = "") {
-  if (dom.messageMenu.dataset.contextToggleBound !== "true") {
-    dom.messageMenu.dataset.contextToggleBound = "true";
-    dom.messageMenu.addEventListener("contextmenu", (event) => {
-      event.preventDefault();
-      hideMessageMenu();
-    });
-  }
-  clearMessageMenuSourceState();
+  const menu = getMessageMenuForInput(replyInput);
+  hideMessageMenu();
+  wireMessageMenuContextToggle(menu);
   state.chat.menuMessage = message;
   state.chat.menuReplyInput = replyInput;
   currentLinkHref = imageSource ? "" : getOpenableLinkHref(linkHref);
+  currentCopyImage = Boolean(imageSource);
   currentQuoteSelection = getSelectedQuoteFragment(message, replyInput);
   const messageSource = getMessageMenuSource(message, replyInput);
   const renderedImage = messageSource?.querySelector(".message__media");
@@ -33,26 +32,28 @@ export function showMessageMenu(message, x, y, replyInput = null, linkHref = "",
     .find((image) => image.currentSrc === currentImageSource || image.src === currentImageSource)
     || (imageSource ? null : renderedImage)
     || null;
-  const quoteButton = dom.messageMenu.querySelector('[data-action="quote-selection"]');
+  const quoteButton = menu.querySelector('[data-action="quote-selection"]');
   if (quoteButton) quoteButton.hidden = !currentQuoteSelection;
-  const openLinkButton = dom.messageMenu.querySelector('[data-action="open-link"]');
+  const openLinkButton = menu.querySelector('[data-action="open-link"]');
   if (openLinkButton) openLinkButton.hidden = !currentLinkHref;
-  const openImageButton = dom.messageMenu.querySelector('[data-action="open-image"]');
+  const openImageButton = menu.querySelector('[data-action="open-image"]');
   if (openImageButton) openImageButton.hidden = !currentImageSource;
-  dom.messageMenu.querySelectorAll('[data-action="download-image"], [data-action="expand-image"]')
+  menu.querySelectorAll('[data-action="download-image"], [data-action="expand-image"]')
     .forEach((button) => { button.hidden = !currentImageSource; });
-  const reactionButton = dom.messageMenu.querySelector('[data-action="react"]');
+  const reactionButton = menu.querySelector('[data-action="react"]');
   if (reactionButton) reactionButton.hidden = Boolean(message.system);
   const hasAudio = Boolean(getRenderableMessageAudio(message, message?.text || ""));
-  dom.messageMenu.querySelectorAll('[data-action="download-audio"], [data-action="open-audio"], [data-action="expand-audio"]')
+  menu.querySelectorAll('[data-action="download-audio"], [data-action="open-audio"], [data-action="expand-audio"]')
     .forEach((button) => { button.hidden = !hasAudio; });
   state.chat.messageMenuOpenedAt = Date.now();
-  dom.messageMenu.hidden = false;
-  const rect = dom.messageMenu.getBoundingClientRect();
-  const left = Math.min(window.innerWidth - rect.width - 8, Math.max(8, x));
-  const top = Math.min(window.innerHeight - rect.height - 8, Math.max(8, y));
-  dom.messageMenu.style.left = `${left}px`;
-  dom.messageMenu.style.top = `${top}px`;
+  activeMessageMenuElement = menu;
+  menu.hidden = false;
+  const menuWindow = menu.ownerDocument.defaultView || window;
+  const rect = menu.getBoundingClientRect();
+  const left = Math.min(menuWindow.innerWidth - rect.width - 8, Math.max(8, x));
+  const top = Math.min(menuWindow.innerHeight - rect.height - 8, Math.max(8, y));
+  menu.style.left = `${left}px`;
+  menu.style.top = `${top}px`;
   markMessageMenuSource(message, replyInput);
 }
 
@@ -65,7 +66,28 @@ export function hideMessageMenu() {
   currentImageSource = "";
   currentImageAlt = "";
   currentImageElement = null;
+  currentCopyImage = false;
+  if (activeMessageMenuElement) activeMessageMenuElement.hidden = true;
   dom.messageMenu.hidden = true;
+  activeMessageMenuElement = dom.messageMenu;
+}
+
+export function getActiveMessageMenuElement() {
+  return activeMessageMenuElement;
+}
+
+export function createMiniMessageMenu(targetDocument) {
+  const existing = targetDocument.querySelector('[data-mini-player-message-menu="true"]');
+  if (existing) return existing;
+  if (!dom.messageMenu || !targetDocument.body) return dom.messageMenu;
+
+  const menu = targetDocument.importNode(dom.messageMenu, true);
+  menu.id = "miniPlayerMessageMenu";
+  menu.dataset.miniPlayerMessageMenu = "true";
+  delete menu.dataset.contextToggleBound;
+  menu.hidden = true;
+  targetDocument.body.append(menu);
+  return menu;
 }
 
 export function getCurrentMessageMenuQuoteSelection() {
@@ -172,19 +194,50 @@ function sanitizeImageDownloadName(value) {
 }
 
 function markMessageMenuSource(message, replyInput) {
-  getMessageMenuSource(message, replyInput)?.classList.add('message-menu--open');
+  currentMessageMenuSource = getMessageMenuSource(message, replyInput);
+  currentMessageMenuSource?.classList.add('message-menu--open');
 }
 
 function getMessageMenuSource(message, replyInput = state.chat.menuReplyInput) {
-  const container = replyInput === dom.overlayMessageInput ? dom.overlayMessages : dom.messages;
+  const container = getMessageMenuContainer(replyInput);
   return Array.from(container?.children || []).find(
     (candidate) => candidate._chatMessage === message || candidate.dataset.messageId === message?.id,
   );
 }
 
+function getMessageMenuForInput(replyInput) {
+  const miniSurface = replyInput?.closest?.(".mini-player-surface")
+    || (replyInput?.ownerDocument !== document
+      ? replyInput?.ownerDocument?.querySelector?.(".mini-player-surface")
+      : null);
+  return miniSurface ? createMiniMessageMenu(miniSurface.ownerDocument) : dom.messageMenu;
+}
+
+function getMessageMenuContainer(replyInput) {
+  const miniSurface = replyInput?.closest?.(".mini-player-surface")
+    || (replyInput?.ownerDocument !== document
+      ? replyInput?.ownerDocument?.querySelector?.(".mini-player-surface")
+      : null);
+  if (miniSurface) {
+    return miniSurface.querySelector("#overlayMessages, .chat-message-list.chat-message-list--overlay");
+  }
+  return replyInput === dom.overlayMessageInput || replyInput?.id === "overlayMessageInput"
+    ? dom.overlayMessages
+    : dom.messages;
+}
+
+function wireMessageMenuContextToggle(menu) {
+  if (!menu || menu.dataset.contextToggleBound === "true") return;
+  menu.dataset.contextToggleBound = "true";
+  menu.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    if (activeMessageMenuElement === menu) hideMessageMenu();
+  });
+}
+
 function getSelectedQuoteFragment(message, replyInput) {
   const content = getMessageMenuSource(message, replyInput)?.querySelector(".message__content");
-  const selection = window.getSelection();
+  const selection = replyInput?.ownerDocument?.defaultView?.getSelection() || window.getSelection();
   if (!content || !selection?.rangeCount || selection.isCollapsed) return null;
   const range = selection.getRangeAt(0);
   if (!content.contains(range.startContainer) || !content.contains(range.endContainer)) return null;
@@ -231,19 +284,95 @@ function getTextOffset(root, target, targetOffset) {
 }
 
 function clearMessageMenuSourceState() {
+  currentMessageMenuSource?.classList.remove('message-menu--open');
+  currentMessageMenuSource = null;
   document.querySelectorAll('.message-menu--open').forEach((item) => {
     item.classList.remove('message-menu--open');
   });
 }
 
 export function copyMessageText(message) {
+  if (currentCopyImage && currentImageSource) {
+    const imageDocument = currentImageElement?.ownerDocument || document;
+    void copyMessageImageToClipboard(currentImageSource, imageDocument).then(
+      () => logEvent("chat", "Imagen copiada."),
+      () => logEvent("chat", "No se pudo copiar la imagen."),
+    );
+    return;
+  }
+
   navigator.clipboard?.writeText(message.text || "").catch(() => {});
   logEvent("chat", "Mensaje copiado.");
 }
 
+function copyMessageImageToClipboard(source, targetDocument) {
+  const targetWindow = targetDocument.defaultView || window;
+  const clipboard = targetWindow.navigator.clipboard;
+  const ClipboardItemConstructor = targetWindow.ClipboardItem;
+  if (!clipboard?.write || !ClipboardItemConstructor) {
+    return Promise.reject(new Error("El portapapeles de imágenes no está disponible."));
+  }
+
+  const imageBlob = getClipboardImageBlob(source, targetWindow, targetDocument);
+  return clipboard.write([
+    new ClipboardItemConstructor({ "image/png": imageBlob }),
+  ]);
+}
+
+async function getClipboardImageBlob(source, targetWindow, targetDocument) {
+  const sourceBlob = source.startsWith("data:")
+    ? decodeMessageImageDataUrl(source, targetWindow)
+    : await fetchMessageImageBlob(source, targetWindow);
+  if (sourceBlob.type === "image/png") return sourceBlob;
+
+  if (typeof targetWindow.createImageBitmap !== "function") {
+    throw new Error("No se pudo convertir la imagen al formato del portapapeles.");
+  }
+
+  const bitmap = await targetWindow.createImageBitmap(sourceBlob);
+  try {
+    const canvas = targetDocument.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("No se pudo preparar la imagen para copiar.");
+    context.drawImage(bitmap, 0, 0);
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error("No se pudo convertir la imagen para copiar."));
+      }, "image/png");
+    });
+  } finally {
+    bitmap.close?.();
+  }
+}
+
+function decodeMessageImageDataUrl(source, targetWindow) {
+  const match = /^data:([^,]*?),(.*)$/s.exec(source);
+  if (!match) throw new Error("La imagen del mensaje tiene un formato de datos inválido.");
+
+  const [, metadata, payload] = match;
+  const mimeType = metadata.split(";")[0] || "text/plain";
+  if (metadata.split(";").includes("base64")) {
+    const binary = targetWindow.atob(payload);
+    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+    return new targetWindow.Blob([bytes], { type: mimeType });
+  }
+
+  const bytes = new targetWindow.TextEncoder().encode(decodeURIComponent(payload));
+  return new targetWindow.Blob([bytes], { type: mimeType });
+}
+
+async function fetchMessageImageBlob(source, targetWindow) {
+  const response = await targetWindow.fetch(source);
+  if (!response.ok) throw new Error("No se pudo obtener la imagen del mensaje.");
+  return response.blob();
+}
+
 export function selectMessageText(message, replyInput = state.chat.menuReplyInput) {
   const bubble = getMessageMenuSource(message, replyInput)?.querySelector(".message__bubble");
-  const selection = window.getSelection();
+  const selection = bubble?.ownerDocument?.defaultView?.getSelection() || window.getSelection();
   if (!bubble || !selection) return false;
 
   const textRoots = [...bubble.querySelectorAll(".message__text, .message__system-text, .message__link")]
@@ -253,7 +382,7 @@ export function selectMessageText(message, replyInput = state.chat.menuReplyInpu
     });
   if (!textRoots.length) return false;
 
-  const range = document.createRange();
+  const range = bubble.ownerDocument.createRange();
   range.setStartBefore(textRoots[0]);
   range.setEndAfter(textRoots.at(-1));
   selection.removeAllRanges();

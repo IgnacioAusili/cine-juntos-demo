@@ -33,7 +33,7 @@
   --chat-overlay-overlay-message-stream-message-bubble-background: rgba(9, 12, 14, 0.12);
   --chat-overlay-overlay-message-stream-message-bubble-font-size: 0.76rem;
   --chat-overlay-overlay-message-stream-message-bubble-line-height: 1.25;
-  --chat-overlay-overlay-message-stream-message-bubble-padding: 4px 10px 3px;
+  --chat-overlay-overlay-message-stream-message-bubble-padding: 4px 7px 3px 10px;
 }
 
 .chat-message-list.chat-message-list--overlay .message__bubble--with-reply .message__content {
@@ -109,11 +109,16 @@
 }
 
 .player-frame[data-chat-style="panel"] #overlayMessages {
-  --chat-date-separator-background: color-mix(
-    in srgb,
-    var(--surface-dark) 18%,
-    rgba(10, 13, 15, 1) 82%
-  );
+  --chat-date-separator-background: rgba(44, 48, 52, 0.72);
+}
+
+.player-frame[data-chat-style="float"] #overlayMessages {
+  --chat-date-separator-background: color-mix(in srgb, var(--panel-2) 40%, transparent);
+}
+
+.player-frame[data-chat-style="float"] #overlayMessages .chat-date-separator {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .chat-message-list.chat-message-list--overlay .message:last-child {

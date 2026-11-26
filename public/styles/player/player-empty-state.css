@@ -7,6 +7,7 @@
 
 .player-frame {
   --player-actions-layer: 8;
+  --player-top-actions-layer: 14;
   --player-actions-top-inset: 2px;
   --player-actions-inline-inset: 4px;
   --player-actions-gap: 5px;
@@ -57,7 +58,8 @@
 
 .player-frame__actions {
   position: absolute;
-  z-index: var(--player-actions-layer);
+  /* El disparador del chat debe seguir accesible cuando el panel lo alcanza. */
+  z-index: var(--player-top-actions-layer);
   top: var(--player-actions-top-inset);
   right: var(--player-actions-inline-inset);
   display: flex;

@@ -7,6 +7,8 @@ import { wirePlayerOverlayVolumeEvents } from "./player-overlay-volume-events.js
 const PLAYER_OVERLAY_IDLE_MS = 3000;
 const PLAYER_OVERLAY_LEAVE_HIDE_DELAY_MS = 800;
 const MOBILE_PLAYER_MEDIA_QUERY = "(max-width: 980px) and (hover: none) and (pointer: coarse)";
+const PLAYER_CHAT_INTERACTION_TARGET_SELECTOR = ".player-chat, .emoji-popover--mini, [data-mini-player-message-menu=\"true\"]";
+const MINI_PLAYER_CHAT_POPUP_SELECTOR = ".emoji-popover--mini, [data-mini-player-message-menu=\"true\"]";
 let hideTimer = null;
 const volumeState = { active: false };
 const overlayState = { suppressChatToggleUntil: 0 };
@@ -20,6 +22,17 @@ export function wirePlayerOverlayControls({ togglePlayback } = {}) {
 
   const setOverlayVisible = (isVisible) => {
     dom.playerFrame.classList.toggle('player-frame--overlay-visible', isVisible);
+  };
+
+  const isChatToggleTarget = (event) => {
+    const eventTarget = event?.target instanceof Element ? event.target : null;
+    const pointerTarget = Number.isFinite(event?.clientX) && Number.isFinite(event?.clientY)
+      ? document.elementFromPoint(event.clientX, event.clientY)
+      : null;
+    return Boolean(
+      eventTarget?.closest("#playerChatToggleButton")
+      || pointerTarget?.closest("#playerChatToggleButton"),
+    );
   };
 
   const clearHideTimer = () => {
@@ -146,16 +159,21 @@ export function wirePlayerOverlayControls({ togglePlayback } = {}) {
       return;
     }
 
-    const target = event?.target instanceof Element ? event.target : null;
+    const eventTarget = event?.target instanceof Element ? event.target : null;
+    const pointerTarget = Number.isFinite(event?.clientX) && Number.isFinite(event?.clientY)
+      ? document.elementFromPoint(event.clientX, event.clientY)
+      : null;
+    const target = pointerTarget?.closest?.(PLAYER_CHAT_INTERACTION_TARGET_SELECTOR)
+      || eventTarget;
+    if (target?.closest?.(MINI_PLAYER_CHAT_POPUP_SELECTOR)) return;
     if (
       isMobileTouchDevice()
       && target === dom.videoPlayer
       && (touchState.mobileTouchInteractionActive || Date.now() < touchState.suppressMobileVideoRevealUntil)
     ) return;
-    const isChatToggle = target?.closest("#playerChatToggleButton");
     // El botón del chat es una acción independiente del reproductor: no debe
     // cambiar la visibilidad de la barra ni provocar el estado suprimido.
-    if (isChatToggle || Date.now() < overlayState.suppressChatToggleUntil) return;
+    if (isChatToggleTarget(event) || Date.now() < overlayState.suppressChatToggleUntil) return;
     if (
       isMobileTouchDevice()
       && Date.now() < touchState.suppressMobileVideoRevealUntil
@@ -204,8 +222,7 @@ export function wirePlayerOverlayControls({ togglePlayback } = {}) {
       }, 700);
       return;
     }
-    const isChatInteraction = target?.closest(".player-chat")
-      && !dom.playerChatToggleButton?.matches(":hover");
+    const isChatInteraction = target?.closest(".player-chat");
     if (isChatInteraction && isMobileTouchDevice()) return;
     // Al abrir el chat, el foco pasa automáticamente a su textarea. Ese
     // focusin burbujea hasta el playerFrame y no debe interpretarse como una
@@ -262,6 +279,7 @@ export function wirePlayerOverlayControls({ togglePlayback } = {}) {
   // evita que parpadee o desaparezca un instante al volver al reproductor.
   dom.playerFrame.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "touch") return;
+    if (isChatToggleTarget(event)) return;
     clearHideTimer();
     dom.playerFrame.classList.remove('player-frame--cursor-hidden');
   }, { passive: true, capture: true });

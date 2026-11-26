@@ -176,6 +176,14 @@
   pointer-events: auto;
 }
 
+.chat-area .message-form__input-wrapper .icon-button--send[data-duplicate-image="true"] {
+  pointer-events: auto;
+  cursor: not-allowed;
+  opacity: 0.42;
+  color: var(--muted);
+  filter: grayscale(0.8);
+}
+
 .chat-area .message-form__input-wrapper .icon-button--send > * {
   position: absolute;
   left: 50%;

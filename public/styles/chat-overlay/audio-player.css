@@ -9,6 +9,11 @@
 }
 
 .chat-message-list.chat-message-list--overlay .message--media-only .message__audio-player {
+  --chat-message-audio-player-play-column: 34px;
+  --chat-message-audio-player-speed-column: 28px;
+  --chat-message-audio-player-inline-gap: 6px;
+  --chat-message-audio-player-padding-inline-start: 8px;
+  --chat-message-audio-player-padding-inline-end: 8px;
   --chat-message-audio-player-width: min(100%, 230px);
   --chat-message-audio-player-max-width: min(100%, 230px);
   --chat-message-audio-player-min-width: min(208px, 100%);
@@ -17,9 +22,64 @@
   max-width: var(--chat-message-audio-player-max-width);
   min-width: var(--chat-message-audio-player-min-width);
   min-height: 46px;
-  grid-template-columns: 34px minmax(0, 1fr) 28px;
+  grid-template-columns:
+    var(--chat-message-audio-player-play-column)
+    minmax(0, 1fr)
+    var(--chat-message-audio-player-speed-column);
   column-gap: var(--chat-message-audio-player-gap);
   padding: 4px 8px;
+}
+
+.chat-message-list.chat-message-list--overlay .message__bubble-row:has(> .message__bubble--with-audio) {
+  width: min(224px, 100%);
+}
+
+.chat-message-list.chat-message-list--overlay .message__bubble-row > .message__bubble.message__bubble--with-audio {
+  min-width: min(224px, 100%);
+}
+
+.chat-message-list.chat-message-list--overlay .message__bubble--with-audio .message__audio-player {
+  --chat-message-audio-player-play-column: 34px;
+  --chat-message-audio-player-speed-column: 28px;
+  --chat-message-audio-player-inline-gap: 6px;
+  min-height: 46px;
+  grid-template-columns:
+    var(--chat-message-audio-player-play-column)
+    minmax(0, 1fr)
+    var(--chat-message-audio-player-speed-column);
+  column-gap: var(--chat-message-audio-player-gap);
+}
+
+.chat-message-list.chat-message-list--overlay .message__bubble--with-audio .message__audio-play {
+  width: 34px;
+  height: 34px;
+}
+
+.chat-message-list.chat-message-list--overlay .message__bubble--with-audio .message__audio-content {
+  grid-template-rows: 22px 11px;
+  row-gap: 1px;
+  transform: translateY(1px);
+}
+
+.chat-message-list.chat-message-list--overlay .message__bubble--with-audio .message__audio-waveform {
+  height: 22px;
+}
+
+.chat-message-list.chat-message-list--overlay .message__bubble--with-audio .message__audio-speed-slot,
+.chat-message-list.chat-message-list--overlay .message__bubble--with-audio .message__audio-speed {
+  flex-basis: 28px;
+  width: 28px;
+  min-width: 28px;
+  max-width: 28px;
+}
+
+.chat-message-list.chat-message-list--overlay .message__bubble--with-audio .message__audio-speed {
+  height: 18px;
+  font-size: 0.64rem;
+}
+
+.chat-message-list.chat-message-list--overlay .message__bubble--with-audio .message__audio-speed-label {
+  height: 18px;
 }
 
 .chat-message-list.chat-message-list--overlay .message--media-only .message__audio-play {
@@ -70,4 +130,11 @@
     color-mix(in srgb, color-mix(in srgb, var(--panel-2) 84%, var(--accent-2) 16%) 52%, transparent),
     color-mix(in srgb, var(--panel-2) 52%, transparent)
   );
+}
+
+.player-frame[data-chat-style="float"] .chat-message-list.chat-message-list--overlay .message__audio-play {
+  background: color-mix(in srgb, var(--chat-message-audio-player-accent) 52%, transparent);
+  box-shadow:
+    0 4px 14px color-mix(in srgb, var(--black-alpha-24) 52%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--white-alpha-24) 52%, transparent);
 }

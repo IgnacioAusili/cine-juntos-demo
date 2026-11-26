@@ -190,20 +190,6 @@
         left: auto;
         transform: translateY(-50%);
       }
-
-      /* Si la flecha está oculta, su zona ampliada tampoco debe ejecutar la
-         acción. El overlay del reproductor habilita los controles visibles. */
-      .chat-area__collapse-hover-zone,
-      .chat-area__collapse-handle,
-      .chat-area__collapse-icon-anchor {
-        pointer-events: none;
-      }
-
-      &:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-hover-zone,
-      &:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-handle,
-      &:has(.player-frame.player-frame--overlay-visible) .chat-area__collapse-icon-anchor {
-        pointer-events: auto;
-      }
     }
 
     /* La expansión del reproductor no debe empezar con la barra de controles

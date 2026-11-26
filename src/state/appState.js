@@ -11,6 +11,7 @@ import { getOrCreateClientId } from "../core/random-id.js";
 export const firebaseConfig = window.CINE_JUNTOS_FIREBASE_CONFIG || {};
 const SESSION_NAME_KEY = "cine-juntos-name";
 export const LAST_ROOM_KEY = "cine-juntos-last-room";
+const VIDEO_URL_INPUT_KEY = "cine-juntos-video-url-input";
 const CLIENT_LOG_LIMIT = 1000;
 const clientLogBuffer = [];
 
@@ -118,6 +119,7 @@ export const chatState = {
   replyTargets: {
     external: null,
     overlay: null,
+    mini: null,
   },
   pendingImage: [],
   pendingOverlayImage: [],
@@ -167,7 +169,20 @@ export function applyInitialDefaults() {
   if (dom.nameInput) dom.nameInput.value = name;
   if (dom.lobbyNameInput) dom.lobbyNameInput.value = name;
   if (dom.roomInput) dom.roomInput.value = localStorage.getItem(LAST_ROOM_KEY) || "";
-  dom.videoUrlInput.value = EXAMPLE_VIDEO_URL;
+  dom.videoUrlInput.value = getPreferredVideoUrlInput();
+  dom.videoUrlInput.addEventListener("input", persistVideoUrlInput);
+}
+
+export function getPreferredVideoUrlInput() {
+  const savedUrl = localStorage.getItem(VIDEO_URL_INPUT_KEY);
+  if (savedUrl !== null) return savedUrl;
+
+  localStorage.setItem(VIDEO_URL_INPUT_KEY, EXAMPLE_VIDEO_URL);
+  return EXAMPLE_VIDEO_URL;
+}
+
+export function persistVideoUrlInput(value = dom.videoUrlInput?.value || "") {
+  localStorage.setItem(VIDEO_URL_INPUT_KEY, String(value));
 }
 
 export function getDisplayName() {

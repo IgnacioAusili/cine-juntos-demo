@@ -1,6 +1,6 @@
 import { dom } from "../../../core/dom.js";
 import { getRichEditorTextLength } from "./chat-rich-editor.js";
-import { logEvent } from "../../../core/state.js";
+import { logEvent, state } from "../../../core/state.js";
 import { MAX_CHARS, withShortcutHint } from "../../../core/utils.js";
 import {
   CHAT_DUPLICATE_IMAGE_GUARD_ENABLED,
@@ -21,6 +21,7 @@ import { refreshTooltipForTarget } from "../../icons-tooltips.js";
 import { setSyncStatus } from "../../session/session-ui.js";
 
 const QUOTE_EXTRA_CHARS = 60;
+const DUPLICATE_IMAGE_TOOLTIP = "Esa imagen ya la enviaste.";
 const sendButtonMarkup = new WeakMap();
 
 const PROGRESS_APPEAR_THRESHOLD = 150;
@@ -61,7 +62,16 @@ function getSpamKey(text, attachedImage, attachedAudio) {
     : attachedImage
       ? 1
       : 0;
-  return `${normalizedText}|images:${imageCount}|audio:${attachedAudio ? 1 : 0}`;
+  const audioFile = attachedAudio?.file;
+  const audioIdentity = attachedAudio
+    ? JSON.stringify([
+        String(audioFile?.name || attachedAudio.name || ""),
+        Number(audioFile?.size ?? attachedAudio.size) || 0,
+        Number(audioFile?.lastModified) || 0,
+        String(audioFile?.type || attachedAudio.type || "").toLowerCase(),
+      ])
+    : "";
+  return `${normalizedText}|images:${imageCount}|audio:${audioIdentity}`;
 }
 
 function getAttachedImages(attachedImage) {
@@ -89,6 +99,15 @@ function getImageFingerprints(attachedImage) {
     .map((image) => hashImageFingerprint(image))
     .filter(Boolean);
   return [...new Set(fingerprints)];
+}
+
+function hasDuplicateImage(attachedImage) {
+  if (!CHAT_DUPLICATE_IMAGE_GUARD_ENABLED) return false;
+
+  const images = getAttachedImages(attachedImage);
+  const fingerprints = getImageFingerprints(images);
+  return fingerprints.length !== images.length
+    || fingerprints.some((fingerprint) => sentImageFingerprintSet.has(fingerprint));
 }
 
 function commitImageSpamState(fingerprints, now) {
@@ -154,6 +173,7 @@ function restoreSendButton(button) {
 
 function showSendCooldown(button, seconds) {
   if (!button) return;
+  delete button.dataset.duplicateImage;
   if (!button.dataset.spamCooldown) {
     sendButtonMarkup.set(button, button.innerHTML);
     button.innerHTML = "<span class='icon-button__send-cooldown' aria-hidden='true'></span>";
@@ -242,10 +262,14 @@ export function registerMessageForSpamCheck(text, attachedImage, attachedAudio =
   return true;
 }
 
-export function updateCharCounter(input, isOverlay) {
-  const counter = isOverlay ? dom.overlayCharCounter : dom.mainCharCounter;
-  const form = isOverlay ? dom.overlayMessageForm : dom.messageForm;
-  const sendBtn = isOverlay ? dom.overlayMessageSend : dom.mainMessageSend;
+export function updateCharCounter(input, isOverlay, {
+  counter: counterOverride,
+  form: formOverride,
+  sendButton: sendButtonOverride,
+} = {}) {
+  const counter = counterOverride || (isOverlay ? dom.overlayCharCounter : dom.mainCharCounter);
+  const form = formOverride || (isOverlay ? dom.overlayMessageForm : dom.messageForm);
+  const sendBtn = sendButtonOverride || (isOverlay ? dom.overlayMessageSend : dom.mainMessageSend);
   const len = input.isContentEditable ? getRichEditorTextLength(input) : input.value.length;
   const limit = getMessageCharLimit(input);
   const remaining = Math.max(0, limit - len);
@@ -276,12 +300,22 @@ export function updateCharCounter(input, isOverlay) {
       showSendCooldown(sendBtn, Math.ceil(cooldownRemaining / 1000));
     } else {
       restoreSendButton(sendBtn);
-      sendBtn.disabled = isOver;
-      sendBtn.setAttribute("aria-disabled", String(isOver));
-      if (isOver) {
+      const duplicateImage = hasDuplicateImage(
+        isOverlay ? state.chat.pendingOverlayImage : state.chat.pendingImage,
+      );
+      const isDisabled = isOver || duplicateImage;
+      sendBtn.disabled = isDisabled;
+      sendBtn.setAttribute("aria-disabled", String(isDisabled));
+      if (duplicateImage) {
+        sendBtn.dataset.duplicateImage = "true";
+        sendBtn.dataset.tooltip = DUPLICATE_IMAGE_TOOLTIP;
+        sendBtn.setAttribute("aria-label", DUPLICATE_IMAGE_TOOLTIP);
+      } else if (isOver) {
+        delete sendBtn.dataset.duplicateImage;
         sendBtn.dataset.tooltip = "Borra texto para poder enviar el mensaje";
         sendBtn.setAttribute("aria-label", "Borra texto para poder enviar");
       } else {
+        delete sendBtn.dataset.duplicateImage;
         const tooltip = withShortcutHint("Enviar mensaje", "Enter");
         sendBtn.dataset.tooltip = tooltip;
         sendBtn.setAttribute("aria-label", tooltip);

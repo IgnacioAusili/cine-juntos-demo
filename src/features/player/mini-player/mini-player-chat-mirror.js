@@ -1,8 +1,14 @@
 import { extendMessageHitArea } from "../../chat/messages/chat-message-interactions.js";
 import { setInsideChatAutoExpandEnabled } from "../../chat/chat-layout.js";
+import { submitMessageFrom } from "../../chat/composer/chat-message-input.js";
 import { dom } from "../../../core/dom.js";
 import { state } from "../../../core/state.js";
 import { traceMiniPlayer } from "./mini-player-debug.js";
+import {
+  closeMiniEmojiPicker,
+  handleMiniMessageReaction,
+} from "./mini-player-chat-emoji.js";
+import { markProxyControls } from "./mini-player-interface-mirror-sync.js";
 import { wireMiniMessageReplies } from "./mini-player-chat-replies.js";
 import {
   startSystemRollAnimations,
@@ -19,8 +25,8 @@ export {
   normalizeMiniSystemGroupState,
   setMiniSystemGroupVisibility,
 };
-export { wireMiniMessageReplies } from "./mini-player-chat-replies.js";
-export { toggleMiniEmojiPicker } from "./mini-player-chat-emoji.js";
+export { unwireMiniMessageReplies, wireMiniMessageReplies } from "./mini-player-chat-replies.js";
+export { handleMiniMessageReaction, toggleMiniEmojiPicker } from "./mini-player-chat-emoji.js";
 export { captureMiniEmojiSelection } from "./mini-player-chat-emoji.js";
 
 
@@ -42,53 +48,31 @@ export function isOverlayEmojiButton(source, target) {
 
 export function submitMirrorChat(source, element) {
   const mirrorInput = getMirrorChatInput(element);
-  const sourceInput = source.querySelector("#overlayMessageInput");
-  const sourceForm = source.querySelector("#overlayMessageForm");
-  if (!mirrorInput || !sourceInput || !sourceForm) {
+  if (!mirrorInput) {
     traceMiniPlayer("chat-submit-failed", {
       hasMirrorInput: Boolean(mirrorInput),
-      hasSourceInput: Boolean(sourceInput),
-      hasSourceForm: Boolean(sourceForm),
+      source: source.id || source.className,
     });
     return;
   }
   const submittedLength = String(mirrorInput.value || "").length;
-  traceMiniPlayer("chat-submit-forward", {
+  traceMiniPlayer("chat-submit-local", {
     submittedLength,
     mirrorInputDisabled: mirrorInput.disabled,
-    sourceInputDisabled: sourceInput.disabled,
-    sourceFormId: sourceForm.id || null,
-    sourceInputValid: sourceInput.validity?.valid ?? null,
-    sourceInputValidationMessage: sourceInput.validationMessage || "",
   });
-  let sourceSubmitEventSeen = false;
-  sourceForm.addEventListener("submit", (event) => {
-    sourceSubmitEventSeen = true;
-    queueMicrotask(() => traceMiniPlayer("chat-source-submit-event", {
-      isTrusted: event.isTrusted,
-      defaultPrevented: event.defaultPrevented,
-      submittedLength,
-    }));
-  }, { capture: true, once: true });
-  sourceInput.value = mirrorInput.value;
-  sourceInput.dispatchEvent(new Event("input", { bubbles: true }));
-  mirrorInput.value = "";
-  try {
-    sourceForm.requestSubmit();
-    traceMiniPlayer("chat-request-submit-returned", {
-      submittedLength,
-      sourceSubmitEventSeen,
-      sourceValueLengthAfter: String(sourceInput.value || "").length,
-      mirrorValueLengthAfter: String(mirrorInput.value || "").length,
-    });
-  } catch (error) {
-    traceMiniPlayer("chat-request-submit-threw", {
-      submittedLength,
-      errorName: error?.name || "Error",
-      errorMessage: error?.message || String(error),
-    });
-    throw error;
-  }
+  const composerUi = {
+    counter: element.querySelector("#overlayCharCounter, [data-proxy-for=\"overlayCharCounter\"]"),
+    form: mirrorInput.closest(".message-form.message-form--overlay"),
+    sendButton: element.querySelector("#overlayMessageSend, [data-proxy-for=\"overlayMessageSend\"]"),
+    messagesContainer: element.querySelector(".chat-message-list.chat-message-list--overlay"),
+    syncPinnedScroll: false,
+  };
+  void submitMessageFrom(mirrorInput, {
+    replyScopeOverride: "mini",
+    isOverlay: true,
+    composerUi,
+    focusInput: false,
+  });
 }
 
 export function getMirrorChatDraft(source, element) {
@@ -137,6 +121,8 @@ export function syncMirroredChatMessages(source, element) {
   const nextSourceStates = [];
   const sourceRolls = [...sourceMessages.querySelectorAll('.message__system-roll-drum')];
   mirrorMessages.innerHTML = sourceMessages.innerHTML;
+  resetMiniReplyGesturePresentation(mirrorMessages);
+  markProxyControls(element, element.ownerDocument !== source.ownerDocument);
   mirrorMessages.querySelectorAll(".message").forEach((item) => {
     extendMessageHitArea(item, mirrorMessages);
   });
@@ -162,6 +148,33 @@ export function syncMirroredChatMessages(source, element) {
     }
   });
   mirroredSystemGroupStates.set(element, nextSourceStates);
+}
+
+export function resetMiniReplyGesturePresentation(messages) {
+  if (!messages) return;
+  const gestureClasses = [
+    "message--reply-gesture-active",
+    "message--swipe-dragging",
+    "message--swipe-settling",
+    "message--swipe-ready",
+    "message--swipe-confirmed",
+  ];
+  messages.querySelectorAll(".message, .message *").forEach((element) => {
+    gestureClasses.forEach((className) => element.classList.remove(className));
+    element.removeAttribute("data-reply-swipe-state");
+  });
+  messages.querySelectorAll(
+    ".message__bubble, .message__media-row, .message__meta, .message__time-anchor, .message__swipe-reply-hint-wrapper, .message__swipe-reply-hint",
+  ).forEach((element) => {
+    element.style.removeProperty("transform");
+    element.style.removeProperty("transition");
+    if (element.classList.contains("message__swipe-reply-hint")) {
+      element.style.removeProperty("opacity");
+    }
+    if (element.classList.contains("message__swipe-reply-hint-wrapper")) {
+      element.style.removeProperty("top");
+    }
+  });
 }
 
 function replayActiveSystemMessageRolls(sourceDrums, mirrorMessages) {
@@ -204,6 +217,8 @@ function syncAnimationTimeline(sourceAnimation, mirrorAnimation) {
 }
 
 export function handleMiniChatInteraction(element, eventTarget) {
+  if (handleMiniMessageReaction(element, eventTarget)) return;
+
   const surface = element.closest(".mini-player-surface")
     || element.ownerDocument.querySelector(".mini-player-surface");
   const styleButton = eventTarget.closest?.("[data-chat-style]");
@@ -247,6 +262,7 @@ export function toggleMiniChatOverlay(
   surface,
   visible = !surface.classList.contains('u-chat-inside-open'),
 ) {
+  if (!visible) closeMiniEmojiPicker(surface);
   surface.classList.toggle('u-chat-inside-open', visible);
   const toggle = surface.querySelector("#playerChatToggleButton, [data-proxy-for=\"playerChatToggleButton\"]");
   if (toggle) {

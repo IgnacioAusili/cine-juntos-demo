@@ -68,6 +68,34 @@ export function createSwipeReply(
     const imageRect = imageStrip.getBoundingClientRect();
     hintWrapper.style.top = `${imageRect.top + imageRect.height / 2 - rowRect.top}px`;
   }
+  function alignAudioHintToPlayer() {
+    const hintWrapper = hint.parentElement;
+    const mediaSwipeRow = hint.closest(".message__media-swipe-row");
+    const bubbleRow = hint.closest(".message__bubble-row");
+    const isOverlay = Boolean(hint.closest(".chat-message-list--overlay"));
+    const anchorRow = mediaSwipeRow || (!isOverlay ? bubbleRow : null);
+    if (!anchorRow || !hintWrapper) return;
+    if (mediaSwipeRow?.querySelector(".message__media-strip")) return;
+
+    const audioPlayer = anchorRow.querySelector(".message__audio-player");
+    if (!audioPlayer) return;
+
+    // El reproductor puede ser más bajo que su fila por el espacio del mensaje;
+    // se centra la flecha sobre el audio visible, no sobre toda la fila.
+    const rowRect = anchorRow.getBoundingClientRect();
+    const audioRect = audioPlayer.getBoundingClientRect();
+    const audioCenterY = audioRect.top + audioRect.height / 2;
+    const computedStyle = hintWrapper.ownerDocument.defaultView.getComputedStyle(hintWrapper);
+    if (computedStyle.position === "absolute") {
+      hintWrapper.style.top = `${audioCenterY - rowRect.top}px`;
+      return;
+    }
+
+    const wrapperRect = hintWrapper.getBoundingClientRect();
+    const wrapperCenterY = wrapperRect.top + wrapperRect.height / 2;
+    const currentTop = Number.parseFloat(computedStyle.top) || 0;
+    hintWrapper.style.top = `${currentTop + audioCenterY - wrapperCenterY}px`;
+  }
   function alignEmojiHintToText() {
     if (!emojiText) return;
     const hintWrapper = hint.parentElement;
@@ -80,13 +108,14 @@ export function createSwipeReply(
     const wrapperRect = hintWrapper.getBoundingClientRect();
     const textCenterY = textRect.top + textRect.height / 2;
     const wrapperCenterY = wrapperRect.top + wrapperRect.height / 2;
-    if (getComputedStyle(hintWrapper).position === "absolute") {
+    const computedStyle = hintWrapper.ownerDocument.defaultView.getComputedStyle(hintWrapper);
+    if (computedStyle.position === "absolute") {
       const rowRect = bubbleRow.getBoundingClientRect();
       hintWrapper.style.top = `${textCenterY - rowRect.top}px`;
       return;
     }
 
-    const currentTop = Number.parseFloat(getComputedStyle(hintWrapper).top) || 0;
+    const currentTop = Number.parseFloat(computedStyle.top) || 0;
     hintWrapper.style.top = `${currentTop + textCenterY - wrapperCenterY}px`;
   }
   function queueRender() {
@@ -176,6 +205,7 @@ export function createSwipeReply(
   function beginSwipe(event) {
     cancelAnimation();
     alignMediaHintToImage();
+    alignAudioHintToPlayer();
     alignEmojiHintToText();
     if (contentText) {
       const bubbleRect = bubble.getBoundingClientRect();
@@ -195,7 +225,6 @@ export function createSwipeReply(
     pointerId = event.pointerId;
     tracking = true;
     directionLocked = false;
-    messageItem?.classList.add("message--reply-gesture-active");
     startX = event.clientX;
     startY = event.clientY;
     currentDx = currentDy = offset = progress = 0;
@@ -229,6 +258,7 @@ export function createSwipeReply(
       if (absDy > absDx + V_BIAS) { cancelSwipe(offset > 0); return; }
       if (currentDx * swipeDirection <= 0) { cancelSwipe(false); return; }
       directionLocked = true;
+      messageItem?.classList.add("message--reply-gesture-active");
       blockClick = true;
       setState("dragging");
       capturePointer();

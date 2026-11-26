@@ -1,11 +1,36 @@
-import { clearReplyTarget, getReplyTarget, setReplyTarget } from "../../chat/messages/chat-reply.js";
+import { setReplyTarget } from "../../chat/messages/chat-reply.js";
+import { registerReplyPreviewContainer } from "../../chat/messages/chat-reply-preview.js";
+import {
+  createMiniMessageMenu,
+  getActiveMessageMenuElement,
+  hideMessageMenu,
+} from "../../chat/messages/message-menu.js";
 import { wireMessageInteractions } from "../../chat/messages/chat-message-interactions.js";
+import { handleMessageMenuAction } from "../../chat/composer/chat-composer-events.js";
 import { setMiniSystemGroupVisibility, animateMiniSystemGroupTransition } from "./mini-player-chat-groups.js";
-import { dom } from "../../../core/dom.js";
+import { openMiniMessageReactionPicker } from "./mini-player-chat-emoji.js";
+import { state } from "../../../core/state.js";
+
+const miniReplyPreviewRegistrations = new WeakMap();
 
 export function wireMiniMessageReplies(sourceMessages, mirrorMessages, surfaceElement) {
   const mirrorInput = surfaceElement.querySelector("#overlayMessageInput, [data-proxy-for=\"overlayMessageInput\"]");
   if (!mirrorInput) return;
+  const mirrorPreview = surfaceElement.querySelector("#overlayReplyPreview, [data-proxy-for=\"overlayReplyPreview\"]");
+  const currentRegistration = miniReplyPreviewRegistrations.get(surfaceElement);
+  if (mirrorPreview && currentRegistration?.container !== mirrorPreview) {
+    currentRegistration?.unregister();
+    miniReplyPreviewRegistrations.set(surfaceElement, {
+      container: mirrorPreview,
+      unregister: registerReplyPreviewContainer(
+        "mini",
+        mirrorPreview,
+        mirrorMessages,
+        (replyTarget) => scrollMiniMirrorToMessage(replyTarget.id, mirrorMessages),
+      ),
+    });
+  }
+  wireMiniMessageMenu(createMiniMessageMenu(surfaceElement.ownerDocument), mirrorMessages);
 
   mirrorMessages.querySelectorAll(".message").forEach((mirrorItem) => {
     if (mirrorItem.classList.contains('message--system-group-member') && mirrorItem.dataset.groupClickWired !== "true") {
@@ -30,10 +55,7 @@ export function wireMiniMessageReplies(sourceMessages, mirrorMessages, surfaceEl
     if (!message || !bubble || !hint || !row || mirrorItem.dataset.replyWired === "true") return;
     mirrorItem.dataset.replyWired = "true";
     wireMessageInteractions(bubble, message, hint, {
-      setReplyTarget: (replyMessage, replyInput) => {
-        setReplyTarget(replyMessage, replyInput);
-        syncMiniReplyPreview(sourceMessages, mirrorMessages, surfaceElement);
-      },
+      setReplyTarget,
       replyInput: mirrorInput,
       companions: isMediaOnly
         ? [mirrorItem.querySelector('.message__meta'), mirrorItem.querySelector('.message__time-anchor')].filter(Boolean)
@@ -45,24 +67,60 @@ export function wireMiniMessageReplies(sourceMessages, mirrorMessages, surfaceEl
   });
 }
 
-function syncMiniReplyPreview(sourceMessages, mirrorMessages, surfaceElement) {
-  const sourcePreview = sourceMessages.closest(".player-chat")?.querySelector("#overlayReplyPreview")
-    || dom.overlayReplyPreview;
-  const mirrorPreview = surfaceElement.querySelector("#overlayReplyPreview, [data-proxy-for=\"overlayReplyPreview\"]");
-  if (!sourcePreview || !mirrorPreview) return;
-  mirrorPreview.className = sourcePreview.className;
-  mirrorPreview.innerHTML = sourcePreview.innerHTML;
-  mirrorPreview.hidden = sourcePreview.hidden;
-  mirrorPreview.querySelector('.reply-preview__close')?.addEventListener("click", () => {
-    clearReplyTarget("overlay");
-    mirrorPreview.hidden = true;
-  }, { once: true });
-  mirrorPreview.querySelector('.reply-preview__text')?.addEventListener("click", (event) => {
+export function unwireMiniMessageReplies(surfaceElement) {
+  miniReplyPreviewRegistrations.get(surfaceElement)?.unregister();
+  miniReplyPreviewRegistrations.delete(surfaceElement);
+  const menu = surfaceElement.ownerDocument.querySelector("[data-mini-player-message-menu=\"true\"]");
+  if (!menu) return;
+  if (getActiveMessageMenuElement() === menu) hideMessageMenu();
+  menu._miniMessageMenuController?.abort();
+  menu.remove();
+}
+
+function wireMiniMessageMenu(menu, mirrorMessages) {
+  if (menu.dataset.miniMessageMenuWired === "true") return;
+  menu.dataset.miniMessageMenuWired = "true";
+  menu.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    if (getActiveMessageMenuElement() === menu) hideMessageMenu();
+  });
+  menu.addEventListener("click", (event) => {
+    const action = event.target.closest?.("button")?.dataset.action;
+    if (!action || !state.chat.menuMessage) return;
     event.preventDefault();
     event.stopPropagation();
-    const messageId = getReplyTarget("overlay")?.id;
-    if (messageId) scrollMiniMirrorToMessage(messageId, mirrorMessages);
+    if (action === "react") {
+      const messageId = String(state.chat.menuMessage.id || "");
+      const mirrorItem = [...mirrorMessages.querySelectorAll(".message")]
+        .find((item) => item.dataset.messageId === messageId);
+      hideMessageMenu();
+      if (mirrorItem) openMiniMessageReactionPicker(mirrorItem);
+      return;
+    }
+    handleMessageMenuAction(action);
   });
+
+  const targetDocument = menu.ownerDocument;
+  const controller = new targetDocument.defaultView.AbortController();
+  menu._miniMessageMenuController = controller;
+  targetDocument.addEventListener("pointerdown", (event) => {
+    if (
+      getActiveMessageMenuElement() !== menu
+      || menu.hidden
+      || menu.contains(event.target)
+      || event.button === 2
+    ) return;
+    hideMessageMenu();
+  }, { capture: true, signal: controller.signal });
+  targetDocument.addEventListener("click", (event) => {
+    if (
+      getActiveMessageMenuElement() !== menu
+      || menu.hidden
+      || Date.now() - state.chat.messageMenuOpenedAt < 220
+      || menu.contains(event.target)
+    ) return;
+    hideMessageMenu();
+  }, { signal: controller.signal });
 }
 
 function scrollMiniMirrorToMessage(messageId, container) {

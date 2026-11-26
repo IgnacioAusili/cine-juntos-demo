@@ -1,5 +1,6 @@
 import { dom } from "../../../core/dom.js";
 import { getVideoMutedForControls, getVideoVolumeForControls, setVideoMutedFromControls, setVideoVolumeFromControls } from "../media/chat-audio-ducking.js";
+import { processComposerInput } from "../../chat/composer/chat-composer-events.js";
 import {
   animateMiniSystemGroupTransition,
   captureMiniEmojiSelection,
@@ -95,7 +96,14 @@ export function wireMiniPlayerMirrorInteractions({ source, element, sync, syncSt
       return;
     }
     const target = mappedTarget;
-    if (!target || target.disabled) {
+    const isMiniChatSubmit = Boolean(
+      target && source === dom.playerChat && isOverlayMessageSubmit(source, target),
+    );
+    const localSubmitControl = event.target.closest?.("[data-proxy-index], [data-proxy-for]");
+    const isDisabled = isMiniChatSubmit
+      ? (localSubmitControl?.disabled ?? target?.disabled)
+      : target?.disabled;
+    if (!target || isDisabled) {
       traceMiniPlayer("mirror-click-ignored", {
         reason: !target ? "source-control-not-found" : "source-control-disabled",
         source: source.id || source.className,
@@ -149,22 +157,41 @@ export function wireMiniPlayerMirrorInteractions({ source, element, sync, syncSt
     submitMirrorChat(source, element);
   });
 
+  element.addEventListener("keydown", (event) => {
+    if (source !== dom.playerChat || event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+    const target = getSourceControl(source, event.target);
+    if (!isOverlayMessageInput(source, target)) return;
+    event.preventDefault();
+    submitMirrorChat(source, element);
+  });
+
   ["input", "change"].forEach((eventName) => {
     element.addEventListener(eventName, (event) => {
       const target = getSourceControl(source, event.target);
       if (!target) return;
+      if (isOverlayMessageInput(source, target)) {
+        traceMiniPlayer("mini-chat-draft-local", {
+          event: eventName,
+          valueLength: String(event.target.value || "").length,
+        });
+        if (eventName === "input") {
+          processComposerInput(event.target, {
+            isOverlay: true,
+            messagesContainer: element.querySelector('.chat-message-list.chat-message-list--overlay'),
+            counter: element.querySelector("#overlayCharCounter, [data-proxy-for=\"overlayCharCounter\"]"),
+            form: event.target.closest(".message-form.message-form--overlay"),
+            sendButton: element.querySelector("#overlayMessageSend, [data-proxy-for=\"overlayMessageSend\"]"),
+            syncPinnedScroll: false,
+          });
+        }
+        return;
+      }
       traceMiniPlayer("mirror-value-forward", {
         event: eventName,
         source: source.id || source.className,
         controlId: target.id || target.tagName,
-        valueLength: isOverlayMessageInput(source, target) ? String(event.target.value || "").length : null,
         value: target.type === "range" ? event.target.value : undefined,
       });
-      if (isOverlayMessageInput(source, target)) {
-        target.value = event.target.value;
-        target.dispatchEvent(new Event(eventName, { bubbles: true }));
-        return;
-      }
       target.value = event.target.value;
       target.dispatchEvent(new Event(eventName, { bubbles: true }));
       if (eventName === "change") {

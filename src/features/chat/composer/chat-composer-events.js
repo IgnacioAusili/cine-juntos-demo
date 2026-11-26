@@ -3,8 +3,8 @@ import { isMobileKeyboardDiagnosticsEnabled } from "../../../core/debug-mode.js"
 import { getDisplayName, logEvent, state } from "../../../core/state.js";
 import { autoResizeMessageInput, handlePasteEvent, hideEmojiPicker, normalizeEmojiShortcodesInput, repositionEmojiPicker, submitMessageFrom, toggleEmojiPicker, updateCharCounter, wireComposerScrollbar } from "./chat-input.js";
 import { setReplyTarget } from "../messages/chat-reply.js";
-import { openMessageReactionPicker } from "../messages/chat-reactions.js";
-import { copyMessageText, getCurrentMessageMenuQuoteSelection, hideMessageMenu, openMessageMenuAudioAction, openMessageMenuImage, openMessageMenuImageAction, openMessageMenuLink, selectMessageText } from "../messages/message-menu.js";
+import { openMessageReactionPicker, pinMessageReactionHoverAtPointer, releasePinnedMessageReactionHover } from "../messages/chat-reactions.js";
+import { copyMessageText, getActiveMessageMenuElement, getCurrentMessageMenuQuoteSelection, hideMessageMenu, openMessageMenuAudioAction, openMessageMenuImage, openMessageMenuImageAction, openMessageMenuLink, selectMessageText } from "../messages/message-menu.js";
 import { focusChatInput } from "./chat-input-focus.js";
 import { isMobileChatLayout } from "../chat-event-helpers.js";
 import { wireChatFormatMenu } from "./chat-format-menu.js";
@@ -12,6 +12,65 @@ import { deleteRichEditorBackward, deleteRichEditorForward, getRichEditorSelecti
 import { wireChatLinkConfirmation } from "../messages/chat-link-confirmation.js";
 import { wireChatComposerDropTargets } from "./chat-composer-drag-drop.js";
 import { getParticipantAccent } from "../messages/chat-participant-color.js";
+
+export function handleMessageMenuAction(action) {
+  const message = state.chat.menuMessage;
+  if (!action || !message) return;
+
+  if (action === "react") {
+    const replyInput = state.chat.menuReplyInput;
+    hideMessageMenu();
+    window.requestAnimationFrame(() => openMessageReactionPicker(message, replyInput));
+    return;
+  }
+  if (action === "copy") copyMessageText(message);
+  if (action === "select-all") {
+    selectMessageText(message, state.chat.menuReplyInput);
+    hideMessageMenu();
+    return;
+  }
+  if (action === "reply") setReplyTarget(message, state.chat.menuReplyInput);
+  if (action === "quote-selection") {
+    setReplyTarget(
+      message,
+      state.chat.menuReplyInput,
+      getCurrentMessageMenuQuoteSelection(),
+    );
+  }
+  if (action === "open-link") {
+    openMessageMenuLink();
+    return;
+  }
+  if (action === "open-image") {
+    openMessageMenuImage();
+    return;
+  }
+  if (["download-image", "expand-image"].includes(action)) {
+    openMessageMenuImageAction(action);
+    return;
+  }
+  if (["download-audio", "open-audio", "expand-audio"].includes(action)) {
+    openMessageMenuAudioAction(action);
+    return;
+  }
+  hideMessageMenu();
+}
+
+export function processComposerInput(input, {
+  isOverlay = input === dom.overlayMessageInput,
+  messagesContainer = isOverlay ? dom.overlayMessages : dom.messages,
+  counter,
+  form,
+  sendButton,
+  syncPinnedScroll = true,
+} = {}) {
+  normalizeRichEditorMarkup(input);
+  normalizeRichEditorAutolinks(input);
+  normalizeRichEditorTimecodes(input);
+  normalizeEmojiShortcodesInput(input);
+  autoResizeMessageInput(input, { isOverlay, messagesContainer, syncPinnedScroll });
+  updateCharCounter(input, isOverlay, { counter, form, sendButton });
+}
 
 export function wireChatComposerEvents() {
   installRichEditor(dom.messageInput);
@@ -72,6 +131,7 @@ window.addEventListener("resize", repositionEmojiPicker, { passive: true });
 window.visualViewport?.addEventListener("resize", repositionEmojiPicker, {
   passive: true,
 });
+document.addEventListener("pointermove", releasePinnedMessageReactionHover, { passive: true });
 
 document.addEventListener(
   "pointerdown",
@@ -80,6 +140,7 @@ document.addEventListener(
     if (dom.emojiPopover.contains(event.target)) return;
     if (event.target.closest('.icon-button--emoji-trigger')) return;
 
+    pinMessageReactionHoverAtPointer(event);
     const activeEmojiInput = state.ui.activeEmojiInput;
     hideEmojiPicker();
     if (activeEmojiInput && !isMobileChatLayout()) {
@@ -105,14 +166,16 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.addEventListener("pointerdown", (event) => {
-  if (dom.messageMenu.hidden || dom.messageMenu.contains(event.target) || event.button === 2) return;
+  const messageMenu = getActiveMessageMenuElement();
+  if (!messageMenu || messageMenu.hidden || messageMenu.contains(event.target) || event.button === 2) return;
   hideMessageMenu();
 }, true);
 
 document.addEventListener("click", (event) => {
-  if (dom.messageMenu.hidden) return;
+  const messageMenu = getActiveMessageMenuElement();
+  if (!messageMenu || messageMenu.hidden) return;
   if (Date.now() - state.chat.messageMenuOpenedAt < 220) return;
-  if (dom.messageMenu.contains(event.target)) return;
+  if (messageMenu.contains(event.target)) return;
   hideMessageMenu();
 });
 
@@ -122,43 +185,8 @@ dom.messageMenu.addEventListener("click", (event) => {
   if (action === "react") {
     event.preventDefault();
     event.stopPropagation();
-    const message = state.chat.menuMessage;
-    const replyInput = state.chat.menuReplyInput;
-    hideMessageMenu();
-    window.requestAnimationFrame(() => openMessageReactionPicker(message, replyInput));
-    return;
   }
-  if (action === "copy") copyMessageText(state.chat.menuMessage);
-  if (action === "select-all") {
-    selectMessageText(state.chat.menuMessage, state.chat.menuReplyInput);
-    hideMessageMenu();
-    return;
-  }
-  if (action === "reply") setReplyTarget(state.chat.menuMessage, state.chat.menuReplyInput);
-  if (action === "quote-selection") {
-    setReplyTarget(
-      state.chat.menuMessage,
-      state.chat.menuReplyInput,
-      getCurrentMessageMenuQuoteSelection(),
-    );
-  }
-  if (action === "open-link") {
-    openMessageMenuLink();
-    return;
-  }
-  if (action === "open-image") {
-    openMessageMenuImage();
-    return;
-  }
-  if (["download-image", "expand-image"].includes(action)) {
-    openMessageMenuImageAction(action);
-    return;
-  }
-  if (["download-audio", "open-audio", "expand-audio"].includes(action)) {
-    openMessageMenuAudioAction(action);
-    return;
-  }
-  hideMessageMenu();
+  handleMessageMenuAction(action);
 });
 
 dom.messageForm.addEventListener("submit", (event) => {
@@ -171,19 +199,16 @@ dom.messageForm.addEventListener("submit", (event) => {
 
 dom.overlayMessageForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  submitMessageFrom(dom.overlayMessageInput);
+  submitMessageFrom(dom.overlayMessageInput, {
+    replyScopeOverride: event.currentTarget.dataset.replyScopeOverride || null,
+  });
 });
 
 [dom.messageInput, dom.overlayMessageInput].forEach((input) => {
   const isOverlay = input === dom.overlayMessageInput;
   wireComposerScrollbar(input);
   input.addEventListener("input", () => {
-    normalizeRichEditorMarkup(input);
-    normalizeRichEditorAutolinks(input);
-    normalizeRichEditorTimecodes(input);
-    normalizeEmojiShortcodesInput(input);
-    autoResizeMessageInput(input);
-    updateCharCounter(input, isOverlay);
+    processComposerInput(input, { isOverlay });
   });
   input.addEventListener("paste", () =>
     window.setTimeout(() => {

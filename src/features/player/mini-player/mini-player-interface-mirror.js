@@ -4,9 +4,11 @@ import {
   getMirrorChatDraft,
   normalizeMiniSystemGroupState,
   restoreMirrorChatDraft,
+  resetMiniReplyGesturePresentation,
   syncMiniChatAutoExpand,
   syncMirroredChatMessages,
   toggleMiniChatOverlay,
+  unwireMiniMessageReplies,
   wireMiniMessageReplies,
   wireMirrorChatScrollbar,
 } from "./mini-player-chat-mirror.js";
@@ -22,6 +24,61 @@ import {
   syncMirrorComposerState,
 } from "./mini-player-interface-mirror-sync.js";
 
+const REPLY_GESTURE_CLASSES = new Set([
+  "message--reply-gesture-active",
+  "message--swipe-dragging",
+  "message--swipe-settling",
+  "message--swipe-ready",
+  "message--swipe-confirmed",
+]);
+const REPLY_GESTURE_STYLE_PROPERTIES = new Set([
+  "opacity",
+  "top",
+  "transform",
+  "transition",
+]);
+
+function getMutationTargetElement(target) {
+  return target?.nodeType === 1 ? target : target?.parentElement;
+}
+
+function hasOnlyReplyGestureClassChanges(record) {
+  const previousClasses = new Set(String(record.oldValue || "").split(/\s+/).filter(Boolean));
+  const currentClasses = new Set(record.target.classList);
+  const changedClasses = [...new Set([...previousClasses, ...currentClasses])]
+    .filter((className) => previousClasses.has(className) !== currentClasses.has(className));
+  return changedClasses.length > 0
+    && changedClasses.every((className) => REPLY_GESTURE_CLASSES.has(className));
+}
+
+function hasOnlyReplyGestureStyleChanges(record) {
+  const previousStyle = record.target.ownerDocument.createElement("span").style;
+  previousStyle.cssText = record.oldValue || "";
+  const currentStyle = record.target.style;
+  const properties = new Set();
+  for (let index = 0; index < previousStyle.length; index += 1) properties.add(previousStyle.item(index));
+  for (let index = 0; index < currentStyle.length; index += 1) properties.add(currentStyle.item(index));
+  const changedProperties = [...properties].filter((property) => (
+    previousStyle.getPropertyValue(property) !== currentStyle.getPropertyValue(property)
+    || previousStyle.getPropertyPriority(property) !== currentStyle.getPropertyPriority(property)
+  ));
+  return changedProperties.length > 0
+    && changedProperties.every((property) => REPLY_GESTURE_STYLE_PROPERTIES.has(property));
+}
+
+function shouldSyncChatMessageMutation(record) {
+  const target = getMutationTargetElement(record.target);
+  if (!target?.closest?.(".chat-message-list--overlay")) return false;
+  if (record.type !== "attributes") return true;
+
+  const message = target.closest(".message");
+  if (!message) return true;
+  if (record.attributeName === "data-reply-swipe-state") return false;
+  if (record.attributeName === "class") return !hasOnlyReplyGestureClassChanges(record);
+  if (record.attributeName === "style") return !hasOnlyReplyGestureStyleChanges(record);
+  return true;
+}
+
 export function createInteractiveMirror(source, targetDocument) {
   const keepIds = targetDocument !== source.ownerDocument;
   const element = targetDocument.importNode(source, true);
@@ -31,7 +88,7 @@ export function createInteractiveMirror(source, targetDocument) {
 
   const observer = new MutationObserver((records) => {
     if (source === dom.playerChat) {
-      if (records.some((record) => record.target.closest?.('.chat-message-list.chat-message-list--overlay'))) {
+      if (records.some(shouldSyncChatMessageMutation)) {
         syncMirroredChatMessages(source, element);
       } else if (records.some((record) => record.target.closest?.('.message-form.message-form--overlay'))) {
         syncMirrorComposerState(source, element);
@@ -60,6 +117,9 @@ export function createInteractiveMirror(source, targetDocument) {
     if (source === dom.playerChat && !initialMiniSystemStateNormalized) {
       normalizeMiniSystemGroupState(element);
       initialMiniSystemStateNormalized = true;
+    }
+    if (source === dom.playerChat) {
+      resetMiniReplyGesturePresentation(element.querySelector('.chat-message-list.chat-message-list--overlay'));
     }
     markProxyControls(element, keepIds);
     copyControlState(source, element);
@@ -110,6 +170,7 @@ export function createInteractiveMirror(source, targetDocument) {
     subtree: true,
     childList: true,
     attributes: true,
+    attributeOldValue: true,
     characterData: true,
   });
   sync();
@@ -121,6 +182,7 @@ export function createInteractiveMirror(source, targetDocument) {
     syncState,
     restore() {
       observer.disconnect();
+      if (source === dom.playerChat) unwireMiniMessageReplies(element);
       removeTouchVolumeHovers.forEach((removeTouchHover) => removeTouchHover());
       removeInteractions();
       element.remove();

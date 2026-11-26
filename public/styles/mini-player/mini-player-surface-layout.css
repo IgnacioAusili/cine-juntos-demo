@@ -16,7 +16,6 @@
   --mini-player-scroll-controls-padding: 6px 8px 8px;
   --mini-player-scroll-controls-block-size: 36px;
   --mini-player-scroll-control-size: 30px;
-  --mini-player-exit-button-inline-offset: -7px;
   --mini-player-controls-hidden-offset: 6px;
   --mini-player-chat-toggle-size: 32px;
   --mini-player-chat-toggle-top-offset: 4px;
@@ -27,11 +26,6 @@
   --mini-player-progress-time-min-inline-size: 28px;
   --mini-player-progress-time-font-size: 0.64rem;
   --mini-player-compact-control-size: 28px;
-  --mini-player-exit-icon-size: 12px;
-  --mini-player-line-exit-button-size: 34px;
-  --mini-player-line-exit-icon-size: 22px;
-  --mini-player-line-exit-icon-stroke-width: 2.45;
-  --mini-player-exit-hover-color: #ff6464;
   --mini-player-return-hint-inline-inset: 16px;
   --mini-player-inline-mobile-position-inset: 8px;
   --mini-player-inline-mobile-size-inset: 16px;
@@ -42,10 +36,23 @@
   --mini-player-scroll-mobile-width-inset: 24px;
   --mini-player-chat-message-list-padding-right: 6px;
   --mini-player-chat-message-list-padding-left: 18px;
-  --mini-player-system-group-toggle-inline-offset: -4px;
+  --mini-player-chat-guest-message-inline-shift: -10px;
+  --mini-player-chat-single-image-max-inline-size: 148px;
+  --mini-player-chat-single-image-max-block-size: 104px;
+  --mini-player-composer-emoji-trigger-color: var(--white-alpha-68);
+  --mini-player-system-group-toggle-inline-offset: -10px;
   --mini-player-system-group-toggle-inline-size: 22px;
   --mini-player-system-group-toggle-block-size: 16px;
   --mini-player-scroll-enter-offset: 12px;
+}
+
+.player-frame {
+  --mini-player-exit-button-inline-offset: -7px;
+  --mini-player-exit-icon-size: 12px;
+  --mini-player-line-exit-button-size: 34px;
+  --mini-player-line-exit-icon-size: 22px;
+  --mini-player-line-exit-icon-stroke-width: 2.45;
+  --mini-player-exit-hover-color: #ff6464;
 }
 
 .mini-player-surface .player-chat {
@@ -65,28 +72,41 @@
   --mini-player-compact-chat-width-inset: 52px;
   --mini-player-compact-chat-max-block-inset: 16px;
   --chat-composer-reserve: 62px;
-  --mini-player-composer-height: 32px;
-  --mini-player-composer-input-height: 30px;
-  --mini-player-composer-control-size: 24px;
-  --mini-player-composer-panel-padding: 0 6px 6px;
+  --mini-player-composer-height: 30px;
+  --mini-player-composer-input-height: 26px;
+  --mini-player-composer-control-size: 28px;
+  --mini-player-composer-panel-padding: 0 8px 8px;
   --mini-player-composer-radius: 18px;
   --mini-player-composer-expanded-radius: 17px;
   --mini-player-composer-input-padding-inline: 6px;
-  --mini-player-composer-input-padding-block: 7px;
-  --mini-player-composer-line-height: 16px;
-  --mini-player-composer-edge-padding: 4px;
-  --mini-player-composer-rich-editor-min-height: 27px;
+  --mini-player-composer-input-padding-block: 3px;
+  --mini-player-composer-line-height: 20px;
+  --mini-player-composer-rich-editor-min-height: 26px;
   --mini-player-composer-rich-editor-max-height: 48px;
-  --mini-player-composer-rich-editor-font-size: 0.68rem;
-  --mini-player-composer-rich-editor-line-height: 1.2;
+  --mini-player-composer-rich-editor-font-size: 0.84rem;
+  --mini-player-composer-rich-editor-line-height: 20px;
+  --mini-player-composer-send-inline-end: 6px;
 }
 
 .mini-player-surface--scroll {
   --mini-player-surface-layer: 80;
 }
 
-.mini-player-surface .message-form.message-form--overlay .message-form__input-wrapper .icon-button--emoji-trigger {
-  --mini-player-composer-emoji-trigger-color: var(--white-alpha-68);
+.mini-player-surface .message--media-only .message__media-strip--standalone:has(> .message__media-link:only-child) {
+  width: fit-content;
+  max-width: var(--mini-player-chat-single-image-max-inline-size);
+}
+
+.mini-player-surface .message--media-only .message__media-strip--standalone > .message__media-link:only-child {
+  width: fit-content;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.mini-player-surface .message--media-only .message__media-link:only-child .message__media {
+  width: auto;
+  max-width: 100%;
+  max-height: var(--mini-player-chat-single-image-max-block-size);
 }
 
 .mini-player-surface {
@@ -227,8 +247,12 @@
 
 .mini-player-surface .chat-message-list.chat-message-list--overlay {
   padding-right: var(--mini-player-chat-message-list-padding-right);
-  padding-bottom: var(--chat-composer-reserve);
+  padding-bottom: calc(var(--chat-composer-reserve) + var(--mini-player-chat-message-bottom-gap));
   padding-left: var(--mini-player-chat-message-list-padding-left);
+}
+
+.mini-player-surface #overlayMessages .message:not(.message--mine):not(.message--system) {
+  translate: var(--mini-player-chat-guest-message-inline-shift) 0;
 }
 
 /* El selector de grupos del overlay principal sale hacia afuera para no
@@ -252,7 +276,7 @@
   box-sizing: border-box;
   align-items: center;
   border-radius: var(--mini-player-composer-radius);
-  padding: 0 var(--mini-player-composer-edge-padding);
+  padding: 0 0 0 var(--chat-composer-surface-inline-padding);
 }
 
 .mini-player-surface.player-frame .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {
@@ -271,7 +295,8 @@
 }
 
 .mini-player-surface.player-frame .message-form.message-form--overlay .message-form__input-wrapper .message-form__actions {
-  height: var(--mini-player-composer-input-height);
+  height: var(--mini-player-composer-control-size);
+  margin-inline-end: var(--mini-player-composer-send-inline-end);
 }
 
 .mini-player-surface.player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button,
@@ -295,12 +320,14 @@
 }
 
 .mini-player-surface.player-frame .message-form.message-form--overlay .message-form__input-wrapper .icon-button--send {
-  color: var(--accent-2);
+  color: var(--overlay-composer-send-color);
+  opacity: var(--overlay-composer-send-opacity);
+  border-radius: var(--overlay-composer-send-radius);
 }
 
 .mini-player-surface.player-frame .message-form.message-form--overlay .message-form__input-wrapper:not([data-expanded="true"]) .message-form__textarea-shell {
   align-self: center;
-  height: var(--mini-player-composer-input-height);
+  height: var(--mini-player-composer-control-size);
 }
 
 .mini-player-surface.player-frame .message-form.message-form--overlay .message-form__input-wrapper:not([data-expanded="true"]) .message-form__rich-editor {

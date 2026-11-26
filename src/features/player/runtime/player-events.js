@@ -17,7 +17,50 @@ import {
   setVideoVolumeFromControls,
 } from "../media/chat-audio-ducking.js";
 
+const SEEK_KEYBOARD_STEP_SECONDS = 0.1;
+const SEEK_KEYBOARD_ARROW_DIRECTIONS = Object.freeze({
+  ArrowLeft: -1,
+  ArrowDown: -1,
+  ArrowRight: 1,
+  ArrowUp: 1,
+});
+const seekInputsChangedByKeyboard = new WeakSet();
+
+function getSeekInputFromKeyboardEvent(event) {
+  const target = event.target;
+  return target?.matches?.(".player-progress-group__seek-input[type='range']") ? target : null;
+}
+
+function handleSeekKeyboardStep(event) {
+  const direction = SEEK_KEYBOARD_ARROW_DIRECTIONS[event.key];
+  const input = getSeekInputFromKeyboardEvent(event);
+  if (!input || !direction || event.altKey || event.ctrlKey || event.metaKey) return;
+
+  event.preventDefault();
+  const current = Number(input.value);
+  const max = Number(input.max);
+  if (!Number.isFinite(current) || !Number.isFinite(max)) return;
+
+  const steppedValue = Number((current + (direction * SEEK_KEYBOARD_STEP_SECONDS)).toFixed(10));
+  const nextValue = Math.max(0, Math.min(max, steppedValue));
+  if (nextValue === current) return;
+
+  input.value = String(nextValue);
+  seekInputsChangedByKeyboard.add(input);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function handleSeekKeyboardCommit(event) {
+  const input = getSeekInputFromKeyboardEvent(event);
+  if (!input || !SEEK_KEYBOARD_ARROW_DIRECTIONS[event.key] || !seekInputsChangedByKeyboard.has(input)) return;
+
+  seekInputsChangedByKeyboard.delete(input);
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
 export function wirePlayerCoreEvents() {
+  document.addEventListener("keydown", handleSeekKeyboardStep, true);
+  document.addEventListener("keyup", handleSeekKeyboardCommit, true);
   configurePlayerMedia({ syncPlayerControls });
   wireVideoContextMenu({
     loadVideo: (source) => handleManualLoadRequest(source),
