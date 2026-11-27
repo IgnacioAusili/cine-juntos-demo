@@ -25,10 +25,10 @@ export function sendVideoEventMessage(action, currentState) {
     system: true,
     createdAt: getTransportNow(),
   };
-  if (action === "video-ready") {
+  if (action === "video-ready" || action === "video-removed") {
     message.videoEvent = {
       action,
-      isReload: Boolean(currentState.isReload),
+      ...(action === "video-ready" && { isReload: Boolean(currentState.isReload) }),
     };
   }
   if (typeof currentState.animateSystemGroups === "boolean") {
@@ -70,9 +70,7 @@ function describeVideoEvent(action, currentState) {
     return `${name} ingresó un video`;
   }
   if (action === "video-removed") {
-    return currentState.from === state.session.clientId
-      ? "Quitaste el video"
-      : `${name} ha quitado el video`;
+    return `${name} quitó el video`;
   }
   if (action === "video-ready") {
     return currentState.isReload

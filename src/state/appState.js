@@ -170,7 +170,7 @@ export function applyInitialDefaults() {
   if (dom.lobbyNameInput) dom.lobbyNameInput.value = name;
   if (dom.roomInput) dom.roomInput.value = localStorage.getItem(LAST_ROOM_KEY) || "";
   dom.videoUrlInput.value = getPreferredVideoUrlInput();
-  dom.videoUrlInput.addEventListener("input", persistVideoUrlInput);
+  dom.videoUrlInput.addEventListener("input", () => persistVideoUrlInput());
 }
 
 export function getPreferredVideoUrlInput() {

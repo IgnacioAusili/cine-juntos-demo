@@ -3,6 +3,11 @@ const EMOJI_GLYPH_PATTERN = /[\p{Extended_Pictographic}\p{Emoji_Presentation}]/u
 
 export function getSystemMessageText(message, isMine) {
   const videoEvent = message.videoEvent;
+  if (videoEvent?.action === "video-removed") {
+    if (isMine) return "Quitaste el video";
+    const name = String(message.name || "Invitado").trim();
+    return `${name} quitó el video`;
+  }
   if (videoEvent?.action === "video-ready") {
     if (isMine) {
       return videoEvent.isReload
