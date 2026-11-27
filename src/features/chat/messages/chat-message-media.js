@@ -53,6 +53,79 @@ export function getStandaloneLinkUrl(text) {
   }
 }
 
+export function applyEmbeddedImageDimensions(image, imageUrl) {
+  const dimensions = getEmbeddedImageDimensions(imageUrl);
+  if (!image || !dimensions) return false;
+  image.width = dimensions.width;
+  image.height = dimensions.height;
+  return true;
+}
+
+function getEmbeddedImageDimensions(imageUrl) {
+  const match = /^data:image\/(png|gif|jpe?g);base64,([a-z\d+/=\s]+)$/i.exec(String(imageUrl || ""));
+  if (!match) return null;
+
+  const encoded = match[2].replace(/\s/g, "");
+  const sampleLength = Math.min(encoded.length, 262144);
+  let bytes;
+  try {
+    bytes = atob(encoded.slice(0, sampleLength - (sampleLength % 4)));
+  } catch {
+    return null;
+  }
+  const byteAt = (index) => bytes.charCodeAt(index);
+  const type = match[1].toLowerCase();
+
+  if (type === "png" && bytes.length >= 24) {
+    return validImageDimensions(readBigEndian32(byteAt, 16), readBigEndian32(byteAt, 20));
+  }
+  if (type === "gif" && bytes.length >= 10) {
+    return validImageDimensions(byteAt(6) | (byteAt(7) << 8), byteAt(8) | (byteAt(9) << 8));
+  }
+  if (type === "jpg" || type === "jpeg") return getJpegDimensions(bytes, byteAt);
+  return null;
+}
+
+function getJpegDimensions(bytes, byteAt) {
+  if (bytes.length < 4 || byteAt(0) !== 0xff || byteAt(1) !== 0xd8) return null;
+  const startOfFrameMarkers = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+  let offset = 2;
+
+  while (offset + 3 < bytes.length) {
+    if (byteAt(offset) !== 0xff) {
+      offset += 1;
+      continue;
+    }
+    while (offset < bytes.length && byteAt(offset) === 0xff) offset += 1;
+    const marker = byteAt(offset++);
+    if (marker === 0xd9 || marker === 0xda) break;
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+
+    const segmentLength = (byteAt(offset) << 8) | byteAt(offset + 1);
+    if (segmentLength < 2 || offset + segmentLength > bytes.length) break;
+    if (startOfFrameMarkers.has(marker) && segmentLength >= 7) {
+      const height = (byteAt(offset + 3) << 8) | byteAt(offset + 4);
+      const width = (byteAt(offset + 5) << 8) | byteAt(offset + 6);
+      return validImageDimensions(width, height);
+    }
+    offset += segmentLength;
+  }
+  return null;
+}
+
+function readBigEndian32(byteAt, offset) {
+  return byteAt(offset) * 0x1000000
+    + (byteAt(offset + 1) << 16)
+    + (byteAt(offset + 2) << 8)
+    + byteAt(offset + 3);
+}
+
+function validImageDimensions(width, height) {
+  return Number.isSafeInteger(width) && Number.isSafeInteger(height) && width > 0 && height > 0
+    ? { width, height }
+    : null;
+}
+
 function isLocalHostname(hostname) {
   const host = String(hostname || "").toLowerCase();
   if (!host || host === "localhost" || host === "0.0.0.0" || host === "::1") return true;
@@ -79,6 +152,7 @@ export function appendMessageMedia(container, images, isStandalone = false) {
 
     const imgElement = document.createElement("img");
     imgElement.className = 'message__media';
+    applyEmbeddedImageDimensions(imgElement, imageUrl);
     imgElement.src = imageUrl;
     imgElement.alt = "Imagen adjunta";
     imgElement.loading = "lazy";

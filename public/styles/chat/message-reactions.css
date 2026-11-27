@@ -271,7 +271,6 @@
     opacity: var(--reaction-visible-opacity);
     filter: blur(var(--reaction-clear-blur));
     pointer-events: auto;
-    transform: translateY(var(--reaction-picker-lower-offset));
     transition-delay: 0ms;
   }
 

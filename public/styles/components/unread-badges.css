@@ -15,17 +15,12 @@
 .player-chat__unread-badge {
   --components-unread-badges-player-chat-unread-badge-top: 4px;
   --components-unread-badges-player-chat-unread-badge-right: 4px;
-  --components-unread-badges-player-chat-unread-badge-width: 16px;
-  --components-unread-badges-player-chat-unread-badge-min-width: 14px;
-  --components-unread-badges-player-chat-unread-badge-height: 16px;
-  --components-unread-badges-player-chat-unread-badge-border-width: 1.5px;
-  --components-unread-badges-player-chat-unread-badge-font-size: 0.48rem;
+  --components-unread-badges-player-chat-unread-badge-width: 14px;
+  --components-unread-badges-player-chat-unread-badge-min-width: 12px;
+  --components-unread-badges-player-chat-unread-badge-height: 14px;
+  --components-unread-badges-player-chat-unread-badge-border-width: 1.25px;
+  --components-unread-badges-player-chat-unread-badge-font-size: 0.5rem;
   --components-unread-badges-player-chat-unread-badge-line-height: 1;
-}
-
-.player-chat__unread-count {
-  --components-unread-badges-player-chat-unread-count-top: 1px;
-  --components-unread-badges-player-chat-unread-count-left: -0.5px;
 }
 
 #playerChatToggleButton .player-chat__unread-badge {
@@ -70,12 +65,6 @@
   align-content: center;
   justify-content: center;
   text-indent: 0;
-}
-
-.player-chat__unread-count {
-  position: relative;
-  top: var(--components-unread-badges-player-chat-unread-count-top);
-  left: var(--components-unread-badges-player-chat-unread-count-left);
 }
 
 #playerChatToggleButton .player-chat__unread-badge {

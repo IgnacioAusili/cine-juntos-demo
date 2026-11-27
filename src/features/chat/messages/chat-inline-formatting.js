@@ -1,5 +1,6 @@
 import { hasInlineFormatting, parseInlineFormatting } from "../inline-formatting-markup.js";
 import { refreshTooltipForTarget } from "../../icons-tooltips.js";
+import { applyEmbeddedImageDimensions } from "./chat-message-media.js";
 
 export { hasInlineFormatting };
 
@@ -33,6 +34,7 @@ export function appendRemoteImage(container, imageUrl) {
 
   const image = document.createElement("img");
   image.className = "message__media";
+  applyEmbeddedImageDimensions(image, imageUrl);
   image.src = imageUrl;
   image.alt = "Imagen enviada";
   image.loading = "lazy";

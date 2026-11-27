@@ -7,10 +7,73 @@ import {
 const TIME_GAP_PX = 8;
 const STANDALONE_TIME_GAP_PX = 5;
 const LINE_TOLERANCE_PX = 1;
+const chatLayoutTransitionClasses = [
+  "session-view--chat-dock-switching",
+  "session-view--chat-bottom-collapse-visual",
+  "session-view--chat-bottom-expand-visual",
+  "session-view--chat-bottom-mobile-collapse-visual",
+  "session-view--chat-bottom-mobile-expand-visual",
+  "session-view--chat-bottom-mobile-curtain-active",
+  "session-view--chat-bottom-pc-collapse-visual",
+  "session-view--chat-bottom-pc-expand-visual",
+  "session-view--chat-bottom-pc-collapse-controls-transition",
+  "session-view--chat-bottom-pc-expand-controls-transition",
+  "session-view--chat-bottom-curtain-active",
+];
 
 let scheduledFrame = 0;
 const observerRecords = new WeakMap();
 const observedMediaImages = new WeakSet();
+const pendingChatMessages = new Set();
+let pendingChatAdjustment = false;
+let pendingChatAdjustmentFrame = 0;
+
+function isOverlayChatTransforming() {
+  const animations = dom.playerChat?.getAnimations?.();
+  return Boolean(animations?.some((animation) =>
+    animation.transitionProperty === "transform" && animation.playState === "running",
+  ));
+}
+
+function isExternalChatLayoutTransitioning() {
+  const view = dom.sessionView;
+  if (chatLayoutTransitionClasses.some((className) => view?.classList.contains(className))) return true;
+  return [dom.chatArea, dom.workspace].some((element) =>
+    element?.getAnimations?.().some((animation) => animation.playState === "running"),
+  );
+}
+
+function isMessageContainerTransitioning(container) {
+  if (container === dom.overlayMessages) return isOverlayChatTransforming();
+  if (container === dom.messages) return isExternalChatLayoutTransitioning();
+  return false;
+}
+
+function deferChatTimeAdjustment(message = null) {
+  if (message) pendingChatMessages.add(message);
+  else pendingChatAdjustment = true;
+  if (pendingChatAdjustmentFrame) return;
+
+  const flushWhenLayoutSettles = () => {
+    pendingChatAdjustmentFrame = 0;
+    if (isOverlayChatTransforming() || isExternalChatLayoutTransitioning()) {
+      pendingChatAdjustmentFrame = window.requestAnimationFrame(flushWhenLayoutSettles);
+      return;
+    }
+
+    const adjustAll = pendingChatAdjustment;
+    const messages = [...pendingChatMessages];
+    pendingChatAdjustment = false;
+    pendingChatMessages.clear();
+    if (adjustAll) {
+      scheduleMessageTimeAdjustment();
+      return;
+    }
+    messages.forEach((pendingMessage) => scheduleMessageTimeAdjustmentForMessage(pendingMessage));
+  };
+
+  pendingChatAdjustmentFrame = window.requestAnimationFrame(flushWhenLayoutSettles);
+}
 
 export function scheduleMessageTimeAdjustment() {
   if (scheduledFrame) return;
@@ -20,26 +83,30 @@ export function scheduleMessageTimeAdjustment() {
   });
 }
 
-export function scheduleMessageTimeAdjustmentForBubble(bubble) {
-  if (!bubble) return;
-  observeMessageTimeBubble(bubble);
-  observeMessageTimeMedia(bubble);
+export function scheduleMessageTimeAdjustmentForMessage(message) {
+  if (!message) return;
+  observeMessageTimeTarget(message);
+  observeMessageTimeMedia(message);
   window.requestAnimationFrame(() => {
-    if (!bubble.isConnected) return;
-    const container = bubble.closest('.chat-message-list, .chat-message-list.chat-message-list--overlay');
-    if (!isMessageBubbleVisible(bubble, container)) return;
-    adjustMessageTimeForBubble(bubble);
+    if (!message.isConnected) return;
+    const container = message.closest('.chat-message-list, .chat-message-list.chat-message-list--overlay');
+    if (isMessageContainerTransitioning(container)) {
+      deferChatTimeAdjustment(message);
+      return;
+    }
+    if (!isMessageTimeTargetVisible(message, container)) return;
+    adjustMessageTimeForBubble(message);
   });
 }
 
-function observeMessageTimeMedia(bubble) {
-  bubble.querySelectorAll?.('.message__media').forEach((image) => {
+function observeMessageTimeMedia(message) {
+  message.querySelectorAll?.('.message__media').forEach((image) => {
     if (observedMediaImages.has(image)) return;
     observedMediaImages.add(image);
     if (image.complete) return;
     image.addEventListener(
       'load',
-      () => scheduleMessageTimeAdjustmentForBubble(bubble),
+      () => scheduleMessageTimeAdjustmentForMessage(message),
       { once: true },
     );
   });
@@ -48,30 +115,35 @@ function observeMessageTimeMedia(bubble) {
 export function adjustMessageTimes() {
   for (const container of [dom.messages, dom.overlayMessages]) {
     const record = ensureMessageTimeObserver(container);
-    if (!record || !isMessageContainerReady(container)) continue;
+    if (!record) continue;
+    if (isMessageContainerTransitioning(container)) {
+      deferChatTimeAdjustment();
+      continue;
+    }
+    if (!isMessageContainerReady(container)) continue;
 
     if (!record.observer) {
-      container.querySelectorAll('.message__bubble').forEach((bubble) => {
-        if (isMessageBubbleVisible(bubble, container)) adjustMessageTimeForBubble(bubble);
+      container.querySelectorAll('.message').forEach((message) => {
+        if (isMessageTimeTargetVisible(message, container)) adjustMessageTimeForBubble(message);
       });
       continue;
     }
 
-    for (const bubble of record.visibleBubbles) {
-      if (bubble.isConnected) {
-        adjustMessageTimeForBubble(bubble);
+    for (const message of record.visibleMessages) {
+      if (message.isConnected) {
+        adjustMessageTimeForBubble(message);
       } else {
-        record.visibleBubbles.delete(bubble);
-        record.observer.unobserve(bubble);
+        record.visibleMessages.delete(message);
+        record.observer.unobserve(message);
       }
     }
   }
 }
 
-function observeMessageTimeBubble(bubble) {
-  const container = bubble.closest('.chat-message-list, .chat-message-list.chat-message-list--overlay');
+function observeMessageTimeTarget(message) {
+  const container = message.closest('.chat-message-list, .chat-message-list.chat-message-list--overlay');
   const record = ensureMessageTimeObserver(container);
-  record?.observer?.observe(bubble);
+  record?.observer?.observe(message);
 }
 
 function ensureMessageTimeObserver(container) {
@@ -79,7 +151,7 @@ function ensureMessageTimeObserver(container) {
   const existing = observerRecords.get(container);
   if (existing) return existing;
 
-  const record = { visibleBubbles: new Set(), observer: null };
+  const record = { visibleMessages: new Set(), observer: null };
   if (typeof IntersectionObserver !== "function") {
     observerRecords.set(container, record);
     return record;
@@ -89,17 +161,17 @@ function ensureMessageTimeObserver(container) {
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting && entry.intersectionRatio > 0) {
-          record.visibleBubbles.add(entry.target);
-          scheduleMessageTimeAdjustmentForBubble(entry.target);
+          record.visibleMessages.add(entry.target);
+          scheduleMessageTimeAdjustmentForMessage(entry.target);
         } else {
-          record.visibleBubbles.delete(entry.target);
+          record.visibleMessages.delete(entry.target);
         }
       }
     },
     { root: container, threshold: [0, 0.01] },
   );
   observerRecords.set(container, record);
-  container.querySelectorAll('.message__bubble').forEach((bubble) => record.observer.observe(bubble));
+  container.querySelectorAll('.message').forEach((message) => record.observer.observe(message));
   return record;
 }
 
@@ -109,22 +181,27 @@ function isMessageContainerReady(container) {
   return rect.width >= 32 && rect.height > 0;
 }
 
-function isMessageBubbleVisible(bubble, container) {
+function isMessageTimeTargetVisible(message, container) {
   if (!isMessageContainerReady(container)) return false;
-  const bubbleRect = bubble.getBoundingClientRect();
+  const messageRect = message.getBoundingClientRect();
   const containerRect = container.getBoundingClientRect();
   return (
-    bubbleRect.width > 0 &&
-    bubbleRect.height > 0 &&
-    bubbleRect.right > containerRect.left &&
-    bubbleRect.left < containerRect.right &&
-    bubbleRect.bottom > containerRect.top &&
-    bubbleRect.top < containerRect.bottom
+    messageRect.width > 0 &&
+    messageRect.height > 0 &&
+    messageRect.right > containerRect.left &&
+    messageRect.left < containerRect.right &&
+    messageRect.bottom > containerRect.top &&
+    messageRect.top < containerRect.bottom
   );
 }
 
 export function adjustMessageTimeForBubble(bubble) {
   if (!bubble) return;
+  const container = bubble.closest?.('.chat-message-list, .chat-message-list.chat-message-list--overlay');
+  if (isMessageContainerTransitioning(container)) {
+    deferChatTimeAdjustment(bubble);
+    return;
+  }
   const messageBubble = bubble.matches?.('.message__bubble')
     ? bubble
     : bubble.querySelector('.message__bubble');
@@ -163,9 +240,12 @@ export function adjustMessageTimeForBubble(bubble) {
 
   // Emojis y citas únicas reservan una franja debajo de su contenido para la hora.
   if (isEmojiOnly || isQuoteOnly) {
+    const layoutKey = getMessageTimeLayoutKey(messageBubble, timeAnchor, text);
+    if (timeAnchor.dataset.layoutKey === layoutKey) return;
     resetStandaloneTimeLayout(messageBubble, content, timeAnchor);
     resetMessageTimeLayout(timeAnchor);
     restoreOriginalText(text);
+    timeAnchor.dataset.layoutKey = getMessageTimeLayoutKey(messageBubble, timeAnchor, text);
     return;
   }
 
@@ -215,21 +295,22 @@ export function adjustMessageTimeForBubble(bubble) {
 }
 
 function getMessageTimeLayoutKey(bubble, timeAnchor, text) {
-  const bubbleRect = bubble.getBoundingClientRect();
-  const textRect = text?.getBoundingClientRect();
-  const mediaRect = bubble
-    .querySelector('.message__media-strip-shell, .message__media, .message__video')
-    ?.getBoundingClientRect();
-  const timeRect = timeAnchor.querySelector('.message__time')?.getBoundingClientRect();
+  // offsetWidth/Height conservan el tamaño de layout y no incluyen la escala
+  // visual del panel mientras abre o cierra.
+  const bubbleWidth = bubble.offsetWidth;
+  const media = bubble.querySelector('.message__media-strip-shell, .message__media, .message__video');
+  const textWidth = text?.offsetWidth ?? 0;
+  const textHeight = text?.offsetHeight ?? 0;
+  const timeWidth = timeAnchor.querySelector('.message__time')?.offsetWidth ?? 0;
   const style = window.getComputedStyle(bubble);
 
   return [
-    bubbleRect.width,
-    mediaRect?.width ?? 0,
-    mediaRect?.height ?? 0,
-    textRect?.width ?? 0,
-    textRect?.height ?? 0,
-    timeRect?.width ?? 0,
+    bubbleWidth,
+    media?.offsetWidth ?? 0,
+    media?.offsetHeight ?? 0,
+    textWidth,
+    textHeight,
+    timeWidth,
     style.fontSize,
     style.lineHeight,
   ].join("|");

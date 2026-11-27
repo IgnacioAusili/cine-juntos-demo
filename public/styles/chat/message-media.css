@@ -68,6 +68,7 @@
 .message__media {
   display: block;
   width: 100%;
+  height: auto;
   max-height: var(--chat-message-media-max-height);
   object-fit: contain;
   background: var(--black-alpha-18);

@@ -19,7 +19,7 @@ export function configureChatVisibilityOperations(operations) {
 }
 
 function getChatVisibilityOperations() {
-  if (!chatVisibilityOperations.setExternalChatCollapsed || !chatVisibilityOperations.scheduleMessageTimeAdjustmentAfterLayout) {
+  if (!chatVisibilityOperations.setExternalChatCollapsed) {
     throw new Error("El layout del chat debe configurar las operaciones de visibilidad antes de usarlas.");
   }
   return chatVisibilityOperations;
@@ -128,7 +128,7 @@ export function setInsideChatVisible(visible, options = {}) {
       }
     }, 220);
   }
-  getChatVisibilityOperations().scheduleMessageTimeAdjustmentAfterLayout();
+  // El panel cambia con transform; abrirlo o cerrarlo no exige reposicionar horas.
   if (visible && source === "auto") scheduleAutoCollapse(true);
   logEvent("ui", visible ? "Chat interno visible." : "Chat interno oculto.");
 }

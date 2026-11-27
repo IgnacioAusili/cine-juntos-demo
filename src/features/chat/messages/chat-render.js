@@ -3,7 +3,7 @@ import { makeRoomForSystemMessage } from "../system-messages/chat-system-message
 import { getRenderableMessageImages } from "./chat-message-media.js";
 import { state, logEvent } from "../../../core/state.js";
 import { markParticipantActive, rememberParticipant } from "../../presence/index.js";
-import { scheduleMessageTimeAdjustmentForBubble } from "./message-time-layout.js";
+import { scheduleMessageTimeAdjustmentForMessage } from "./message-time-layout.js";
 import {
   handleIncomingUnread,
   handleIncomingPageUnread,
@@ -96,10 +96,10 @@ export function renderMessage(message, options = {}) {
     handleIncomingPageUnread();
   }
   Promise.resolve(mainItem).then((item) => {
-    scheduleMessageTimeAdjustmentForBubble(item?.querySelector('.message__bubble'));
+    scheduleMessageTimeAdjustmentForMessage(item);
   });
   Promise.resolve(overlayItem).then((item) => {
-    scheduleMessageTimeAdjustmentForBubble(item?.querySelector('.message__bubble'));
+    scheduleMessageTimeAdjustmentForMessage(item);
   });
   logEvent("chat:recv", `Mensaje recibido de ${message.name || "Invitado"}.`);
   return Promise.all([mainItem, overlayItem]);
