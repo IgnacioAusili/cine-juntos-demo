@@ -30,6 +30,26 @@
   --chat-message-reply-body-quote-gap: 0.16em;
 }
 
+.message__reply-body.message__reply-body--media {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.reply-media-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 0.92em;
+  height: 0.92em;
+}
+
+.reply-media-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .message.message--mine .message__reply {
   --chat-message-reply-border-left-2: 2px solid var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
   --chat-message-reply-border-radius-2: 5px 5px 0 5px;

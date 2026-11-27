@@ -5,6 +5,7 @@ import { appendInlineFormattingPreview } from "./chat-inline-formatting.js";
 import { getParticipantAccent } from "./chat-participant-color.js";
 import { scrollToMessage, scrollToMessageFragment } from "./chat-message-navigation.js";
 import { createForeignDocumentIcon } from "../../foreign-lucide-icon.js";
+import { appendReplyMediaLabel, getReplyMediaKind } from "./chat-reply-media.js";
 
 let clearReplyTargetCallback = null;
 export function configureReplyPreviewOperations({ clearReplyTarget } = {}) { clearReplyTargetCallback = clearReplyTarget || null; }
@@ -73,13 +74,15 @@ function createReplyPreviewContent(replyTarget, scope, scrollContainer = null, o
   const replyBody = document.createElement("span");
   replyBody.className = "reply-preview__body";
   const quote = replyTarget.quote;
+  const replyMediaKind = getReplyMediaKind(replyTarget, replyText);
   if (quote?.text) {
     replyBody.classList.add("reply-preview__body--quote");
     replyBody.dataset.tooltip = "Fragmento citado";
     appendQuotePreview(replyBody, truncateText(quote.text, 100));
-  } else if (replyText === "(Imagen)") {
-    replyBody.classList.add("reply-preview__body--image");
-    replyBody.textContent = replyText;
+  } else if (replyMediaKind) {
+    replyBody.classList.add("reply-preview__body--media");
+    if (replyMediaKind === "image") replyBody.classList.add("reply-preview__body--image");
+    appendReplyMediaLabel(replyBody, replyMediaKind);
   } else {
     appendInlineFormattingPreview(replyBody, replyText, appendEmojiGraphemes);
   }

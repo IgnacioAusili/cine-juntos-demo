@@ -15,6 +15,7 @@ import { appendMessageContent, truncateText } from "./chat-content-parser.js";
 import { isQuoteOnlyMessage } from "./chat-inline-formatting.js";
 import { getParticipantAccent } from "./chat-participant-color.js";
 import { setReplyTarget, scrollToMessage, scrollToMessageFragment } from "./chat-reply.js";
+import { appendReplyMediaLabel, getReplyMediaKind } from "./chat-reply-media.js";
 import { watchSystemMessageLayout, fitSystemMessageBubble } from "../system-messages/chat-system-message-layout.js";
 import { incrementScrollIndicator } from "./unread-counters.js";
 import { scheduleSystemMessageCollapse } from "../system-messages/system-message-groups.js";
@@ -155,10 +156,14 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
         : message.replyTo.name || "Invitado";
     const replyBody = document.createElement("span");
     replyBody.className = "message__reply-body";
+    const replyMediaKind = getReplyMediaKind(message.replyTo, replyLabel);
     if (message.replyTo.quote?.text) {
       replyBody.classList.add("message__reply-body--quote");
       replyBody.dataset.tooltip = "Fragmento citado";
       appendQuotePreview(replyBody, truncateText(message.replyTo.quote.text, 100));
+    } else if (replyMediaKind) {
+      replyBody.classList.add("message__reply-body--media");
+      appendReplyMediaLabel(replyBody, replyMediaKind);
     } else {
       replyBody.textContent = truncateText(replyLabel, 90);
     }

@@ -152,6 +152,17 @@
   font-size: var(--reply-preview-image-font-size);
 }
 
+.reply-preview__body--media {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.reply-preview__body--media .reply-media-icon {
+  width: 0.92em;
+  height: 0.92em;
+}
+
 .reply-preview__body--quote {
   display: flex;
   align-items: baseline;
