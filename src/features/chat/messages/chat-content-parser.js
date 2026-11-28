@@ -7,6 +7,8 @@ import { appendInlineFormatting, appendRemoteImage, hasInlineFormatting } from "
 import { appendTextWithTimecodes } from "./chat-timecode-links.js";
 import { isEmojiOnlyText } from "../system-messages/chat-system-message-text.js";
 
+const LONG_UNBROKEN_TOKEN_MIN_GRAPHEMES = 12;
+
 export function appendMessageContent(container, text) {
   const trimmedText = String(text || "").trim();
 
@@ -179,22 +181,62 @@ function appendEmojiAwareText(container, text) {
 export function appendEmojiGraphemes(container, text) {
   const value = String(text || "");
   if (typeof Intl.Segmenter !== "function") {
-    container.append(document.createTextNode(value));
+    const tokens = value.match(/\s+|[^\s]+/gu) || [];
+    tokens.forEach((token) => {
+      if (/^\s+$/u.test(token)) {
+        container.append(document.createTextNode(token));
+      } else {
+        appendMessageTextToken(container, token, [...token].length);
+      }
+    });
     return;
   }
 
   const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  let token = "";
+  let tokenLength = 0;
+  const flushToken = () => {
+    if (!token) return;
+    appendMessageTextToken(container, token, tokenLength);
+    token = "";
+    tokenLength = 0;
+  };
+
   for (const { segment } of segmenter.segment(value)) {
-    if (!isEmojiSegment(segment)) {
+    if (/^\s+$/u.test(segment)) {
+      flushToken();
       container.append(document.createTextNode(segment));
       continue;
     }
 
+    if (!isEmojiSegment(segment)) {
+      token += segment;
+      tokenLength += 1;
+      continue;
+    }
+
+    flushToken();
     const emoji = document.createElement("span");
     emoji.className = 'message__emoji';
     emoji.textContent = segment;
     container.append(emoji);
   }
+  flushToken();
+}
+
+function appendMessageTextToken(container, token, graphemeLength) {
+  if (
+    graphemeLength < LONG_UNBROKEN_TOKEN_MIN_GRAPHEMES ||
+    isEmojiSegment(token)
+  ) {
+    container.append(document.createTextNode(token));
+    return;
+  }
+
+  const longToken = document.createElement("span");
+  longToken.className = "message__long-token";
+  longToken.textContent = token;
+  container.append(longToken);
 }
 
 function isEmojiSegment(segment) {

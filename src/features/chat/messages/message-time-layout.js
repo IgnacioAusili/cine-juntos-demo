@@ -307,18 +307,18 @@ export function adjustMessageTimeForBubble(bubble) {
   } else if (hasAudioText) {
     content.insertBefore(timeAnchor, text);
     stabilizeFloatLayout(text, timeAnchor, lineHeight);
-    if (!timeFitsLastTextLine(text, timeAnchor)) {
+    if (shouldUseStandaloneTimeLayout(text, timeAnchor)) {
       applyStandaloneTextTimeLayout(content, text, timeAnchor, STANDALONE_TIME_GAP_PX);
     }
   } else if (hasMediaText) {
     prepareMediaTextFlow(messageBubble, content, text, timeAnchor);
     stabilizeFloatLayout(text, timeAnchor, lineHeight);
-    if (!timeFitsLastTextLine(text, timeAnchor)) {
+    if (shouldUseStandaloneTimeLayout(text, timeAnchor)) {
       applyStandaloneTextTimeLayout(content, text, timeAnchor, STANDALONE_TIME_GAP_PX);
     }
   } else if (text && !hasMediaContent) {
     stabilizeFloatLayout(text, timeAnchor, lineHeight);
-    if (!timeFitsLastTextLine(text, timeAnchor)) {
+    if (shouldUseStandaloneTimeLayout(text, timeAnchor)) {
       // No forzar un <br> para hacer lugar a la hora: eso deja huecos al
       // final de la línea anterior. Se conserva el wrapping natural y solo
       // la hora pasa a su propia franja inferior.
@@ -380,6 +380,7 @@ function applyStandaloneTimeLayout(bubble, content, timeAnchor) {
   timeAnchor.style.shapeOutside = "none";
   timeAnchor.style.justifyContent = "flex-end";
   timeAnchor.style.alignItems = "flex-start";
+  timeAnchor.querySelector('.message__time')?.style.removeProperty("transform");
 }
 
 function applyTrailingTimeLayout(content, timeAnchor) {
@@ -423,11 +424,14 @@ function applyFloatLayout(timeAnchor, lineHeight, height) {
 
 function stabilizeFloatLayout(target, timeAnchor, lineHeight) {
   timeAnchor.style.display = "none";
-  let targetHeight = Math.max(lineHeight, Math.ceil(target.getBoundingClientRect().height));
-  timeAnchor.style.removeProperty("display");
   const text = target.matches?.(".message__text")
     ? target
     : target.querySelector?.(".message__text");
+  const measuredHeight = target.matches?.(".message__text") && text
+    ? getTextLineRects(text).length * lineHeight
+    : target.getBoundingClientRect().height;
+  let targetHeight = Math.max(lineHeight, Math.ceil(measuredHeight));
+  timeAnchor.style.removeProperty("display");
 
   for (let attempt = 0; attempt < 8; attempt += 1) {
     applyFloatLayout(timeAnchor, lineHeight, `${targetHeight}px`);
@@ -479,6 +483,21 @@ function timeFitsLastTextLine(text, timeAnchor) {
     time.top >= lastLine.top - LINE_TOLERANCE_PX &&
     time.top <= lastLine.bottom + LINE_TOLERANCE_PX;
   return sharesLine && lastLine.right <= time.left + LINE_TOLERANCE_PX;
+}
+
+function shouldUseStandaloneTimeLayout(text, timeAnchor) {
+  if (!timeFitsLastTextLine(text, timeAnchor)) return true;
+
+  const linesWithTime = getTextLineRects(text).length;
+  if (linesWithTime <= 1) return false;
+
+  const previousDisplay = timeAnchor.style.display;
+  try {
+    timeAnchor.style.display = "none";
+    return getTextLineRects(text).length < linesWithTime;
+  } finally {
+    timeAnchor.style.display = previousDisplay;
+  }
 }
 
 function getTextLineRects(text) {

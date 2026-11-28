@@ -26,4 +26,5 @@ export function applyStandaloneTextTimeLayout(content, text, timeAnchor, gap) {
   timeAnchor.style.shapeOutside = 'none';
   timeAnchor.style.justifyContent = 'flex-end';
   timeAnchor.style.alignItems = 'flex-start';
+  timeAnchor.querySelector('.message__time')?.style.removeProperty('transform');
 }
