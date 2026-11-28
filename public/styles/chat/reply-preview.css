@@ -16,14 +16,16 @@
   --reply-preview-panel-background: rgba(18, 24, 27, 0.72);
   --reply-preview-border-color: var(--teal-alpha-18);
   --reply-preview-inline-padding: 8px;
-  --reply-preview-text-row-gap: 1px;
+  --reply-preview-text-row-gap: 4px;
   --reply-preview-icon-size: 14px;
-  --reply-preview-name-font-size: 0.84rem;
+  --reply-preview-quote-icon-size: 1.2rem;
+  --reply-preview-name-font-size: 0.65rem;
   --reply-preview-name-font-weight: 700;
   --reply-preview-name-line-height: 1.05;
   --reply-preview-body-font-size: 0.74rem;
   --reply-preview-body-font-weight: 500;
   --reply-preview-body-line-height: 1.2;
+  --reply-preview-quote-font-size: 0.78rem;
   --reply-preview-short-transition-duration: 0.15s;
   --reply-preview-image-font-size: 0.68rem;
   --reply-preview-quote-gap: 0.3em;
@@ -88,6 +90,15 @@
   height: var(--reply-preview-icon-size);
 }
 
+.reply-preview__icon--quote {
+  align-self: center;
+}
+
+.reply-preview__icon--quote svg {
+  width: var(--reply-preview-quote-icon-size);
+  height: var(--reply-preview-quote-icon-size);
+}
+
 .reply-preview__text {
   flex: 1 1 0;
   min-width: 0;
@@ -105,6 +116,10 @@
 }
 
 .reply-preview__name {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  min-width: 0;
   font-size: var(--reply-preview-name-font-size);
   font-weight: var(--reply-preview-name-font-weight);
   color: var(--reply-participant-accent, var(--accent-2));
@@ -112,6 +127,13 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.reply-preview__name-author {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .reply-preview__body {
@@ -164,6 +186,7 @@
 }
 
 .reply-preview__body--quote {
+  font-size: var(--reply-preview-quote-font-size);
   display: flex;
   align-items: baseline;
   gap: var(--reply-preview-quote-gap);
@@ -171,6 +194,28 @@
   max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
+}
+
+.reply-preview__body .message__quote--preview {
+  --participant-accent: var(--reply-participant-accent, var(--accent-2));
+  display: inline;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: inherit;
+  line-height: inherit;
+  transform: none;
+  white-space: inherit;
+}
+
+.reply-preview__body .message__quote--preview::before,
+.reply-preview__body .message__quote--preview::after {
+  position: static;
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .reply-preview__text:hover .reply-preview__body {

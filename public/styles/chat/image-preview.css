@@ -1,7 +1,7 @@
 .image-preview-container {
   --chat-image-preview-container-border: 0;
   --chat-image-preview-container-border-radius: 6px;
-  --chat-image-preview-container-margin-bottom: 3px;
+  --chat-image-preview-container-margin-bottom: -3px;
 }
 
 .image-preview-container__item {
@@ -32,6 +32,10 @@
   --image-preview-item-width: 120px;
   --image-preview-min-item-width: 88px;
   --image-preview-padding: 0;
+  --image-preview-item-offset-y: -3px;
+  --image-preview-scrollbar-height: 6px;
+  --image-preview-scrollbar-track-offset: 1px;
+  --image-preview-scrollbar-thumb-color: var(--scrollbar-thumb-color);
 }
 
 .image-preview-container {
@@ -57,7 +61,42 @@
   margin-bottom: var(--chat-image-preview-container-margin-bottom);
 }
 
+@supports not selector(::-webkit-scrollbar) {
+  .image-preview-container {
+    scrollbar-color: var(--image-preview-scrollbar-thumb-color) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+.image-preview-container::-webkit-scrollbar {
+  height: var(--image-preview-scrollbar-height);
+}
+
+.image-preview-container::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.image-preview-container::-webkit-scrollbar-button:horizontal:decrement,
+.image-preview-container::-webkit-scrollbar-button:horizontal:increment {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.image-preview-container::-webkit-scrollbar-track {
+  background: transparent;
+  margin-top: var(--image-preview-scrollbar-track-offset);
+}
+
+.image-preview-container::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-pill);
+  background: var(--image-preview-scrollbar-thumb-color);
+}
+
 .image-preview-container__item {
+  top: var(--image-preview-item-offset-y);
   position: relative;
   display: inline-block;
   flex: 0 1 var(--image-preview-item-width);

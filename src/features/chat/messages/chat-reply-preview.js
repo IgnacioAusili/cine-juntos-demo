@@ -54,30 +54,48 @@ function hideReplyPreviewContainer(container) {
 }
 
 function createReplyPreviewContent(replyTarget, scope, scrollContainer = null, onTargetClick = null) {
+  const quote = replyTarget.quote;
   const replyIcon = document.createElement("span");
-  replyIcon.className = 'reply-preview__icon';
-  replyIcon.innerHTML =
-    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 17 4 12 9 7'/><path d='M20 18v-2a4 4 0 0 0-4-4H4'/></svg>";
+  replyIcon.className = "reply-preview__icon";
+  if (quote?.text) {
+    const quoteMarkPath = [
+      "M8.8 7.5 C5.7 8.9 4 11 4 13.8 v0.4",
+      "c0 2 1.4 3.5 3.3 3.5 c1.8 0 3.2-1.3 3.2-3.1",
+      "c0-1.7-1.2-3-2.8-3.2 c0.3-1.7 1.2-3.1 2.7-4.1 L8.8 7.5Z",
+    ].join(" ");
+    replyIcon.classList.add("reply-preview__icon--quote");
+    replyIcon.setAttribute("aria-hidden", "true");
+    replyIcon.innerHTML = [
+      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor' focusable='false'>",
+      `<path d='${quoteMarkPath}'/>`,
+      `<path d='${quoteMarkPath}' transform='translate(9 0)'/>`,
+      "</svg>",
+    ].join("");
+  } else {
+    replyIcon.innerHTML =
+      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 17 4 12 9 7'/><path d='M20 18v-2a4 4 0 0 0-4-4H4'/></svg>";
+  }
 
   const textBtn = document.createElement("button");
   textBtn.type = "button";
   textBtn.className = 'reply-preview__text';
   const replyName = document.createElement("span");
   replyName.className = "reply-preview__name";
-  replyName.textContent = replyTarget.previewName
+  const replyAuthor = document.createElement("span");
+  replyAuthor.className = "reply-preview__name-author";
+  replyAuthor.textContent = replyTarget.previewName
     || replyTarget.name
     || "Invitado";
+  replyName.append(replyAuthor);
 
   const replyText = String(
     replyTarget.previewText ?? replyTarget.text ?? "",
   ).trim();
   const replyBody = document.createElement("span");
   replyBody.className = "reply-preview__body";
-  const quote = replyTarget.quote;
   const replyMediaKind = getReplyMediaKind(replyTarget, replyText);
   if (quote?.text) {
     replyBody.classList.add("reply-preview__body--quote");
-    replyBody.dataset.tooltip = "Fragmento citado";
     appendQuotePreview(replyBody, truncateText(quote.text, 100));
   } else if (replyMediaKind) {
     replyBody.classList.add("reply-preview__body--media");
@@ -123,20 +141,10 @@ function createReplyPreviewContent(replyTarget, scope, scrollContainer = null, o
 }
 
 function appendQuotePreview(container, text) {
-  const openingMark = document.createElement("span");
-  openingMark.className = "reply-quote-mark";
-  openingMark.setAttribute("aria-hidden", "true");
-  openingMark.textContent = "❝";
-
   const quoteText = document.createElement("span");
   quoteText.className = "reply-quote-text";
   quoteText.textContent = text;
-
-  const closingMark = document.createElement("span");
-  closingMark.className = "reply-quote-mark";
-  closingMark.setAttribute("aria-hidden", "true");
-  closingMark.textContent = "❞";
-  container.append(openingMark, quoteText, closingMark);
+  container.append(quoteText);
 }
 
 function hydrateReplyPreviewIcons(container) {

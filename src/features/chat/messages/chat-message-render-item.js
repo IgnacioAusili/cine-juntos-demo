@@ -56,10 +56,12 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     message.replyTo?.audio,
   );
   const isStandaloneVideo = !message.system && standaloneMediaKind === "video";
+  const hasCombinedImageAndAudio = messageImages.length > 0 && Boolean(messageAudio);
   const isMediaOnly = !message.system
     && Boolean(messageImages.length || messageAudio)
     && !hasReply
     && !hasRenderableText
+    && !hasCombinedImageAndAudio
     && !isStandaloneVideo;
   const item = document.createElement("article");
   item.className = `message${isMine ? ' message--mine' : ""}${message.system ? ' message--system' : ""}`;
@@ -100,6 +102,9 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
   const bubble = document.createElement("div");
   bubble.className = 'message__bubble';
   if (!isMediaOnly && messageAudio) bubble.classList.add("message__bubble--with-audio");
+  if (hasCombinedImageAndAudio && !hasRenderableText) {
+    bubble.classList.add("message__bubble--with-image-audio");
+  }
   const content = document.createElement("div");
   content.className = 'message__content';
   const emojiOnlyCount = countEmojiGlyphs(messageText);
@@ -131,10 +136,8 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     reply.type = "button";
     reply.className = 'message__reply';
     const replySystemMessage = message.replyTo.system ? message.replyTo : null;
-    reply.style.setProperty(
-      "--reply-participant-accent",
-      getParticipantAccent(replySystemMessage ? "Aviso del sistema" : message.replyTo.name),
-    );
+    const replyAccent = getParticipantAccent(replySystemMessage ? "Aviso del sistema" : message.replyTo.name);
+    reply.style.setProperty("--reply-participant-accent", replyAccent);
     const rawReplyLabel = replySystemMessage
       ? getSystemMessageReplyText(
           replySystemMessage,
@@ -149,18 +152,20 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
           : "(Imagen)";
     const replyName = document.createElement("span");
     replyName.className = "message__reply-name";
-    replyName.textContent = replySystemMessage
+    const replyAuthor = document.createElement("span");
+    replyAuthor.className = "message__reply-author";
+    replyAuthor.textContent = replySystemMessage
       ? "Aviso del sistema"
       : message.replyTo.from === state.session.clientId
         ? "(Vos)"
         : message.replyTo.name || "Invitado";
+    replyName.append(replyAuthor);
     const replyBody = document.createElement("span");
     replyBody.className = "message__reply-body";
     const replyMediaKind = getReplyMediaKind(message.replyTo, replyLabel);
     if (message.replyTo.quote?.text) {
       replyBody.classList.add("message__reply-body--quote");
-      replyBody.dataset.tooltip = "Fragmento citado";
-      appendQuotePreview(replyBody, truncateText(message.replyTo.quote.text, 100));
+      appendQuotePreview(replyBody, truncateText(message.replyTo.quote.text, 100), replyAccent);
     } else if (replyMediaKind) {
       replyBody.classList.add("message__reply-body--media");
       appendReplyMediaLabel(replyBody, replyMediaKind);
@@ -232,6 +237,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
         content.insertBefore(audioPlayer, content.firstChild);
       }
     }
+    if (hasCombinedImageAndAudio) orderCombinedMessageContent(content);
   }
   if (message.system) {
     const lineBefore = document.createElement("span");
@@ -322,7 +328,23 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     timeAnchor.append(time);
 
     if (replyTextRow) {
-      replyTextRow.prepend(timeAnchor);
+      const audioPlayer = messageAudio && !hasRenderableText
+        ? content.querySelector(":scope > .message__audio-player")
+        : null;
+      if (audioPlayer) {
+        timeAnchor.classList.add("message__audio-time-anchor");
+        audioPlayer.append(timeAnchor);
+      } else {
+        replyTextRow.prepend(timeAnchor);
+      }
+    } else if (hasCombinedImageAndAudio && !hasRenderableText) {
+      const audioPlayer = content.querySelector(":scope > .message__audio-player");
+      if (audioPlayer) {
+        timeAnchor.classList.add("message__audio-time-anchor");
+        audioPlayer.append(timeAnchor);
+      } else {
+        bubble.insertBefore(timeAnchor, content);
+      }
     } else if (messageAudio && hasRenderableText) {
       timeAnchor.classList.add("message__time-anchor--audio-text");
       bubble.insertBefore(timeAnchor, content);
@@ -429,11 +451,23 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
   return item;
 }
 
-function appendQuotePreview(container, text) {
+function orderCombinedMessageContent(content) {
+  const children = [...content.children];
+  const reply = children.find((child) => child.matches(".message__reply"));
+  const image = children.find((child) => child.matches(".message__media-strip-shell"));
+  const audio = children.find((child) => child.matches(".message__audio-player"));
+  if (!image || !audio) return;
+
+  const textAndOtherContent = children.filter((child) => child !== reply && child !== image && child !== audio);
+  content.replaceChildren(...[reply, image, audio, ...textAndOtherContent].filter(Boolean));
+}
+
+function appendQuotePreview(container, text, accent) {
   const openingMark = document.createElement("span");
   openingMark.className = "reply-quote-mark";
   openingMark.setAttribute("aria-hidden", "true");
   openingMark.textContent = "❝";
+  openingMark.style.color = accent;
 
   const quoteText = document.createElement("span");
   quoteText.className = "reply-quote-text";
@@ -443,5 +477,6 @@ function appendQuotePreview(container, text) {
   closingMark.className = "reply-quote-mark";
   closingMark.setAttribute("aria-hidden", "true");
   closingMark.textContent = "❞";
+  closingMark.style.color = accent;
   container.append(openingMark, quoteText, closingMark);
 }

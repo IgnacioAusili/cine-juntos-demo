@@ -1,3 +1,5 @@
+import { formatTime } from "../../../core/utils.js";
+
 function getMessageDate(message) {
   for (const value of [message?.createdAt, message?.serverTime]) {
     if (value == null) continue;
@@ -40,11 +42,7 @@ export function createChatDateSeparator(message, previousMessage) {
     month: "long",
     year: "numeric",
   }).format(date);
-  const timeLabel = new Intl.DateTimeFormat("es-AR", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(date);
+  const timeLabel = formatTime(date);
   const label = `${dayLabel} · ${timeLabel}`;
 
   const separator = document.createElement("div");

@@ -89,7 +89,19 @@ export function compressImageBase64(base64Str, maxWidth, maxHeight, quality, cal
     const ctx = canvas.getContext("2d");
     ctx.drawImage(img, 0, 0, width, height);
 
-    const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+    const pixels = ctx.getImageData(0, 0, width, height).data;
+    let hasTransparency = false;
+    for (let index = 3; index < pixels.length; index += 4) {
+      if (pixels[index] < 255) {
+        hasTransparency = true;
+        break;
+      }
+    }
+
+    const compressedDataUrl = canvas.toDataURL(
+      hasTransparency ? "image/webp" : "image/jpeg",
+      quality,
+    );
     callback(compressedDataUrl);
   };
 }

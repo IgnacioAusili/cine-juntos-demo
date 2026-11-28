@@ -71,6 +71,7 @@ export function enableHorizontalWheelScroll(container, indicatorShell = null) {
   if (indicatorShell) {
     const updateIndicator = () => updateHorizontalScrollIndicator(container, indicatorShell);
     container.addEventListener("scroll", updateIndicator, { passive: true });
+    container.addEventListener("load", updateIndicator, true);
     registerHorizontalScrollIndicator(container, indicatorShell);
   }
 

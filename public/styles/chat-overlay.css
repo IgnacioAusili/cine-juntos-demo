@@ -1,6 +1,7 @@
 @import url("./chat-overlay/shell.css");
 @import url("./chat-overlay/header.css");
 @import url("./chat-overlay/messages.css");
+@import url("./chat-overlay/media-gallery.css");
 @import url("./chat-overlay/audio-player.css");
 @import url("./chat-overlay/translucent-message-surfaces.css");
 @import url("./chat-overlay/composer.css");

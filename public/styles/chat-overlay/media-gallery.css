@@ -1,0 +1,16 @@
+.chat-message-list.chat-message-list--overlay .message__media-strip--multiple {
+  align-items: center;
+}
+
+.chat-message-list.chat-message-list--overlay .message__media-strip--multiple > .message__media-link {
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: var(--chat-message-media-gallery-item-min-width);
+  max-width: var(--chat-message-media-gallery-item-max-width);
+}
+
+.chat-message-list.chat-message-list--overlay .message:not(.message--mine).message--media-only .message__media-swipe-row:has(.message__media-strip--multiple) {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-inline-start: var(--chat-message-media-gallery-reply-gutter);
+}

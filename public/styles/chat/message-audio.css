@@ -66,10 +66,24 @@
   width: 100%;
 }
 
+.message__bubble--with-reply.message__bubble--with-audio .message__content:has(> .message__audio-player) {
+  display: flex;
+  flex-direction: column;
+}
+
+.message__bubble--with-reply .message__content:has(> .message__audio-player) > .message__reply,
+.message__bubble--with-reply .message__content:has(> .message__audio-player) > .message__audio-player {
+  order: var(--message-media-overlay-order);
+}
+
 .message__bubble--with-audio {
   box-sizing: border-box;
   min-width: min(266px, 100%);
   max-width: 100%;
+}
+
+.message__bubble--with-image-audio {
+  padding-bottom: 0;
 }
 
 /* Incoming rows otherwise shrink-wrap mixed audio messages to their text. */
@@ -93,6 +107,10 @@
   background: transparent;
   background-image: none;
   box-shadow: none;
+}
+
+.message .message__bubble--with-image-audio .message__audio-player {
+  margin-bottom: 0;
 }
 
 .message__audio-native {
@@ -365,6 +383,7 @@
 }
 
 .message--media-only .message__audio-time-anchor,
+.message__bubble--with-audio .message__audio-player > .message__audio-time-anchor,
 .message__audio-player--expanded > .message__audio-time-anchor {
   position: absolute;
   z-index: 2;
@@ -387,7 +406,19 @@
   shape-outside: none;
 }
 
+.message__bubble--with-audio .message__audio-player > .message__audio-time-anchor {
+  /* Compensa el borde y el padding de la burbuja para igualar el anclaje independiente. */
+  right: 1px;
+  bottom: -3px;
+}
+
+.message__bubble--with-image-audio .message__audio-player > .message__audio-time-anchor {
+  right: -1px;
+  bottom: 2px;
+}
+
 .message--media-only .message__audio-time-anchor .message__time,
+.message__bubble--with-audio .message__audio-player > .message__audio-time-anchor .message__time,
 .message__audio-player--expanded > .message__audio-time-anchor .message__time {
   font-size: var(--chat-message-time-font-size);
   line-height: var(--chat-message-time-line-height);
@@ -399,6 +430,7 @@
 
 .message:not(.message--mine).message--media-only .message__audio-time-anchor,
 .message.message--mine.message--media-only .message__audio-time-anchor,
+.message__bubble--with-audio .message__audio-player > .message__audio-time-anchor,
 .message__audio-player--expanded > .message__audio-time-anchor {
   border: 0;
   background: transparent;
@@ -444,19 +476,20 @@
 .image-preview-container__audio-item {
   --chat-image-preview-audio-item-flex-basis: 250px;
   --chat-image-preview-audio-item-height: 56px;
-  --chat-image-preview-audio-player-width: min(250px, 100%);
+  --chat-image-preview-audio-item-width: min(var(--chat-image-preview-audio-item-flex-basis), 100%);
+  --chat-image-preview-audio-player-width: var(--chat-image-preview-audio-item-width);
   position: relative;
   display: flex;
-  flex: 0 1 var(--chat-image-preview-audio-item-flex-basis);
+  flex: 0 0 var(--chat-image-preview-audio-item-flex-basis);
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
   gap: 0;
-  width: min(250px, 100%);
-  max-width: 100%;
+  width: var(--chat-image-preview-audio-item-width);
+  max-width: var(--chat-image-preview-audio-item-width);
   height: var(--chat-image-preview-audio-item-height);
   min-height: var(--chat-image-preview-audio-item-height);
-  min-width: 0;
+  min-width: var(--chat-image-preview-audio-item-width);
   padding: 0;
   box-sizing: border-box;
   border: 0;

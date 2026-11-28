@@ -25,6 +25,7 @@
   --chat-message-meta-name-font-weight: 700;
   --chat-message-time-anchor-inline-gap: 8px;
   --chat-message-time-anchor-shape: inset(calc(100% - 19px) 0 0);
+  --chat-message-time-anchor-trailing-order: 2;
   --chat-message-time-gap: 2px;
   --chat-message-time-font-size: 0.58rem;
   --chat-message-time-line-height: 1;
@@ -214,6 +215,18 @@
   height: 100%;
   margin-left: var(--chat-message-time-anchor-inline-gap);
   shape-outside: var(--chat-message-time-anchor-shape);
+}
+
+.message__time-anchor--trailing {
+  float: none;
+  display: flex;
+  order: var(--chat-message-time-anchor-trailing-order);
+  width: 100%;
+  height: auto;
+  margin: 0;
+  shape-outside: none;
+  align-items: flex-start;
+  justify-content: flex-end;
 }
 
 .message__time {

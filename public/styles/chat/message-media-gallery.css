@@ -1,0 +1,26 @@
+.message {
+  --chat-message-media-gallery-item-min-width: 100px;
+  --chat-message-media-gallery-item-max-width: 160px;
+  --chat-message-media-gallery-reply-gutter: 36px;
+}
+
+.message__media-strip--multiple {
+  align-items: center;
+}
+
+.message__media-strip--multiple > .message__media-link {
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: var(--chat-message-media-gallery-item-min-width);
+  max-width: var(--chat-message-media-gallery-item-max-width);
+}
+
+.message--media-only .message__media-swipe-row:has(.message__media-strip--multiple) {
+  max-width: calc(100% - var(--chat-message-media-gallery-reply-gutter));
+}
+
+.message:not(.message--mine).message--media-only .message__media-swipe-row:has(.message__media-strip--multiple) {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-inline-start: var(--chat-message-media-gallery-reply-gutter);
+}

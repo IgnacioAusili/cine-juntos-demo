@@ -5,6 +5,7 @@ import {
 } from "../../../core/utils.js";
 import { appendInlineFormatting, appendRemoteImage, hasInlineFormatting } from "./chat-inline-formatting.js";
 import { appendTextWithTimecodes } from "./chat-timecode-links.js";
+import { isEmojiOnlyText } from "../system-messages/chat-system-message-text.js";
 
 export function appendMessageContent(container, text) {
   const trimmedText = String(text || "").trim();
@@ -169,12 +170,6 @@ function parseExplicitImageUrl(text) {
   } catch {
     return "";
   }
-}
-
-function isEmojiOnlyText(text) {
-  const value = String(text || "").trim();
-  if (!value) return false;
-  return /^(?:\p{Extended_Pictographic}|\p{Emoji_Presentation}|\p{Regional_Indicator}|\u200D|\uFE0F|\s)+$/u.test(value);
 }
 
 function appendEmojiAwareText(container, text) {

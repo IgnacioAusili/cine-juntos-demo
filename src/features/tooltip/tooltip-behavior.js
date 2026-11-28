@@ -37,7 +37,7 @@ export function refreshTooltipForTarget(target) {
 
 function isChatTooltipContext(context) {
   const source = context?.source;
-  return Boolean(source?.matches?.(".message__reply-body--quote"));
+  return Boolean(source?.matches?.(".message__reply-body--quote, .message__quote"));
 }
 
 function setTooltipVariant(context) {

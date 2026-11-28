@@ -116,7 +116,6 @@ function appendFormattedNodes(container, nodes, appendPlainText, depth, interact
     if (node.format === "quote") {
       const quote = document.createElement("span");
       quote.className = interactive ? "message__quote" : "message__quote message__quote--preview";
-      if (interactive) quote.dataset.tooltip = "Cita";
       appendFormattedNodes(quote, node.children, appendPlainText, depth + 1, interactive);
       container.append(quote);
       return;

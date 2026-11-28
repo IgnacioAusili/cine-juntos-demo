@@ -1,6 +1,6 @@
 # ![Cine Juntos — Mirar, chatear y compartir](docs/readme-header.svg)
 
-Cine Juntos nace como un proyecto de código abierto (open source) que propone una de tantas formas de ofrecer un espacio en el que se puedan compatir videos entre las personas, verlos en tiempo real y poder conversar mientras los están viendo, a través de una plataforma web.
+Cine Juntos nace como un proyecto de código abierto (open source) que propone una de tantas formas de ofrecer un espacio en el que se puedan compartir videos entre las personas, verlos en tiempo real y poder conversar mientras los están viendo, a través de una plataforma web.
 
 La experiencia se basa en salas que pueden crearse libremente mediante un código de acceso. Este código permite que otras personas se sumen y participen en esa sala. Una vez dentro, pueden ver el contenido que se está compartiendo en ese momento o cargar el contenido que deseen.
 
@@ -12,7 +12,7 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 
 ![Portada de Cine Juntos](docs/screenshots/lobby.gif)
 
-![Sala de Cine Juntos sin contenido](docs/screenshots/sala-fila-mas-ancha.png) ![Sala de Cine Juntos con un video](docs/screenshots/sala_con_video-fila-mas-ancha.png)
+<p align="center"><img src="docs/screenshots/sala.png" alt="Sala de Cine Juntos sin contenido" width="50%" /><img src="docs/screenshots/sala_video.png" alt="Sala de Cine Juntos con video" width="50%" /></p>
 
 &emsp;&nbsp;![Cine Juntos en un móvil](docs/screenshots/lobby_movil.gif) ![Sala de Cine Juntos en un móvil](docs/screenshots/sala_movil.png)
 

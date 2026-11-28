@@ -1,4 +1,5 @@
 import { enableHorizontalWheelScroll } from "./horizontal-wheel-scroll.js";
+import { prepareAlphaTrimPreview } from "./image-alpha-preview.js";
 import { REMOTE_AUDIO_EXTENSIONS, REMOTE_IMAGE_EXTENSIONS, REMOTE_VIDEO_EXTENSIONS } from "../../../core/utils.js";
 
 export function getRenderableMessageImages(message, messageText = "") {
@@ -62,7 +63,7 @@ export function applyEmbeddedImageDimensions(image, imageUrl) {
 }
 
 function getEmbeddedImageDimensions(imageUrl) {
-  const match = /^data:image\/(png|gif|jpe?g);base64,([a-z\d+/=\s]+)$/i.exec(String(imageUrl || ""));
+  const match = /^data:image\/(png|gif|jpe?g|webp);base64,([a-z\d+/=\s]+)$/i.exec(String(imageUrl || ""));
   if (!match) return null;
 
   const encoded = match[2].replace(/\s/g, "");
@@ -82,7 +83,41 @@ function getEmbeddedImageDimensions(imageUrl) {
   if (type === "gif" && bytes.length >= 10) {
     return validImageDimensions(byteAt(6) | (byteAt(7) << 8), byteAt(8) | (byteAt(9) << 8));
   }
+  if (type === "webp") return getWebpDimensions(bytes, byteAt);
   if (type === "jpg" || type === "jpeg") return getJpegDimensions(bytes, byteAt);
+  return null;
+}
+
+function getWebpDimensions(bytes, byteAt) {
+  if (bytes.length < 30 || bytes.slice(0, 4) !== "RIFF" || bytes.slice(8, 12) !== "WEBP") return null;
+
+  let offset = 12;
+  while (offset + 8 <= bytes.length) {
+    const chunk = bytes.slice(offset, offset + 4);
+    const data = offset + 8;
+    if (chunk === "VP8X" && data + 10 <= bytes.length) {
+      const width = 1 + byteAt(data + 4) + (byteAt(data + 5) << 8) + (byteAt(data + 6) << 16);
+      const height = 1 + byteAt(data + 7) + (byteAt(data + 8) << 8) + (byteAt(data + 9) << 16);
+      return validImageDimensions(width, height);
+    }
+    if (chunk === "VP8L" && data + 5 <= bytes.length && byteAt(data) === 0x2f) {
+      const width = 1 + byteAt(data + 1) + ((byteAt(data + 2) & 0x3f) << 8);
+      const height = 1 + (byteAt(data + 2) >> 6) + (byteAt(data + 3) << 2) + ((byteAt(data + 4) & 0x0f) << 10);
+      return validImageDimensions(width, height);
+    }
+    if (chunk === "VP8 " && data + 10 <= bytes.length) {
+      const width = (byteAt(data + 6) | (byteAt(data + 7) << 8)) & 0x3fff;
+      const height = (byteAt(data + 8) | (byteAt(data + 9) << 8)) & 0x3fff;
+      return validImageDimensions(width, height);
+    }
+
+    const chunkLength = byteAt(offset + 4)
+      | (byteAt(offset + 5) << 8)
+      | (byteAt(offset + 6) << 16)
+      | (byteAt(offset + 7) << 24);
+    if (chunkLength < 0) return null;
+    offset = data + chunkLength + (chunkLength % 2);
+  }
   return null;
 }
 
@@ -142,6 +177,7 @@ export function appendMessageMedia(container, images, isStandalone = false) {
   const strip = document.createElement("div");
   strip.className = 'message__media-strip';
   if (isStandalone) strip.classList.add('message__media-strip--standalone');
+  if (images.length > 1) strip.classList.add('message__media-strip--multiple');
 
   for (const imageUrl of images.slice(0, 2)) {
     const link = document.createElement("a");
@@ -170,6 +206,9 @@ export function appendMessageMedia(container, images, isStandalone = false) {
 
   shell.append(strip, scrollbar);
   container.append(shell);
+  strip.querySelectorAll(":scope > .message__media-link > .message__media").forEach((image) => {
+    prepareAlphaTrimPreview(image, image.closest(".message__media-link"));
+  });
   enableHorizontalWheelScroll(strip, shell);
   return strip;
 }

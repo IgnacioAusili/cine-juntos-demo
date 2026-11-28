@@ -125,6 +125,11 @@
   box-sizing: border-box;
 }
 
+.message__bubble--with-reply:has(> .message__content > .message__media-strip-shell),
+.message__bubble--with-reply:has(> .message__content > .message__media-link > .message__media) {
+  --message-media-block-end-gap: 6px;
+}
+
 .message__content:has(> .message__media-strip-shell),
 .message__content:has(> .message__media-link > .message__media) {
   display: flex;
@@ -161,7 +166,18 @@
   min-width: 0;
   max-width: 100%;
   margin-top: 0;
+  margin-inline: auto;
   margin-bottom: var(--message-media-block-end-gap);
+}
+
+.message__bubble--with-reply .message__content:has(> .message__media-strip-shell) > .message__reply,
+.message__bubble--with-reply .message__content:has(> .message__media-link > .message__media) > .message__reply {
+  order: var(--message-media-overlay-order);
+  --chat-message-reply-margin-bottom: 2px;
+}
+
+.message__bubble--with-reply .message__content:has(> .message__media-strip-shell) > .message__media-strip-shell > .message__media-strip {
+  margin-top: 2px;
 }
 
 /* Una sola imagen usa todo el ancho útil; dos imágenes mantienen su grilla. */

@@ -213,6 +213,7 @@ export function adjustMessageTimeForBubble(bubble) {
   const text = messageBubble.querySelector('.message__text');
   const content = messageBubble.querySelector('.message__content');
   const hasReply = Boolean(content?.querySelector('.message__reply'));
+  const isAudioTimeAnchor = timeAnchor.classList.contains('message__audio-time-anchor');
   const hasAudioText = Boolean(
     text &&
     content &&
@@ -220,6 +221,7 @@ export function adjustMessageTimeForBubble(bubble) {
     !hasReply,
   );
   const textRow = messageBubble.querySelector('.message__reply-text-row');
+  const hasReplyText = Boolean(hasReply && textRow && text);
   const hasMediaContent = Boolean(
     content?.querySelector('.message__media, .message__video, .message__media-link'),
   );
@@ -228,12 +230,34 @@ export function adjustMessageTimeForBubble(bubble) {
       ':scope > .message__media-strip-shell, :scope > .message__media-link > .message__media',
     ),
   );
+  const audioPlayer = content?.querySelector(':scope > .message__audio-player');
+  const hasImageAudioWithoutText = Boolean(
+    !hasReply &&
+    !text &&
+    hasStackedImageContent &&
+    messageBubble.classList.contains('message__bubble--with-audio') &&
+    audioPlayer,
+  );
+  const hasReplyImageWithoutText = Boolean(
+    hasReply &&
+    textRow &&
+    (timeAnchor.parentElement === textRow || timeAnchor.parentElement === content) &&
+    hasStackedImageContent &&
+    !isAudioTimeAnchor &&
+    !text,
+  );
   const hasMediaText = Boolean(
     text && content && hasMediaContent && hasStackedImageContent && !hasReply,
   );
   if (hasMediaText) {
     messageBubble.classList.add('message__bubble--media-text');
     content.classList.add('message__content--media-text');
+  }
+  if (hasReply && isAudioTimeAnchor) {
+    if (audioPlayer && timeAnchor.parentElement !== audioPlayer) audioPlayer.append(timeAnchor);
+    timeAnchor.classList.remove('message__time-anchor--trailing');
+    timeAnchor.dataset.layoutKey = getMessageTimeLayoutKey(messageBubble, timeAnchor, text);
+    return;
   }
   const isEmojiOnly = messageBubble.classList.contains('message__bubble--emoji-only');
   const isQuoteOnly = messageBubble.classList.contains('message__bubble--quote-only');
@@ -251,9 +275,16 @@ export function adjustMessageTimeForBubble(bubble) {
 
   const layoutKey = getMessageTimeLayoutKey(messageBubble, timeAnchor, text);
   const usesContentTextFlow = hasMediaText || hasAudioText;
+  const timeAnchorHasExpectedParent = hasImageAudioWithoutText
+    ? timeAnchor.parentElement === audioPlayer
+    : hasReplyImageWithoutText
+      ? timeAnchor.parentElement === content
+      : hasReplyText
+        ? timeAnchor.parentElement === textRow
+      : !usesContentTextFlow || timeAnchor.parentElement === content;
   if (
     timeAnchor.dataset.layoutKey === layoutKey &&
-    (!usesContentTextFlow || timeAnchor.parentElement === content)
+    timeAnchorHasExpectedParent
   ) {
     return;
   }
@@ -265,7 +296,13 @@ export function adjustMessageTimeForBubble(bubble) {
   const lineHeight = getBubbleLineHeight(messageBubble);
   if (!Number.isFinite(lineHeight) || lineHeight <= 0) return;
 
-  if (hasReply && textRow) {
+  if (hasImageAudioWithoutText) {
+    audioPlayer.append(timeAnchor);
+    timeAnchor.classList.add('message__audio-time-anchor');
+  } else if (hasReplyImageWithoutText) {
+    applyTrailingTimeLayout(content, timeAnchor);
+  } else if (hasReplyText) {
+    textRow.prepend(timeAnchor);
     stabilizeFloatLayout(textRow, timeAnchor, lineHeight);
   } else if (hasAudioText) {
     content.insertBefore(timeAnchor, text);
@@ -345,7 +382,14 @@ function applyStandaloneTimeLayout(bubble, content, timeAnchor) {
   timeAnchor.style.alignItems = "flex-start";
 }
 
+function applyTrailingTimeLayout(content, timeAnchor) {
+  content.append(timeAnchor);
+  timeAnchor.classList.add('message__time-anchor--trailing');
+  timeAnchor.style.marginTop = `${STANDALONE_TIME_GAP_PX}px`;
+}
+
 function resetMessageTimeLayout(timeAnchor) {
+  timeAnchor.classList.remove('message__time-anchor--trailing');
   timeAnchor.style.removeProperty("float");
   timeAnchor.style.removeProperty("height");
   timeAnchor.style.removeProperty("margin-left");
@@ -353,6 +397,7 @@ function resetMessageTimeLayout(timeAnchor) {
   timeAnchor.style.removeProperty("width");
   timeAnchor.style.removeProperty("shape-outside");
   timeAnchor.style.removeProperty("order");
+  timeAnchor.style.removeProperty("align-self");
   timeAnchor.style.removeProperty("display");
   timeAnchor.style.removeProperty("visibility");
   timeAnchor.style.removeProperty("transform");
@@ -378,16 +423,45 @@ function applyFloatLayout(timeAnchor, lineHeight, height) {
 
 function stabilizeFloatLayout(target, timeAnchor, lineHeight) {
   timeAnchor.style.display = "none";
-  let targetHeight = Math.max(lineHeight, target.getBoundingClientRect().height);
+  let targetHeight = Math.max(lineHeight, Math.ceil(target.getBoundingClientRect().height));
   timeAnchor.style.removeProperty("display");
+  const text = target.matches?.(".message__text")
+    ? target
+    : target.querySelector?.(".message__text");
 
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < 8; attempt += 1) {
     applyFloatLayout(timeAnchor, lineHeight, `${targetHeight}px`);
-    const laidOutHeight = target.getBoundingClientRect().height;
-    if (Math.abs(laidOutHeight - targetHeight) <= LINE_TOLERANCE_PX) return;
-    // Keep the anchor from becoming shorter than the final text layout.
-    targetHeight = Math.max(targetHeight, laidOutHeight);
+    const lastLine = text ? getTextLineRects(text).at(-1) : null;
+    const time = timeAnchor.querySelector('.message__time')?.getBoundingClientRect();
+    if (!lastLine || !time) return;
+
+    if (timeFitsLastTextLine(text, timeAnchor)) {
+      alignTimeWithLastTextLine(lastLine, timeAnchor);
+      return;
+    }
+
+    const correction = time.top < lastLine.top - LINE_TOLERANCE_PX
+      ? lastLine.top - time.top
+      : time.top > lastLine.bottom + LINE_TOLERANCE_PX
+        ? lastLine.bottom - time.top
+        : lineHeight;
+    // Una línea nueva puede requerir casi un line-height completo, no solo 1 px.
+    targetHeight = Math.max(lineHeight, Math.ceil(targetHeight + correction));
   }
+}
+
+function alignTimeWithLastTextLine(lastLine, timeAnchor) {
+  const time = timeAnchor.querySelector('.message__time');
+  if (!time) return;
+
+  const timeRect = time.getBoundingClientRect();
+  const verticalOffset = lastLine.bottom - timeRect.bottom;
+  if (Math.abs(verticalOffset) <= LINE_TOLERANCE_PX) {
+    time.style.removeProperty("transform");
+    return;
+  }
+
+  time.style.transform = `translateY(${verticalOffset}px)`;
 }
 
 function restoreOriginalText(text) {

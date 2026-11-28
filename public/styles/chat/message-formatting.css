@@ -7,6 +7,9 @@
   --message-spoiler-duration: 140ms;
   --message-spoiler-blur: blur(0.2em);
   --message-spoiler-outline: 2px;
+  --chat-rich-quote-padding-block: 0.18em;
+  --chat-rich-quote-line-height: 1;
+  --message-sent-quote-panel-padding-block: 0.16em;
   --message-quote-panel-padding-block: 0.3em;
   --message-quote-panel-padding-inline: 1.35em;
   --message-quote-mark-inset-inline-start: 0.3em;
@@ -95,6 +98,23 @@
   vertical-align: middle;
   transform: var(--chat-message-formatting-chat-rich-editor-quote-transform);
   quotes: "❝" "❞";
+}
+
+.message__quote {
+  --message-quote-panel-padding-block: var(--message-sent-quote-panel-padding-block);
+  --chat-message-formatting-chat-rich-editor-quote-line-height: var(--chat-rich-quote-line-height);
+  --chat-message-formatting-chat-rich-editor-quote-transform: none;
+}
+
+/* La cita del editor debe caber dentro de una sola línea del compositor. */
+.message-form__rich-editor .chat-rich-editor__quote {
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-block: var(--chat-rich-quote-padding-block);
+  line-height: var(--chat-rich-quote-line-height);
+  transform: none;
+  vertical-align: middle;
 }
 
 .message__quote::before,

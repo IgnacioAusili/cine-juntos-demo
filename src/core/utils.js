@@ -241,6 +241,7 @@ export function formatTime(value) {
   return date.toLocaleTimeString("es-AR", {
     hour: "2-digit",
     minute: "2-digit",
+    hourCycle: "h12",
   }).replace(/\s*a\.\s*m\.?$/i, " a.m.").replace(/\s*p\.\s*m\.?$/i, " p.m.");
 }
 

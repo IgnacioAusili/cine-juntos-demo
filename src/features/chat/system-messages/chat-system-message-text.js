@@ -1,4 +1,4 @@
-const EMOJI_ONLY_PATTERN = /^(?:\s|\p{Extended_Pictographic}|\p{Emoji_Presentation}|\p{Emoji_Modifier}|\uFE0F|\u200D|\u20E3)+$/u;
+const EMOJI_ONLY_CHARACTER_PATTERN = /^[\s\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u200D\u20E3]$/u;
 const EMOJI_GLYPH_PATTERN = /[\p{Extended_Pictographic}\p{Emoji_Presentation}]/u;
 
 export function getSystemMessageText(message, isMine) {
@@ -57,7 +57,12 @@ export function normalizeOwnSystemBody(bodyText) {
 
 export function isEmojiOnlyText(text) {
   const value = String(text || "").trim();
-  return Boolean(value) && EMOJI_GLYPH_PATTERN.test(value) && EMOJI_ONLY_PATTERN.test(value);
+  if (!value || !EMOJI_GLYPH_PATTERN.test(value)) return false;
+
+  for (const character of value) {
+    if (!EMOJI_ONLY_CHARACTER_PATTERN.test(character)) return false;
+  }
+  return true;
 }
 
 export function countEmojiGlyphs(text) {

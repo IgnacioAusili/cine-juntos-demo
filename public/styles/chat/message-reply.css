@@ -9,6 +9,7 @@
 }
 
 .message__reply-name {
+  --chat-message-reply-name-gap: 0.35em;
   --chat-message-reply-name-font-size: 0.65rem;
   --chat-message-reply-name-font-weight: 700;
 }
@@ -21,7 +22,9 @@
 .reply-quote-mark {
   --chat-message-reply-reply-quote-mark-height: 1em;
   --chat-message-reply-reply-quote-mark-font-size: 1.2em;
+  --chat-message-reply-reply-quote-mark-font-family: Georgia, "Times New Roman", serif;
   --chat-message-reply-reply-quote-mark-font-weight: 800;
+  --chat-message-reply-reply-quote-mark-font-style: italic;
   --chat-message-reply-reply-quote-mark-line-height: 1;
   --chat-message-reply-reply-quote-mark-transform: translateY(0.08em);
 }
@@ -83,10 +86,22 @@
 }
 
 .message__reply-name {
+  display: flex;
+  align-items: center;
+  gap: var(--chat-message-reply-name-gap);
+  min-width: 0;
+  overflow: hidden;
   font-size: var(--chat-message-reply-name-font-size);
   font-weight: var(--chat-message-reply-name-font-weight);
   color: var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
-  display: block;
+  white-space: nowrap;
+}
+
+.message__reply-author {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .message__reply-body {
@@ -107,7 +122,9 @@
   height: var(--chat-message-reply-reply-quote-mark-height);
   color: var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
   font-size: var(--chat-message-reply-reply-quote-mark-font-size);
+  font-family: var(--chat-message-reply-reply-quote-mark-font-family);
   font-weight: var(--chat-message-reply-reply-quote-mark-font-weight);
+  font-style: var(--chat-message-reply-reply-quote-mark-font-style);
   line-height: var(--chat-message-reply-reply-quote-mark-line-height);
   transform: var(--chat-message-reply-reply-quote-mark-transform);
 }
@@ -133,6 +150,10 @@
 
 .message__reply-body--quote .reply-quote-mark {
   color: var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
+}
+
+.message__reply-body--quote .reply-quote-text {
+  font-style: italic;
 }
 
 /* La marca del reply permanece a la izquierda también en mensajes propios. */
