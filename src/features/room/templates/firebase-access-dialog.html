@@ -15,14 +15,15 @@
 
         <div class="room-firebase-access__body" id="firebaseAccessBody">
         <p class="room-firebase-access__intro" id="firebaseAccessDescription">
-          Para ver el contenido de manera compartida con otras personas y poder usar el chat, se necesita utilizar el servicio <a href="https://firebase.google.com/docs/database?hl=es-419" target="_blank" rel="noopener noreferrer">Firebase Realtime Database</a>. Para integrar el servicio, se necesita una ApiKey que debes obtener desde tu cuenta de Google mediante <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a>. Es completamente gratuito, con límites mensuales. Solo se necesita configurar la primera vez. En el campo podés pegar una ApiKey, el JSON de configuración completo o un enlace de invitación de Cine Juntos que ya incluya la configuración.
+          Para compartir la sala y el chat, Cine Juntos se conecta a <a href="https://firebase.google.com/docs/database?hl=es-419" target="_blank" rel="noopener noreferrer">Firebase Realtime Database</a>, un servicio de Google que sincroniza los datos entre participantes. Es gratuito dentro de sus límites y solo necesitás configurarlo una vez. Si ya recibiste un enlace de invitación, pegalo aquí. Si todavía no tenés uno, seguí estos pasos para configurar Firebase e invitar a otras personas.
         </p>
 
         <div class="room-firebase-access__info-grid">
           <section class="room-firebase-access__info-card">
             <span class="room-firebase-access__info-index">01</span>
-            <h3 class="room-firebase-access__info-title">Copiá el JSON de configuración</h3>
-            <p class="room-firebase-access__info-copy">En <a href="https://firebase.google.com/docs/projects/api-keys?hl=es-419" target="_blank" rel="noopener noreferrer">Firebase Console → Configuración del proyecto → General → Tus apps → tu app web → Config</a>. Si pegás solo una apiKey, debe ser del proyecto de esta plataforma. Para usar el tuyo, pegá el JSON de configuración completo (apiKey, authDomain, databaseURL, projectId y appId).</p>
+            <h3 class="room-firebase-access__info-title">Creá un proyecto y agregá tu app web</h3>
+            <p class="room-firebase-access__info-copy">Entrá a <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a>. Creá un proyecto y agregá una app web. En <a href="https://firebase.google.com/docs/web/setup?hl=es-419" target="_blank" rel="noopener noreferrer">Configuración del proyecto → General → Tus apps → tu app web → Config</a>, copiá la configuración completa.</p>
+            <p class="room-firebase-access__info-copy">Pegá acá el contenido completo tal como aparece en Firebase.</p>
           </section>
           <section class="room-firebase-access__info-card">
             <span class="room-firebase-access__info-index">02</span>
@@ -37,7 +38,7 @@
         </div>
 
         <label class="room-firebase-access__field-label" for="firebaseAccessInput">
-          <span>ApiKey, JSON o enlace de invitación</span>
+          <span>Configuración de Firebase o enlace de invitación</span>
         </label>
         <textarea class="room-firebase-access__input" id="firebaseAccessInput" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="firebaseAccessStatus" placeholder="Pegá el dato de conexión aquí"></textarea>
         <div class="room-firebase-access__status" id="firebaseAccessStatus" data-state="idle" role="status" aria-live="polite">
@@ -47,9 +48,9 @@
         <section class="room-firebase-access__share-card" aria-labelledby="firebaseAccessShareTitle">
           <span class="room-firebase-access__share-icon" aria-hidden="true" data-lucide="link-2"></span>
           <div>
-            <h3 class="room-firebase-access__share-title" id="firebaseAccessShareTitle">Tu invitación lleva el ApiKey</h3>
-            <p class="room-firebase-access__share-copy">Al compartir el <strong>link de invitación</strong>, para que los demás usuarios puedan comunicarse se incorpora en el link de manera cifrada la <strong>ApiKey</strong> que ingresaste. De esa manera, comparten el servicio mediante <strong>TU ApiKey</strong>. Si compartis <strong>la URL</strong> sin la ApiKey, <strong>no podrán comunicarse</strong> aunque estén en la misma sala.</p>
-            <p class="room-firebase-access__privacy">La <strong>ApiKey</strong> es única de tu cuenta de Google, se cifra de manera básica y reversible. Compartí el enlace únicamente con <strong>gente de confianza</strong>. Siempre podes revocarla desde el mismo lugar donde la creaste.</p>
+            <h3 class="room-firebase-access__share-title" id="firebaseAccessShareTitle">Tu invitación incluye la conexión</h3>
+            <p class="room-firebase-access__share-copy">Al compartir el <strong>link de invitación</strong>, el enlace incluye los datos de conexión a Firebase cifrados para que no queden visibles a simple vista. Si compartís solo la URL o el código de la sala sin esos datos, los participantes no podrán comunicarse aunque estén en la misma sala.</p>
+            <p class="room-firebase-access__privacy">El cifrado del enlace es reversible y no reemplaza las reglas de seguridad de Firebase. Compartí el enlace únicamente con <strong>gente de confianza</strong> y protegé la base con reglas adecuadas.</p>
           </div>
         </section>
         </div>
@@ -64,7 +65,7 @@
           </div>
           <div class="room-firebase-access__actions">
             <button class="button" id="firebaseAccessLocal" type="button">Entrar sin conexión</button>
-            <span class="room-firebase-access__submit-hint" data-tooltip="Verificá la conexión para habilitar.">
+            <span class="room-firebase-access__submit-hint" data-tooltip="Ingresá una API key válida para poder entrar">
               <button class="button   button--primary" id="firebaseAccessSubmit" type="button" disabled>Entrar y compartir</button>
             </span>
           </div>

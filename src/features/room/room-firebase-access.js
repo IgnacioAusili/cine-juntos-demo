@@ -24,7 +24,6 @@ const statusText = document.querySelector("#firebaseAccessStatusText");
 const submitButton = dom.firebaseAccessSubmitButton;
 const localButton = dom.firebaseAccessLocalButton;
 const scrollBody = dialog?.querySelector("#firebaseAccessBody");
-const baseConfig = window.CINE_JUNTOS_FIREBASE_CONFIG || {};
 let pendingEntry = null;
 let isVerifying = false;
 let isConfigValid = false;
@@ -84,22 +83,50 @@ function looksLikeInviteLink(value) {
     || value.includes("room=");
 }
 
+function parseFirebaseConfigSnippet(value) {
+  let source = value
+    .replace(/\/\*[\s\S]*?\*\//gu, "")
+    .replace(/^\s*\/\/.*$/gmu, "")
+    .trim();
+  const declaration = source.match(/^(?:export\s+)?(?:const|let|var)\s+firebaseConfig\s*=\s*/u);
+  if (declaration) source = source.slice(declaration[0].length).trim();
+
+  const objectStart = source.indexOf("{");
+  const objectEnd = source.lastIndexOf("}");
+  if (objectStart < 0 || objectEnd <= objectStart) return null;
+
+  const objectSource = source.slice(objectStart, objectEnd + 1);
+  const jsonSource = objectSource
+    .replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/gu, '$1"$2":')
+    .replace(/,\s*([}\]])/gu, "$1");
+
+  try {
+    const config = JSON.parse(jsonSource);
+    return config && typeof config === "object" && !Array.isArray(config) ? config : null;
+  } catch {
+    return null;
+  }
+}
+
+function parseFirebaseConfigInput(value) {
+  try {
+    return JSON.parse(value);
+  } catch {
+    return parseFirebaseConfigSnippet(value);
+  }
+}
+
 async function parseConfig(value) {
   const trimmed = String(value || "").trim();
   if (!trimmed) throw new Error("Ingresá un dato de conexión.");
 
   let config;
-  if (trimmed.startsWith("{")) {
-    try {
-      config = JSON.parse(trimmed);
-    } catch {
-      throw new Error("La configuración JSON no tiene un formato válido.");
-    }
-  } else if (looksLikeInviteLink(trimmed)) {
+  if (looksLikeInviteLink(trimmed)) {
     config = await getConfigFromInvite(trimmed);
     if (!config) throw new Error("El enlace no incluye una configuración Firebase válida.");
   } else {
-    config = { ...baseConfig, apiKey: trimmed };
+    config = parseFirebaseConfigInput(trimmed);
+    if (!config) throw new Error("Pegá la configuración completa de Firebase o un enlace de invitación.");
   }
 
   if (!hasFirebaseConfig(config)) {
@@ -132,18 +159,18 @@ async function getUrlCipherKey() {
 }
 
 async function encodeConfig(config) {
-  const bytes = new TextEncoder().encode(JSON.stringify(config));
-  if (window.crypto?.subtle && window.crypto?.getRandomValues) {
-    const iv = window.crypto.getRandomValues(new Uint8Array(12));
-    const key = await getUrlCipherKey();
-    const ciphertext = new Uint8Array(await window.crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, bytes));
-    const payload = new Uint8Array(iv.length + ciphertext.length);
-    payload.set(iv);
-    payload.set(ciphertext, iv.length);
-    return URL_CIPHER_PREFIX + encodeBytes(payload);
+  if (!window.crypto?.subtle || typeof window.crypto.getRandomValues !== "function") {
+    throw new Error("Este navegador no permite cifrar el enlace. Abrí Cine Juntos mediante una conexión segura e intentá de nuevo.");
   }
 
-  return URL_OBFUSCATION_PREFIX + encodeBytes(xorUrlBytes(bytes));
+  const bytes = new TextEncoder().encode(JSON.stringify(config));
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+  const key = await getUrlCipherKey();
+  const ciphertext = new Uint8Array(await window.crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, bytes));
+  const payload = new Uint8Array(iv.length + ciphertext.length);
+  payload.set(iv);
+  payload.set(ciphertext, iv.length);
+  return URL_CIPHER_PREFIX + encodeBytes(payload);
 }
 
 async function decodeConfig(encoded) {
@@ -338,12 +365,23 @@ function scheduleConfigVerification({ immediate = false } = {}) {
 async function runEntry(config, mode) {
   if (!pendingEntry) return;
   const entry = pendingEntry;
+  if (mode === "firebase") {
+    isVerifying = true;
+    updateSubmitButton();
+    try {
+      await updateFirebaseUrl(config);
+    } catch (error) {
+      isVerifying = false;
+      setValidationStatus("invalid", error?.message || "No se pudo cifrar la configuración para compartirla.");
+      return;
+    }
+  }
+
   pendingEntry = null;
   cancelValidation();
   if (mode === "firebase") {
     setFirebaseConfig(config);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-    await updateFirebaseUrl(config);
   } else {
     setFirebaseConfig(null);
     removeFirebaseUrl();
@@ -391,9 +429,9 @@ export async function requestRoomEntry(rawRoomCode, sourceButton, joinRoom) {
 
   try {
     await verifyFirebaseConfig(config);
+    await updateFirebaseUrl(config);
     setFirebaseConfig(config);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-    await updateFirebaseUrl(config);
     await entry.start();
   } catch (error) {
     openAccessDialog(entry, { initialConfig: config, message: formatValidationError(error) });

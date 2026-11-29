@@ -3,10 +3,6 @@
   grid-template-columns: var(--rf-size-36px) minmax(0, var(--rf-grid-unit));
   gap: var(--rf-gap-medium);
   margin-top: var(--rf-size-18px);
-  padding: var(--rf-size-15px);
-  border: var(--rf-size-1px) solid var(--rf-color-share-border);
-  border-radius: var(--rf-card-radius);
-  background: var(--rf-color-share-background);
 }
 
 .room-firebase-access__share-icon {
@@ -15,7 +11,6 @@
   height: var(--rf-size-36px);
   place-items: center;
   border-radius: var(--radius-sm);
-  background: var(--rf-color-share-icon);
   color: var(--amber);
 }
 

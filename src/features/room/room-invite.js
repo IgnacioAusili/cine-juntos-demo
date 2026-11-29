@@ -27,7 +27,13 @@ export async function copyInvite() {
   }
   const invite = new URL(window.location.href);
   invite.searchParams.set("room", roomCode);
-  const encodedConfig = await encodeFirebaseConfig();
+  let encodedConfig;
+  try {
+    encodedConfig = await encodeFirebaseConfig();
+  } catch (error) {
+    setSyncStatus(error?.message || "No se pudo cifrar la configuración para generar la invitación.");
+    return;
+  }
   if (encodedConfig) invite.searchParams.set("fb", encodedConfig);
   else invite.searchParams.delete("fb");
   if (!await copyTextToClipboard(invite.toString())) return;
