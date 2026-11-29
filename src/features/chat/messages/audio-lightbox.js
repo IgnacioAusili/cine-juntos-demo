@@ -5,6 +5,8 @@ let audioViewport = null;
 let audioCloseButton = null;
 let activePlayer = null;
 let playerPlaceholder = null;
+let returnFocusTarget = null;
+let removePlayerOnClose = false;
 let tooltipPortalPlaceholders = [];
 
 function ensureAudioLightbox() {
@@ -42,7 +44,7 @@ function ensureAudioLightbox() {
   return audioLightbox;
 }
 
-export function openAudioLightbox(player) {
+export function openAudioLightbox(player, { returnFocusTarget: focusTarget = null, removeOnClose = false } = {}) {
   if (!player) return;
   const dialog = ensureAudioLightbox();
   if (dialog.open) return;
@@ -50,6 +52,8 @@ export function openAudioLightbox(player) {
   playerPlaceholder = document.createComment("audio-player-position");
   player.parentNode?.insertBefore(playerPlaceholder, player);
   activePlayer = player;
+  returnFocusTarget = focusTarget;
+  removePlayerOnClose = removeOnClose;
   player.classList.add("message__audio-player--expanded");
   audioViewport.append(player);
   hideTooltip(true);
@@ -63,7 +67,11 @@ function closeAudioLightbox() {
   const player = activePlayer;
   if (player) player.classList.remove("message__audio-player--expanded");
 
-  if (playerPlaceholder?.parentNode && player) {
+  if (removePlayerOnClose && player) {
+    player.querySelector("audio")?.pause();
+    player.remove();
+    playerPlaceholder?.remove();
+  } else if (playerPlaceholder?.parentNode && player) {
     playerPlaceholder.replaceWith(player);
   } else if (player) {
     player.querySelector("audio")?.pause();
@@ -73,9 +81,11 @@ function closeAudioLightbox() {
   audioLightbox.close();
   hideTooltip(true);
   restoreTooltipLayers();
-  player?.querySelector(".message__audio-play")?.focus({ preventScroll: true });
+  (returnFocusTarget || player?.querySelector(".message__audio-play"))?.focus({ preventScroll: true });
   activePlayer = null;
   playerPlaceholder = null;
+  returnFocusTarget = null;
+  removePlayerOnClose = false;
 }
 
 function moveTooltipLayersIntoDialog(dialog) {

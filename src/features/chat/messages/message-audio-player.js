@@ -70,6 +70,16 @@ export function appendMessageAudio(container, attachment, syncIdentity = null) {
   player.addEventListener("click", (event) => event.stopPropagation());
 
   const audio = getSharedMessageAudio(syncIdentity, attachment.src);
+  const fallbackLink = document.createElement("a");
+  fallbackLink.className = "message__link message__link--truncated";
+  fallbackLink.href = attachment.src;
+  fallbackLink.target = "_blank";
+  fallbackLink.rel = "noreferrer";
+  fallbackLink.textContent = attachment.src;
+  const showAudioLink = () => {
+    if (player.isConnected) player.replaceWith(fallbackLink);
+  };
+  audio.addEventListener("error", showAudioLink, { once: true });
 
   const playButton = document.createElement("button");
   playButton.type = "button";
@@ -232,6 +242,11 @@ export function appendMessageAudio(container, attachment, syncIdentity = null) {
   if (!audio.isConnected) player.append(audio);
   player.append(playButton, audioContent, audioControls);
   container.append(player);
+  if (!audio.src) {
+    audio.src = attachment.src;
+    audio.load();
+  }
+  if (audio.error) showAudioLink();
   updateTimeline();
   updatePlayButton();
   updateSpeedButton();
@@ -246,7 +261,6 @@ function getSharedMessageAudio(syncIdentity, source) {
   const audio = document.createElement("audio");
   audio.className = "message__audio-native";
   audio.preload = "metadata";
-  audio.src = source;
   audio.tabIndex = -1;
   audio.setAttribute("aria-label", "Audio adjunto");
   audio.setAttribute("aria-hidden", "true");

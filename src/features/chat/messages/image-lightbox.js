@@ -157,9 +157,9 @@ function resetScale(nextScale = 1) {
   if (zoomLabel) zoomLabel.textContent = `${Math.round(scale * 100)}%`;
 }
 
-function openLightbox(image) {
+function openLightbox(image, trigger = null) {
   const modal = ensureLightbox();
-  lastTrigger = image.closest('.message__media-link') || image;
+  lastTrigger = trigger || image.closest('.message__media-link') || image;
   scrollPositionsBeforeLightbox = captureScrollPositions(lastTrigger);
   initialScale = 1;
   resetScale();
@@ -172,9 +172,9 @@ function openLightbox(image) {
   restoreScrollPositions(scrollPositionsBeforeLightbox);
 }
 
-export function openLightboxForImage({ image = null, src = "", alt = "" } = {}) {
+export function openLightboxForImage({ image = null, src = "", alt = "", trigger = null } = {}) {
   if (image) {
-    openLightbox(image);
+    openLightbox(image, trigger);
     return true;
   }
   if (!src) return false;
@@ -182,7 +182,7 @@ export function openLightboxForImage({ image = null, src = "", alt = "" } = {}) 
   const imageElement = document.createElement("img");
   imageElement.src = src;
   imageElement.alt = alt || "Imagen ampliada";
-  openLightbox(imageElement);
+  openLightbox(imageElement, trigger);
   return true;
 }
 
@@ -242,10 +242,6 @@ document.addEventListener("click", (event) => {
   }
   event.preventDefault();
   event.stopPropagation();
-  if (isGifImage(image)) {
-    toggleGifPlayback(image);
-    return;
-  }
   openLightbox(image);
 }, true);
 

@@ -35,17 +35,17 @@ export function appendRemoteImage(container, imageUrl) {
   const image = document.createElement("img");
   image.className = "message__media";
   applyEmbeddedImageDimensions(image, imageUrl);
-  image.src = imageUrl;
   image.alt = "Imagen enviada";
   image.loading = "lazy";
   image.referrerPolicy = "no-referrer";
   image.addEventListener("error", () => {
-    link.className = "message__link";
+    link.className = "message__link message__link--truncated";
     link.replaceChildren();
     link.textContent = imageUrl;
   }, { once: true });
   link.append(image);
   container.append(link);
+  image.src = imageUrl;
 }
 
 export function appendInlineFormatting(container, text, appendPlainText, depth = 0) {
@@ -80,6 +80,7 @@ function appendFormattedNodes(container, nodes, appendPlainText, depth, interact
         link.target = "_blank";
         link.rel = "noreferrer";
         const label = getFormattedNodeText(node.children).trim();
+        if (label.length > 120) link.classList.add("message__link--truncated");
         if (!isSameLinkLabel(label, node.url)) {
           link.dataset.tooltip = `Ir a ${truncateAliasTooltipUrl(node.url)}`;
         }

@@ -40,16 +40,16 @@
 }
 
 .chat-message-list.chat-message-list--overlay .message--media-only .message__media-strip--standalone {
-  --chat-overlay-overlay-message-variants-message-media-strip-standalone-max-width: min(100%, 200px);
+  --chat-overlay-overlay-message-variants-message-media-strip-standalone-max-width: min(100%, 240px);
 }
 
 .chat-message-list.chat-message-list--overlay .message--media-only .message__media-strip--standalone .message__media-link:only-child {
-  --chat-overlay-overlay-message-variants-message-media-link-flex: 0 1 200px;
-  --chat-overlay-overlay-message-variants-message-media-link-max-width-2: min(100%, 200px);
+  --chat-overlay-overlay-message-variants-message-media-link-flex: 0 1 240px;
+  --chat-overlay-overlay-message-variants-message-media-link-max-width-2: min(100%, 240px);
 }
 
 .chat-message-list.chat-message-list--overlay .message--media-only .message__media-strip--standalone .message__media {
-  --chat-overlay-overlay-message-variants-message-media-max-height: 160px;
+  --chat-overlay-overlay-message-variants-message-media-max-height: 200px;
 }
 
 .chat-message-list.chat-message-list--overlay .message--media-only {

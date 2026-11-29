@@ -168,6 +168,19 @@ export function wireMessageInteractions(
   });
 
   interactionTarget.addEventListener("dragstart", (event) => {
+    const selection = interactionDocument.defaultView?.getSelection();
+    if (
+      selection
+      && !selection.isCollapsed
+      && (
+        bubble.contains(selection.anchorNode)
+        || bubble.contains(selection.focusNode)
+      )
+    ) {
+      // El texto del chat se puede seleccionar, pero no convertir en arrastre nativo.
+      event.preventDefault();
+      return;
+    }
     if (bubble.contains(event.target)) return;
     event.preventDefault();
   });

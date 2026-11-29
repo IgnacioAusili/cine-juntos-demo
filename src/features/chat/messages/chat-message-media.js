@@ -10,7 +10,9 @@ export function getRenderableMessageImages(message, messageText = "") {
       : [];
   if (images.length) return images;
   if (isStandaloneImageText(messageText)) return [messageText.trim()];
-  if (getStandaloneRemoteMediaKind(messageText) === "image") return [String(messageText).trim()];
+  if (getStandaloneRemoteMediaKind(messageText) === "image") {
+    return [getStandaloneLinkUrl(String(messageText).trim())];
+  }
   return [];
 }
 
@@ -179,6 +181,7 @@ export function appendMessageMedia(container, images, isStandalone = false) {
   if (isStandalone) strip.classList.add('message__media-strip--standalone');
   if (images.length > 1) strip.classList.add('message__media-strip--multiple');
 
+  const pendingImages = [];
   for (const imageUrl of images.slice(0, 2)) {
     const link = document.createElement("a");
     link.className = 'message__media-link';
@@ -189,12 +192,26 @@ export function appendMessageMedia(container, images, isStandalone = false) {
     const imgElement = document.createElement("img");
     imgElement.className = 'message__media';
     applyEmbeddedImageDimensions(imgElement, imageUrl);
-    imgElement.src = imageUrl;
     imgElement.alt = "Imagen adjunta";
     imgElement.loading = "lazy";
+    imgElement.referrerPolicy = "no-referrer";
+    imgElement.addEventListener("error", () => {
+      link.className = "message__link message__link--truncated";
+      link.replaceChildren();
+      link.textContent = imageUrl;
+
+      const mediaStrip = link.closest(".message__media-strip");
+      const shellElement = mediaStrip?.closest(".message__media-strip-shell");
+      if (!mediaStrip || !shellElement) return;
+      if (mediaStrip.querySelector(":scope > .message__media-link > .message__media")) return;
+
+      const fallbackLinks = [...mediaStrip.querySelectorAll(":scope > .message__link--truncated")];
+      if (fallbackLinks.length) shellElement.replaceWith(...fallbackLinks);
+    }, { once: true });
 
     link.append(imgElement);
     strip.append(link);
+    pendingImages.push({ image: imgElement, url: imageUrl });
   }
 
   const scrollbar = document.createElement("div");
@@ -210,5 +227,8 @@ export function appendMessageMedia(container, images, isStandalone = false) {
     prepareAlphaTrimPreview(image, image.closest(".message__media-link"));
   });
   enableHorizontalWheelScroll(strip, shell);
+  pendingImages.forEach(({ image, url }) => {
+    image.src = url;
+  });
   return strip;
 }

@@ -8,7 +8,7 @@ import {
   removeContinuationAuthorName,
 } from "./chat-message-flow.js";
 import { getSystemMessageText, getSystemMessageReplyText, normalizeOwnSystemBody, isEmojiOnlyText, countEmojiGlyphs } from "../system-messages/chat-system-message-text.js";
-import { getRenderableMessageImages, getStandaloneRemoteMediaKind, isStandaloneImageText, appendMessageMedia } from "./chat-message-media.js";
+import { getRenderableMessageImages, getStandaloneLinkUrl, getStandaloneRemoteMediaKind, isStandaloneImageText, appendMessageMedia } from "./chat-message-media.js";
 import { appendMessageAudio, getRenderableMessageAudio } from "./message-audio-player.js";
 import { extendMessageHitArea, wireMessageInteractions } from "./chat-message-interactions.js";
 import { appendMessageContent, truncateText } from "./chat-content-parser.js";
@@ -242,7 +242,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
       }
       content.append(systemText);
     } else if (hasRenderableText || isStandaloneVideo) {
-      appendMessageContent(replyTextRow || content, message.text);
+      appendMessageContent(replyTextRow || content, isStandaloneVideo ? getStandaloneLinkUrl(messageText) : message.text);
     }
   }
 

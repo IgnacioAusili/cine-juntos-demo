@@ -20,12 +20,17 @@ export function appendMessageContent(container, text) {
 
     const img = document.createElement("img");
     img.className = 'message__media';
-    img.src = trimmedText;
     img.alt = "Imagen base64";
     img.loading = "lazy";
+    img.addEventListener("error", () => {
+      link.className = "message__link message__link--truncated";
+      link.replaceChildren();
+      link.textContent = trimmedText;
+    }, { once: true });
 
     link.append(img);
     container.append(link);
+    img.src = trimmedText;
     return;
   }
 
@@ -88,14 +93,13 @@ export function appendMessageContent(container, text) {
 
   const image = document.createElement("img");
   image.className = 'message__media';
-  image.src = imageUrl || firstUrl;
   image.alt = "Imagen enviada";
   image.loading = "lazy";
   image.referrerPolicy = "no-referrer";
   image.addEventListener(
     "error",
     () => {
-      link.className = 'message__link';
+      link.className = 'message__link message__link--truncated';
       link.replaceChildren();
       link.textContent = firstUrl;
     },
@@ -104,6 +108,7 @@ export function appendMessageContent(container, text) {
 
   link.append(image);
   container.append(link);
+  image.src = imageUrl || firstUrl;
 }
 
 function appendRichTextSegment(container, text) {
@@ -129,6 +134,7 @@ function appendRichTextSegment(container, text) {
     } else {
       const link = document.createElement("a");
       link.className = "message__link";
+      if (candidate.length > 120) link.classList.add("message__link--truncated");
       link.href = url;
       link.target = "_blank";
       link.rel = "noreferrer";
@@ -245,7 +251,7 @@ function isEmojiSegment(segment) {
 
 function appendVideoPreview(container, videoUrl, fallbackUrl) {
   const link = document.createElement("a");
-  link.className = 'message__link';
+  link.className = 'message__link message__link--truncated';
   link.href = fallbackUrl || videoUrl;
   link.target = "_blank";
   link.rel = "noreferrer";
@@ -255,7 +261,6 @@ function appendVideoPreview(container, videoUrl, fallbackUrl) {
   const probe = document.createElement("video");
   let settled = false;
   probe.preload = "metadata";
-  probe.src = videoUrl;
 
   const cleanupProbe = () => {
     if (settled) return;
@@ -277,17 +282,22 @@ function appendVideoPreview(container, videoUrl, fallbackUrl) {
 
     const video = document.createElement("video");
     video.className = 'message__video';
-    video.src = videoUrl;
     video.controls = true;
     video.playsInline = true;
     video.preload = "metadata";
+    video.addEventListener("error", () => {
+      if (video.isConnected) video.replaceWith(link);
+    }, { once: true });
     link.replaceWith(video);
     cleanupProbe();
+    video.src = videoUrl;
+    video.load();
   };
 
   probe.addEventListener("loadedmetadata", renderVideo, { once: true });
   probe.addEventListener("error", cleanupProbe, { once: true });
   window.setTimeout(cleanupProbe, 4000);
+  probe.src = videoUrl;
   probe.load();
 }
 

@@ -1,5 +1,5 @@
 .message__media-link {
-  --chat-message-media-link-max-width: min(100%, 260px);
+  --chat-message-media-link-max-width: min(100%, 240px);
   --chat-message-media-link-border-radius: 8px;
 }
 
@@ -15,6 +15,15 @@
 
 .message__link {
   --chat-message-media-message-link-color: #9ee9dd;
+}
+
+.message__link--truncated {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 .message__text + .message__media-link {
@@ -51,15 +60,15 @@
 }
 
 .message__media-strip--standalone {
-  --chat-message-media-strip-standalone-max-width: min(100%, 320px);
+  --chat-message-media-strip-standalone-max-width: min(100%, 260px);
 }
 
 .message__media-strip--standalone .message__media {
-  --chat-message-media-max-height-2: 180px;
+  --chat-message-media-max-height-2: 200px;
 }
 
 .message__media-strip {
-  --message-media-item-width: 260px;
+  --message-media-item-width: 240px;
   --message-media-min-item-width: 120px;
 }
 
