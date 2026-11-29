@@ -8,6 +8,7 @@
 @import url("./chat/messages-wrap.css");
 @import url("./chat/scroll-bottom.css");
 @import url("./chat/reply-preview.css");
+@import url("./chat/composer-context-preview.css");
 @import url("./chat/message-reply.css");
 @import url("./chat/message-highlight.css");
 @import url("./chat/swipe-reply.css");

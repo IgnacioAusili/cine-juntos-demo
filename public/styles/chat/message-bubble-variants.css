@@ -23,11 +23,11 @@
 }
 
 .message:not(.message--mine) .message__bubble {
-  --chat-message-bubble-variants-border-bottom-left-radius: 4px;
+  --chat-message-bubble-variants-border-bottom-left-radius: 0.33em;
 }
 
 .message.message--mine .message__bubble {
-  --chat-message-bubble-variants-border-bottom-right-radius: 4px;
+  --chat-message-bubble-variants-border-bottom-right-radius: 0.33em;
 }
 
 .message--media-only {

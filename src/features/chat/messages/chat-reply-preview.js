@@ -6,6 +6,8 @@ import { getParticipantAccent } from "./chat-participant-color.js";
 import { scrollToMessage, scrollToMessageFragment } from "./chat-message-navigation.js";
 import { createForeignDocumentIcon } from "../../foreign-lucide-icon.js";
 import { appendReplyMediaLabel, getReplyMediaKind } from "./chat-reply-media.js";
+import { createQuotePreviewIcon } from "./chat-quote-preview-icon.js";
+import { createReplyArrowIcon } from "./chat-reply-arrow-icon.js";
 
 let clearReplyTargetCallback = null;
 export function configureReplyPreviewOperations({ clearReplyTarget } = {}) { clearReplyTargetCallback = clearReplyTarget || null; }
@@ -55,26 +57,9 @@ function hideReplyPreviewContainer(container) {
 
 function createReplyPreviewContent(replyTarget, scope, scrollContainer = null, onTargetClick = null) {
   const quote = replyTarget.quote;
-  const replyIcon = document.createElement("span");
-  replyIcon.className = "reply-preview__icon";
-  if (quote?.text) {
-    const quoteMarkPath = [
-      "M8.8 7.5 C5.7 8.9 4 11 4 13.8 v0.4",
-      "c0 2 1.4 3.5 3.3 3.5 c1.8 0 3.2-1.3 3.2-3.1",
-      "c0-1.7-1.2-3-2.8-3.2 c0.3-1.7 1.2-3.1 2.7-4.1 L8.8 7.5Z",
-    ].join(" ");
-    replyIcon.classList.add("reply-preview__icon--quote");
-    replyIcon.setAttribute("aria-hidden", "true");
-    replyIcon.innerHTML = [
-      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor' focusable='false'>",
-      `<path d='${quoteMarkPath}'/>`,
-      `<path d='${quoteMarkPath}' transform='translate(9 0)'/>`,
-      "</svg>",
-    ].join("");
-  } else {
-    replyIcon.innerHTML =
-      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 17 4 12 9 7'/><path d='M20 18v-2a4 4 0 0 0-4-4H4'/></svg>";
-  }
+  const replyIcon = quote?.text
+    ? createQuotePreviewIcon(document, "reply-preview__icon reply-preview__icon--quote")
+    : createReplyArrowIcon(document, "reply-preview__icon");
 
   const textBtn = document.createElement("button");
   textBtn.type = "button";

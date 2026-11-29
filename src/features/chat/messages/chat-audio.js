@@ -38,7 +38,7 @@ export function addPendingChatAudio(file, isOverlay) {
       pendingAudio.waveform = waveform;
       if (state.chat[stateKey] === pendingAudio && waveform.length) {
         const preview = isOverlay ? document.querySelector("#overlayImagePreview") : document.querySelector("#imagePreview");
-        const player = preview?.querySelector(".image-preview-container__audio-item .message__audio-player");
+        const player = preview?.querySelector(".message__audio-player--composer-preview");
         updateMessageAudioWaveform(player, waveform);
       }
       return waveform;

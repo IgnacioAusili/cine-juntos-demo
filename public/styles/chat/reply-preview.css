@@ -1,13 +1,6 @@
-.message-form {
-  --reply-preview-desktop-form-min-height: 86px;
-  --reply-preview-overlay-form-min-height: 94px;
-  --reply-preview-desktop-inline-inset: 14px;
-  --reply-preview-desktop-offset-fallback: 44px;
-  --reply-preview-desktop-layer: 2;
-}
-
 .reply-preview {
   --reply-preview-item-gap: 7px;
+  --reply-preview-quote-icon-gap-adjustment: -5px;
   --reply-preview-inline-size-inset: 28px;
   --reply-preview-accent-border-width: 2px;
   --reply-preview-border-width: var(--border-width-thin);
@@ -18,14 +11,14 @@
   --reply-preview-inline-padding: 8px;
   --reply-preview-text-row-gap: 4px;
   --reply-preview-icon-size: 14px;
-  --reply-preview-quote-icon-size: 1.2rem;
+  --reply-preview-quote-icon-size: 1.05rem;
   --reply-preview-name-font-size: 0.65rem;
   --reply-preview-name-font-weight: 700;
   --reply-preview-name-line-height: 1.05;
   --reply-preview-body-font-size: 0.74rem;
   --reply-preview-body-font-weight: 500;
   --reply-preview-body-line-height: 1.2;
-  --reply-preview-quote-font-size: 0.78rem;
+  --reply-preview-quote-font-size: var(--reply-preview-body-font-size);
   --reply-preview-short-transition-duration: 0.15s;
   --reply-preview-image-font-size: 0.68rem;
   --reply-preview-quote-gap: 0.3em;
@@ -92,6 +85,8 @@
 
 .reply-preview__icon--quote {
   align-self: center;
+  margin-inline-start: -4px;
+  margin-inline-end: calc(var(--reply-preview-quote-icon-gap-adjustment) + 2px);
 }
 
 .reply-preview__icon--quote svg {
@@ -232,30 +227,4 @@
   padding-top: var(--reply-preview-visible-block-padding);
   padding-bottom: var(--reply-preview-visible-block-padding);
   pointer-events: auto;
-}
-
-/* En escritorio el preview flota sobre el compositor. Si participa del flujo
-   flex, el alto del formulario cambia durante la animación y el área de
-   mensajes recalcula su reserva; eso hace que el contenido de las burbujas
-   parezca saltar, especialmente en los mensajes alineados a la izquierda. */
-@media (min-width: 769px) {
-  .message-form:has(> .reply-preview:not([hidden])):not(.reply-preview--closing) {
-    min-height: var(--reply-preview-desktop-form-min-height);
-    justify-content: flex-end;
-  }
-
-  .message-form.message-form--overlay:has(> .reply-preview:not([hidden])):not(.reply-preview--closing) {
-    min-height: var(--reply-preview-overlay-form-min-height);
-  }
-
-  .message-form > .reply-preview {
-    position: absolute;
-    left: var(--reply-preview-desktop-inline-inset);
-    right: var(--reply-preview-desktop-inline-inset);
-    bottom: var(--reply-preview-offset, var(--reply-preview-desktop-offset-fallback));
-    width: auto;
-    max-width: none;
-    align-self: auto;
-    z-index: var(--reply-preview-desktop-layer);
-  }
 }

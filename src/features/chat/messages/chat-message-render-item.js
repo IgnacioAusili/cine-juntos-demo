@@ -22,6 +22,8 @@ import { scheduleSystemMessageCollapse } from "../system-messages/system-message
 import { seekVideoToSeconds } from "./chat-timecode-links.js";
 import { createMessageReactionControls } from "./chat-reactions.js";
 import { createChatDateSeparator } from "./chat-date-separators.js";
+import { createQuotePreviewIcon } from "./chat-quote-preview-icon.js";
+import { createReplyArrowIcon } from "./chat-reply-arrow-icon.js";
 
 export function appendMessageNow(container, message, { animateSystemGroups = true, prepend = false } = {}) {
   const isMine = message.from === state.session.clientId;
@@ -165,14 +167,34 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     const replyMediaKind = getReplyMediaKind(message.replyTo, replyLabel);
     if (message.replyTo.quote?.text) {
       replyBody.classList.add("message__reply-body--quote");
-      appendQuotePreview(replyBody, truncateText(message.replyTo.quote.text, 100), replyAccent);
+      replyBody.textContent = truncateText(message.replyTo.quote.text, 100);
     } else if (replyMediaKind) {
       replyBody.classList.add("message__reply-body--media");
       appendReplyMediaLabel(replyBody, replyMediaKind);
     } else {
       replyBody.textContent = truncateText(replyLabel, 90);
     }
-    reply.append(replyName, replyBody);
+    if (message.replyTo.quote?.text) {
+      const quoteLayout = document.createElement("span");
+      quoteLayout.className = "message__reply-quote-layout";
+      const quoteIcon = createQuotePreviewIcon(reply.ownerDocument, "message__reply-quote-icon");
+      quoteIcon.style.color = replyAccent;
+      const quoteCopy = document.createElement("span");
+      quoteCopy.className = "message__reply-quote-copy";
+      quoteCopy.append(replyName, replyBody);
+      quoteLayout.append(quoteIcon, quoteCopy);
+      reply.append(quoteLayout);
+    } else {
+      const replyLayout = document.createElement("span");
+      replyLayout.className = "message__reply-arrow-layout";
+      const replyIcon = createReplyArrowIcon(reply.ownerDocument, "message__reply-arrow-icon");
+      replyIcon.style.color = replyAccent;
+      const replyCopy = document.createElement("span");
+      replyCopy.className = "message__reply-copy";
+      replyCopy.append(replyName, replyBody);
+      replyLayout.append(replyIcon, replyCopy);
+      reply.append(replyLayout);
+    }
     reply.addEventListener("click", () => {
       const quote = message.replyTo.quote;
       if (quote && Number.isFinite(quote.start) && Number.isFinite(quote.end)) {
@@ -460,23 +482,4 @@ function orderCombinedMessageContent(content) {
 
   const textAndOtherContent = children.filter((child) => child !== reply && child !== image && child !== audio);
   content.replaceChildren(...[reply, image, audio, ...textAndOtherContent].filter(Boolean));
-}
-
-function appendQuotePreview(container, text, accent) {
-  const openingMark = document.createElement("span");
-  openingMark.className = "reply-quote-mark";
-  openingMark.setAttribute("aria-hidden", "true");
-  openingMark.textContent = "❝";
-  openingMark.style.color = accent;
-
-  const quoteText = document.createElement("span");
-  quoteText.className = "reply-quote-text";
-  quoteText.textContent = text;
-
-  const closingMark = document.createElement("span");
-  closingMark.className = "reply-quote-mark";
-  closingMark.setAttribute("aria-hidden", "true");
-  closingMark.textContent = "❞";
-  closingMark.style.color = accent;
-  container.append(openingMark, quoteText, closingMark);
 }

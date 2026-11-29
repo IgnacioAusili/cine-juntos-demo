@@ -29,7 +29,7 @@
 
 .chat-message-list.chat-message-list--overlay .message__bubble {
   --chat-overlay-overlay-message-stream-message-bubble-max-width: 78%;
-  --chat-overlay-overlay-message-stream-message-bubble-border-radius: 14px;
+  --chat-overlay-overlay-message-stream-message-bubble-border-radius: 1.15em;
   --chat-overlay-overlay-message-stream-message-bubble-background: rgba(9, 12, 14, 0.12);
   --chat-overlay-overlay-message-stream-message-bubble-font-size: 0.76rem;
   --chat-overlay-overlay-message-stream-message-bubble-line-height: 1.25;

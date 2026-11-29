@@ -6,7 +6,7 @@ const floatingComposerObservers = new WeakMap();
 
 const CHAT_MESSAGE_BOTTOM_GAP = 18;
 
-const CHAT_OVERLAY_MESSAGE_BOTTOM_GAP = 4;
+const CHAT_OVERLAY_MESSAGE_BOTTOM_GAP = 16;
 
 const CHAT_RESERVE_TRANSITION_MS = 180;
 

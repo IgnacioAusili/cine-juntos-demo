@@ -2,9 +2,9 @@
   --chat-message-reply-gap: 1px;
   --chat-message-reply-margin-bottom: 5px;
   --chat-message-reply-border-left: 2px solid var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
-  --chat-message-reply-border-radius: 5px 5px 0 5px;
+  --chat-message-reply-border-radius: 0.41em 0.41em 0 0.41em;
   --chat-message-reply-line-height: 1.25;
-  --chat-message-reply-padding: 2px 7px 4px;
+  --chat-message-reply-padding: 4px 7px 4px;
   --chat-message-reply-transition: background 0.15s ease, border-color 0.15s ease;
 }
 
@@ -19,18 +19,12 @@
   --chat-message-reply-body-line-height: 1.45;
 }
 
-.reply-quote-mark {
-  --chat-message-reply-reply-quote-mark-height: 1em;
-  --chat-message-reply-reply-quote-mark-font-size: 1.2em;
-  --chat-message-reply-reply-quote-mark-font-family: Georgia, "Times New Roman", serif;
-  --chat-message-reply-reply-quote-mark-font-weight: 800;
-  --chat-message-reply-reply-quote-mark-font-style: italic;
-  --chat-message-reply-reply-quote-mark-line-height: 1;
-  --chat-message-reply-reply-quote-mark-transform: translateY(0.08em);
-}
-
-.message__reply-body--quote {
-  --chat-message-reply-body-quote-gap: 0.16em;
+.message__reply-quote-layout,
+.message__reply-arrow-layout {
+  --chat-message-reply-quote-layout-gap: 0.08em;
+  --chat-message-reply-quote-copy-gap: var(--chat-message-reply-gap);
+  --chat-message-reply-quote-icon-size: 1.05rem;
+  --chat-message-reply-arrow-icon-size: 14px;
 }
 
 .message__reply-body.message__reply-body--media {
@@ -55,7 +49,7 @@
 
 .message.message--mine .message__reply {
   --chat-message-reply-border-left-2: 2px solid var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
-  --chat-message-reply-border-radius-2: 5px 5px 0 5px;
+  --chat-message-reply-border-radius-2: 0.41em 0.41em 0 0.41em;
 }
 
 .message__reply:hover {
@@ -114,19 +108,39 @@
   display: block;
 }
 
-.reply-quote-mark {
-  display: inline-flex;
-  flex: 0 0 auto;
+.message__reply-quote-layout,
+.message__reply-arrow-layout {
+  display: flex;
+  align-items: center;
+  gap: var(--chat-message-reply-quote-layout-gap);
+  width: 100%;
+  min-width: 0;
+}
+
+.message__reply-quote-icon,
+.message__reply-arrow-icon {
+  display: flex;
+  flex: 0 0 var(--chat-message-reply-quote-icon-size);
+  width: var(--chat-message-reply-quote-icon-size);
+  height: var(--chat-message-reply-quote-icon-size);
+  margin-inline-start: -4px;
+  margin-inline-end: 2px;
   align-items: center;
   justify-content: center;
-  height: var(--chat-message-reply-reply-quote-mark-height);
   color: var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
-  font-size: var(--chat-message-reply-reply-quote-mark-font-size);
-  font-family: var(--chat-message-reply-reply-quote-mark-font-family);
-  font-weight: var(--chat-message-reply-reply-quote-mark-font-weight);
-  font-style: var(--chat-message-reply-reply-quote-mark-font-style);
-  line-height: var(--chat-message-reply-reply-quote-mark-line-height);
-  transform: var(--chat-message-reply-reply-quote-mark-transform);
+}
+
+.message__reply-quote-icon svg,
+.message__reply-arrow-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.message__reply-arrow-icon {
+  flex-basis: var(--chat-message-reply-arrow-icon-size);
+  width: var(--chat-message-reply-arrow-icon-size);
+  height: var(--chat-message-reply-arrow-icon-size);
 }
 
 .reply-quote-text {
@@ -137,23 +151,13 @@
   white-space: nowrap;
 }
 
-.message__reply-body--quote {
+.message__reply-quote-copy,
+.message__reply-copy {
   display: flex;
-  align-items: baseline;
-  gap: var(--chat-message-reply-body-quote-gap);
-  align-self: flex-start;
-  width: fit-content;
-  max-width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.message__reply-body--quote .reply-quote-mark {
-  color: var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
-}
-
-.message__reply-body--quote .reply-quote-text {
-  font-style: italic;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--chat-message-reply-quote-copy-gap);
+  min-width: 0;
 }
 
 /* La marca del reply permanece a la izquierda también en mensajes propios. */

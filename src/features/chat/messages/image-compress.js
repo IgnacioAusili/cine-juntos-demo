@@ -1,13 +1,6 @@
-import { dom } from "../../../core/dom.js";
 import { state } from "../../../core/state.js";
-import {
-  isPinnedToBottom,
-  queuePinnedChatScrollSync,
-} from "../dock/chat-scroll-sync.js";
-import { hashImageFingerprint, updateCharCounter } from "../composer/chat-spam-guard.js";
-import { createForeignDocumentIcon } from "../../foreign-lucide-icon.js";
-import { enableHorizontalWheelScroll } from "./horizontal-wheel-scroll.js";
-import { appendMessageAudio } from "./message-audio-player.js";
+import { hashImageFingerprint } from "../composer/chat-spam-guard.js";
+import { renderPendingAttachmentPreview } from "./pending-attachment-preview.js";
 
 const pendingImageFingerprints = {
   main: [],
@@ -48,22 +41,6 @@ export function addPendingImageDataUrl(isOverlay, image, sourceFingerprint = get
   }
   renderImagePreview(isOverlay);
   return true;
-}
-
-function hydrateImagePreviewIcons(container) {
-  if (container.ownerDocument === document) {
-    window.lucide?.createIcons();
-    return;
-  }
-
-  container.querySelectorAll("[data-lucide]").forEach((placeholder) => {
-    placeholder.replaceWith(
-      createForeignDocumentIcon(
-        container.ownerDocument,
-        placeholder.getAttribute("data-lucide"),
-      ),
-    );
-  });
 }
 
 export function compressImageBase64(base64Str, maxWidth, maxHeight, quality, callback) {
@@ -107,100 +84,7 @@ export function compressImageBase64(base64Str, maxWidth, maxHeight, quality, cal
 }
 
 export function renderImagePreview(isOverlay) {
-  const container = isOverlay ? dom.overlayImagePreview : dom.imagePreview;
-  const images = isOverlay ? state.chat.pendingOverlayImage : state.chat.pendingImage;
-  const pendingAudio = isOverlay ? state.chat.pendingOverlayAudio : state.chat.pendingAudio;
-  const messagesContainer = isOverlay ? dom.overlayMessages : dom.messages;
-  const wasPinnedToBottom = isPinnedToBottom(messagesContainer);
-  const input = isOverlay ? dom.overlayMessageInput : dom.messageInput;
-
-  if (input) updateCharCounter(input, isOverlay);
-
-  if (!container) return;
-  enableHorizontalWheelScroll(container);
-
-  const pendingImages = Array.isArray(images) ? images.slice(0, 2) : [];
-  if (!pendingImages.length && !pendingAudio) {
-    container.hidden = true;
-    container.querySelectorAll("audio").forEach((audio) => audio.pause());
-    container.replaceChildren();
-    queuePinnedChatScrollSync(messagesContainer, isOverlay, wasPinnedToBottom);
-    return;
-  }
-
-  container.hidden = false;
-
-  const documentRef = container.ownerDocument;
-  container.querySelectorAll("audio").forEach((audio) => audio.pause());
-  container.replaceChildren();
-  pendingImages.forEach((image, index) => {
-    const item = documentRef.createElement("div");
-    item.className = "image-preview-container__item";
-
-    const trigger = documentRef.createElement("a");
-    trigger.className = "message__media-link image-preview-container__image-trigger";
-    trigger.href = image;
-    trigger.target = "_blank";
-    trigger.rel = "noreferrer";
-    trigger.setAttribute("aria-label", `Abrir imagen adjunta ${index + 1}`);
-
-    const thumbnail = documentRef.createElement("img");
-    thumbnail.className = "message__media";
-    thumbnail.src = image;
-    thumbnail.alt = `Vista previa de imagen adjunta ${index + 1}`;
-    trigger.append(thumbnail);
-    item.append(trigger, createRemoveButton(documentRef, `Quitar imagen ${index + 1}`, "data-image-index", index));
-    container.append(item);
-  });
-
-  if (pendingAudio) {
-    const item = documentRef.createElement("div");
-    item.className = "image-preview-container__item image-preview-container__audio-item";
-    const player = appendMessageAudio(item, {
-      src: pendingAudio.previewUrl,
-      name: pendingAudio.name,
-      type: pendingAudio.type,
-      size: pendingAudio.size,
-      waveform: pendingAudio.waveform,
-    });
-    player?.classList.add("message__audio-player--composer-preview");
-    item.append(
-      createRemoveButton(documentRef, "Quitar audio adjunto", "data-remove-audio", "true"),
-    );
-    container.append(item);
-  }
-
-  hydrateImagePreviewIcons(container);
-
-  container.querySelectorAll("[data-image-index]").forEach((button) => {
-    button.addEventListener("click", () => {
-      removePendingImage(isOverlay, Number.parseInt(button.dataset.imageIndex || "0", 10));
-    });
-  });
-
-  container.querySelector("[data-remove-audio]")?.addEventListener("click", () => {
-    const stateKey = isOverlay ? "pendingOverlayAudio" : "pendingAudio";
-    const audio = state.chat[stateKey];
-    container.querySelectorAll("audio").forEach((element) => element.pause());
-    if (audio?.previewUrl) URL.revokeObjectURL(audio.previewUrl);
-    state.chat[stateKey] = null;
-    renderImagePreview(isOverlay);
-  });
-
-  queuePinnedChatScrollSync(messagesContainer, isOverlay, wasPinnedToBottom);
-}
-
-function createRemoveButton(documentRef, label, dataAttribute, index) {
-  const button = documentRef.createElement("button");
-  button.type = "button";
-  button.className = "image-preview-container__remove-button";
-  button.setAttribute(dataAttribute, String(index));
-  button.setAttribute("aria-label", label);
-  const icon = documentRef.createElement("span");
-  icon.setAttribute("data-lucide", "x");
-  icon.setAttribute("aria-hidden", "true");
-  button.append(icon);
-  return button;
+  renderPendingAttachmentPreview(isOverlay, removePendingImage, renderImagePreview);
 }
 
 export function clearPendingImage(isOverlay, expectedImages = null) {
