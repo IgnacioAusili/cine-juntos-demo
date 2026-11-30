@@ -12,7 +12,8 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 
 ![Portada de Cine Juntos](docs/screenshots/lobby.gif)
 
-<p align="center"><img src="docs/screenshots/sala.png" alt="Sala de Cine Juntos sin contenido" width="50%" /><img src="docs/screenshots/sala_video.png" alt="Sala de Cine Juntos con video" width="50%" /></p>
+| ![Sala de Cine Juntos sin contenido](docs/screenshots/sala.png) | ![Sala de Cine Juntos con video](docs/screenshots/sala_video.png) |
+| --- | --- |
 
 &emsp;&nbsp;![Cine Juntos en un móvil](docs/screenshots/lobby_movil.gif) ![Sala de Cine Juntos en un móvil](docs/screenshots/sala_movil.png)
 
