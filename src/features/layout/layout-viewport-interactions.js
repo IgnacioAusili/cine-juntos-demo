@@ -97,19 +97,7 @@ export function captureBottomChatKeyboardHandlePosition() {
   const positioningParentRect = positioningParent?.getBoundingClientRect();
   if (!positioningParentRect) return;
 
-  const properties = [
-    "position",
-    "top",
-    "right",
-    "bottom",
-    "left",
-    "transform",
-    "transition",
-    // La reubicación del handle durante el teclado aplica opacity inline.
-    // También hay que guardar/restaurar esa propiedad para que no quede
-    // invisible después de cerrar el teclado y ocultar el header.
-    "opacity",
-  ];
+  const properties = ["top"];
   layoutMetricsState.bottomChatKeyboardHandleAnchor = {
     handleZone,
     positioningParent,
@@ -128,22 +116,19 @@ export function captureBottomChatKeyboardHandlePosition() {
   // El handle vive dentro de un contexto de posicionamiento propio. Usar
   // absolute y expresar el top relativo a su offsetParent evita que un fixed
   // se teletransporte al borde del header cuando el contenedor tiene transform.
-  handleZone.style.setProperty("position", "absolute");
+  handleZone.classList.add("chat-area__collapse-hover-zone--keyboard-anchored");
   handleZone.style.setProperty("top", `${layoutMetricsState.bottomChatKeyboardHandleAnchor.initialTop}px`);
-  handleZone.style.setProperty("right", "auto");
-  handleZone.style.setProperty("bottom", "auto");
-  handleZone.style.setProperty("left", "50%");
-  handleZone.style.setProperty("transform", "translate(-50%, -50%)");
-  handleZone.style.setProperty(
-    "transition",
-    "opacity 180ms ease, color 160ms ease, background 160ms ease",
-  );
 }
 
 export function restoreBottomChatKeyboardHandlePosition() {
   const anchor = layoutMetricsState.bottomChatKeyboardHandleAnchor;
   layoutMetricsState.bottomChatKeyboardHandleAnchor = null;
   if (!anchor?.handleZone) return;
+  anchor.handleZone.classList.remove(
+    "chat-area__collapse-hover-zone--keyboard-anchored",
+    "chat-area__collapse-hover-zone--keyboard-anchored-landscape",
+    "chat-area__collapse-hover-zone--keyboard-visible",
+  );
 
   Object.entries(anchor.inlineStyles).forEach(([property, inlineStyle]) => {
     if (inlineStyle.value) {

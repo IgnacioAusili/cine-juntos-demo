@@ -38,20 +38,21 @@ export function initializeAboutDialog() {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    disclosureContent.style.height = "0px";
-    disclosureContent.style.opacity = "0";
-    disclosureContent.style.overflow = "hidden";
-    disclosureContent.style.transition = "height 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out";
+    disclosureContent.classList.add("about-dialog__disclosure-content--animating");
     void disclosureContent.offsetHeight;
-    disclosureContent.style.height = `${disclosureContent.scrollHeight}px`;
-    disclosureContent.style.opacity = "1";
+    disclosureContent.style.setProperty(
+      "--about-dialog-disclosure-height",
+      `${disclosureContent.scrollHeight}px`,
+    );
+    disclosureContent.classList.add("about-dialog__disclosure-content--opening");
 
     pendingDescriptionTransitionEnd = (event) => {
       if (event.target !== disclosureContent || event.propertyName !== "height") return;
-      disclosureContent.style.height = "auto";
-      disclosureContent.style.opacity = "";
-      disclosureContent.style.overflow = "";
-      disclosureContent.style.transition = "";
+      disclosureContent.classList.remove(
+        "about-dialog__disclosure-content--animating",
+        "about-dialog__disclosure-content--opening",
+      );
+      disclosureContent.style.removeProperty("--about-dialog-disclosure-height");
       disclosureContent.removeEventListener("transitionend", pendingDescriptionTransitionEnd);
       pendingDescriptionTransitionEnd = null;
     };

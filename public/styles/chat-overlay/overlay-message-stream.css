@@ -76,6 +76,14 @@
   --chat-overlay-overlay-message-stream-message-meta-padding-inline-end: 12px;
 }
 
+.player-frame[data-chat-style="panel"] #overlayMessages {
+  --chat-date-separator-background: rgba(44, 48, 52, 0.72);
+}
+
+.player-frame[data-chat-style="float"] #overlayMessages {
+  --chat-date-separator-background: color-mix(in srgb, var(--panel-2) 40%, transparent);
+}
+
 .chat-message-list.chat-message-list--overlay {
   position: relative;
   display: flex;
@@ -108,17 +116,9 @@
   margin-bottom: var(--chat-date-separator-block-start);
 }
 
-.player-frame[data-chat-style="panel"] #overlayMessages {
-  --chat-date-separator-background: rgba(44, 48, 52, 0.72);
-}
-
-.player-frame[data-chat-style="float"] #overlayMessages {
-  --chat-date-separator-background: color-mix(in srgb, var(--panel-2) 40%, transparent);
-}
-
 .player-frame[data-chat-style="float"] #overlayMessages .chat-date-separator {
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--dimension-4px));
+  -webkit-backdrop-filter: blur(var(--dimension-4px));
 }
 
 .chat-message-list.chat-message-list--overlay .message:last-child {

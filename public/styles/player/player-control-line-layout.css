@@ -1,4 +1,6 @@
-
+.player-rate-select__content {
+  --player-control-line-layout-duration-0-1s: 0.1s;
+}
 
 .player-progress-group__seek-input {
   --player-progress: 0%;
@@ -117,7 +119,7 @@
 
 .player-frame[data-control-style="line"] .player-controls-bar .player-rate-select__content {
   transform: translateY(0);
-  transition: transform 0.1s ease;
+  transition: transform var(--player-control-line-layout-duration-0-1s) ease;
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button > .video-control-button__cooldown {
@@ -137,10 +139,6 @@
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button:not(:disabled):is(:hover, :focus-visible) > svg,
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button.video-control-button--active:not(:disabled) > svg {
   top: var(--player-player-control-line-layout-video-control-icon-top);
-}
-
-.player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within) .player-rate-select__content {
-  transform: translateY(-1px);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar .video-control-button--primary {
@@ -194,16 +192,22 @@
   border-bottom-color: var(--accent-soft);
 }
 
+:root :is(.player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing) {
+  .player-rate-select__content,
+  &:hover .player-rate-select__content,
+  &:focus-within .player-rate-select__content {
+    transform: none;
+  }
+}
+
+.player-frame[data-control-style="line"] .player-controls-bar .player-select:not([data-disabled="true"]):is(:hover, :focus-within) .player-rate-select__content {
+  transform: translateY(var(--dimension-negative-1px));
+}
+
 :root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing,
 :root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:hover,
 :root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:focus-within {
   color: var(--white-alpha-74);
-  transform: none;
-}
-
-:root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing .player-rate-select__content,
-:root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:hover .player-rate-select__content,
-:root .player-frame[data-control-style="line"] .player-controls-bar .player-select.player-rate-select--changing:focus-within .player-rate-select__content {
   transform: none;
 }
 

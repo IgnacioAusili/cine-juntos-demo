@@ -94,6 +94,13 @@
   }
 }
 
+@media (max-width: 680px) {
+
+  .about-dialog__scrollbar {
+    --about-dialog-scrollbar-arrow-space: 0px;
+  }
+}
+
 .about-dialog .o-dialog-close {
   display: grid;
   place-items: center;
@@ -293,7 +300,6 @@
     transition:
       opacity var(--about-dialog-scrollbar-transition-duration) ease,
       visibility 0s linear var(--about-dialog-scrollbar-transition-duration);
-    --about-dialog-scrollbar-arrow-space: 0px;
   }
 
   .about-dialog__scrollbar.u-visible {

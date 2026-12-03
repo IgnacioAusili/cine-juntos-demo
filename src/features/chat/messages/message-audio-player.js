@@ -166,7 +166,7 @@ export function appendMessageAudio(container, attachment, syncIdentity = null) {
       remainingTime.textContent = "--:--";
       remainingTime.setAttribute("aria-label", "Tiempo restante no disponible");
       timeline.value = "0";
-      waveform.style.setProperty("--audio-progress", "0%");
+      waveform.style.removeProperty("--audio-progress");
       timeline.setAttribute("aria-valuetext", "Duración desconocida");
       return;
     }

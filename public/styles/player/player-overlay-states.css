@@ -1,3 +1,6 @@
+.player-frame {
+  --player-overlay-states-ratio-20-percent: 20%;
+}
 
 .player-frame {
   --player-controls-bar-max-inline-size: 840px;
@@ -56,6 +59,17 @@
   --player-line-control-icon-shadow: drop-shadow(0 var(--border-width-thin) 3px var(--black-alpha-55));
 }
 
+.player-frame[data-control-style="line"] .player-progress-group::before {
+  --player-line-progress-track-background:
+    linear-gradient(
+      90deg,
+      var(--amber) 0,
+      var(--accent) var(--player-progress, 0%),
+      var(--white-alpha-22) var(--player-progress, 0%),
+      var(--white-alpha-22) 100%
+    );
+}
+
 .player-controls-bar {
   display: flex;
   width: 100%;
@@ -101,20 +115,13 @@
   }
 }
 
-/* Línea: controles desnudos, sin panel. El progreso se vuelve la única guía visual. */
-.player-frame[data-control-style="line"] .player-frame__bottom-actions {
-  box-sizing: border-box;
-  padding: var(--player-line-bottom-actions-padding);
-  background: transparent;
-}
-
 .player-frame[data-control-style="line"]::after {
   position: absolute;
-  z-index: 2;
+  z-index: var(--scalar-2);
   right: 0;
   bottom: 0;
   left: 0;
-  height: 20%;
+  height: var(--player-overlay-states-ratio-20-percent);
   background: var(--player-line-bottom-actions-background);
   content: "";
   pointer-events: none;
@@ -122,12 +129,11 @@
   transition: opacity var(--player-actions-transition-duration) ease;
 }
 
-.player-frame[data-control-style="line"].player-frame--overlay-visible:not(.player-frame--overlay-suppressed)::after,
-.player-frame[data-control-style="line"].player-frame--no-content:not(.player-frame--overlay-suppressed)::after,
-.player-frame[data-control-style="line"].player-frame--volume-control-dragging::after,
-.player-frame[data-control-style="line"].player-frame--seek-control-dragging::after,
-.player-frame[data-control-style="line"]:has(.player-volume-group__input:active)::after {
-  opacity: 1;
+/* Línea: controles desnudos, sin panel. El progreso se vuelve la única guía visual. */
+.player-frame[data-control-style="line"] .player-frame__bottom-actions {
+  box-sizing: border-box;
+  padding: var(--player-line-bottom-actions-padding);
+  background: transparent;
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar {
@@ -227,24 +233,7 @@ body:not(.page-context--lobby) .player-frame.player-frame--seek-control-dragging
   pointer-events: auto;
 }
 
-/* El range nativo puede conservar :active aunque se pierda la captura del
-   puntero; mientras ese estado exista, la barra tampoco debe desaparecer. */
-#playerFrame:has(.player-volume-group__input:active) .player-frame__bottom-actions,
-body:not(.page-context--lobby) .player-frame:has(.player-volume-group__input:active) .player-frame__bottom-actions {
-  opacity: var(--player-gesture-indicator-visible-opacity);
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
 .player-frame[data-control-style="line"] .player-progress-group::before {
-  --player-line-progress-track-background:
-    linear-gradient(
-      90deg,
-      var(--amber) 0,
-      var(--accent) var(--player-progress, 0%),
-      var(--white-alpha-22) var(--player-progress, 0%),
-      var(--white-alpha-22) 100%
-    );
   position: absolute;
   /* El input de 14px queda un pixel por encima del centro del contenedor de
      16px; alineamos la barra con el centro real del thumb. */
@@ -292,6 +281,23 @@ body:not(.page-context--lobby) .player-frame:has(.player-volume-group__input:act
 .player-frame[data-control-style="line"] .player-volume-group {
   margin-left: 0;
   margin-right: 0;
+}
+
+.player-frame[data-control-style="line"].player-frame--overlay-visible:not(.player-frame--overlay-suppressed)::after,
+.player-frame[data-control-style="line"].player-frame--no-content:not(.player-frame--overlay-suppressed)::after,
+.player-frame[data-control-style="line"].player-frame--volume-control-dragging::after,
+.player-frame[data-control-style="line"].player-frame--seek-control-dragging::after,
+.player-frame[data-control-style="line"]:has(.player-volume-group__input:active)::after {
+  opacity: 1;
+}
+
+/* El range nativo puede conservar :active aunque se pierda la captura del
+   puntero; mientras ese estado exista, la barra tampoco debe desaparecer. */
+#playerFrame:has(.player-volume-group__input:active) .player-frame__bottom-actions,
+body:not(.page-context--lobby) .player-frame:has(.player-volume-group__input:active) .player-frame__bottom-actions {
+  opacity: var(--player-gesture-indicator-visible-opacity);
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* En Línea ningún comando tiene una cápsula: solo quedan los iconos y su estado. */

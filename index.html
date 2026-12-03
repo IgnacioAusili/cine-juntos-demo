@@ -385,7 +385,7 @@
                   <span class="lobby-app-install-dialog__menu-hint" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="5" r="1.7" /><circle cx="10" cy="10" r="1.7" /><circle cx="10" cy="15" r="1.7" /></svg></span>
                 </p>
                 <div class="lobby-app-install-dialog__browser-shot lobby-app-install-dialog__browser-shot--menu" aria-hidden="true">
-                  <img class="lobby-app-install-dialog__illustration" src="./assets/lobby/install-menu.svg" alt="" width="360" height="120" />
+                  <img class="lobby-app-install-dialog__illustration" src="./src/assets/lobby/install-menu.svg" alt="" width="360" height="120" />
                 </div>
               </div>
             </li>
@@ -395,7 +395,7 @@
                 <h3>Agregala al inicio</h3>
                 <p>En el menú, buscá una opción como “Instalar app” o “Agregar a pantalla de inicio”.</p>
                 <div class="lobby-app-install-dialog__browser-shot lobby-app-install-dialog__browser-shot--options" aria-hidden="true">
-                  <img class="lobby-app-install-dialog__illustration" src="./assets/lobby/install-options.svg" alt="" width="360" height="120" />
+                  <img class="lobby-app-install-dialog__illustration" src="./src/assets/lobby/install-options.svg" alt="" width="360" height="120" />
                 </div>
               </div>
             </li>
@@ -795,6 +795,8 @@
                 </div>
                 <div class="message-form__input-wrapper">
                   <div class="message-form__textarea-shell">
+                    <!-- Intencional: el editor enriquecido del chat necesita contenteditable. -->
+                    <!-- html-validate-disable prefer-native-element -->
                     <div
                       id="overlayMessageInput"
                       class="message-form__rich-editor"
@@ -807,6 +809,7 @@
                       data-bwignore="true"
                       data-lpignore="true"
                     ></div>
+                    <!-- html-validate-enable prefer-native-element -->
                     <div class="composer-scrollbar" aria-hidden="true">
                       <div class="composer-scrollbar__thumb"></div>
                     </div>
@@ -970,6 +973,8 @@
               </div>
               <div class="message-form__input-wrapper">
                 <div class="message-form__textarea-shell">
+                  <!-- Intencional: el editor enriquecido del chat necesita contenteditable. -->
+                  <!-- html-validate-disable prefer-native-element -->
                   <div
                     id="messageInput"
                     class="message-form__rich-editor"
@@ -982,6 +987,7 @@
                     data-bwignore="true"
                     data-lpignore="true"
                   ></div>
+                  <!-- html-validate-enable prefer-native-element -->
                   <div class="composer-scrollbar" aria-hidden="true">
                     <div class="composer-scrollbar__thumb"></div>
                   </div>
@@ -1193,7 +1199,7 @@
             <h3 id="videoHostingServicesTitle">Opciones para alojarlo</h3>
             <ul>
               <li><strong>Almacenamiento + enlace directo:</strong> Servicios como Cloudflare R2, Amazon S3 o Backblaze B2. Configurá el acceso al archivo y compartí su URL; algunos permiten servirlo mediante una CDN.</li>
-              <li><strong>Tu propio servidor:</strong> Podés subir el video a tu hosting web, VPS o servidor personal y publicar un enlace HTTPS directo. Como <strong>alternativa</strong>, podés usar <a class="video-hosting-dialog__program-link" href="https://github.com/IgnacioAusili/VideoPuente" target="_blank" rel="noopener noreferrer"><img src="./assets/branding/videopuente.svg" alt="" width="16" height="16" aria-hidden="true" /><span>VideoPuente</span></a>, un programa diseñado por mí para ese fin. El mismo te permite compartir/hostear un video de tu equipo mediante un enlace HTTPS. <a href="https://github.com/IgnacioAusili/VideoPuente/releases" target="_blank" rel="noopener noreferrer">Descargalo acá</a>.</li>
+              <li><strong>Tu propio servidor:</strong> Podés subir el video a tu hosting web, VPS o servidor personal y publicar un enlace HTTPS directo. Como <strong>alternativa</strong>, podés usar <a class="video-hosting-dialog__program-link" href="https://github.com/IgnacioAusili/VideoPuente" target="_blank" rel="noopener noreferrer"><img src="./src/assets/branding/videopuente.svg" alt="" width="16" height="16" aria-hidden="true" /><span>VideoPuente</span></a>, un programa diseñado por mí para ese fin. El mismo te permite compartir/hostear un video de tu equipo mediante un enlace HTTPS. <a href="https://github.com/IgnacioAusili/VideoPuente/releases" target="_blank" rel="noopener noreferrer">Descargalo acá</a>.</li>
               <li><strong>Hosting de video:</strong> Bunny Stream, Cloudflare Stream o Vimeo procesan y reproducen videos. Sus enlaces de página o reproductor no sirven en este campo: necesitás que el servicio ofrezca un enlace directo a un archivo compatible.</li>
             </ul>
             <div class="video-hosting-dialog__links">

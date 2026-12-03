@@ -8,30 +8,6 @@
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-width-2: 44px;
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-height: 44px;
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition: opacity 160ms ease, color 160ms ease, background 160ms ease;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-/* En el dock lateral el control inactivo permanece montado e invisible. Así,
-   al cambiar entre contraer y expandir, la flecha entrante puede aparecer con
-   la misma transición de opacidad que ya usa la flecha de expansión. */
-.session-view[data-chat-dock="right"] .chat-area__collapse-hover-zone {
-  transition: opacity 160ms ease, visibility 0s linear;
-}
-
-.session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone[data-chat-control="expand"],
-.session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
-  display: grid;
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 160ms ease, visibility 0s linear 160ms;
-}
-
-#sessionView[data-chat-dock="right"] .chat-area__collapse-hover-zone.u-transitioning {
-  visibility: hidden;
-  opacity: 0;
-  transition: none;
 }
 
 .session-view[data-chat-dock="bottom"] .chat-area__collapse-handle {
@@ -49,6 +25,33 @@
 .session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-hover-zone {
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-top: var(--chat-bottom-dock-collapsed-handle-top, calc(100dvh - 16px));
   --components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-border-radius: 6px 6px 0 0;
+}
+
+.session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-hover-zone {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* En el dock lateral el control inactivo permanece montado e invisible. Así,
+   al cambiar entre contraer y expandir, la flecha entrante puede aparecer con
+   la misma transición de opacidad que ya usa la flecha de expansión. */
+.session-view[data-chat-dock="right"] .chat-area__collapse-hover-zone {
+  transition: opacity var(--duration-160ms) ease, visibility 0s linear;
+}
+
+.session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone[data-chat-control="expand"],
+.session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+  display: grid;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-160ms) ease, visibility 0s linear var(--duration-160ms);
+}
+
+#sessionView[data-chat-dock="right"] .chat-area__collapse-hover-zone.u-transitioning {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
 }
 
 .session-view:not(.session-view--chat-collapsed)[data-chat-dock="right"] .chat-area__collapse-hover-zone {
@@ -76,7 +79,7 @@
   border-radius: 0;
   transition:
     var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition),
-    visibility 0s linear 160ms;
+    visibility 0s linear var(--duration-160ms);
 }
 
 .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-handle {
@@ -97,40 +100,6 @@
 .session-view.session-view--chat-collapsed[data-chat-dock="right"] .chat-area__collapse-hover-zone.u-transitioning .chat-area__collapse-icon-anchor {
   visibility: visible;
   opacity: 0;
-}
-
-/* La flecha lateral sigue los mismos estados visibles que la barra del video,
-   incluidos el estado vacío y los gestos de volumen y búsqueda. */
-.session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(
-  .player-frame.player-frame--overlay-visible:not(.player-frame--overlay-suppressed),
-  .player-frame.player-frame--no-content:not(.player-frame--overlay-suppressed),
-  .player-frame.player-frame--volume-control-dragging,
-  .player-frame.player-frame--seek-control-dragging,
-  .player-frame .player-volume-group__input:active
-) .chat-area__collapse-hover-zone {
-  visibility: visible;
-  pointer-events: auto;
-  transition:
-    var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition),
-    visibility 0s linear;
-}
-
-.session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(
-  .player-frame.player-frame--overlay-visible:not(.player-frame--overlay-suppressed),
-  .player-frame.player-frame--no-content:not(.player-frame--overlay-suppressed),
-  .player-frame.player-frame--volume-control-dragging,
-  .player-frame.player-frame--seek-control-dragging,
-  .player-frame .player-volume-group__input:active
-) .chat-area__collapse-handle,
-.session-view.session-view--chat-collapsed[data-chat-dock="right"]:has(
-  .player-frame.player-frame--overlay-visible:not(.player-frame--overlay-suppressed),
-  .player-frame.player-frame--no-content:not(.player-frame--overlay-suppressed),
-  .player-frame.player-frame--volume-control-dragging,
-  .player-frame.player-frame--seek-control-dragging,
-  .player-frame .player-volume-group__input:active
-) .chat-area__collapse-icon-anchor {
-  opacity: 1;
-  cursor: pointer;
 }
 
 .session-view[data-chat-dock="bottom"] .chat-area__collapse-handle {
@@ -167,6 +136,28 @@
   border-radius: var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-border-radius);
 }
 
+.session-view.session-view--chat-collapsed[data-chat-dock="right"] {
+  &:has(.player-frame--overlay-visible:not(.player-frame--overlay-suppressed)),
+  &:has(.player-frame--no-content:not(.player-frame--overlay-suppressed)),
+  &:has(.player-frame--volume-control-dragging),
+  &:has(.player-frame--seek-control-dragging),
+  &:has(.player-volume-group__input:active) {
+    .chat-area__collapse-hover-zone {
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        var(--components-chat-collapse-handle-layout-chat-area-collapse-hover-zone-transition),
+        visibility 0s linear;
+    }
+
+    .chat-area__collapse-handle,
+    .chat-area__collapse-icon-anchor {
+      opacity: 1;
+      cursor: pointer;
+    }
+  }
+}
+
 /* Al expandir, la flecha sigue el mismo estado de visibilidad que los controles del video. */
 .session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-handle {
   opacity: 0;
@@ -189,4 +180,7 @@
 .session-view.session-view--chat-collapsed[data-chat-dock="bottom"] .chat-area__collapse-hover-zone--pointer-hover .chat-area__collapse-handle {
   opacity: 0;
 }
+
+/* La flecha lateral sigue los mismos estados visibles que la barra del video,
+   incluidos el estado vacío y los gestos de volumen y búsqueda. */
 

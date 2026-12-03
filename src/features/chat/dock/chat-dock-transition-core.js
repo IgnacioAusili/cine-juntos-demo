@@ -19,9 +19,14 @@ export function clearBottomChatTransitionVisuals() {
   dom.workspace?.style.removeProperty("grid-template-rows");
   dom.chatArea?.style.removeProperty("clip-path");
   dom.chatArea?.style.removeProperty("opacity");
+  dom.chatArea?.classList.remove("chat-area--dock-switch-initial", "chat-area--dock-switch-overlay", "chat-area--dock-switch-entered");
+  dom.chatArea?.style.removeProperty("--chat-dock-switch-duration");
+  dom.workspace?.classList.remove("workspace--chat-dock-switch-initial", "workspace--chat-dock-switch-entered");
+  dom.workspace?.style.removeProperty("--chat-dock-switch-duration");
   const messageForm = dom.chatArea?.querySelector(".message-form");
   messageForm?.style.removeProperty("--chat-bottom-pc-expand-composer-left");
   messageForm?.style.removeProperty("--chat-bottom-pc-expand-composer-width");
+  messageForm?.classList.remove("message-form--dock-switch-width");
   if (dom.sessionView?.dataset.chatDock === "bottom") {
     messageForm?.style.removeProperty("width");
   }
@@ -36,12 +41,14 @@ export function lockBottomChatScrollAnchoring(transition) {
   transition.scrollAnchorContainer = scrollContainer;
   transition.previousScrollAnchor = scrollContainer.style.getPropertyValue("overflow-anchor");
   transition.previousScrollAnchorPriority = scrollContainer.style.getPropertyPriority("overflow-anchor");
-  scrollContainer.style.setProperty("overflow-anchor", "none");
+  scrollContainer.classList.add("u-scroll-anchor-disabled");
 }
 
 export function restoreBottomChatScrollAnchoring(transition) {
   const scrollContainer = transition?.scrollAnchorContainer;
   if (!scrollContainer?.style) return;
+
+  scrollContainer.classList.remove("u-scroll-anchor-disabled");
 
   if (transition.previousScrollAnchor) {
     scrollContainer.style.setProperty(

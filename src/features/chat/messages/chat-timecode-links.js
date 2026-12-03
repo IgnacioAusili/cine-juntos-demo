@@ -81,15 +81,9 @@ function createTimecodeButton(label, seconds, documentRef) {
 
   const visual = documentRef.createElement("span");
   visual.className = "message-video-ts__visual";
-  const icon = documentRef.createElementNS("http://www.w3.org/2000/svg", "svg");
-  icon.setAttribute("viewBox", "0 0 24 24");
-  icon.setAttribute("width", "8");
-  icon.setAttribute("height", "8");
-  icon.setAttribute("fill", "currentColor");
+  const icon = documentRef.createElement("span");
+  icon.className = "icon-mask icon-mask--play";
   icon.setAttribute("aria-hidden", "true");
-  const triangle = documentRef.createElementNS("http://www.w3.org/2000/svg", "polygon");
-  triangle.setAttribute("points", "5,3 19,12 5,21");
-  icon.append(triangle);
 
   const time = documentRef.createElement("span");
   time.className = "message-video-ts__time";

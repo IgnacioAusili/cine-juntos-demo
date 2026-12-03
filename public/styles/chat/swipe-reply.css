@@ -1,3 +1,8 @@
+.message__swipe-reply-hint {
+  --swipe-reply-dimension-negative-13px: -13px;
+  --swipe-reply-scalar-0-72: 0.72;
+}
+
 .message__bubble-row {
   --reply-swipe-reserve: 64px;
 }
@@ -21,7 +26,7 @@
   --chat-swipe-reply-message-hint-wrapper-order: -1;
 }
 
-.message__swipe-reply-hint svg {
+.message__swipe-reply-hint > .message__swipe-reply-icon {
   --chat-swipe-reply-message-hint-width-2: 13px;
   --chat-swipe-reply-message-hint-height-2: 13px;
   --chat-swipe-reply-message-hint-stroke-width: 2.2;
@@ -81,6 +86,30 @@
   z-index: var(--chat-swipe-reply-message-hint-z-index);
 }
 
+.message__swipe-reply-hint > .message__swipe-reply-icon {
+  display: block;
+  width: var(--chat-swipe-reply-message-hint-width-2);
+  height: var(--chat-swipe-reply-message-hint-height-2);
+  transform: var(--chat-swipe-reply-message-hint-transform-2);
+  transform-origin: center;
+}
+
+/* La flecha queda fija en el rail mientras el audio y la hora se desplazan. */
+.message__media-swipe-row {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  isolation: isolate;
+}
+
+.message__media-swipe-row > .message__swipe-reply-hint-wrapper > .message__swipe-reply-hint {
+  right: auto;
+  left: 0;
+  transform: translate(var(--swipe-reply-dimension-negative-13px), -50%) scale(var(--swipe-reply-scalar-0-72));
+}
+
 .message__bubble.message--swipe-dragging {
   user-select: none;
 }
@@ -123,15 +152,6 @@
   order: var(--chat-swipe-reply-message-hint-wrapper-order);
 }
 
-.message__swipe-reply-hint svg {
-  display: block;
-  width: var(--chat-swipe-reply-message-hint-width-2);
-  height: var(--chat-swipe-reply-message-hint-height-2);
-  stroke-width: var(--chat-swipe-reply-message-hint-stroke-width);
-  transform: var(--chat-swipe-reply-message-hint-transform-2);
-  transform-origin: center;
-}
-
 /* El anclaje del icono debe coincidir con el borde del wrapper. */
 .message:not(.message--mine) .message__swipe-reply-hint {
   left: 0;
@@ -143,16 +163,6 @@
   right: 0;
   left: auto;
   transform: var(--chat-swipe-reply-message-hint-transform-4);
-}
-
-/* La flecha queda fija en el rail mientras el audio y la hora se desplazan. */
-.message__media-swipe-row {
-  position: relative;
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-  align-items: center;
-  isolation: isolate;
 }
 
 .message:not(.message--mine) .message__media-swipe-row > .message__swipe-reply-hint-wrapper,
@@ -175,12 +185,6 @@
 .message.message--mine .message__media-swipe-row > .message__swipe-reply-hint-wrapper {
   right: auto;
   left: 0;
-}
-
-.message__media-swipe-row > .message__swipe-reply-hint-wrapper > .message__swipe-reply-hint {
-  right: auto;
-  left: 0;
-  transform: translate(-13px, -50%) scale(0.72);
 }
 
 .message__bubble.message--swipe-ready + .message__swipe-reply-hint-wrapper .message__swipe-reply-hint {

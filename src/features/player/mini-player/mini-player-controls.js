@@ -52,8 +52,6 @@ export function createMiniPlayerSurface(
   surface.className = 'mini-player-surface player-frame player-frame--overlay-visible';
   surface.classList.toggle('u-chat-inside-open', Boolean(chatVisible));
   surface.classList.add('mini-player-surface--initializing');
-  surface.style.visibility = "hidden";
-  surface.style.opacity = "0";
   surface.dataset.chatStyle = chatStyle || "float";
   surface.dataset.controlStyle = controlStyle || "line";
   surface.setAttribute("aria-label", "Mini-reproductor");

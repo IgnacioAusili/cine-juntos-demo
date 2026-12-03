@@ -1,3 +1,12 @@
+.message__bubble {
+  --message-formatting-scalar-1-2: 1.2;
+}
+
+.message__quote {
+  --message-formatting-dimension-1-1em: 1.1em;
+  --message-formatting-dimension-1-3em: 1.3em;
+}
+
 :root {
   --chat-format-strike-thickness: 0.08em;
   --chat-format-strike-center: 50%;
@@ -77,6 +86,19 @@
   --message-monospace-size: 0.92em;
 }
 
+.message__quote {
+  --message-quote-panel-padding-block: var(--message-sent-quote-panel-padding-block);
+  --message-quote-mark-inset-inline-start: 0.25em;
+  --message-quote-mark-close-inset-inline-end: 0.43em;
+  --chat-message-formatting-chat-rich-editor-quote-line-height: var(--chat-rich-quote-line-height);
+  --chat-message-formatting-chat-rich-editor-quote-transform: none;
+}
+
+/* La hora solo reserva el borde inferior para que la cita completa suba de renglón. */
+.message__bubble:has(.message__quote) .message__time-anchor {
+  --chat-message-time-anchor-shape: inset(calc(100% - 16px) 0 0);
+}
+
 .message__monospace {
   font-family: var(--font-monospace);
   font-size: var(--message-monospace-size);
@@ -87,7 +109,7 @@
 }
 
 .message__bubble:has(.message__long-token) {
-  line-height: 1.2;
+  line-height: var(--message-formatting-scalar-1-2);
 }
 
 .message__quote,
@@ -112,19 +134,9 @@
 }
 
 .message__quote {
-  --message-quote-panel-padding-block: var(--message-sent-quote-panel-padding-block);
-  --message-quote-mark-inset-inline-start: 0.25em;
-  --message-quote-mark-close-inset-inline-end: 0.43em;
-  --chat-message-formatting-chat-rich-editor-quote-line-height: var(--chat-rich-quote-line-height);
-  --chat-message-formatting-chat-rich-editor-quote-transform: none;
   display: inline-block;
   padding-block: var(--message-sent-quote-panel-padding-block);
-  padding-inline: 1.3em 1.1em;
-}
-
-/* La hora solo reserva el borde inferior para que la cita completa suba de renglón. */
-.message__bubble:has(.message__quote) .message__time-anchor {
-  --chat-message-time-anchor-shape: inset(calc(100% - 16px) 0 0);
+  padding-inline: var(--message-formatting-dimension-1-3em) var(--message-formatting-dimension-1-1em);
 }
 
 /* La cita del editor debe caber dentro de una sola línea del compositor. */
@@ -136,11 +148,6 @@
   line-height: var(--chat-rich-quote-line-height);
   transform: none;
   vertical-align: middle;
-}
-
-.message-form .message-form__input-wrapper:not([data-expanded="true"])
-  .message-form__rich-editor .chat-rich-editor__quote {
-  top: var(--chat-rich-quote-single-line-offset);
 }
 
 .message__quote::before,
@@ -210,7 +217,7 @@
   vertical-align: middle;
 }
 
-.message__copy-confirmation svg {
+.message__copy-confirmation > .icon-mask {
   width: var(--message-monospace-copy-feedback-size);
   height: var(--message-monospace-copy-feedback-size);
   flex: 0 0 var(--message-monospace-copy-feedback-size);
@@ -280,6 +287,11 @@
   opacity: var(--message-spoiler-revealed-opacity);
 }
 
+.message-form .message-form__input-wrapper:not([data-expanded="true"])
+  .message-form__rich-editor .chat-rich-editor__quote {
+  top: var(--chat-rich-quote-single-line-offset);
+}
+
 .message__monospace--copyable:focus-visible {
   outline: var(--message-monospace-copy-outline) solid var(--accent-2);
   outline-offset: var(--message-monospace-copy-outline-offset);
@@ -295,6 +307,6 @@
   pointer-events: auto;
 }
 
-.message-form__rich-editor .chat-rich-editor__timecode svg {
+.message-form__rich-editor .chat-rich-editor__timecode .icon-mask {
   pointer-events: none;
 }

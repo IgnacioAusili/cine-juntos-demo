@@ -48,7 +48,7 @@ function hideReplyPreviewContainer(container) {
   container.classList.remove("reply-preview--visible");
   container.innerHTML = "";
   container.style.removeProperty("height");
-  container.style.removeProperty("transition");
+  container.classList.remove("reply-preview--transitionless");
   container.style.removeProperty("clip-path");
   container.style.removeProperty("padding-top");
   container.style.removeProperty("padding-bottom");
@@ -162,7 +162,6 @@ export function renderReplyPreview({ animate = true, preserveHeight = false, sco
     container.innerHTML = "";
     container.append(replyContent);
     hydrateReplyPreviewIcons(container);
-    container.style.height = "0px";
     const targetHeight = getExpandedReplyHeight(container);
     const showFrame = window.requestAnimationFrame(() => {
       pendingReplyPreviewShow.delete(container);
@@ -238,7 +237,6 @@ export function renderReplyPreview({ animate = true, preserveHeight = false, sco
       // El formulario libera su reserva al mismo tiempo que empieza a
       // contraerse el preview; no esperamos a ocultarlo por completo.
       setReplyPreviewClosing(container, true);
-      container.style.setProperty("transition", "none");
       const startHeight = container.getBoundingClientRect().height;
       const currentStyles = getComputedStyle(container);
       const startPaddingTop = currentStyles.paddingTop;
@@ -309,7 +307,6 @@ export function renderReplyPreview({ animate = true, preserveHeight = false, sco
       container.innerHTML = "";
       container.append(nextReplyContent);
       hydrateReplyPreviewIcons(container);
-      container.style.setProperty("transition", "none");
       container.classList.add("reply-preview--visible");
       if (visibleHeight > 0) {
         container.style.height = `${visibleHeight}px`;

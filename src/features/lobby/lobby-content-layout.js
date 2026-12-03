@@ -167,14 +167,14 @@ export function syncLobbyContentCenter() {
     resetSingleColumnDescriptionWidth(hero);
     syncLobbyTextDensity(hero, footer);
     syncLobbyTicketInlinePadding(ticket);
-    grid?.style.setProperty("--lobby-content-center-shift", "0px");
+    grid?.style.removeProperty("--lobby-content-center-shift");
     return;
   }
 
   if (isSingleColumn) {
     resetLobbyTicketPlacement(screen, ticket);
     syncLobbyTicketStubWidth(ticket);
-    grid.style.setProperty("--lobby-content-center-shift", "0px");
+    grid.style.removeProperty("--lobby-content-center-shift");
     resetSingleColumnTitleLift(hero);
     resetSingleColumnTitleGroup(hero);
     grid.style.removeProperty("--lobby-vertical-content-gap");
@@ -200,7 +200,7 @@ export function syncLobbyContentCenter() {
   if (!isColumns || !footer) {
     resetTitleFit(screen?.querySelector('.lobby-screen__title'));
     resetLobbyTicketPlacement(screen, ticket);
-    grid.style.setProperty("--lobby-content-center-shift", "0px");
+    grid.style.removeProperty("--lobby-content-center-shift");
     return;
   }
 

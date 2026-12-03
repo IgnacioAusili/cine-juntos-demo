@@ -43,9 +43,7 @@ export function showSeekTooltip(value, clientX, rect) {
 
   if (!isVisibleSeekTooltip) {
     dom.tooltipLayer.hidden = false;
-    dom.tooltipLayer.style.visibility = "hidden";
-    dom.tooltipLayer.style.left = "0px";
-    dom.tooltipLayer.style.top = "0px";
+    dom.tooltipLayer.classList.add("tooltip-layer--measuring");
     dom.tooltipLayer.dataset.placement = "top";
   }
 
@@ -55,7 +53,7 @@ export function showSeekTooltip(value, clientX, rect) {
     seekTooltipState.tooltipFrame = 0;
     if (!dom.tooltipLayer || dom.tooltipLayer.hidden) return;
     positionSeekTooltip();
-    dom.tooltipLayer.style.visibility = "";
+    dom.tooltipLayer.classList.remove("tooltip-layer--measuring");
   });
 }
 
@@ -165,7 +163,7 @@ export function hideSeekTooltip() {
 
   if (!dom.tooltipLayer) return;
   dom.tooltipLayer.hidden = true;
-  dom.tooltipLayer.style.visibility = "";
+  dom.tooltipLayer.classList.remove("tooltip-layer--measuring");
   if (seekTooltipState.arrowOffset !== null) {
     seekTooltipState.arrowOffset = null;
     dom.tooltipLayer.style.removeProperty("--tooltip-arrow-offset");

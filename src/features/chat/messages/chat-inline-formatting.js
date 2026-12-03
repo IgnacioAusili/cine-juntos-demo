@@ -172,16 +172,9 @@ function appendCopyConfirmation(code) {
   const confirmation = code.ownerDocument.createElement("span");
   confirmation.className = "message__copy-confirmation";
   confirmation.setAttribute("aria-hidden", "true");
-  const icon = code.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "svg");
-  icon.setAttribute("viewBox", "0 0 24 24");
-  icon.setAttribute("fill", "none");
-  icon.setAttribute("stroke", "currentColor");
-  icon.setAttribute("stroke-width", "3");
-  icon.setAttribute("stroke-linecap", "round");
-  icon.setAttribute("stroke-linejoin", "round");
-  const check = code.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "path");
-  check.setAttribute("d", "m20 6-11 11-5-5");
-  icon.append(check);
+  const icon = code.ownerDocument.createElement("span");
+  icon.className = "icon-mask icon-mask--copy-check";
+  icon.setAttribute("aria-hidden", "true");
   confirmation.append(icon);
   code.append(confirmation);
 }
@@ -231,9 +224,7 @@ function copyTextWithTemporaryInput(documentRef, text) {
   input.value = text;
   input.readOnly = true;
   input.setAttribute("aria-hidden", "true");
-  input.style.position = "fixed";
-  input.style.opacity = "0";
-  input.style.pointerEvents = "none";
+  input.classList.add("u-runtime-hidden-input");
   documentRef.body.append(input);
   input.select();
   try {

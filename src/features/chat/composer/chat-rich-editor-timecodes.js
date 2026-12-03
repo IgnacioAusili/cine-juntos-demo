@@ -41,15 +41,9 @@ export function normalizeRichEditorTimecodes(editor) {
       chip.setAttribute("aria-label", `Saltar a ${match.label} en el video`);
       const visual = editor.ownerDocument.createElement("span");
       visual.className = "message-video-ts__visual";
-      const icon = editor.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "svg");
-      icon.setAttribute("viewBox", "0 0 24 24");
-      icon.setAttribute("width", "8");
-      icon.setAttribute("height", "8");
-      icon.setAttribute("fill", "currentColor");
+      const icon = editor.ownerDocument.createElement("span");
+      icon.className = "icon-mask icon-mask--play";
       icon.setAttribute("aria-hidden", "true");
-      const triangle = editor.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "polygon");
-      triangle.setAttribute("points", "5,3 19,12 5,21");
-      icon.append(triangle);
       const time = editor.ownerDocument.createElement("span");
       time.className = "message-video-ts__time";
       time.append(range.extractContents());

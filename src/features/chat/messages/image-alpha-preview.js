@@ -126,17 +126,12 @@ function updateTrimLayout(entry) {
   link.style.flex = `0 0 ${bounds.width * scale}px`;
   link.style.width = `${bounds.width * scale}px`;
   link.style.height = `${bounds.height * scale}px`;
-  link.style.minWidth = "0";
   link.style.maxWidth = `${bounds.width * scale}px`;
 
   image.style.left = `${-bounds.left * scale}px`;
   image.style.top = `${-bounds.top * scale}px`;
   image.style.width = `${image.naturalWidth * scale}px`;
   image.style.height = `${image.naturalHeight * scale}px`;
-  image.style.maxWidth = "none";
-  image.style.maxHeight = "none";
-  image.style.objectFit = "fill";
-  image.style.background = "transparent";
 }
 
 function observeRoot(root) {

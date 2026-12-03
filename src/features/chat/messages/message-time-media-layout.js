@@ -17,14 +17,8 @@ export function prepareMediaTextFlow(bubble, content, text, timeAnchor) {
 
 export function applyStandaloneTextTimeLayout(content, text, timeAnchor, gap) {
   content.insertBefore(text, timeAnchor);
-  timeAnchor.style.float = 'none';
-  timeAnchor.style.display = 'flex';
-  timeAnchor.style.width = '100%';
-  timeAnchor.style.height = 'auto';
-  timeAnchor.style.marginLeft = '0';
-  timeAnchor.style.marginTop = `${gap}px`;
-  timeAnchor.style.shapeOutside = 'none';
-  timeAnchor.style.justifyContent = 'flex-end';
-  timeAnchor.style.alignItems = 'flex-start';
+  timeAnchor.classList.remove("message__time-anchor--float-layout");
+  timeAnchor.classList.add("message__time-anchor--standalone-media-layout");
+  timeAnchor.style.setProperty("--message-time-standalone-gap", `${gap}px`);
   timeAnchor.querySelector('.message__time')?.style.removeProperty('transform');
 }

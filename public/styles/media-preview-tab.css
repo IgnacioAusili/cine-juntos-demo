@@ -1,0 +1,47 @@
+:root {
+  --media-preview-viewport-height: 100vh;
+  --media-preview-viewport-width: 100vw;
+  --media-preview-inset: 40px;
+  --media-preview-padding: 20px;
+  --media-preview-background: #11151d;
+  --media-preview-color: #f4f5f6;
+  --media-preview-font-size: 14px;
+  --media-preview-audio-max-width: 720px;
+  --media-preview-audio-height: 48px;
+}
+
+.runtime-media-preview-root { color-scheme: dark; }
+
+.runtime-media-preview {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--media-preview-viewport-height);
+  place-items: center;
+  margin: 0;
+  padding: var(--media-preview-padding);
+  background: var(--media-preview-background);
+  color: var(--media-preview-color);
+  font: var(--media-preview-font-size) system-ui, sans-serif;
+}
+
+.runtime-media-preview__content {
+  display: grid;
+  width: 100%;
+  min-height: calc(var(--media-preview-viewport-height) - var(--media-preview-inset));
+  place-items: center;
+}
+
+.runtime-media-preview__audio {
+  display: block;
+  width: min(var(--media-preview-audio-max-width), calc(var(--media-preview-viewport-width) - var(--media-preview-inset)));
+  height: var(--media-preview-audio-height);
+  max-width: 100%;
+}
+
+.runtime-media-preview__image {
+  display: block;
+  max-width: calc(var(--media-preview-viewport-width) - var(--media-preview-inset));
+  max-height: calc(var(--media-preview-viewport-height) - var(--media-preview-inset));
+  object-fit: contain;
+}

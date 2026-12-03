@@ -95,16 +95,8 @@ function animateFullscreenBottomChatCollapse(targetScrollTop) {
   if (scrollContainer && startRows[1] > 0) {
     const spacer = document.createElement("div");
     spacer.setAttribute("aria-hidden", "true");
-    Object.assign(spacer.style, {
-      position: "absolute",
-      left: "0",
-      top: "100%",
-      width: "1px",
-      height: `${startRows[1]}px`,
-      overflow: "hidden",
-      pointerEvents: "none",
-      visibility: "hidden",
-    });
+    spacer.className = "chat-bottom-scroll-spacer";
+    spacer.style.setProperty("--chat-bottom-scroll-spacer-height", `${startRows[1]}px`);
     scrollContainer.append(spacer);
     transition.scrollSpacer = spacer;
   }
@@ -303,7 +295,6 @@ export function animateDesktopBottomChatExpand() {
   if (messageForm && composerBounds?.width > 0) {
     // Ajustar la coordenada una vez aplicado fixed: el containing block puede
     // ser un ancestro interno, así que un left porcentual no equivale al viewport.
-    messageForm.style.setProperty("--chat-bottom-pc-expand-composer-left", "0px");
     messageForm.style.setProperty(
       "--chat-bottom-pc-expand-composer-width",
       `${composerBounds.width}px`,

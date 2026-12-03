@@ -1,3 +1,19 @@
+.chat-drop-overlay {
+  --image-preview-dimension-260px: 260px;
+  --image-preview-dimension-88px: 88px;
+  --image-preview-scalar-20: 20;
+}
+
+.chat-drop-overlay__icon {
+  --image-preview-dimension-26px: 26px;
+  --image-preview-scalar-1-8: 1.8;
+}
+
+.chat-drop-overlay__label {
+  --image-preview-dimension-0-9rem: 0.9rem;
+  --image-preview-scalar-1-25: 1.25;
+}
+
 .image-preview-container {
   --chat-image-preview-container-border: 0;
   --chat-image-preview-container-border-radius: 6px;
@@ -59,13 +75,6 @@
   border: var(--chat-image-preview-container-border);
   border-radius: var(--chat-image-preview-container-border-radius);
   margin-bottom: var(--chat-image-preview-container-margin-bottom);
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  .image-preview-container {
-    scrollbar-color: var(--image-preview-scrollbar-thumb-color) transparent;
-    scrollbar-width: thin;
-  }
 }
 
 .image-preview-container::-webkit-scrollbar {
@@ -160,6 +169,13 @@
   background: var(--danger);
 }
 
+@supports not selector(::-webkit-scrollbar) {
+  .image-preview-container {
+    scrollbar-color: var(--image-preview-scrollbar-thumb-color) transparent;
+    scrollbar-width: thin;
+  }
+}
+
 .chat-drop-overlay {
   position: absolute;
   grid-column: 1;
@@ -167,17 +183,17 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 20;
+  z-index: var(--image-preview-scalar-20);
   box-sizing: border-box;
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  width: min(260px, calc(100% - 24px));
-  min-height: 88px;
-  padding: 16px 20px;
-  border: 2px dashed var(--amber-outline-strong);
+  gap: var(--dimension-9px);
+  width: min(var(--image-preview-dimension-260px), calc(100% - var(--dimension-24px)));
+  min-height: var(--image-preview-dimension-88px);
+  padding: var(--dimension-16px) var(--dimension-20px);
+  border: var(--dimension-2px) dashed var(--amber-outline-strong);
   border-radius: var(--radius-lg);
   background: var(--chat-drop-overlay-background);
   color: var(--text);
@@ -189,21 +205,8 @@
 
 .session-view[data-chat-dock="right"] .chat-area > .chat-drop-overlay,
 .session-view.session-view--chat-overlay[data-chat-dock="right"] .chat-area > .chat-drop-overlay {
-  width: min(260px, calc(100% - 24px));
-  max-width: calc(100% - 24px);
-}
-
-.chat-drop-overlay__icon {
-  width: 26px;
-  height: 26px;
-  color: var(--accent);
-  stroke-width: 1.8;
-}
-
-.chat-drop-overlay__label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.25;
+  width: min(var(--image-preview-dimension-260px), calc(100% - var(--dimension-24px)));
+  max-width: calc(100% - var(--dimension-24px));
 }
 
 .chat-drop-target--drag-ready > .chat-drop-overlay {
@@ -214,4 +217,17 @@
   border-color: var(--accent);
   background: var(--chat-drop-overlay-hover-background);
   box-shadow: var(--shadow-lg), var(--shadow-glow-amber);
+}
+
+.chat-drop-overlay__icon {
+  width: var(--image-preview-dimension-26px);
+  height: var(--image-preview-dimension-26px);
+  color: var(--accent);
+  stroke-width: var(--image-preview-scalar-1-8);
+}
+
+.chat-drop-overlay__label {
+  font-size: var(--image-preview-dimension-0-9rem);
+  font-weight: var(--scalar-600);
+  line-height: var(--image-preview-scalar-1-25);
 }

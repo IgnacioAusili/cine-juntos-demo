@@ -13,6 +13,7 @@ function syncScrollArea(card, content) {
   const scrollArea = isMobileLayout ? card : content;
   const inactiveScrollArea = isMobileLayout ? content : card;
   inactiveScrollArea.scrollTop = 0;
+  inactiveScrollArea.classList.remove('about-dialog__scroll-area--cannot-scroll');
   inactiveScrollArea.style.removeProperty('overflow-y');
 
   const maxScroll = Math.max(0, scrollArea.scrollHeight - scrollArea.clientHeight);
@@ -28,10 +29,11 @@ function syncScrollArea(card, content) {
   const canScroll = maxScroll > SCROLL_RANGE_TOLERANCE && contentExtendsPastVisibleArea;
 
   if (canScroll) {
+    scrollArea.classList.remove('about-dialog__scroll-area--cannot-scroll');
     scrollArea.style.removeProperty('overflow-y');
   } else {
     scrollArea.scrollTop = 0;
-    scrollArea.style.overflowY = 'hidden';
+    scrollArea.classList.add('about-dialog__scroll-area--cannot-scroll');
   }
 
   return { isMobileLayout, canScroll, maxScroll, scrollArea };
@@ -166,6 +168,8 @@ export function wireAboutDialogScrollbar() {
     track.hidden = true;
     card.style.removeProperty('overflow-y');
     content.style.removeProperty('overflow-y');
+    card.classList.remove('about-dialog__scroll-area--cannot-scroll');
+    content.classList.remove('about-dialog__scroll-area--cannot-scroll');
   });
   document.addEventListener("click", (event) => {
     if (event.target.closest?.("#aboutButton")) scheduleSync();

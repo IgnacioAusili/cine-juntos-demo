@@ -240,21 +240,12 @@ export function scheduleBottomToRightSwitch(nextDock, targetScrollTop) {
       // En una ventana angosta la superficie se monta sobre el video. Mantener
       // el ancho final y revelar con clip-path evita que el composer se
       // reacomode durante cada frame de la transición.
-      if (useViewportOverlaySwitch) {
-        chatArea?.style.setProperty("flex-basis", "100%");
-        chatArea?.style.setProperty("width", "100%");
-        chatArea?.style.setProperty("clip-path", "inset(0 0 0 100%)");
-      } else {
-        // En el dock lateral de escritorio el ancho sí se anima junto al video.
-        chatArea?.style.setProperty("flex-basis", "0px");
-        chatArea?.style.setProperty("width", "0px");
-      }
-      chatArea?.style.setProperty("min-width", "0px");
-      chatArea?.style.setProperty("opacity", useViewportOverlaySwitch ? "1" : "0");
-      chatArea?.style.setProperty("transition", "none");
+      chatArea?.classList.add("chat-area--dock-switch-initial");
+      chatArea?.classList.toggle("chat-area--dock-switch-overlay", useViewportOverlaySwitch);
+      chatArea?.style.setProperty("--chat-dock-switch-duration", `${switchDuration}ms`);
       if (fullscreenSwitch) {
-        workspace?.style.setProperty("grid-template-columns", "minmax(0, 1fr) 0px");
-        workspace?.style.setProperty("transition", "none");
+        workspace?.classList.add("workspace--chat-dock-switch-initial");
+        workspace?.style.setProperty("--chat-dock-switch-duration", `${switchDuration}ms`);
       }
       // Confirmar el estado lateral colapsado antes de habilitar la entrada.
       // Sin esta lectura el navegador puede agrupar ambos estados y saltar
@@ -273,42 +264,35 @@ export function scheduleBottomToRightSwitch(nextDock, targetScrollTop) {
           scrollPageTo(workspaceTop, "auto");
         }
         dom.sessionView.classList.add('session-view--chat-dock-switching-entered');
+        chatArea?.classList.remove("chat-area--dock-switch-initial");
+        chatArea?.classList.add("chat-area--dock-switch-entered");
+        workspace?.classList.remove("workspace--chat-dock-switch-initial");
+        if (fullscreenSwitch) workspace?.classList.add("workspace--chat-dock-switch-entered");
         if (useViewportOverlaySwitch) {
           chatArea?.style.setProperty(
             "transition",
             `clip-path ${switchDuration}ms cubic-bezier(0.22, 1, 0.36, 1)`,
           );
-          chatArea?.style.setProperty("clip-path", "inset(0 0 0 0)");
-          chatArea?.style.setProperty("opacity", "1");
         } else {
           chatArea?.style.setProperty(
             "transition",
             `flex-basis ${BOTTOM_TO_RIGHT_LAYOUT_MS}ms ease-in-out, width ${BOTTOM_TO_RIGHT_LAYOUT_MS}ms ease-in-out, opacity ${BOTTOM_TO_RIGHT_LAYOUT_MS}ms ease-in-out`,
           );
-          chatArea?.style.setProperty("flex-basis", "var(--chat-panel-width)");
-          chatArea?.style.setProperty("width", "var(--chat-panel-width)");
-          chatArea?.style.setProperty("opacity", "1");
         }
         if (fullscreenSwitch) {
           workspace?.style.setProperty(
             "transition",
             `grid-template-columns ${BOTTOM_TO_RIGHT_LAYOUT_MS}ms ease-in-out`,
           );
-          workspace?.style.setProperty(
-            "grid-template-columns",
-            "minmax(0, 1fr) var(--chat-panel-width)",
-          );
         }
         getChatDockOperations().scheduleChatDockHandlesReveal(switchDuration + 80);
         window.setTimeout(() => {
           dom.sessionView.classList.remove('session-view--chat-dock-switching', 'session-view--chat-dock-switching-entered');
-          chatArea?.style.removeProperty("flex-basis");
-          chatArea?.style.removeProperty("width");
-          chatArea?.style.removeProperty("min-width");
-          chatArea?.style.removeProperty("opacity");
+          chatArea?.classList.remove("chat-area--dock-switch-initial", "chat-area--dock-switch-overlay", "chat-area--dock-switch-entered");
+          chatArea?.style.removeProperty("--chat-dock-switch-duration");
           chatArea?.style.removeProperty("transition");
-          chatArea?.style.removeProperty("clip-path");
-          workspace?.style.removeProperty("grid-template-columns");
+          workspace?.classList.remove("workspace--chat-dock-switch-initial", "workspace--chat-dock-switch-entered");
+          workspace?.style.removeProperty("--chat-dock-switch-duration");
           workspace?.style.removeProperty("transition");
         }, switchDuration);
       });

@@ -17,7 +17,6 @@
   --chat-scrollbar-visual-inset: 6px;
   --mini-player-chat-scrollbar-right-inset: 0px;
   --mini-player-chat-scrollbar-width: 4px;
-  margin-right: calc(0px - var(--mini-player-chat-inline-padding));
 }
 
 .mini-player-surface .message-form__input-wrapper {
@@ -88,6 +87,10 @@
 .mini-player-surface .player-volume-group {
   --mini-player-volume-group-gap: 6px;
   --mini-player-volume-expanded-inline-size: 42px;
+}
+
+.mini-player-surface .chat-message-list-shell {
+  margin-right: calc(0px - var(--mini-player-chat-inline-padding));
 }
 
 .mini-player-surface .chat-message-list-shell {

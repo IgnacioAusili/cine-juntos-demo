@@ -52,11 +52,6 @@
   inset-inline-start: var(--reaction-anchor-inset);
 }
 
-.message__reaction-tools:not(.message__reaction-tools--has-reactions) {
-  width: var(--reaction-control-width);
-  height: var(--reaction-row-size);
-}
-
 .message__reaction-list {
   display: flex;
   min-width: 0;
@@ -117,7 +112,7 @@
   pointer-events: none;
 }
 
-.message__reaction-picker svg {
+.message__reaction-picker > .icon-mask {
   position: relative;
   display: block;
   width: var(--reaction-icon-size);
@@ -151,13 +146,18 @@
   text-align: center;
 }
 
+.message__reaction-tools:not(.message__reaction-tools--has-reactions) {
+  width: var(--reaction-control-width);
+  height: var(--reaction-row-size);
+}
+
 .message.message--mine .message__reaction-tools {
   inset-inline-start: var(--reaction-anchor-inset);
 }
 
 .message.message--mine.message--media-only .message__media-row > .message__reaction-tools {
   inset-inline-start: auto;
-  inset-inline-end: calc(var(--reaction-anchor-inset) + 1px);
+  inset-inline-end: calc(var(--reaction-anchor-inset) + var(--dimension-1px));
   transform: none;
 }
 
@@ -167,11 +167,11 @@
 }
 
 .message--media-only .message__media-row > .message__reaction-tools {
-  inset-block-start: calc(100% - var(--reaction-anchor-overlap) - 1px);
+  inset-block-start: calc(var(--ratio-100-percent) - var(--reaction-anchor-overlap) - var(--dimension-1px));
 }
 
 .message:not(.message--mine).message--media-only .message__media-row > .message__reaction-tools {
-  inset-inline-start: calc(var(--reaction-anchor-inset) + 1px);
+  inset-inline-start: calc(var(--reaction-anchor-inset) + var(--dimension-1px));
 }
 
 .message:not(.message--mine) .message__bubble:has(.message__media, .message__video, .message__media-link) .message__reaction-tools {
@@ -235,6 +235,14 @@
   transition-delay: 0ms, 0ms, var(--reaction-motion-duration);
 }
 
+.message:not(.message--system).message--reply-gesture-active .message__reaction-tools .message__reaction-picker {
+  visibility: hidden;
+  opacity: 0;
+  filter: blur(var(--reaction-reveal-blur));
+  pointer-events: none;
+  transition-delay: 0ms;
+}
+
 .message__reaction-chip:hover,
 .message__reaction-chip:focus-visible {
   background: var(--reaction-hover-surface);
@@ -258,10 +266,10 @@
 @media (hover: hover) and (pointer: fine) {
   .message:not(.message--system) .message__bubble::after {
     position: absolute;
-    inset-block-start: 100%;
+    inset-block-start: var(--ratio-100-percent);
     inset-inline: 0;
-    z-index: 1;
-    block-size: 8px;
+    z-index: var(--scalar-1);
+    block-size: var(--dimension-8px);
     content: "";
     pointer-events: auto;
   }
@@ -381,12 +389,4 @@
   .message__reaction-chip {
     transition: none;
   }
-}
-
-.message:not(.message--system).message--reply-gesture-active .message__reaction-picker {
-  visibility: hidden !important;
-  opacity: 0 !important;
-  filter: blur(var(--reaction-reveal-blur)) !important;
-  pointer-events: none !important;
-  transition-delay: 0ms !important;
 }

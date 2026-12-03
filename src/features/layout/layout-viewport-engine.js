@@ -214,7 +214,9 @@ export function syncViewportMetrics(force = false) {
       }, 50);
       window.requestAnimationFrame(() => {
         if (isBottomChatKeyboardOpen() && layoutMetricsState.bottomChatKeyboardHandleAnchor?.handleZone) {
-          layoutMetricsState.bottomChatKeyboardHandleAnchor.handleZone.style.setProperty("opacity", "1");
+          layoutMetricsState.bottomChatKeyboardHandleAnchor.handleZone.classList.add(
+            "chat-area__collapse-hover-zone--keyboard-visible",
+          );
         }
       });
     });
@@ -317,20 +319,18 @@ export function alignBottomChatKeyboardViewport() {
     if (document.documentElement.classList.contains('page-context--viewport-landscape')) {
       // Animar la opacidad después de calcular el anclaje evita ocultar la
       // flecha durante el foco previo a un cambio real del viewport.
-      anchoredHandleZone.style.setProperty(
-        "transition",
-        "opacity 180ms ease, color 160ms ease, background 160ms ease",
-      );
+      anchoredHandleZone.classList.add("chat-area__collapse-hover-zone--keyboard-anchored-landscape");
+    } else {
+      anchoredHandleZone.classList.remove("chat-area__collapse-hover-zone--keyboard-anchored-landscape");
     }
     anchoredHandleZone.style.setProperty(
       "top",
       `${boundedCenter}px`,
     );
-    anchoredHandleZone.style.setProperty("bottom", "auto");
     if (document.documentElement.classList.contains('page-context--viewport-landscape')) {
       // Reafirmar visibilidad después del reanclaje evita que la flecha quede
       // invisible si Chrome emite varios resize al abrir el teclado.
-      anchoredHandleZone.style.setProperty("opacity", "1");
+      anchoredHandleZone.classList.add("chat-area__collapse-hover-zone--keyboard-visible");
     }
   }
 }

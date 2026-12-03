@@ -92,16 +92,9 @@ function getConfirmationDialog() {
   closeButton.type = "button";
   closeButton.className = "chat-link-confirmation__close";
   closeButton.setAttribute("aria-label", "Cerrar diálogo");
-  const closeIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  closeIcon.setAttribute("viewBox", "0 0 32 32");
+  const closeIcon = document.createElement("span");
+  closeIcon.className = "icon-mask icon-mask--close";
   closeIcon.setAttribute("aria-hidden", "true");
-  const closeGlyph = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  closeGlyph.setAttribute("d", "M4 4 28 28 M28 4 4 28");
-  closeGlyph.setAttribute("fill", "none");
-  closeGlyph.setAttribute("stroke", "currentColor");
-  closeGlyph.setAttribute("stroke-linecap", "round");
-  closeGlyph.setAttribute("stroke-width", "3");
-  closeIcon.append(closeGlyph);
   closeButton.append(closeIcon);
   closeButton.addEventListener("click", () => dialog.close());
 

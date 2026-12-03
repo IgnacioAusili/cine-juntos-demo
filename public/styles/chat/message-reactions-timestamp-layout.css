@@ -28,7 +28,7 @@
 }
 
 .message:not(.message--mine).message--reaction-near-time .message__time-row > .message__time-anchor {
-  order: -1;
+  order: var(--scalar-negative-1);
   margin-inline-start: 0;
 }
 

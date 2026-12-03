@@ -101,6 +101,15 @@
   gap: 0;
 }
 
+.player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="vertical"][data-volume-slider-placement="bottom"] {
+  .player-volume-group__slider {
+    top: calc(100% + var(--dimension-8px));
+    bottom: auto;
+    /* Debajo de la barra, la cortina nace en el borde superior y se extiende hacia abajo. */
+    clip-path: inset(0 0 var(--ratio-100-percent) 0);
+  }
+}
+
 .player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="horizontal"] .player-volume-group__slider {
   position: relative;
 }
@@ -140,13 +149,6 @@
      arriba, como una cortina, sin alterar su posicion horizontal. */
   clip-path: var(--player-player-volume-layout-group-slider-clip-path);
   transition: var(--player-player-volume-layout-group-slider-transition);
-}
-
-.player-frame .player-controls-bar .player-volume-group[data-volume-slider-layout="vertical"][data-volume-slider-placement="bottom"] .player-volume-group__slider {
-  top: calc(100% + 8px);
-  bottom: auto;
-  /* Debajo de la barra, la cortina nace en el borde superior y se extiende hacia abajo. */
-  clip-path: inset(0 0 100% 0);
 }
 
 .player-frame[data-control-style="line"] .player-controls-bar > .player-volume-group > .video-control-button {

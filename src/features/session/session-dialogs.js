@@ -26,7 +26,10 @@ function getResumeDialogAvailableHeight(popup) {
 function syncResumeVideoDialogBounds(popup) {
   const playerFrame = dom.playerFrame;
   const playerFrameRect = playerFrame?.getBoundingClientRect();
-  if (!playerFrame || !playerFrameRect?.height) return;
+  if (!playerFrame || !playerFrameRect?.height) {
+    popup.classList.remove("session-popup--viewport-aligned");
+    return;
+  }
 
   const frameTop = playerFrameRect.top + playerFrame.clientTop;
   const frameBottom = frameTop + playerFrame.clientHeight;
@@ -35,6 +38,7 @@ function syncResumeVideoDialogBounds(popup) {
   const visibleTop = Math.max(frameTop, viewportTop);
   const visibleBottom = Math.min(frameBottom, viewportBottom);
   if (visibleBottom <= visibleTop) {
+    popup.classList.remove("session-popup--viewport-aligned");
     popup.style.removeProperty("top");
     popup.style.removeProperty("bottom");
     popup.style.removeProperty("height");
@@ -42,7 +46,7 @@ function syncResumeVideoDialogBounds(popup) {
   }
 
   popup.style.top = `${visibleTop - frameTop}px`;
-  popup.style.bottom = "auto";
+  popup.classList.add("session-popup--viewport-aligned");
   popup.style.height = `${visibleBottom - visibleTop}px`;
 }
 

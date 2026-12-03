@@ -118,6 +118,15 @@
   }
 }
 
+.message__bubble--with-reply:has(> .message__content > .message__media-strip-shell),
+.message__bubble--with-reply:has(> .message__content > .message__media-link > .message__media) {
+  --message-media-block-end-gap: 6px;
+}
+
+.message__bubble--with-reply .message__content:has(.message__media) > .message__reply {
+  --chat-message-reply-margin-bottom: 2px;
+}
+
 .message__bubble:has(> .message__content > .message__media-strip-shell),
 .message__bubble:has(> .message__content > .message__media-link > .message__media) {
   display: flex;
@@ -125,27 +134,11 @@
   box-sizing: border-box;
 }
 
-.message__bubble--with-reply:has(> .message__content > .message__media-strip-shell),
-.message__bubble--with-reply:has(> .message__content > .message__media-link > .message__media) {
-  --message-media-block-end-gap: 6px;
-}
-
 .message__content:has(> .message__media-strip-shell),
 .message__content:has(> .message__media-link > .message__media) {
   display: flex;
   width: 100%;
   flex-direction: column;
-}
-
-.message__bubble--media-text:has(> .message__content > .message__media-strip-shell),
-.message__bubble--media-text:has(> .message__content > .message__media-link > .message__media) {
-  display: block;
-}
-
-.message__content--media-text:has(> .message__media-strip-shell),
-.message__content--media-text:has(> .message__media-link > .message__media) {
-  display: block;
-  width: auto;
 }
 
 .message__bubble:has(> .message__content > .message__media-strip-shell) > .message__time-anchor,
@@ -168,16 +161,6 @@
   margin-top: 0;
   margin-inline: auto;
   margin-bottom: var(--message-media-block-end-gap);
-}
-
-.message__bubble--with-reply .message__content:has(> .message__media-strip-shell) > .message__reply,
-.message__bubble--with-reply .message__content:has(> .message__media-link > .message__media) > .message__reply {
-  order: var(--message-media-overlay-order);
-  --chat-message-reply-margin-bottom: 2px;
-}
-
-.message__bubble--with-reply .message__content:has(> .message__media-strip-shell) > .message__media-strip-shell > .message__media-strip {
-  margin-top: 2px;
 }
 
 /* Una sola imagen usa todo el ancho útil; dos imágenes mantienen su grilla. */
@@ -204,6 +187,25 @@
 
 .player-frame.player-frame--cursor-hidden .message__media-link {
   cursor: pointer;
+}
+
+.message__bubble--media-text:has(> .message__content > .message__media-strip-shell),
+.message__bubble--media-text:has(> .message__content > .message__media-link > .message__media) {
+  display: block;
+}
+
+.message__content--media-text:has(> .message__media-strip-shell),
+.message__content--media-text:has(> .message__media-link > .message__media) {
+  display: block;
+  width: auto;
+}
+
+.message__bubble--with-reply .message__content:has(.message__media) > .message__reply {
+  order: var(--message-media-overlay-order);
+}
+
+.message__bubble--with-reply .message__content:has(.message__media-strip-shell) .message__media-strip {
+  margin-top: var(--dimension-2px);
 }
 
 /* El visor vive en la capa superior del navegador y no dentro del chat. */

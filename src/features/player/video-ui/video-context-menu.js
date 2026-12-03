@@ -179,38 +179,10 @@ function mentionCapturedMoment() {
 }
 
 function createIcon(name) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("fill", "none");
-  svg.setAttribute("stroke", "currentColor");
-  svg.setAttribute("stroke-width", "1.8");
-  svg.setAttribute("stroke-linecap", "round");
-  svg.setAttribute("stroke-linejoin", "round");
-  svg.setAttribute("aria-hidden", "true");
-  const paths = {
-    message: ["path|M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z", "path|M8 10h8", "path|M8 14h5"],
-    copy: ["rect|8|8|13|13|2", "path|M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"],
-    clipboard: ["rect|4|6|16|15|2", "path|M9 4h6v4H9z", "path|M9 14h6", "path|M12 11v6"],
-    film: ["rect|M4 4h16v16H4z", "path|M4 8h16", "path|M4 16h16", "path|M8 4v4", "path|M16 4v4", "path|M8 16v4", "path|M16 16v4"],
-    download: ["path|M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "path|M7 10l5 5 5-5", "path|M12 15V3"],
-    trash: ["path|M3 6h18", "path|M8 6V4h8v2", "path|M19 6l-1 14H6L5 6", "path|M10 11v5", "path|M14 11v5"],
-  }[name] || [];
-  paths.forEach((definition) => {
-    const [tag, data] = definition.split("|");
-    const shape = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    if (tag === "rect") {
-      const parts = definition.split("|");
-      const [, x, y, width, height, radius] = parts;
-      const bounds = parts.length === 6 ? [x, y, width, height, radius] : ["4", "4", "16", "16", "2"];
-      shape.setAttribute("x", bounds[0]);
-      shape.setAttribute("y", bounds[1]);
-      shape.setAttribute("width", bounds[2]);
-      shape.setAttribute("height", bounds[3]);
-      shape.setAttribute("rx", bounds[4]);
-    } else shape.setAttribute("d", data);
-    svg.append(shape);
-  });
-  return svg;
+  const icon = document.createElement("span");
+  icon.className = `icon-mask icon-mask--video-${name}`;
+  icon.setAttribute("aria-hidden", "true");
+  return icon;
 }
 
 async function copyText(text) {
@@ -227,8 +199,7 @@ async function copyText(text) {
   const input = document.createElement("textarea");
   input.value = text;
   input.setAttribute("readonly", "");
-  input.style.position = "fixed";
-  input.style.opacity = "0";
+  input.classList.add("u-runtime-hidden-input");
   document.body.append(input);
   input.select();
   try {

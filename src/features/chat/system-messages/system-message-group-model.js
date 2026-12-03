@@ -208,8 +208,8 @@ export function updateHeader(header, hiddenCount, expanded) {
 }
 
 export function getChevronMarkup(expanded) {
-  const path = expanded ? "m7 14 5-5 5 5" : "m7 10 5 5 5-5";
-  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"></path></svg>`;
+  const direction = expanded ? "up" : "down";
+  return `<span class="icon-mask icon-mask--chevron-${direction}" aria-hidden="true"></span>`;
 }
 
 export function captureSystemTextSnapshot(item) {

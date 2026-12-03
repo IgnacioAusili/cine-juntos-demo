@@ -59,8 +59,9 @@ function syncDialogCardFit(dialog) {
 
   dialog.classList.remove(COMPACT_PLAYER_DIALOG_CLASS);
   const previousMaxHeight = card.style.maxHeight;
-  card.style.maxHeight = "none";
+  card.classList.add("player-dialog__card--measure-natural-height");
   const naturalHeight = card.getBoundingClientRect().height;
+  card.classList.remove("player-dialog__card--measure-natural-height");
   if (previousMaxHeight) {
     card.style.maxHeight = previousMaxHeight;
   } else {

@@ -7,24 +7,17 @@ export function openMediaPreviewTab({ kind, src, title = "Vista previa", alt = "
   try {
     previewWindow.opener = null;
     const previewDocument = previewWindow.document;
+    const stylesheet = previewDocument.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = new URL("/styles/media-preview-tab.css", window.location.origin).href;
+    previewDocument.head.append(stylesheet);
     previewDocument.title = title;
     previewDocument.documentElement.lang = "es";
-    previewDocument.documentElement.style.colorScheme = "dark";
-    previewDocument.body.style.cssText = [
-      "display:grid",
-      "place-items:center",
-      "box-sizing:border-box",
-      "width:100%",
-      "min-height:100vh",
-      "margin:0",
-      "padding:20px",
-      "background:#11151d",
-      "color:#f4f5f6",
-      "font:14px system-ui,sans-serif",
-    ].join(";");
+    previewDocument.documentElement.classList.add("runtime-media-preview-root");
+    previewDocument.body.className = "runtime-media-preview";
 
     const content = previewDocument.createElement("main");
-    content.style.cssText = "display:grid;place-items:center;width:100%;min-height:calc(100vh - 40px)";
+    content.className = "runtime-media-preview__content";
 
     if (kind === "audio") {
       const audio = previewDocument.createElement("audio");
@@ -32,13 +25,13 @@ export function openMediaPreviewTab({ kind, src, title = "Vista previa", alt = "
       audio.preload = "metadata";
       audio.src = src;
       audio.setAttribute("aria-label", title);
-      audio.style.cssText = "display:block;width:min(720px,calc(100vw - 40px));height:48px;max-width:100%";
+      audio.className = "runtime-media-preview__audio";
       content.append(audio);
     } else {
       const image = previewDocument.createElement("img");
       image.src = src;
       image.alt = alt || title;
-      image.style.cssText = "display:block;max-width:calc(100vw - 40px);max-height:calc(100vh - 40px);object-fit:contain";
+      image.className = "runtime-media-preview__image";
       content.append(image);
     }
 

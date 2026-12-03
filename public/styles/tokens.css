@@ -173,6 +173,43 @@
     Inter, -apple-system, BlinkMacSystemFont, "Segoe UI";
   --emoji-font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
   --font-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --dimension-0-3em: 0.3em;
+  --dimension-0-92em: 0.92em;
+  --dimension-10px: 10px;
+  --dimension-11px: 11px;
+  --dimension-12px: 12px;
+  --dimension-14px: 14px;
+  --dimension-16px: 16px;
+  --dimension-18px: 18px;
+  --dimension-1px: 1px;
+  --dimension-20px: 20px;
+  --dimension-22px: 22px;
+  --dimension-24px: 24px;
+  --dimension-28px: 28px;
+  --dimension-2px: 2px;
+  --dimension-34px: 34px;
+  --dimension-36px: 36px;
+  --dimension-3px: 3px;
+  --dimension-42px: 42px;
+  --dimension-4px: 4px;
+  --dimension-6px: 6px;
+  --dimension-7px: 7px;
+  --dimension-8px: 8px;
+  --dimension-9px: 9px;
+  --dimension-negative-1px: -1px;
+  --dimension-negative-4px: -4px;
+  --duration-120ms: 120ms;
+  --duration-160ms: 160ms;
+  --ratio-100-percent: 100%;
+  --ratio-50-percent: 50%;
+  --ratio-68-percent: 68%;
+  --ratio-72-percent: 72%;
+  --scalar-0-42: 0.42;
+  --scalar-0-8: 0.8;
+  --scalar-1: 1;
+  --scalar-2: 2;
+  --scalar-600: 600;
+  --scalar-negative-1: -1;
 }
 
 :root {

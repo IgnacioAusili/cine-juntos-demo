@@ -191,15 +191,17 @@
   text-align: center;
 }
 
-.message:not(.message--mine):not(.message--system):not(.message--media-only) .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
-  background-color: var(--panel-2);
-  border-color: transparent;
-  background-image: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--panel-2) 84%, var(--accent) 16%),
-    var(--panel-2) 68%
-  );
-  box-shadow: 0 8px 22px var(--black-alpha-18), inset 0 1px 0 var(--white-alpha-04);
+.message:not(.message--mine):not(.message--system):not(.message--media-only) {
+  .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
+    background-color: var(--panel-2);
+    border-color: transparent;
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--panel-2) 84%, var(--accent) 16%),
+      var(--panel-2) var(--ratio-68-percent)
+    );
+    box-shadow: 0 var(--dimension-8px) var(--dimension-22px) var(--black-alpha-18), inset 0 var(--dimension-1px) 0 var(--white-alpha-04);
+  }
 }
 
 .message.message--mine:not(.message--system):not(.message--media-only) .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
@@ -208,9 +210,9 @@
   background-image: linear-gradient(
     135deg,
     color-mix(in srgb, var(--panel-2) 70%, var(--accent-2) 30%),
-    var(--panel-2) 72%
+    var(--panel-2) var(--ratio-72-percent)
   );
-  box-shadow: 0 8px 22px var(--black-alpha-18), inset 0 1px 0 var(--white-alpha-04);
+  box-shadow: 0 var(--dimension-8px) var(--dimension-22px) var(--black-alpha-18), inset 0 var(--dimension-1px) 0 var(--white-alpha-04);
 }
 
 .message__bubble--quote-only {

@@ -64,7 +64,6 @@ function getTicketSnapshot(screen, ticket, trigger, detail) {
   const root = document.documentElement;
   const body = document.body;
   const viewport = window.visualViewport;
-  const scrollingElement = document.scrollingElement;
   const grid = screen.querySelector('.lobby-screen__grid');
   const footer = screen.querySelector('.lobby-screen__footer');
   const marquee = screen.querySelector('.lobby-screen__marquee');

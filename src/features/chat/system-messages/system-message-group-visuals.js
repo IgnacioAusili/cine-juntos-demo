@@ -38,51 +38,31 @@ export function prepareCollapseVisualTransition(items) {
   layer.className = "system-group-transition-layer";
   layer.setAttribute("aria-hidden", "true");
   const containerRect = container?.getBoundingClientRect();
-  Object.assign(layer.style, {
-    position: "absolute",
-    top: "0",
-    left: "0",
-    width: "100%",
-    height: `${Math.max(container?.scrollHeight || 0, container?.clientHeight || 0)}px`,
-    zIndex: "20",
-    pointerEvents: "none",
-  });
+  layer.style.height = `${Math.max(container?.scrollHeight || 0, container?.clientHeight || 0)}px`;
 
   const visualEntries = entries.map((entry) => {
     // La burbuja necesita conservar los ancestros de un mensaje de sistema:
     // fuera de `.message.system` cae en los estilos genéricos de burbuja y
     // aparece como un panel redondeado durante la transición.
     const clone = entry.target.cloneNode(true);
+    clone.classList.add("system-group-transition-clone");
     const row = document.createElement("div");
     row.className = 'message__bubble-row message__system-row';
     const shell = document.createElement("article");
-    shell.className = 'message message--system';
+    shell.className = 'message message--system system-group-transition-shell';
     row.append(clone);
     shell.append(row);
     const { rect } = entry;
     const left = rect.left - (containerRect?.left || 0) + (container?.scrollLeft || 0);
     const top = rect.top - (containerRect?.top || 0) + (container?.scrollTop || 0);
-    Object.assign(clone.style, {
-      width: `${rect.width}px`,
-      height: `${rect.height}px`,
-      maxWidth: "none",
-      boxSizing: "border-box",
-      margin: "0",
-      opacity: "1",
-      transform: "none",
-      pointerEvents: "none",
-    });
-    Object.assign(shell.style, {
-      position: "absolute",
-      left: `${left}px`,
-      top: `${top}px`,
-      width: `${rect.width}px`,
-      height: `${rect.height}px`,
-      margin: "0",
-      pointerEvents: "none",
-    });
+    clone.style.width = `${rect.width}px`;
+    clone.style.height = `${rect.height}px`;
+    shell.style.left = `${left}px`;
+    shell.style.top = `${top}px`;
+    shell.style.width = `${rect.width}px`;
+    shell.style.height = `${rect.height}px`;
     layer.append(shell);
-    entry.target.style.opacity = "0";
+    entry.target.classList.add("system-group-transition-target-hidden");
     return { ...entry, clone: shell };
   });
 
@@ -129,10 +109,12 @@ export function getGroupTransitionTarget(item) {
 
 export function restoreExpansionVisualTransition(state) {
   if (state?.target) {
+    state.target.classList.remove("system-group-transition-target-hidden");
     state.target.style.opacity = state.opacity;
     state.target.style.transform = state.transform;
   }
   state?.entries?.forEach((entry) => {
+    entry.target.classList.remove("system-group-transition-target-hidden");
     entry.target.style.opacity = entry.opacity;
     entry.target.style.transform = entry.transform;
   });

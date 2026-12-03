@@ -52,15 +52,7 @@ function getComponentStackCollapsedVideoHeight() {
 
   const probe = document.createElement("div");
   probe.setAttribute("aria-hidden", "true");
-  Object.assign(probe.style, {
-    position: "absolute",
-    top: "0",
-    left: "0",
-    width: "0",
-    height: "var(--component-stack-collapsed-video-block-size)",
-    visibility: "hidden",
-    pointerEvents: "none",
-  });
+  probe.className = "chat-dock-measure-probe";
   dom.workspace.append(probe);
   const height = probe.getBoundingClientRect().height;
   probe.remove();

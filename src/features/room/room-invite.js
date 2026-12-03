@@ -55,17 +55,7 @@ async function copyTextToClipboard(text) {
   fallbackInput.value = text;
   fallbackInput.setAttribute("readonly", "");
   fallbackInput.setAttribute("aria-hidden", "true");
-  Object.assign(fallbackInput.style, {
-    position: "fixed",
-    top: "0",
-    left: "0",
-    width: "1px",
-    height: "1px",
-    padding: "0",
-    border: "0",
-    opacity: "0",
-    pointerEvents: "none",
-  });
+  fallbackInput.classList.add("u-runtime-hidden-input");
   document.body.append(fallbackInput);
   fallbackInput.focus({ preventScroll: true });
   fallbackInput.select();

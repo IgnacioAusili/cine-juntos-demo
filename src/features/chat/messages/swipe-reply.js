@@ -142,7 +142,7 @@ export function createSwipeReply(
     for (const target of swipeTargets) target.style.transition = target.style.transform = "";
     hint.style.transition = "";
     if (emojiText && hint.parentElement) hint.parentElement.style.top = "";
-    hint.style.opacity = "0";
+    hint.style.removeProperty("opacity");
     hint.style.transform = `translate(${messageOnLeft ? -14 : 14}px, -50%) scale(0.72)`;
     bubble.classList.remove('message--swipe-dragging', 'message--swipe-settling', 'message--swipe-ready', 'message--swipe-confirmed');
     thresholdReached = false;

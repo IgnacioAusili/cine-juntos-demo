@@ -145,12 +145,9 @@ export function showTooltip(context) {
   setTooltipTouchHover(context.anchor, true);
   setTooltipVariant(context);
   dom.tooltipLayer.textContent = text;
-  dom.tooltipLayer.style.setProperty("transition", "none");
   setTooltipChromeTransition("none");
   dom.tooltipLayer.hidden = false;
-  dom.tooltipLayer.style.visibility = "hidden";
-  dom.tooltipLayer.style.left = "0px";
-  dom.tooltipLayer.style.top = "0px";
+  dom.tooltipLayer.classList.add("tooltip-layer--measuring");
   dom.tooltipLayer.dataset.animationState = "entering";
   dom.tooltipLayer.removeAttribute("data-placement");
 
@@ -158,7 +155,7 @@ export function showTooltip(context) {
   tooltipState.tooltipFrame = window.requestAnimationFrame(() => {
     if (state.ui.tooltipTarget !== context.anchor || dom.tooltipLayer.hidden) return;
     positionTooltip(context.anchor, isChatTooltipContext(context), context.source);
-    dom.tooltipLayer.style.visibility = "";
+    dom.tooltipLayer.classList.remove("tooltip-layer--measuring");
     void dom.tooltipLayer.offsetWidth;
     window.requestAnimationFrame(() => {
       if (state.ui.tooltipTarget !== context.anchor || dom.tooltipLayer.hidden) return;
@@ -270,6 +267,7 @@ export function hideTooltip(force = false) {
   const finishHide = () => {
     tooltipState.tooltipHideTimer = null;
     dom.tooltipLayer.hidden = true;
+    dom.tooltipLayer.classList.remove("tooltip-layer--measuring");
     dom.tooltipLayer.textContent = "";
     dom.tooltipLayer.style.visibility = "";
     dom.tooltipLayer.style.removeProperty("--tooltip-arrow-offset");

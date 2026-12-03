@@ -122,7 +122,7 @@
   cursor: pointer;
 }
 
-.video-load-popover__close svg {
+.video-load-popover__close > .icon-mask {
   width: var(--video-context-close-icon-size);
   height: var(--video-context-close-icon-size);
 }
@@ -204,7 +204,7 @@
   }
 }
 
-.video-load-popover__accept svg {
+.video-load-popover__accept > .icon-mask {
   width: var(--video-context-accept-icon-size);
   height: var(--video-context-accept-icon-size);
 }

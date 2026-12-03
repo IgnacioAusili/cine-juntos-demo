@@ -27,26 +27,6 @@
   --chat-message-reply-arrow-icon-size: 14px;
 }
 
-.message__reply-body.message__reply-body--media {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-}
-
-.reply-media-icon {
-  display: block;
-  flex: 0 0 auto;
-  width: 0.92em;
-  height: 0.92em;
-}
-
-.reply-media-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .message.message--mine .message__reply {
   --chat-message-reply-border-left-2: 2px solid var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
   --chat-message-reply-border-radius-2: 0.41em 0.41em 0 0.41em;
@@ -54,6 +34,20 @@
 
 .message__reply:hover {
   --chat-message-reply-background: rgba(255, 255, 255, 0.09);
+}
+
+.reply-media-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--dimension-0-92em);
+  height: var(--dimension-0-92em);
+}
+
+.reply-media-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .message__reply {
@@ -123,18 +117,11 @@
   flex: 0 0 var(--chat-message-reply-quote-icon-size);
   width: var(--chat-message-reply-quote-icon-size);
   height: var(--chat-message-reply-quote-icon-size);
-  margin-inline-start: -4px;
-  margin-inline-end: 2px;
+  margin-inline-start: var(--dimension-negative-4px);
+  margin-inline-end: var(--dimension-2px);
   align-items: center;
   justify-content: center;
   color: var(--reply-participant-accent, var(--participant-accent, var(--accent-2)));
-}
-
-.message__reply-quote-icon svg,
-.message__reply-arrow-icon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 
 .message__reply-arrow-icon {
@@ -158,6 +145,12 @@
   flex-direction: column;
   gap: var(--chat-message-reply-quote-copy-gap);
   min-width: 0;
+}
+
+.message__reply-body.message__reply-body--media {
+  display: flex;
+  align-items: center;
+  gap: var(--dimension-0-3em);
 }
 
 /* La marca del reply permanece a la izquierda también en mensajes propios. */

@@ -47,7 +47,7 @@ export function extendMessageHitArea(item, container) {
 
   // Keep message content in place while extending its hit area into the
   // container padding, so edge swipes still target the message article.
-  item.style.boxSizing = "border-box";
+  item.classList.add("message--edge-hit-area");
   item.style.width = `calc(100% + ${totalInset}px)`;
   item.style.maxWidth = `calc(100% + ${totalInset}px)`;
   item.style.marginInlineStart = `${-startInset}px`;

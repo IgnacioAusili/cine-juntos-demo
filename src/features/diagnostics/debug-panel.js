@@ -395,8 +395,7 @@ function copyTextFallback(text) {
   const fallbackInput = document.createElement("textarea");
   fallbackInput.value = text;
   fallbackInput.setAttribute("readonly", "");
-  fallbackInput.style.position = "fixed";
-  fallbackInput.style.opacity = "0";
+  fallbackInput.classList.add("u-runtime-hidden-input");
   document.body.appendChild(fallbackInput);
   fallbackInput.select();
   let copied;

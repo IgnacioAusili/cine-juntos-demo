@@ -304,7 +304,7 @@ export function wireLobbyMarqueeContent(screen) {
     // posición mientras la tanda saliente vuelve fuera del recorte.
     track.append(outgoingSet);
     animation.cancel();
-    track.style.transform = "translateX(0px)";
+    track.style.removeProperty("transform");
 
     const liveCount = remainingSets.filter((set) => set.querySelector('.lobby-screen__marquee-live')).length;
     const nextPhraseOrder = chooseDifferentTextOrder(
@@ -378,6 +378,6 @@ export function wireLobbyMarqueeContent(screen) {
     animation.onfinish = () => finishMarqueeStep(animation, incomingSet);
   };
 
-  track.style.transform = "translateX(0px)";
+  track.style.removeProperty("transform");
   animateNextSet();
 }

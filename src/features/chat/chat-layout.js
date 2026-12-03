@@ -122,13 +122,11 @@ function setCollapseHandleTransitioning(
   });
   dom.sessionView?.classList.toggle('session-view--chat-layout-transitioning', isTransitioning);
   const messageForm = dom.chatArea?.querySelector(".message-form");
-  if (
+  messageForm?.classList.toggle("message-form--dock-switch-width", Boolean(
     isTransitioning
     && dom.sessionView?.dataset.chatDock === "right"
-    && !isRightChatViewportOverlay()
-  ) {
-    messageForm?.style.setProperty("width", "calc(100% - 36px)");
-  }
+    && !isRightChatViewportOverlay(),
+  ));
   if (!isTransitioning) return;
 
   state.chat.collapseHandleTransitionTimer = window.setTimeout(() => {

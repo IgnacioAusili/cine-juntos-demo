@@ -8,6 +8,8 @@ const emojiPopoverChromes = new Map();
 let bubbleChromeObserversReady = false;
 
 function createBubbleChrome(className, zIndex) {
+  // Este SVG no es un icono: el path se calcula con la geometría del tooltip.
+  // eslint-disable-next-line project/no-hardcoded-svg
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
   svg.classList.add(className);
@@ -48,10 +50,10 @@ function getBubbleGeometry(style, defaults) {
 export function syncTooltipChrome() {
   if (!tooltipChrome || !dom.tooltipLayer) return;
   if (dom.tooltipLayer.hidden) {
-    tooltipChrome.style.visibility = "hidden";
-    tooltipChrome.style.opacity = "0";
+    tooltipChrome.classList.add("is-runtime-hidden");
     return;
   }
+  tooltipChrome.classList.remove("is-runtime-hidden");
 
   const layer = dom.tooltipLayer;
   const style = getComputedStyle(layer);
@@ -111,7 +113,6 @@ export function syncTooltipChrome() {
     tooltipChromePath.style.fill = style.getPropertyValue("--tooltip-arrow-fill-color").trim();
     tooltipChromePath.style.stroke = style.getPropertyValue("--tooltip-border-color").trim();
     tooltipChromePath.style.strokeWidth = `${borderWidth}px`;
-    tooltipChromePath.style.strokeLinejoin = "round";
     tooltipChromePath.setAttribute("d", bubblePath);
     const pathTransform = tailOnLeft
       ? `translate(${bodyOffsetX + borderWidth / 2 + contentWidth} ${borderWidth / 2}) rotate(90)`
@@ -192,10 +193,10 @@ function syncEmojiPopoverChrome(popover) {
   const { svg, path } = chrome;
   const style = getComputedStyle(popover);
   if (popover.hidden) {
-    svg.style.visibility = "hidden";
-    svg.style.opacity = "0";
+    svg.classList.add("is-runtime-hidden");
     return;
   }
+  svg.classList.remove("is-runtime-hidden");
 
   const rect = popover.getBoundingClientRect();
   const geometry = getBubbleGeometry(style, {

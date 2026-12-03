@@ -154,7 +154,7 @@
   transition: color var(--chat-link-dialog-motion-duration) ease;
 }
 
-.chat-link-confirmation__close svg {
+.chat-link-confirmation__close > .icon-mask {
   display: block;
   flex: none;
   width: var(--chat-link-dialog-close-icon-size);

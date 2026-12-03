@@ -89,7 +89,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     tsBtn.dataset.tooltip = `Ir al minuto ${formatClockTime(message.videoTimestamp)} del video`;
     tsBtn.removeAttribute("title");
     tsBtn.setAttribute("aria-label", `Saltar a ${formatClockTime(message.videoTimestamp)} en el video`);
-    tsBtn.innerHTML = `<span class="message-video-ts__visual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="8" height="8" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg><span class="message-video-ts__time">${formatClockTime(message.videoTimestamp)}</span></span>`;
+    tsBtn.innerHTML = `<span class="message-video-ts__visual"><span class="icon-mask icon-mask--play" aria-hidden="true"></span><span class="message-video-ts__time">${formatClockTime(message.videoTimestamp)}</span></span>`;
     tsBtn.addEventListener("click", () => seekVideoToSeconds(message.videoTimestamp));
   }
 
@@ -279,8 +279,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     hintWrapper.className = 'message__swipe-reply-hint-wrapper';
     const hint = document.createElement("span");
     hint.className = 'message__swipe-reply-hint';
-    hint.innerHTML =
-      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 17 4 12 9 7'/><path d='M20 18v-2a4 4 0 0 0-4-4H4'/></svg>";
+    hint.append(createReplyArrowIcon(document, "message__swipe-reply-icon"));
     hintWrapper.append(hint);
     bubbleRow.append(bubble, hintWrapper);
     item.append(bubbleRow);
@@ -302,8 +301,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     hintWrapper.className = 'message__swipe-reply-hint-wrapper';
     const hint = document.createElement("span");
     hint.className = 'message__swipe-reply-hint';
-    hint.innerHTML =
-      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 17 4 12 9 7'/><path d='M20 18v-2a4 4 0 0 0-4-4H4'/></svg>";
+    hint.append(createReplyArrowIcon(document, "message__swipe-reply-icon"));
     hintWrapper.append(hint);
 
     const mediaStrip = appendMessageMedia(mediaRow, messageImages, true);
@@ -389,8 +387,7 @@ export function appendMessageNow(container, message, { animateSystemGroups = tru
     hintWrapper.className = 'message__swipe-reply-hint-wrapper';
     const hint = document.createElement("span");
     hint.className = 'message__swipe-reply-hint';
-    hint.innerHTML =
-      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='9 17 4 12 9 7'/><path d='M20 18v-2a4 4 0 0 0-4-4H4'/></svg>";
+    hint.append(createReplyArrowIcon(document, "message__swipe-reply-icon"));
     hintWrapper.append(hint);
 
     if (isQuoteOnly) {

@@ -40,8 +40,8 @@ export function animateExternalChatLayoutFrom(previousRect) {
 
   window.requestAnimationFrame(() => {
     if (!dom.sessionView?.classList.contains('session-view--chat-layout-visual-motion')) return;
-    dom.sessionView.style.setProperty("--chat-layout-video-scale-x", "1");
-    dom.sessionView.style.setProperty("--chat-layout-video-scale-y", "1");
+    dom.sessionView.style.removeProperty("--chat-layout-video-scale-x");
+    dom.sessionView.style.removeProperty("--chat-layout-video-scale-y");
   });
 
   externalChatVisualMotionTimer = window.setTimeout(() => {

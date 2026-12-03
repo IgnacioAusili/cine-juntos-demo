@@ -1,3 +1,7 @@
+.o-dialog-close {
+  --about-dialog-large-layout-dimension-negative-12px: -12px;
+}
+
 @media (min-width: 681px) {
   .about-dialog {
     --about-dialog-close-target-size: 36px;
@@ -77,6 +81,19 @@
 @media (min-width: 681px) {
   .about-dialog {
     --about-dialog-viewport-inset: 28px;
+  }
+
+  .about-dialog__scrollbar {
+    --about-dialog-scrollbar-arrow-space: 12px;
+  }
+}
+
+.about-dialog__content > .about-dialog__intro {
+  margin-block-start: 0;
+}
+
+@media (min-width: 681px) {
+  .about-dialog {
     max-height: calc(
       var(--about-dialog-viewport-height) - var(--about-dialog-viewport-inset) - var(--about-dialog-viewport-inset)
     );
@@ -118,7 +135,7 @@
     width: var(--about-dialog-close-target-size);
     height: var(--about-dialog-close-target-size);
     margin-left: auto;
-    inset-inline-end: -12px;
+    inset-inline-end: var(--about-dialog-large-layout-dimension-negative-12px);
   }
 
   .about-dialog__fixed-header .o-dialog-close svg {
@@ -156,7 +173,7 @@
     right: 0;
     bottom: var(--about-dialog-scrollbar-end-inset);
     display: block;
-    width: 12px;
+    width: var(--dimension-12px);
     border-radius: var(--radius-pill);
     background: transparent;
     overflow: hidden;
@@ -166,13 +183,12 @@
     opacity: 1;
     visibility: visible;
     transition: opacity var(--about-dialog-scrollbar-transition-duration) ease;
-    --about-dialog-scrollbar-arrow-space: 12px;
   }
 
   .about-dialog__scrollbar-arrow {
     position: absolute;
     left: 0;
-    z-index: 1;
+    z-index: var(--scalar-1);
     display: grid;
     width: 100%;
     height: var(--about-dialog-scrollbar-arrow-space);
@@ -182,15 +198,15 @@
     background: transparent;
     color: var(--scrollbar-thumb-color);
     cursor: default;
-    opacity: 0.8;
-    transition: opacity 120ms ease, color 120ms ease;
+    opacity: var(--scalar-0-8);
+    transition: opacity var(--duration-120ms) ease, color var(--duration-120ms) ease;
   }
 
   .about-dialog__scrollbar-arrow::before {
     width: 0;
     height: 0;
-    border-right: 3px solid transparent;
-    border-left: 3px solid transparent;
+    border-right: var(--dimension-3px) solid transparent;
+    border-left: var(--dimension-3px) solid transparent;
     content: "";
   }
 
@@ -199,7 +215,7 @@
   }
 
   .about-dialog__scrollbar-arrow--up::before {
-    border-bottom: 4px solid currentColor;
+    border-bottom: var(--dimension-4px) solid currentColor;
   }
 
   .about-dialog__scrollbar-arrow--down {
@@ -207,7 +223,7 @@
   }
 
   .about-dialog__scrollbar-arrow--down::before {
-    border-top: 4px solid currentColor;
+    border-top: var(--dimension-4px) solid currentColor;
   }
 
   .about-dialog__scrollbar-arrow:hover {
@@ -226,11 +242,11 @@
     box-sizing: border-box;
     width: 100%;
     height: var(--about-dialog-scrollbar-thumb-height);
-    border: 3px solid transparent;
+    border: var(--dimension-3px) solid transparent;
     border-radius: var(--radius-pill);
     background: var(--scrollbar-thumb-color);
     background-clip: padding-box;
-    transition: background-color 160ms ease;
+    transition: background-color var(--duration-160ms) ease;
     will-change: transform;
   }
 
@@ -444,8 +460,4 @@
     font-size: var(--about-dialog-disclaimer-size);
     line-height: var(--about-dialog-copy-line-height);
   }
-}
-
-.about-dialog__content > .about-dialog__intro {
-  margin-block-start: 0;
 }

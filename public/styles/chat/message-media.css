@@ -17,15 +17,6 @@
   --chat-message-media-message-link-color: #9ee9dd;
 }
 
-.message__link--truncated {
-  display: -webkit-box;
-  max-width: 100%;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-}
-
 .message__text + .message__media-link {
   --chat-message-media-link-margin-top: 8px;
 }
@@ -87,28 +78,6 @@
   max-height: var(--chat-message-media-max-height);
   object-fit: contain;
   background: var(--black-alpha-18);
-}
-
-.message__media-link--alpha-trim {
-  position: relative;
-  overflow: hidden;
-}
-
-.message__media-link--alpha-trim .message__media {
-  position: absolute;
-  max-width: none;
-  max-height: none;
-  object-fit: fill;
-  background: transparent;
-}
-
-.message__bubble--media-text .message__media-strip-shell:has(> .message__media-strip > .message__media-link--alpha-trim) {
-  width: var(--chat-message-media-strip-shell-trimmed-width);
-}
-
-.message__bubble--media-text .message__media-strip-shell:has(> .message__media-strip > .message__media-link--alpha-trim) .message__media-strip {
-  width: var(--chat-message-media-strip-trimmed-width);
-  justify-content: var(--chat-message-media-strip-trimmed-justify-content);
 }
 
 .message__gif-frame {
@@ -181,6 +150,37 @@
   width: fit-content;
   max-width: 100%;
   min-width: 0;
+}
+
+.message__link--truncated {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.message__media-link--alpha-trim {
+  position: relative;
+  overflow: hidden;
+}
+
+.message__media-link--alpha-trim .message__media {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  background: transparent;
+}
+
+.message__bubble--media-text .message__media-strip-shell:has(> .message__media-strip > .message__media-link--alpha-trim) {
+  width: var(--chat-message-media-strip-shell-trimmed-width);
+}
+
+.message__bubble--media-text:has(.message__media-link--alpha-trim) .message__media-strip {
+  width: var(--chat-message-media-strip-trimmed-width);
+  justify-content: var(--chat-message-media-strip-trimmed-justify-content);
 }
 
 .message__media-link--gif-paused {

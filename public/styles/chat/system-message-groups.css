@@ -125,16 +125,11 @@
   box-shadow: var(--system-group-toggle-panel-shadow);
 }
 
-.message__system-group-toggle svg {
+.message__system-group-toggle > .icon-mask {
   display: block;
   flex: 0 0 var(--system-group-toggle-icon-size);
   width: var(--system-group-toggle-icon-size);
   height: var(--system-group-toggle-icon-size);
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: var(--system-group-toggle-icon-stroke-width);
 }
 
 .message__system-group-toggle-count {

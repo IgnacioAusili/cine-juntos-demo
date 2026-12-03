@@ -182,10 +182,11 @@ export function positionEmojiPopover(popover, anchor) {
     : null;
   if (surface) {
     const surfaceRect = surface.getBoundingClientRect();
-    popover.style.position = "absolute";
+    popover.classList.add("emoji-popover--surface-positioned");
     popover.style.top = `${top - surfaceRect.top}px`;
     popover.style.left = `${left - surfaceRect.left}px`;
   } else {
+    popover.classList.remove("emoji-popover--surface-positioned");
     popover.style.removeProperty("position");
     popover.style.top = `${top}px`;
     popover.style.left = `${left}px`;

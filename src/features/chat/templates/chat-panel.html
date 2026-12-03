@@ -131,6 +131,8 @@
               </div>
               <div class="message-form__input-wrapper">
                 <div class="message-form__textarea-shell">
+                  <!-- Intencional: el editor enriquecido del chat necesita contenteditable. -->
+                  <!-- html-validate-disable prefer-native-element -->
                   <div
                     id="messageInput"
                     class="message-form__rich-editor"
@@ -143,6 +145,7 @@
                     data-bwignore="true"
                     data-lpignore="true"
                   ></div>
+                  <!-- html-validate-enable prefer-native-element -->
                   <div class="composer-scrollbar" aria-hidden="true">
                     <div class="composer-scrollbar__thumb"></div>
                   </div>

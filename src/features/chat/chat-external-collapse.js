@@ -124,7 +124,7 @@ export function forceExternalChatCollapsed() {
   cancelBottomChatTransition();
   clearBottomChatTransitionVisuals();
   focusOutsideChatAreaBeforeHiding();
-  dom.chatArea.style.setProperty("transition", "none");
+  dom.chatArea.classList.add("chat-area--transitionless");
   dom.sessionView.classList.add('session-view--chat-collapsed');
   dom.chatArea.setAttribute("aria-hidden", "true");
   dom.chatArea.setAttribute("inert", "");
@@ -132,7 +132,7 @@ export function forceExternalChatCollapsed() {
   syncUnreadBadgesWithVisibility();
   syncExternalChatCollapseHandleOffset();
   window.requestAnimationFrame(() => {
-    dom.chatArea?.style.removeProperty("transition");
+    dom.chatArea?.classList.remove("chat-area--transitionless");
   });
 }
 

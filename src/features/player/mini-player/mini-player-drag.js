@@ -77,6 +77,5 @@ function setSurfacePosition(surface, left, top) {
   const maxTop = Math.max(VIEWPORT_MARGIN_PX, window.innerHeight - surface.offsetHeight - VIEWPORT_MARGIN_PX);
   surface.style.left = `${Math.round(Math.min(maxLeft, Math.max(VIEWPORT_MARGIN_PX, left)))}px`;
   surface.style.top = `${Math.round(Math.min(maxTop, Math.max(VIEWPORT_MARGIN_PX, top)))}px`;
-  surface.style.right = "auto";
-  surface.style.bottom = "auto";
+  surface.classList.add("mini-player-surface--top-positioned");
 }

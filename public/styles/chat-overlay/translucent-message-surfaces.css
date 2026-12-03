@@ -1,14 +1,16 @@
 /* Keep message surfaces translucent over the video in the floating overlay. */
+.message__media {
+  --translucent-message-surfaces-scalar-0-92: 0.92;
+}
+.message__text {
+  --translucent-message-surfaces-scalar-0-92: 0.92;
+}
 .player-frame[data-chat-style="float"] #overlayMessages .message {
   --chat-overlay-float-message-accent: var(--accent);
 }
 
 .player-frame[data-chat-style="float"] #overlayMessages .message.message--mine {
   --chat-overlay-float-message-accent: var(--accent-2);
-}
-
-.player-frame[data-chat-style="float"] #overlayMessages .message.message--mine .message__media {
-  opacity: 0.92;
 }
 
 .player-frame[data-chat-style="float"] #overlayMessages .message__reaction-tools {
@@ -19,35 +21,47 @@
   border-color: transparent;
 }
 
-.player-frame[data-chat-style="float"] #overlayMessages .message:not(.message--system):not(.message--media-only) .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
-  border-color: var(--white-alpha-12);
-  background-color: color-mix(in srgb, var(--panel-2) 32%, transparent);
-  background-image: linear-gradient(
-    135deg,
-    color-mix(
-      in srgb,
-      color-mix(in srgb, var(--panel-2) 70%, var(--chat-overlay-float-message-accent) 30%) 32%,
-      transparent
-    ),
-    color-mix(in srgb, var(--panel-2) 32%, transparent)
-  );
-  box-shadow: 0 6px 18px var(--black-alpha-18), inset 0 1px 0 var(--white-alpha-04);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+.player-frame[data-chat-style="float"] #overlayMessages .message.message--mine .message__media {
+  opacity: var(--translucent-message-surfaces-scalar-0-92);
+}
+
+.player-frame[data-chat-style="float"] #overlayMessages {
+  .message:not(.message--system):not(.message--media-only) {
+    .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
+      border-color: var(--white-alpha-12);
+      background-color: color-mix(in srgb, var(--panel-2) 32%, transparent);
+      background-image: linear-gradient(
+        135deg,
+        color-mix(
+          in srgb,
+          color-mix(in srgb, var(--panel-2) 70%, var(--chat-overlay-float-message-accent) 30%) 32%,
+          transparent
+        ),
+        color-mix(in srgb, var(--panel-2) 32%, transparent)
+      );
+      box-shadow: 0 var(--dimension-6px) var(--dimension-18px) var(--black-alpha-18), inset 0 var(--dimension-1px) 0 var(--white-alpha-04);
+      backdrop-filter: blur(var(--dimension-4px));
+      -webkit-backdrop-filter: blur(var(--dimension-4px));
+    }
+  }
 }
 
 .player-frame[data-chat-style="float"] #overlayMessages .message__bubble--emoji-only .message__text {
-  opacity: 0.92;
+  opacity: var(--translucent-message-surfaces-scalar-0-92);
 }
 
-.player-frame[data-chat-style="float"] #overlayMessages .message:not(.message--mine):not(.message--system):not(.message--media-only) .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
-  border-color: transparent;
+.player-frame[data-chat-style="float"] #overlayMessages {
+  .message:not(.message--mine):not(.message--system):not(.message--media-only) {
+    .message__bubble:not(.message__bubble--emoji-only):not(.message__bubble--quote-only) {
+      border-color: transparent;
+    }
+  }
 }
 
-.player-frame[data-chat-style="float"] #overlayMessages .message .message__bubble--emoji-only .message__time-anchor,
+.player-frame[data-chat-style="float"] #overlayMessages .message__bubble--emoji-only .message__time-anchor,
 .player-frame[data-chat-style="float"] #overlayMessages .message.message--media-only .message__time-anchor:not(.message__audio-time-anchor),
-.player-frame[data-chat-style="float"] #overlayMessages .message .message__bubble--quote-only > .message__time-row > .message__time-anchor--quote-only {
-  border: 1px solid transparent;
+.player-frame[data-chat-style="float"] #overlayMessages .message__time-anchor--quote-only {
+  border: var(--dimension-1px) solid transparent;
   background-color: color-mix(in srgb, var(--panel-2) 32%, transparent);
   background-image: linear-gradient(
     135deg,
@@ -58,7 +72,7 @@
     ),
     color-mix(in srgb, var(--panel-2) 32%, transparent)
   );
-  box-shadow: 0 4px 12px var(--black-alpha-18), inset 0 1px 0 var(--white-alpha-04);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 var(--dimension-4px) var(--dimension-12px) var(--black-alpha-18), inset 0 var(--dimension-1px) 0 var(--white-alpha-04);
+  backdrop-filter: blur(var(--dimension-4px));
+  -webkit-backdrop-filter: blur(var(--dimension-4px));
 }

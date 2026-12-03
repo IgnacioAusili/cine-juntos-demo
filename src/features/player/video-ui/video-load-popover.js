@@ -72,23 +72,10 @@ export function closeVideoLoadPopover() {
 }
 
 function createPopoverIcon(kind) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("fill", "none");
-  svg.setAttribute("stroke", "currentColor");
-  svg.setAttribute("stroke-width", "2");
-  svg.setAttribute("stroke-linecap", "round");
-  svg.setAttribute("stroke-linejoin", "round");
-  svg.setAttribute("aria-hidden", "true");
-  const paths = kind === "close"
-    ? ["M18 6 6 18", "m6 6 12 12"]
-    : ["m20 6-11 11-5-5"];
-  paths.forEach((data) => {
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", data);
-    svg.append(path);
-  });
-  return svg;
+  const icon = document.createElement("span");
+  icon.className = `icon-mask icon-mask--${kind === "close" ? "close" : "accept"}`;
+  icon.setAttribute("aria-hidden", "true");
+  return icon;
 }
 
 function placePopover(popup, x, y) {

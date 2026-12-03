@@ -83,7 +83,9 @@ export function setChatDock(dock, options = {}) {
     // setCollapseHandleTransitioning fija temporalmente el ancho lateral del
     // formulario para que no salte durante ese dock. Ese ancho no puede
     // sobrevivir al cambio a la superficie inferior.
-    dom.chatArea?.querySelector(".message-form")?.style.removeProperty("width");
+    const messageForm = dom.chatArea?.querySelector(".message-form");
+    messageForm?.style.removeProperty("width");
+    messageForm?.classList.remove("message-form--dock-switch-width");
   }
   dom.dockChatButton.dataset.tooltip = meta.tooltip;
   dom.dockChatButton.removeAttribute("title");

@@ -354,6 +354,13 @@ function getMessageTimeLayoutKey(bubble, timeAnchor, text) {
 }
 
 function resetStandaloneTimeLayout(bubble, content, timeAnchor) {
+  bubble.classList.remove("message__bubble--standalone-time-layout");
+  content?.classList.remove("message__content--standalone-time-layout");
+  timeAnchor.classList.remove(
+    "message__time-anchor--standalone-time-layout",
+    "message__time-anchor--standalone-media-layout",
+    "message__time-anchor--inside-time-row",
+  );
   bubble.style.removeProperty("display");
   bubble.style.removeProperty("flex-direction");
   content?.style.removeProperty("display");
@@ -365,21 +372,14 @@ function resetStandaloneTimeLayout(bubble, content, timeAnchor) {
 }
 
 function applyStandaloneTimeLayout(bubble, content, timeAnchor) {
-  bubble.style.display = "flex";
-  bubble.style.flexDirection = "column";
-  content.style.display = "block";
-  content.style.width = "100%";
-  content.style.order = "0";
-  timeAnchor.style.float = "none";
-  timeAnchor.style.order = "1";
-  timeAnchor.style.display = "flex";
-  timeAnchor.style.width = timeAnchor.closest(".message__time-row") ? "auto" : "100%";
-  timeAnchor.style.height = "auto";
-  timeAnchor.style.marginLeft = "0";
-  timeAnchor.style.marginTop = `${STANDALONE_TIME_GAP_PX}px`;
-  timeAnchor.style.shapeOutside = "none";
-  timeAnchor.style.justifyContent = "flex-end";
-  timeAnchor.style.alignItems = "flex-start";
+  timeAnchor.classList.remove("message__time-anchor--float-layout");
+  bubble.classList.add("message__bubble--standalone-time-layout");
+  content.classList.add("message__content--standalone-time-layout");
+  timeAnchor.classList.add("message__time-anchor--standalone-time-layout");
+  timeAnchor.classList.toggle(
+    "message__time-anchor--inside-time-row",
+    Boolean(timeAnchor.closest(".message__time-row")),
+  );
   timeAnchor.querySelector('.message__time')?.style.removeProperty("transform");
 }
 
@@ -390,7 +390,11 @@ function applyTrailingTimeLayout(content, timeAnchor) {
 }
 
 function resetMessageTimeLayout(timeAnchor) {
-  timeAnchor.classList.remove('message__time-anchor--trailing');
+  timeAnchor.classList.remove(
+    'message__time-anchor--trailing',
+    "message__time-anchor--float-layout",
+    "message__time-anchor--layout-measuring-hidden",
+  );
   timeAnchor.style.removeProperty("float");
   timeAnchor.style.removeProperty("height");
   timeAnchor.style.removeProperty("margin-left");
@@ -402,6 +406,7 @@ function resetMessageTimeLayout(timeAnchor) {
   timeAnchor.style.removeProperty("display");
   timeAnchor.style.removeProperty("visibility");
   timeAnchor.style.removeProperty("transform");
+  timeAnchor.style.removeProperty("--message-time-standalone-gap");
   timeAnchor.querySelector('.message__time')?.style.removeProperty("transform");
 }
 
@@ -415,7 +420,7 @@ function getBubbleLineHeight(bubble) {
 }
 
 function applyFloatLayout(timeAnchor, lineHeight, height) {
-  timeAnchor.style.float = "right";
+  timeAnchor.classList.add("message__time-anchor--float-layout");
   timeAnchor.style.height = height;
   timeAnchor.style.removeProperty("width");
   timeAnchor.style.marginLeft = `${TIME_GAP_PX}px`;
@@ -423,7 +428,7 @@ function applyFloatLayout(timeAnchor, lineHeight, height) {
 }
 
 function stabilizeFloatLayout(target, timeAnchor, lineHeight) {
-  timeAnchor.style.display = "none";
+  timeAnchor.classList.add("message__time-anchor--layout-measuring-hidden");
   const text = target.matches?.(".message__text")
     ? target
     : target.querySelector?.(".message__text");
@@ -431,7 +436,7 @@ function stabilizeFloatLayout(target, timeAnchor, lineHeight) {
     ? getTextLineRects(text).length * lineHeight
     : target.getBoundingClientRect().height;
   let targetHeight = Math.max(lineHeight, Math.ceil(measuredHeight));
-  timeAnchor.style.removeProperty("display");
+  timeAnchor.classList.remove("message__time-anchor--layout-measuring-hidden");
 
   for (let attempt = 0; attempt < 8; attempt += 1) {
     applyFloatLayout(timeAnchor, lineHeight, `${targetHeight}px`);
@@ -492,11 +497,12 @@ function shouldUseStandaloneTimeLayout(text, timeAnchor) {
   if (linesWithTime <= 1) return false;
 
   const previousDisplay = timeAnchor.style.display;
+  timeAnchor.classList.add("message__time-anchor--layout-measuring-hidden");
   try {
-    timeAnchor.style.display = "none";
     return getTextLineRects(text).length < linesWithTime;
   } finally {
-    timeAnchor.style.display = previousDisplay;
+    timeAnchor.classList.remove("message__time-anchor--layout-measuring-hidden");
+    if (previousDisplay) timeAnchor.style.display = previousDisplay;
   }
 }
 

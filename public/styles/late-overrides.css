@@ -1,4 +1,7 @@
-
+.chat-message-list {
+  --late-overrides-duration-220ms: 220ms;
+  --late-overrides-dimension-26px: 26px;
+}
 
 .session-view.session-view--layout-stacked[data-chat-dock="right"] .chat-tools {
   --chat-collapse-header-slot-width: 28px;
@@ -53,18 +56,6 @@
   --late-overrides-local-chat-tools-padding-inline-end: var(--chat-tools-inline-gutter, 8px);
 }
 
-#sessionView:not(.session-view--chat-collapsed):not(.session-view--chat-header-collapsed)[data-chat-dock="bottom"] {
-  .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
-    --late-overrides-local-chat-area-collapse-hover-zone-width: 48px;
-  }
-
-  .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] .chat-area__collapse-icon-anchor {
-    --late-overrides-local-chat-area-collapse-icon-anchor-width: 28px;
-    --late-overrides-local-chat-area-collapse-icon-anchor-height: 28px;
-    --late-overrides-local-chat-area-collapse-icon-anchor-flex-basis: 28px;
-  }
-}
-
 .session-view:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-tools__leading {
   --late-overrides-local-chat-tools-leading-gap: 4px;
 }
@@ -79,6 +70,28 @@
 
 .message-form .message-form__textarea-shell,.message-form.message-form--overlay .message-form__textarea-shell {
   --late-overrides-local-message-form-textarea-shell-padding-inline-start: 3px;
+}
+
+/* Reduce el tamaño del nombre solo en el chat lateral de escritorio. */
+.session-view:not(.session-view--layout-stacked)[data-chat-dock="right"] .chat-name-editor__display {
+  --layout-source-form-layout-chat-name-editor-display-font-size: 0.8rem;
+}
+
+.session-view:not(.session-view--layout-stacked)[data-chat-dock="right"] .chat-name-editor__edit-row input[type="text"],
+.session-view:not(.session-view--layout-stacked)[data-chat-dock="right"] .chat-name-editor__edit-row input[type="search"] {
+  --layout-source-form-layout-chat-name-editor-edit-row-font-size: 0.8rem;
+}
+
+#sessionView:not(.session-view--chat-collapsed):not(.session-view--chat-header-collapsed)[data-chat-dock="bottom"] {
+  .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
+    --late-overrides-local-chat-area-collapse-hover-zone-width: 48px;
+  }
+
+  .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] .chat-area__collapse-icon-anchor {
+    --late-overrides-local-chat-area-collapse-icon-anchor-width: 28px;
+    --late-overrides-local-chat-area-collapse-icon-anchor-height: 28px;
+    --late-overrides-local-chat-area-collapse-icon-anchor-flex-basis: 28px;
+  }
 }
 
 .session-view.session-view--layout-stacked[data-chat-dock="right"] .chat-tools {
@@ -154,16 +167,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-/* Reduce el tamaño del nombre solo en el chat lateral de escritorio. */
-.session-view:not(.session-view--layout-stacked)[data-chat-dock="right"] .chat-name-editor__display {
-  --layout-source-form-layout-chat-name-editor-display-font-size: 0.8rem;
-}
-
-.session-view:not(.session-view--layout-stacked)[data-chat-dock="right"] .chat-name-editor__edit-row input[type="text"],
-.session-view:not(.session-view--layout-stacked)[data-chat-dock="right"] .chat-name-editor__edit-row input[type="search"] {
-  --layout-source-form-layout-chat-name-editor-edit-row-font-size: 0.8rem;
 }
 
 .chat-name-editor__field .chat-name-editor__edit-button,
@@ -256,28 +259,28 @@
    superior del panel; en el estado normal su alineación la da el flujo. */
 #sessionView.session-view--chat-header-collapsed:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-tools {
   overflow: visible;
-  z-index: 2;
+  z-index: var(--scalar-2);
 }
 
 #sessionView:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] .chat-message-list {
-  transition: padding-block-start var(--mobile-chat-area-transition-duration, 220ms) ease;
+  transition: padding-block-start var(--mobile-chat-area-transition-duration, var(--late-overrides-duration-220ms)) ease;
 }
 
 #sessionView.session-view--chat-header-collapsed:not(.session-view--chat-collapsed)[data-chat-dock="bottom"] {
   .chat-message-list {
     /* Deja un margen breve entre la flecha y el contenido. */
-    --chat-message-padding-block-start: 26px;
+    padding-block-start: var(--late-overrides-dimension-26px);
   }
 
   .chat-tools > .chat-area__collapse-hover-zone[data-chat-control="collapse"] {
     position: absolute;
-    top: 8px;
+    top: var(--dimension-8px);
     right: auto;
     bottom: auto;
     left: 50%;
     grid-column: auto;
     /* Usa el mismo desplazamiento que con el header visible. */
-    transform: translate(-50%, calc(-50% + var(--mobile-chat-collapse-expanded-offset, 12px)));
+    transform: translate(-50%, calc(-50% + var(--mobile-chat-collapse-expanded-offset, var(--dimension-12px))));
   }
 }
 

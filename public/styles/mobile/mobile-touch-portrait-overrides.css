@@ -29,6 +29,33 @@
       inset 0 8px 18px rgba(0, 0, 0, 0.08);
   }
 }
+@media (max-width: 680px) {
+
+  /* Mantener la pista anclada al mismo contenedor en ambas disposiciones. Si
+     la barra pasa de relative a static al expandir el chat, cambia su bloque
+     de referencia y la línea salta antes de que termine la cortina. */
+
+  body:not(.page-context--lobby) .session-view:not(.session-view--layout-component-stack):not(.session-view--chat-collapsed)[data-chat-dock="bottom"] {
+    &.session-view--bottom-dock-panels-fit-viewport {
+      /* La pista comparte la unión del reproductor y el chat: debe quedar
+         encima del panel inferior cuando ambos caben en pantalla. */
+      --mobile-line-progress-layer: var(--mobile-line-expanded-progress-layer);
+      /* El estado activo engrosa la pista sin levantarla del borde del video. */
+      --mobile-line-track-active-offset: 1px;
+      --mobile-line-progress-active-offset: 0px;
+
+      /* Sin transform, los hijos con z-index pueden superar la capa del video. */
+    }
+
+    /* La pista debe poder quedar sobre el borde del chat, mientras la flecha
+       sigue siendo el elemento superior. Estas propiedades evitan que el blur,
+       el containment y el will-change del panel lo encierren en otra capa. */
+  }
+
+  /* Durante el cierre, conservar el mismo bloque de referencia y destino de
+     la pista que en el estado contraído; así no hay un salto al quitar esta
+     clase al finalizar la cortina. */
+}
 
 /* stylelint-disable declaration-no-important -- Estos estados táctiles pisan bordes, proporciones y skin del reproductor definidos en otras capas. */
 
@@ -153,10 +180,7 @@
     &.session-view--bottom-dock-panels-fit-viewport {
       /* La pista comparte la unión del reproductor y el chat: debe quedar
          encima del panel inferior cuando ambos caben en pantalla. */
-      --mobile-line-progress-layer: var(--mobile-line-expanded-progress-layer);
       /* El estado activo engrosa la pista sin levantarla del borde del video. */
-      --mobile-line-track-active-offset: 1px;
-      --mobile-line-progress-active-offset: 0px;
 
       /* Sin transform, los hijos con z-index pueden superar la capa del video. */
       .player-frame:not(.mini-player-surface)[data-control-style="line"] .player-frame__bottom-actions {

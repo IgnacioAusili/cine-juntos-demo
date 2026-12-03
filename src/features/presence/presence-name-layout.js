@@ -89,7 +89,8 @@ function syncDesktopBottomNameField(textWidth, isEditing) {
 
   geometry.field.style.width = `${targetWidth}px`;
   geometry.field.style.maxWidth = `${maxFieldWidth}px`;
-  geometry.field.style.transform = "none";
+  geometry.field.style.removeProperty("transform");
+  geometry.field.classList.add("chat-name-editor__field--desktop-bottom-positioned");
   const fieldRect = geometry.field.getBoundingClientRect();
   const horizontalShift = geometry.safeRight - fieldRect.right;
   if (Math.abs(horizontalShift) > 0.01) {
@@ -179,6 +180,7 @@ export function syncNameInputWidth() {
   const desktopLayout = syncDesktopBottomNameField(textWidth, isEditing);
   if (!desktopLayout) {
     const field = dom.chatNameField.parentElement;
+    field?.classList.remove("chat-name-editor__field--desktop-bottom-positioned");
     field?.style.removeProperty("width");
     field?.style.removeProperty("max-width");
     field?.style.removeProperty("transform");

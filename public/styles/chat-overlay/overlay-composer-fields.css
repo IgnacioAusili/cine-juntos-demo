@@ -51,6 +51,10 @@
     0 0 0 1px rgba(47, 184, 164, 0.08) inset;
 }
 
+.player-frame[data-chat-style="panel"] .message-form.message-form--overlay {
+  --overlay-composer-reply-preview-background: rgba(18, 24, 27, 0.58);
+}
+
 .message-form.message-form--overlay {
   position: absolute;
   left: 0;
@@ -97,10 +101,6 @@
   border-color: var(--white-alpha-06);
 }
 
-.player-frame[data-chat-style="panel"] .message-form.message-form--overlay {
-  --overlay-composer-reply-preview-background: rgba(18, 24, 27, 0.58);
-}
-
 .message-form.message-form--overlay::after {
   position: absolute;
   left: var(--overlay-composer-rail-inline-inset);
@@ -139,11 +139,6 @@
   background-clip: padding-box;
   overflow: hidden;
   box-shadow: var(--overlay-composer-float-shadow);
-}
-
-.player-frame[data-chat-style="panel"] .message-form.message-form--overlay .message-form__input-wrapper:has(.message-form__rich-editor:focus) {
-  backdrop-filter: blur(var(--overlay-composer-backdrop-blur)) saturate(1.08);
-  -webkit-backdrop-filter: blur(var(--overlay-composer-backdrop-blur)) saturate(1.08);
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper .message-form__rich-editor {
@@ -274,6 +269,11 @@
    conservan el centro de una línea cuando el textarea crece hacia arriba. */
 .player-frame .message-form.message-form--overlay .message-form__input-wrapper {
   align-items: flex-end;
+}
+
+.player-frame[data-chat-style="panel"] .message-form.message-form--overlay .message-form__input-wrapper:has(.message-form__rich-editor:focus) {
+  backdrop-filter: blur(var(--overlay-composer-backdrop-blur)) saturate(1.08);
+  -webkit-backdrop-filter: blur(var(--overlay-composer-backdrop-blur)) saturate(1.08);
 }
 
 .message-form.message-form--overlay .message-form__input-wrapper[data-expanded="true"] {

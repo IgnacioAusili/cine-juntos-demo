@@ -61,9 +61,9 @@ export function syncSingleColumnContentCenter(screen, grid, hero, ticket, footer
   }
   appInvite?.style.removeProperty("--lobby-app-invite-center-shift");
   appInvite?.removeAttribute("data-density");
-  grid.style.setProperty("--lobby-content-center-shift", "0px");
+  grid.style.removeProperty("--lobby-content-center-shift");
 
-  hero.style.setProperty("translate", "0px 0px");
+  hero.style.removeProperty("translate");
   const screenRect = screen.getBoundingClientRect();
   const footerRect = footer.getBoundingClientRect();
   const visualViewport = window.visualViewport;

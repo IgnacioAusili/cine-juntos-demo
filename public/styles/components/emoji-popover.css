@@ -161,6 +161,10 @@ body.page-context--fullscreen #sessionView .chat-area > .emoji-popover {
   overflow: visible;
 }
 
+.emoji-popover.emoji-popover--surface-positioned {
+  position: absolute;
+}
+
 .emoji-popover.emoji-popover--closing {
   opacity: 0;
   visibility: visible;
