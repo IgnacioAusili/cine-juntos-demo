@@ -2,12 +2,12 @@
   <tbody>
     <tr>
       <td align="left" valign="middle" width="52%">
-        <h1><img src="docs/readme-header.svg" alt="Cine Juntos — Mirar, chatear y compartir" /></h1>
+        <h1><img src="docs/readme-header.svg" alt="Logo de Cine Juntos, con un ícono de reproducción y la frase &quot;Mirar, chatear y compartir&quot;." /></h1>
       </td>
       <td align="right" valign="middle">
         <p>
-          <a href="https://github.com/IgnacioAusili/cine-juntos-demo/blob/main/LICENSE"><img src="https://img.shields.io/badge/Licencia-GPL--3.0-blue?style=flat" alt="Licencia GPL-3.0"></a>
-          <a href="https://github.com/IgnacioAusili/cine-juntos-demo/stargazers"><img src="https://img.shields.io/github/stars/IgnacioAusili/cine-juntos-demo?style=flat&amp;label=Stars" alt="GitHub stars"></a>
+          <a href="https://github.com/IgnacioAusili/cine-juntos-demo/blob/main/LICENSE"><img src="https://img.shields.io/badge/Licencia-GPL--3.0-blue?style=flat" alt="El proyecto usa la licencia GPL-3.0."></a>
+          <a href="https://github.com/IgnacioAusili/cine-juntos-demo/stargazers"><img src="https://img.shields.io/github/stars/IgnacioAusili/cine-juntos-demo?style=flat&amp;label=Stars" alt="Cantidad de estrellas del repositorio en GitHub."></a>
         </p>
       </td>
     </tr>
@@ -27,12 +27,12 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 
 &nbsp;
 
-![Portada de Cine Juntos](docs/screenshots/lobby.gif)
-&emsp;&nbsp;[![Sala de Cine Juntos sin contenido](docs/screenshots/sala_redim.png)](docs/screenshots/sala.png) [![Sala de Cine Juntos con video](docs/screenshots/sala_video_redim.png)](docs/screenshots/sala_video.png)
+![Pantalla de inicio de Cine Juntos, con el formulario para crear una sala o entrar a otra](docs/screenshots/lobby.gif)
+&emsp;&nbsp;[![Sala de Cine Juntos sin video cargado, con el reproductor vacío y el chat abierto a la derecha. En el chat se leen "Holaa 👋", "Qué ponemos?", "Hola", "No sé, no tengo nada en mente, vos?", "Mmm, se me ocurre algo" y "¡Sorpréndeme!".](docs/screenshots/sala_redim.png)](docs/screenshots/sala.png) [![Sala de Cine Juntos con un video de una flor en reproducción y el chat abierto junto al reproductor. Se leen "¡¡¡Uala!!!", "Wow, qué lindo video, de dónde lo sacaste?" y "Es un clásico, un video de prueba de Mozilla para desarrolladores web".](docs/screenshots/sala_video_redim.png)](docs/screenshots/sala_video.png)
 
-&emsp;&emsp;&emsp;![Cine Juntos en un móvil](docs/screenshots/lobby_movil.gif) ![Sala de Cine Juntos en un móvil](docs/screenshots/sala_movil.png)
+&emsp;&emsp;&emsp;![Pantalla de inicio de Cine Juntos en un celular, con el formulario para crear o abrir una sala](docs/screenshots/lobby_movil.gif) ![Sala de Cine Juntos en un celular en vista vertical, con el campo para cargar un video y el chat a la vista. Se leen "Estoy desde el móvil, pero no sé cómo ver el reproductor, me sale solo el chat 😭😭" y la respuesta "Eso es porque estás en la vista vertical 😅 Probá contraer el chat con la flechita o cambiarlo para que aparezca abajo o girá el teléfono para ver el contenido en horizontal, te puede resultar más cómodo".](docs/screenshots/sala_movil.png)
 
-![Sala de Cine Juntos en una pantalla horizontal](docs/screenshots/sala_movil_horizontal.png)
+![Sala de Cine Juntos en un celular en vista horizontal, con el reproductor a la izquierda y el chat abierto a la derecha. Se lee "Mientras carga el video, mira el afiche de presentación que hice, te gusta?" junto a la imagen del afiche; la respuesta dice "Está muy bueno, tiene los mismos colores de la página".](docs/screenshots/sala_movil_horizontal.png)
 
 ## Cómo usarlo
 
@@ -43,11 +43,11 @@ Una vez dentro de la página, estos son los pasos generales:
 1. Escribí el nombre que quieras que se vea en el chat.
 2. Apretá en el botón **Crear sala** para iniciar una sala nueva o también podés ingresar un código o enlace de invitación y apretar **Entrar**.
 3. Compartí el código o enlace de la sala con las personas a invitar.
-4. Pegá un enlace HTTPS directo a un archivo de video y apretá en el botón **Cargar**. Solo permite formatos que pueda reproducir el navegador, como MP4, WebM, Ogg, MOV y M4V. Entre otras opciones, podés usar [![VideoPuente](docs/assets/branding/videopuente-readme-16.svg) VideoPuente](https://github.com/IgnacioAusili/VideoPuente), un programa de mi autoría para hostear videos temporalmente.
+4. Pegá un enlace HTTPS directo a un archivo de video y apretá en el botón **Cargar**. Solo permite formatos que pueda reproducir el navegador, como MP4, WebM, Ogg, MOV y M4V. Entre otras opciones, podés usar [![Símbolo de reproducción dentro de un arco azul](docs/assets/branding/videopuente-readme-16.svg) VideoPuente](https://github.com/IgnacioAusili/VideoPuente), un programa de mi autoría para hostear videos temporalmente.
 5. Usá el reproductor para reproducir, pausar, cambiar la velocidad o avanzar y retroceder. En una sala compartida, esos cambios se sincronizan para los participantes.
 6. Conversá en el chat de la sala. Podés moverlo, ocultarlo o abrirlo sobre el reproductor según el espacio que prefieras.
 
-Los enlaces a páginas de YouTube, Google Drive o Vimeo normalmente no son enlaces directos al archivo de video y no sirven en el campo del reproductor. Sí hay otros servicios que ofrecen enlaces directos al archivo. También podés usar [![VideoPuente](docs/assets/branding/videopuente-readme-16.svg)](https://github.com/IgnacioAusili/VideoPuente) [VideoPuente](https://github.com/IgnacioAusili/VideoPuente), un programa que diseñé para hostear temporalmente videos desde tu computadora y compartirlos mediante un enlace HTTPS directo. En todos los casos, el servidor o servicio debe permitir que el navegador acceda al archivo y lo reproduzca.
+Los enlaces a páginas de YouTube, Google Drive o Vimeo normalmente no son enlaces directos al archivo de video y no sirven en el campo del reproductor. Sí hay otros servicios que ofrecen enlaces directos al archivo. También podés usar [![Símbolo de reproducción dentro de un arco azul](docs/assets/branding/videopuente-readme-16.svg)](https://github.com/IgnacioAusili/VideoPuente) [VideoPuente](https://github.com/IgnacioAusili/VideoPuente), un programa que diseñé para hostear temporalmente videos desde tu computadora y compartirlos mediante un enlace HTTPS directo. En todos los casos, el servidor o servicio debe permitir que el navegador acceda al archivo y lo reproduzca.
 
 **Atajos de teclado:** también existen algunos atajos para hacer más cómoda la experiencia, como puede ser `Tab` para controlar el chat interno del reproductor. También podés usar `F` para activar la pantalla completa y `M` para silenciar el video, entre otros.
 
