@@ -487,7 +487,7 @@
                 id="playerLoadingOverlay"
                 role="status"
                 aria-live="polite"
-                aria-label="Cargando video"
+                aria-label="Cargando"
                 hidden
               >
                 <span class="player-frame__loading-spinner" aria-hidden="true"></span>
@@ -1372,14 +1372,14 @@
 
         <div class="room-firebase-access__body" id="firebaseAccessBody">
         <p class="room-firebase-access__intro" id="firebaseAccessDescription">
-          Para compartir la sala y el chat, Cine Juntos se conecta a <a href="https://firebase.google.com/docs/database?hl=es-419" target="_blank" rel="noopener noreferrer">Firebase Realtime Database</a>, un servicio de Google que sincroniza los datos entre participantes. Es gratuito dentro de sus límites y solo necesitás configurarlo una vez. Si ya recibiste un enlace de invitación, pegalo <strong>acá</strong>. Si todavía no tenés uno, seguí estos pasos para configurar Firebase e invitar a otras personas.
+          Para compartir la sala y el chat, Cine Juntos se conecta a <a href="https://firebase.google.com/docs/database?hl=es-419" target="_blank" rel="noopener noreferrer">Firebase Realtime Database</a>, un servicio de Google que sincroniza los datos entre los participantes. Es gratuito dentro de sus límites y solo necesitás configurarlo una vez. Si ya recibiste un enlace de invitación, pegalo <strong>acá</strong>. Si todavía no tenés uno, seguí estos pasos para poder configurar Firebase desde tu cuenta de Google e invitar a otras personas una vez configurado.
         </p>
 
         <div class="room-firebase-access__info-grid">
           <section class="room-firebase-access__info-card">
             <span class="room-firebase-access__info-index">01</span>
-            <h3 class="room-firebase-access__info-title">Creá un proyecto y agregá tu app web</h3>
-            <p class="room-firebase-access__info-copy">Entrá a <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a>. Creá un proyecto y agregá una app web. En <a href="https://firebase.google.com/docs/web/setup?hl=es-419" target="_blank" rel="noopener noreferrer">Configuración del proyecto → General → Tus apps → tu app web → Config</a>, copiá la configuración completa.</p>
+            <h3 class="room-firebase-access__info-title">Creá un proyecto y agregá tu “app web”</h3>
+            <p class="room-firebase-access__info-copy">Entrá a <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a>. Creá un proyecto y agregá una “app web”. En <a href="https://firebase.google.com/docs/web/setup?hl=es-419" target="_blank" rel="noopener noreferrer">Configuración del proyecto → General → Tus apps → tu app web → Config</a>, copiá la configuración completa.</p>
             <p class="room-firebase-access__info-copy">Pegá acá el contenido completo tal como aparece en Firebase.</p>
           </section>
           <section class="room-firebase-access__info-card">
@@ -1406,8 +1406,8 @@
           <span class="room-firebase-access__share-icon" aria-hidden="true" data-lucide="link-2"></span>
           <div>
             <h3 class="room-firebase-access__share-title" id="firebaseAccessShareTitle">Tu invitación incluye la conexión</h3>
-            <p class="room-firebase-access__share-copy">Al compartir el <strong>link de invitación</strong>, el enlace incluye los datos de conexión a Firebase cifrados para que no queden visibles a simple vista. Si compartís solo la URL o el código de la sala sin esos datos, los participantes no podrán comunicarse aunque estén en la misma sala.</p>
-            <p class="room-firebase-access__privacy">El cifrado del enlace es reversible y no reemplaza las reglas de seguridad de Firebase. Compartí el enlace únicamente con <strong>gente de confianza</strong> y protegé la base con reglas adecuadas.</p>
+            <p class="room-firebase-access__share-copy">Al compartir el <strong>link de invitación</strong>, el enlace incluye los datos de conexión a Firebase cifrados que configuramos anteriormente. Si compartís solo la URL o el código de la sala sin esos datos, los participantes no podrán comunicarse aunque estén en la misma sala.</p>
+            <p class="room-firebase-access__privacy">Los datos de conexión a Firebase son únicos y privados de tu cuenta de Google, se cifran de manera básica y reversible. Compartí el enlace únicamente con <strong>gente de confianza</strong>. Siempre podes revocarlos desde el mismo lugar donde los configuraste</p>
           </div>
         </section>
         </div>

@@ -12,6 +12,8 @@
     "lint:css": "stylelint \"public/**/*.css\" && node scripts/lint-css-shared-values.mjs && node scripts/lint-css-custom-property-names.mjs && node scripts/lint-css-component-order.mjs",
     "build:html": "node scripts/build-html.js",
     "build": "npm run build:html && vite build && node scripts/copy-deployment-files.js",
+    "firewall:lan": "node scripts/configure-lan-firewall.js",
+    "start:local": "node scripts/iniciar-local.js",
     "preview": "vite preview",
     "lint:html": "npm run build:html && html-validate \"index.html\" \"console/**/*.html\"",
     "lint:md": "markdownlint-cli2 \"README.md\" \"AGENT.md\" \"AGENTS.md\""

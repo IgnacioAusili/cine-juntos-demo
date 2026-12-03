@@ -249,7 +249,7 @@ export function wirePlayerCoreEvents() {
     if (!hasLoadedMediaSource()) return;
     state.player.hasPlayableVideo = true;
     playerRuntimeState.isDurationShowingRemaining = false;
-    setVideoStatus("loading", "Cargando video");
+    setVideoStatus("loading", "Cargando");
     clearPlaybackErrorTracking();
     clearSlowLoadPromptTracking();
     announceVideoActivity();
@@ -296,20 +296,20 @@ export function wirePlayerCoreEvents() {
   dom.videoPlayer.addEventListener("waiting", () => {
     if (!hasLoadedMediaSource()) return;
     logEvent("video", `Buffering local en ${formatSeconds(dom.videoPlayer.currentTime)}.`);
-    setVideoStatus("loading", "Cargando video");
+    setVideoStatus("loading", "Cargando");
     pauseRoomForPlaybackIssue("waiting");
   });
 
   dom.videoPlayer.addEventListener("stalled", () => {
     if (!hasLoadedMediaSource()) return;
     logEvent("video", `Video trabado localmente en ${formatSeconds(dom.videoPlayer.currentTime)}.`);
-    setVideoStatus("loading", "Cargando video");
+    setVideoStatus("loading", "Cargando");
     pauseRoomForPlaybackIssue("stalled");
   });
 
   dom.videoPlayer.addEventListener("loadstart", () => {
     if (!dom.videoPlayer.currentSrc && !dom.videoPlayer.src) return;
-    setVideoStatus("loading", "Cargando video");
+    setVideoStatus("loading", "Cargando");
   });
 
   dom.videoPlayer.addEventListener("error", () => {

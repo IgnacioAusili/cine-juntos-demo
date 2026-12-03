@@ -225,7 +225,7 @@ export function setVideoSource(source, shouldAnnounce, options = {}) {
   clearPlaybackRecoveryTracking();
   const sourceWasUnchanged = dom.videoPlayer.getAttribute("src") === String(source);
   dom.videoPlayer.src = source;
-  setVideoStatus("loading", isReload ? "Recargando video" : "Cargando video");
+  setVideoStatus("loading", "Cargando");
   if (sourceWasUnchanged) dom.videoPlayer.load();
   dom.videoUrlInput.value = source;
   syncPlayerControlsNow(true);
@@ -324,7 +324,7 @@ export function setVideoStatus(videoState, text) {
     dom.playerLoadingOverlay.hidden = videoState !== "loading";
     dom.playerLoadingOverlay.setAttribute(
       "aria-label",
-      videoState === "loading" ? (text || "Cargando video") : "",
+      videoState === "loading" ? (text || "Cargando") : "",
     );
   }
   if (videoState === "empty") {

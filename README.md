@@ -11,87 +11,169 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 &nbsp;
 
 ![Portada de Cine Juntos](docs/screenshots/lobby.gif)
+&emsp;&nbsp;[![Sala de Cine Juntos sin contenido](docs/screenshots/sala_redim.png)](docs/screenshots/sala.png) [![Sala de Cine Juntos con video](docs/screenshots/sala_video_redim.png)](docs/screenshots/sala_video.png)
 
-| ![Sala de Cine Juntos sin contenido](docs/screenshots/sala.png) | ![Sala de Cine Juntos con video](docs/screenshots/sala_video.png) |
-| --- | --- |
+&emsp;&emsp;&emsp;![Cine Juntos en un móvil](docs/screenshots/lobby_movil.gif) ![Sala de Cine Juntos en un móvil](docs/screenshots/sala_movil.png)
 
-&emsp;&nbsp;![Cine Juntos en un móvil](docs/screenshots/lobby_movil.gif) ![Sala de Cine Juntos en un móvil](docs/screenshots/sala_movil.png)
-
-![Sala de Cine Juntos en una pantalla horizontal](docs/screenshots/sala_horizontal.png)
-
-![Chat con un mensaje citado y reacciones con emojis](docs/screenshots/chat-cita-emojis.png)
+![Sala de Cine Juntos en una pantalla horizontal](docs/screenshots/sala_movil_horizontal.png)
 
 ## Cómo usarla
 
-La interfaz es intuitiva y permite entender fácilmente cómo usar la aplicación. Aun así, estos son los pasos generales:
+Para probar el proyecto, podés usar la [demo de Cine Juntos publicada mediante GitHub Pages](https://ignacioausili.github.io/cine-juntos-demo/). Desde ahí podés entrar a las salas y compartir la experiencia con más personas. Pero para hacerlo, **necesitás configurar tu propio "proyecto de Firebase"**, un servicio de Google que la página requiere para compartir la información de la sala entre sus participantes. Firebase suele ofrecer una cuota gratuita, sujeta a límites de uso. La demo te guía paso a paso sobre cómo configurarlo. Si querés más información, también podés consultar el apartado [Servicios de Firebase](#servicios-de-firebase).
 
-1. Escribí el nombre que quieras mostrar en el chat.
-2. Elegí **Crear sala** para iniciar una sala nueva, o ingresá un código o enlace de invitación y seleccioná **Entrar**.
-3. Compartí el código o enlace de la sala con las personas que quieras invitar.
-4. Pegá un enlace HTTPS directo a un archivo de video y presioná **Cargar**. Se admiten formatos que pueda reproducir el navegador, como MP4, WebM, Ogg, MOV y M4V.
+Una vez dentro de la página, estos son los pasos generales:
+
+1. Escribí el nombre que quieras que se vea en el chat.
+2. Apretá en el botón **Crear sala** para iniciar una sala nueva o tambien podes ingresár un código o enlace de invitación y apretar **Entrar**.
+3. Compartí el código o enlace de la sala con las personas a invitar.
+4. Pegá un enlace HTTPS directo a un archivo de video y apretá en el botón **Cargar**. Solo permite formatos que pueda reproducir el navegador, como MP4, WebM, Ogg, MOV y M4V. Entre otras opciones, podés usar [![VideoPuente](assets/branding/videopuente-readme-16.svg) VideoPuente](https://github.com/IgnacioAusili/VideoPuente), un programa de mi autoría para hostear videos temporalmente.
 5. Usá el reproductor para reproducir, pausar, cambiar la velocidad o avanzar y retroceder. En una sala compartida, esos cambios se sincronizan para los participantes.
 6. Conversá en el chat de la sala. Podés moverlo, ocultarlo o abrirlo sobre el reproductor según el espacio que prefieras.
 
-Para compartir una sala entre distintos dispositivos hace falta una conexión Firebase configurada. Si todavía no está disponible, podés entrar sin conexión para explorar la aplicación en ese navegador; esa sala local no se comparte con otras personas.
+Los enlaces a páginas de YouTube, Google Drive o Vimeo normalmente no son enlaces directos al archivo de video y no sirven en el campo del reproductor. Sí hay otros servicios que ofrecen enlaces directos al archivo. También podés usar [![VideoPuente](assets/branding/videopuente-readme-16.svg)](https://github.com/IgnacioAusili/VideoPuente) [VideoPuente](https://github.com/IgnacioAusili/VideoPuente), un programa que diseñé para hostear temporalmente videos desde tu computadora y compartirlos mediante un enlace HTTPS directo. En todos los casos, el servidor o servicio debe permitir que el navegador acceda al archivo y lo reproduzca.
 
-Los enlaces a páginas de YouTube, Google Drive o Vimeo normalmente no son enlaces directos al archivo de video y no sirven en el campo del reproductor. El servidor que aloja el video también debe permitir que el navegador lo reproduzca.
+**Atajos de teclado:** también existen algunos atajos para hacer más cómoda la experiencia, como puede ser `Tab` para controlar el chat interno del reproductor; también podés usar `F` para activar la pantalla completa y `M` para silenciar el video, entre otros.
+
+## Uso local
+
+El proyecto es de código abierto, así que podés descargarlo completo y levantar/hostear la página desde tu computadora. Si está conectada a una red local, los dispositivos conectados a esa misma red pueden acceder a la página y compartir una sala sin necesidad de configurar Firebase. Para entrar desde cada dispositivo, abrí en su navegador la dirección IP de la computadora anfitriona junto con el puerto, por ejemplo `http://192.168.1.25:8080`. El script para levantarla, explicado más abajo, te debería mostrar la dirección que tenés que usar.
+
+### Descargar el proyecto
+
+Si tenés Git instalado, podés descargar el proyecto desde la consola con estos comandos:
+
+```bash
+git clone https://github.com/IgnacioAusili/cine-juntos-demo.git
+cd cine-juntos-demo
+```
+
+Si no tenés Git, pero sí `curl`, podés descargar el proyecto en formato ZIP desde la consola:
+
+```bash
+curl -L -o cine-juntos-demo.zip https://github.com/IgnacioAusili/cine-juntos-demo/archive/refs/heads/main.zip
+```
+
+También podés descargarlo desde el apartado [Releases](https://github.com/IgnacioAusili/cine-juntos-demo/releases), en formato ZIP. Una vez descargado, extraé el ZIP y ya tenés el proyecto.
+
+### Ejecutarlo en tu red local
+
+Podés levantar la página en Windows, macOS o Linux:
+
+- En Windows, abrí [`iniciar-local.bat`](iniciar-local.bat).
+- En macOS o Linux, ejecutá `sh` [`iniciar-local.sh`](iniciar-local.sh) desde la carpeta del proyecto.
+
+El script prepara las dependencias, levanta la página y muestra la dirección para acceder desde otros dispositivos de la misma red. Sus requisitos y opciones del Firewall están en [Inicio en red local](#inicio-en-red-local).
 
 ## Cómo instalarla
 
-### Instalarla como aplicación
+Cine Juntos es una página web, así que no se necesitá instalarla. Sin embargo, los navegadores compatibles permiten “instalarla” como app: se abre una ventana del navegador dedicada únicamente a la página, lo que puede resultar más cómodo, principalmente en el movil. El proyecto contempla esta función. Si querés utilizarla, podés seguir estos pasos:
 
 1. Abrí [Cine Juntos](https://ignacioausili.github.io/cine-juntos-demo/) en el navegador de tu dispositivo.
 2. Abrí el menú del navegador y elegí **Instalar app** o **Agregar a pantalla de inicio**. El nombre de la opción puede variar según el navegador.
 3. Confirmá la instalación. Después vas a poder abrir Cine Juntos desde el escritorio o la pantalla de inicio.
 
-La portada incluye el botón **Ver cómo**, con una guía visual para encontrar esta opción en el navegador.
-
-### Ejecutarla desde el código fuente
-
-Necesitás Node.js 22 o una versión compatible con las dependencias del proyecto.
-
-```bash
-git clone https://github.com/IgnacioAusili/cine-juntos-demo.git
-cd cine-juntos-demo
-npm install
-node scripts/dev-server.js --port 8080
-```
-
-Luego abrí [http://localhost:8080](http://localhost:8080). Para generar la versión lista para publicar, ejecutá:
-
-```bash
-npm run build
-```
-
-El resultado queda en `dist/`. El workflow de GitHub Pages de este repositorio ejecuta ese build y publica esa carpeta cuando hay cambios en la rama `main`.
+Si la instalaste desde la [demo de Cine Juntos en GitHub Pages](https://ignacioausili.github.io/cine-juntos-demo/), la app depende de que esa página siga disponible y funcionando. Si la instalás desde otra dirección/host, dependerá de que ese sitio siga disponible.
 
 ## Detalles técnicos
 
 - **Interfaz:** HTML, CSS y JavaScript en módulos, sin framework de frontend.
 - **Build:** Vite genera los recursos optimizados y los nombres con hash de contenido.
 - **Reproductor:** usa el elemento `<video>` de HTML5 y enlaces directos a archivos compatibles con el navegador.
-- **Salas compartidas:** Firebase Authentication con acceso anónimo y Firebase Realtime Database para el estado de reproducción y el chat. Sin Firebase, está disponible el modo local para explorar la página.
-- **PWA:** incluye un manifiesto y sus íconos para instalarla desde navegadores compatibles.
+- **Salas compartidas:** usa Firebase cuando hay una configuración disponible y ofrece un transporte local como alternativa.
+- **PWA (App web):** Se incluye un manifiesto y sus íconos para instalarla desde los navegadores compatibles.
 - **Despliegue:** GitHub Actions compila el proyecto con `npm run build` y publica `dist/` en GitHub Pages.
 
-Para usar Firebase en una instalación propia, creá un proyecto, habilitá el inicio de sesión anónimo y Realtime Database, y cargá la configuración web del proyecto en `public/firebase-config.js` o desde el diálogo de conexión de la aplicación. La configuración web es visible para el navegador: protegé la base con reglas de seguridad adecuadas para tu despliegue.
-
-Comandos disponibles para desarrollo:
+### Comandos del proyecto
 
 ```bash
-npm run build       # Genera dist/
-npm run preview     # Sirve localmente el último build
-npm run lint        # Ejecuta los linters del proyecto
+npm install                         # Instala las dependencias
+npm run start:local                 # Levanta la página en la red local
+npm run firewall:lan                # Permite el acceso desde la red local
+npm run firewall:lan -- --remove    # Quita el permiso del Firewall
+npm run build                       # Genera la versión para publicar en dist/
+npm run preview                     # Previsualiza localmente la última compilación
+npm run lint                        # Ejecuta todos los linters
+npm run lint:js                     # Revisa JavaScript
+npm run lint:css                    # Revisa CSS y sus reglas de proyecto
+npm run lint:html                   # Genera y revisa el HTML
+npm run lint:md                     # Revisa Markdown
 ```
+
+### Arquitectura del proyecto
+El proyecto sigue una arquitectura basada en los principios de **FSD (Feature-Sliced Design)**, de manera pragmática para evitar cierta verbosidad que supondría implementar estrictamente todos sus lineamientos.
+
+Por otra parte, los estilos CSS se organizan siguiendo **ITCSS (Inverted Triangle CSS)**, mientras que **BEM (Block Element Modifier)** se utiliza como convención para nombrar bloques, elementos y modificadores.
+
+También se adoptó un criterio orientado a **evitar los llamados “números mágicos”**, definiendo variables para los distintos parámetros de diseño y ubicándolas al comienzo de cada archivo CSS. Estas se organizan desde los ajustes más generales, como paneles y contenedores, hasta los más específicos, como botones y textos.
+
+Para mantener estos criterios de manera consistente durante el desarrollo, **se incorporaron distintos lints**, algunos desarrollados por mi y otros de terceros. No obstante, es posible que estos criterios no siempre se apliquen de manera uniforme en todo el código, ni que los lints detecten o señalen correctamente todas las desviaciones respecto de ellos.
+
+Hay lints para **JavaScript (ESLint)**, **CSS (Stylelint y verificaciones propias de valores compartidos, nombres de propiedades y orden de componentes)** y **HTML (html-validate)**. `npm run lint` ejecuta todas estas comprobaciones.
+
+Tambien en el proyecto se utiliza **Node.js** para facilitar las tareas de desarrollo, como: ejecutar los scripts, generar el HTML a partir de las plantillas, compilar los módulos y estilos con Vite y levantar el servidor local que permite compartir salas entre dispositivos de la red local, pero no es estrictamente necesario.
+
+Por último, el proyecto utiliza **Vite** como herramienta de construcción para procesar los módulos de JavaScript, los estilos CSS y los archivos HTML, generando una versión optimizada lista para producción. Esto para mantener una organización modular del código sin tener que recurrir a un framework de interfaz.
+
+```text
+JS, HTML
+src/
+├── main.js                # Inicialización y coordinación
+├── index.template.html    # Plantilla HTML principal
+├── core/                  # Utilidades y acceso compartido al DOM
+├── state/                 # Estado de sesión, reproductor, chat e interfaz
+├── services/              # Transporte Firebase y transporte local
+└── features/              # Funcionalidades separadas por dominio
+
+CSS
+public/styles/
+├── tokens.css             # Valores globales de diseño
+├── layout/ components/    # Estructura y componentes
+└── mobile/ lobby/ player/ # Vistas y ajustes responsive
+
+OTROS
+src/
+└── scripts/                   # Build HTML, servidor local y lints
+```
+
+### Servicios de Firebase
+
+Se usa Firebase como servicio en la nube para compartir los datos de cada participante con el resto de los participantes en una misma sala. Mediante Firebase Authentication se crea un usuario anónimo con un identificador propio, así, no hace falta registrarse ni ingresar un correo o contraseña al entrar a una sala, y mediante las reglas de seguridad de Firebase se puede controlar el acceso.
+
+Firebase Realtime Database guarda temporalmente los datos de cada sala, en el proyecto de Firebase configurado para la página. No son un historial permanente: cuando se desconecta el último participante, la aplicación elimina los datos de esa sala. Mientras está activa, la base avisa a los navegadores de los cambios para mantener sincronizados el video cargado y su reproducción, como tambien los datos del chat. Así, las acciones de una persona se reflejan en las demás sin que tengan que actualizar la página.
+
+La configuración de firebase para el proyecto se puede establecer en `public/firebase-config.js` o ingresar desde el diálogo de conexión en la demo. Para usar Firebase, habilitá Authentication anónima y Realtime Database. La configuración web es visible para el navegador, así que protegé la base y el almacenamiento con reglas de seguridad adecuadas.
+
+La aplicación intenta conectarse a Firebase cuando hay una configuración disponible. Si no está configurado o la conexión falla, usa el transporte local: las pestañas del mismo navegador se comunican entre sí y, al levantar la página con `scripts/dev-server.js`, el relay del servidor permite compartir salas entre dispositivos de la red local sin Firebase.
+
+### Inicio en red local
+
+Los scripts [`iniciar-local.bat`](iniciar-local.bat) y [`iniciar-local.sh`](iniciar-local.sh) preparan lo necesario para levantar la página. Si no encuentran Node.js 22 o superior, descargan una versión compatible en una carpeta de tu usuario; hace falta conexión a Internet y, en macOS o Linux, `curl` o `wget`. También instalan las dependencias si faltan e intentan configurar el Firewall, lo que puede pedir permisos de administrador. Después muestran la dirección IP y el puerto para acceder desde otros dispositivos; dejá abierta la terminal mientras uses la página. Si Node.js ya está instalado, podés usar `npm run start:local` directamente.
+
+Si otros dispositivos no pueden conectarse, ejecutá `npm run firewall:lan`. Para quitar la regla, ejecutá `npm run firewall:lan -- --remove`. Ambos comandos usan el [`script de configuración del Firewall`](scripts/configure-lan-firewall.js).
+
+### Compilar una versión con tus cambios
+
+Necesitás Node.js 22 o superior. Después de modificar el proyecto, instalá sus dependencias y generá los archivos con:
+
+```bash
+npm install
+npm run build
+```
+
+La versión lista para produccion queda en `dist/`.
 
 ## Acerca de
 
-Cine Juntos es un proyecto comunitario de código abierto pensado como una base sencilla para compartir contenido de video y conversar durante la reproducción. Las personas que participan pueden aportar el enlace del contenido, crear una sala e invitar a otras mediante un código.
+El proyecto nació a partir de un pedido freelance. Después seguí desarrollándolo y mejorándolo para usarlo yo mismo. Ya existen varias ofertas de este mismo estilo, con mecanicas para compartir videos, pero se buscaba cubrir algunos requisitos que no suelen estar presentes en las opciones habituales. A partir de ese pedido fui agregando funciones y dándole al proyecto mi pequeño toque personal. También tuve que adaptarlo para poder publicarlo como código abierto.
+
+Le puse mucho cariño y traté de resolver errores y detalles que suelen generar fricción en las experiencias que llegue a probar de distintas plataformas. El chat por ejemplo, en particular, fue creciendo bastante: permite responder mensajes, enviar audios e imágenes, compartir GIF, usar emojis y reacciones, y abrir imágenes en un visor, entre otras cosas. Quizás terminó siendo demasiado complejo para el tamaño del proyecto, y al haberlo desarrollado yo solo, es posible que todavía queden errores o casos de uso por cubrir en toda la pagina.
+
+Me gustaría seguir agregándole cosas, aunque también hay que saber cuándo parar, tal vez más adelante incorpore nuevas funciones. Puede que también me hayan quedado cosas sin contemplar en el readme, les queda esa investigacion como desafio. Lo comparto por si a alguien le interesa cómo funciona, o quiere usarlo o modificarlo. Si tenés dudas o sugerencias, podés [abrir un issue en el proyecto](https://github.com/IgnacioAusili/cine-juntos-demo/issues) o escribirme por correo. Espero que te resulte útil!!
 
 ## Licencia
 
-Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0 o posterior (GPL-3.0-or-later)**. Consultá el archivo [LICENSE](LICENSE) para ver los términos completos.
+Este proyecto se distribuye bajo la licencia [**GNU General Public License v3.0 o posterior**](https://www.gnu.org/licenses/gpl-3.0.html). Consultá el archivo [LICENSE](LICENSE) para ver los términos completos.
 
 ## Disclaimer
 
-Cine Juntos se ofrece como una demostración del proyecto, sin garantía de disponibilidad, funcionamiento ininterrumpido ni adecuación a un uso particular. La aplicación no aloja ni distribuye videos. Cada usuario es responsable de los enlaces y mensajes que comparte, de contar con los derechos necesarios sobre el contenido y de respetar las leyes aplicables. Las personas que mantienen el proyecto no se responsabilizan por el contenido reproducido ni por el uso que se le dé a la aplicación.
+Cine Juntos se ofrece como una demostración del proyecto, sin garantía de disponibilidad, funcionamiento ininterrumpido ni adecuación a un uso particular. La aplicación no aloja ni distribuye videos. Cada usuario es responsable de los enlaces y mensajes que comparte, de contar con los derechos necesarios sobre el contenido y de respetar las leyes aplicables.

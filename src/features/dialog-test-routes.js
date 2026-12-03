@@ -45,7 +45,7 @@ export async function openDialogTestRoute() {
     showSession();
     dom.emptyPlayer?.classList.add('u-hidden');
     dom.videoPlayer?.removeAttribute("src");
-    roomFeatures.player.setVideoStatus("loading", "Cargando video");
+    roomFeatures.player.setVideoStatus("loading", "Cargando");
     dom.playerFrame?.classList.add('player-frame--overlay-visible');
     return;
   }

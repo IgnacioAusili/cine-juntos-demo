@@ -162,7 +162,7 @@ export function createPlayerSourceReplacementController({
     clearPlaybackErrorTracking();
     clearSlowLoadPromptTracking();
     clearPlaybackRecoveryTracking();
-    setPlayerStatus("loading", "Cargando video");
+    setPlayerStatus("loading", "Cargando");
     dom.videoUrlInput.value = replacement.source;
     syncPlayerControlsNow(true);
     armSlowLoadPrompt(replacement.source);
