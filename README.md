@@ -28,15 +28,15 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 &nbsp;
 
 ![Pantalla de inicio de Cine Juntos, con el formulario para crear una sala o entrar a otra](docs/screenshots/lobby.gif)
-&emsp;&nbsp;[![Sala de Cine Juntos sin video cargado, con el reproductor vacío y el chat abierto a la derecha. En el chat se leen "Holaa 👋", "Qué ponemos?", "Hola", "No sé, no tengo nada en mente, vos?", "Mmm, se me ocurre algo" y "¡Sorpréndeme!".](docs/screenshots/sala_redim.png)](docs/screenshots/sala.png) [![Sala de Cine Juntos con un video de una flor en reproducción y el chat abierto junto al reproductor. Se leen "¡¡¡Uala!!!", "Wow, qué lindo video, de dónde lo sacaste?" y "Es un clásico, un video de prueba de Mozilla para desarrolladores web".](docs/screenshots/sala_video_redim.png)](docs/screenshots/sala_video.png)
+&emsp;&nbsp;[![Sala de Cine Juntos sin video cargado, con el reproductor vacío y el chat abierto a la derecha. En el chat se leen "Holaa 👋", "Qué ponemos?", "Hola", "No sé, no tengo nada en mente, vos?", "Mmm, se me ocurre algo" y "¡Sorpréndeme!".](docs/screenshots/sala-redim.png)](docs/screenshots/sala.png) [![Sala de Cine Juntos con un video de una flor en reproducción y el chat abierto junto al reproductor. Se leen "¡¡¡Uala!!!", "Wow, qué lindo video, de dónde lo sacaste?" y "Es un clásico, un video de prueba de Mozilla para desarrolladores web".](docs/screenshots/sala-video-redim.png)](docs/screenshots/sala-video.png)
 
-&emsp;&emsp;&emsp;![Pantalla de inicio de Cine Juntos en un celular, con el formulario para crear o abrir una sala](docs/screenshots/lobby_movil.gif) ![Sala de Cine Juntos en un celular en vista vertical, con el campo para cargar un video y el chat a la vista. Se leen "Estoy desde el móvil, pero no sé cómo ver el reproductor, me sale solo el chat 😭😭" y la respuesta "Eso es porque estás en la vista vertical 😅 Probá contraer el chat con la flechita o cambiarlo para que aparezca abajo o girá el teléfono para ver el contenido en horizontal, te puede resultar más cómodo".](docs/screenshots/sala_movil.png)
+&emsp;&emsp;&emsp;![Pantalla de inicio de Cine Juntos en un celular, con el formulario para crear o abrir una sala](docs/screenshots/lobby-movil.gif) ![Sala de Cine Juntos en un celular en vista vertical, con el campo para cargar un video y el chat a la vista. Se leen "Estoy desde el móvil, pero no sé cómo ver el reproductor, me sale solo el chat 😭😭" y la respuesta "Eso es porque estás en la vista vertical 😅 Probá contraer el chat con la flechita o cambiarlo para que aparezca abajo o girá el teléfono para ver el contenido en horizontal, te puede resultar más cómodo".](docs/screenshots/sala-movil.png)
 
-![Sala de Cine Juntos en un celular en vista horizontal, con el reproductor a la izquierda y el chat abierto a la derecha. Se lee "Mientras carga el video, mira el afiche de presentación que hice, te gusta?" junto a la imagen del afiche; la respuesta dice "Está muy bueno, tiene los mismos colores de la página".](docs/screenshots/sala_movil_horizontal.png)
+![Sala de Cine Juntos en un celular en vista horizontal, con el reproductor a la izquierda y el chat abierto a la derecha. Se lee "Mientras carga el video, mira el afiche de presentación que hice, te gusta?" junto a la imagen del afiche, la respuesta dice "Está muy bueno, tiene los mismos colores de la página".](docs/screenshots/sala-movil-horizontal.png)
 
 ## Cómo usarlo
 
-Para probar el proyecto, podés usar la [demo de Cine Juntos publicada mediante GitHub Pages](https://ignacioausili.github.io/cine-juntos-demo/). Para compartir una sala, una persona configura su propio proyecto de Firebase pegando la configuración web completa. Después comparte el enlace de invitación, que lleva esa conexión para que el resto use el mismo proyecto sin tener que crear uno. Firebase ofrece una cuota gratuita sujeta a límites de uso. La demo explica cómo configurarlo; también podés consultar [Servicios de Firebase](#servicios-de-firebase).
+Para probar el proyecto, podés usar la [demo de Cine Juntos publicada mediante GitHub Pages](https://ignacioausili.github.io/cine-juntos-demo/). Pero para poder compartir una sala con más personas, la página **requiere utilizar el servicio Firebase**: una persona configura su propio proyecto de Firebase y pega su configuración web en la página. Después comparte el enlace de invitación, que lleva esa configuración para que el resto use el mismo proyecto sin tener que crear uno. Firebase ofrece una cuota gratuita sujeta a límites de uso. La demo explica cómo configurarlo y también podés consultar para más información [Servicios de Firebase](#servicios-de-firebase).
 
 Una vez dentro de la página, estos son los pasos generales:
 
@@ -79,7 +79,7 @@ Podés levantar la página en Windows, macOS o Linux:
 - En Windows, abrí [`iniciar-local.bat`](iniciar-local.bat).
 - En macOS o Linux, ejecutá `sh` [`iniciar-local.sh`](iniciar-local.sh) desde la carpeta del proyecto.
 
-El script prepara las dependencias, levanta la página y muestra la dirección para acceder desde otros dispositivos de la misma red. Los requisitos de Node.js y la configuración del firewall se explican en [Detalles técnicos, en «Inicio en red local»](#inicio-en-red-local).
+El script prepara las dependencias, levanta la página y muestra la dirección para acceder desde otros dispositivos de la misma red. Los requisitos de Node.js y la configuración del firewall se explican en [Inicio en red local](#inicio-en-red-local).
 
 ## Cómo instalarlo
 
