@@ -1,10 +1,13 @@
-<div align="left">
-  <a href="https://github.com/IgnacioAusili/cine-juntos-demo/stargazers"><img align="right" src="https://img.shields.io/github/stars/IgnacioAusili/cine-juntos-demo?style=flat&amp;label=Stars" alt="Cantidad de estrellas del repositorio en GitHub."></a>
-  <a href="https://github.com/IgnacioAusili/cine-juntos-demo/blob/main/LICENSE"><img align="right" src="https://img.shields.io/badge/Licencia-GPL--3.0-blue?style=flat" alt="El proyecto usa la licencia GPL-3.0."></a>
-  <img src="docs/readme-header.svg" width="460" height="48" alt="Logo de Cine Juntos, con un ícono de reproducción y la frase &quot;Mirar, chatear y compartir&quot;." />
-</div>
+<p align="left">
+  <img align="middle" src="docs/readme-header.svg" width="460" height="48" alt="Logo de Cine Juntos, con un ícono de reproducción y la frase &quot;Mirar, chatear y compartir&quot;." />
+  &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
+  <a href="https://github.com/IgnacioAusili/cine-juntos-demo/blob/main/LICENSE"><img align="middle" src="https://img.shields.io/badge/Licencia-GPL--3.0-blue?style=flat" alt="El proyecto usa la licencia GPL-3.0."></a>
+  <a href="https://github.com/IgnacioAusili/cine-juntos-demo/stargazers"><img align="middle" src="https://img.shields.io/github/stars/IgnacioAusili/cine-juntos-demo?style=flat&amp;label=Stars" alt="Cantidad de estrellas del repositorio en GitHub."></a>
+  <br />
+</p>
 <p align="left">
   <a href="#cómo-usarlo">Cómo usarlo</a> · <a href="#uso-local">Uso local</a> · <a href="#cómo-instalarlo">Cómo instalarlo</a> · <a href="#detalles-técnicos">Detalles técnicos</a> · <a href="#acerca-de">Acerca de</a> · <a href="#licencia">Licencia</a> · <a href="#disclaimer">Disclaimer</a>
+  <br />
 </p>
 
 Cine Juntos nace como un proyecto de código abierto (open source) que propone una de tantas formas de ofrecer un espacio en el que se puedan compartir videos entre las personas, verlos en tiempo real y poder conversar mientras los están viendo, a través de una plataforma web.
