@@ -1378,25 +1378,24 @@
 
         <div class="room-firebase-access__body" id="firebaseAccessBody">
         <p class="room-firebase-access__intro" id="firebaseAccessDescription">
-          Para compartir la sala y el chat, Cine Juntos se conecta a <a href="https://firebase.google.com/docs/database?hl=es-419" target="_blank" rel="noopener noreferrer">Firebase Realtime Database</a>, un servicio de Google que sincroniza los datos entre los participantes. Es gratuito dentro de sus límites y solo necesitás configurarlo una vez. Si ya recibiste un enlace de invitación, pegalo <strong>acá</strong>. Si todavía no tenés uno, seguí estos pasos para poder configurar Firebase desde tu cuenta de Google e invitar a otras personas una vez configurado.
+          Quien crea la sala configura su proyecto Firebase y comparte el enlace de invitación; los demás usan ese mismo proyecto desde el enlace. Si ya recibiste una invitación, pegala <strong>acá</strong>. Si vas a crear una sala, seguí estos pasos.
         </p>
 
         <div class="room-firebase-access__info-grid">
           <section class="room-firebase-access__info-card">
             <span class="room-firebase-access__info-index">01</span>
             <h3 class="room-firebase-access__info-title">Creá un proyecto y agregá tu “app web”</h3>
-            <p class="room-firebase-access__info-copy">Entrá a <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a>. Creá un proyecto y agregá una “app web”. En <a href="https://firebase.google.com/docs/web/setup?hl=es-419" target="_blank" rel="noopener noreferrer">Configuración del proyecto → General → Tus apps → tu app web → Config</a>, copiá la configuración completa.</p>
-            <p class="room-firebase-access__info-copy">Pegá acá el contenido completo tal como aparece en Firebase.</p>
+            <p class="room-firebase-access__info-copy">En <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a>, creá un proyecto y una app web. En <a href="https://firebase.google.com/docs/web/setup?hl=es-419" target="_blank" rel="noopener noreferrer">Configuración del proyecto → General → Tus apps → Config</a>, copiá la configuración completa y pegala acá.</p>
           </section>
           <section class="room-firebase-access__info-card">
             <span class="room-firebase-access__info-index">02</span>
             <h3 class="room-firebase-access__info-title">Activá el acceso anónimo</h3>
-            <p class="room-firebase-access__info-copy">En Firebase Authentication → Sign-in method, habilitá <a href="https://firebase.google.com/docs/auth/web/anonymous-auth?hl=es-419" target="_blank" rel="noopener noreferrer">Anonymous</a>. La app crea una cuenta temporal para cada participante y usa esa sesión para acceder a la base.</p>
+            <p class="room-firebase-access__info-copy">En Firebase Authentication → Sign-in method, habilitá <a href="https://firebase.google.com/docs/auth/web/anonymous-auth?hl=es-419" target="_blank" rel="noopener noreferrer">Anonymous</a>. La app crea una cuenta temporal para cada participante.</p>
           </section>
           <section class="room-firebase-access__info-card">
             <span class="room-firebase-access__info-index" aria-hidden="true"><span data-lucide="badge-check"></span></span>
             <h3 class="room-firebase-access__info-title">Creá la base y sus reglas</h3>
-            <p class="room-firebase-access__info-copy">En Databases &amp; Storage → <a href="https://firebase.google.com/docs/database/web/start?hl=es-419" target="_blank" rel="noopener noreferrer">Realtime Database</a>, creá una base. La app necesita acceso de lectura y escritura con sesiones anónimas, más específicamente, en este caso, a <code>/rooms/{roomCode}</code>. Eso puede configurarse en las <a href="https://firebase.google.com/docs/database/security?hl=es-419" target="_blank" rel="noopener noreferrer">reglas</a> de la database, pero puede que por defecto ya venga permitido el acceso a cualquier ruta.</p>
+            <p class="room-firebase-access__info-copy">Creá una <a href="https://firebase.google.com/docs/database/web/start?hl=es-419" target="_blank" rel="noopener noreferrer">Realtime Database</a>. Las sesiones anónimas necesitan lectura y escritura en <code>/rooms/{roomCode}</code>; configurá sus <a href="https://firebase.google.com/docs/database/security?hl=es-419" target="_blank" rel="noopener noreferrer">reglas</a> para proteger los datos.</p>
           </section>
         </div>
 
@@ -1412,8 +1411,8 @@
           <span class="room-firebase-access__share-icon" aria-hidden="true" data-lucide="link-2"></span>
           <div>
             <h3 class="room-firebase-access__share-title" id="firebaseAccessShareTitle">Tu invitación incluye la conexión</h3>
-            <p class="room-firebase-access__share-copy">Al compartir el <strong>link de invitación</strong>, el enlace incluye los datos de conexión a Firebase cifrados que configuramos anteriormente. Si compartís solo la URL o el código de la sala sin esos datos, los participantes no podrán comunicarse aunque estén en la misma sala.</p>
-            <p class="room-firebase-access__privacy">Los datos de conexión a Firebase son únicos y privados de tu cuenta de Google, se cifran de manera básica y reversible. Compartí el enlace únicamente con <strong>gente de confianza</strong>. Siempre podes revocarlos desde el mismo lugar donde los configuraste</p>
+            <p class="room-firebase-access__share-copy">El <strong>link de invitación</strong> incluye la configuración de Firebase de quien creó la sala. Compartilo para que los demás entren con esa misma conexión. Si mandás solo el código, tendrán que pegar la misma configuración por separado.</p>
+            <p class="room-firebase-access__privacy">La configuración web de Firebase no es una contraseña; las reglas del proyecto controlan el acceso a los datos. Compartí el enlace de invitación con las personas que querés sumar a la sala.</p>
           </div>
         </section>
         </div>

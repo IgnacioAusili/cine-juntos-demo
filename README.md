@@ -36,13 +36,13 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 
 ## Cómo usarlo
 
-Para probar el proyecto, podés usar la [demo de Cine Juntos publicada mediante GitHub Pages](https://ignacioausili.github.io/cine-juntos-demo/). Desde ahí podés entrar a las salas y compartir la experiencia con más personas. Pero para hacerlo, **necesitás configurar tu propio "proyecto de Firebase"**, un servicio de Google que la página requiere para compartir la información de la sala entre sus participantes. Firebase suele ofrecer una cuota gratuita, sujeta a límites de uso. La demo te guía paso a paso sobre cómo configurarlo. Si querés más información, también podés consultar el apartado [Servicios de Firebase](#servicios-de-firebase).
+Para probar el proyecto, podés usar la [demo de Cine Juntos publicada mediante GitHub Pages](https://ignacioausili.github.io/cine-juntos-demo/). Para compartir una sala, una persona configura su propio proyecto de Firebase pegando la configuración web completa. Después comparte el enlace de invitación, que lleva esa conexión para que el resto use el mismo proyecto sin tener que crear uno. Firebase ofrece una cuota gratuita sujeta a límites de uso. La demo explica cómo configurarlo; también podés consultar [Servicios de Firebase](#servicios-de-firebase).
 
 Una vez dentro de la página, estos son los pasos generales:
 
 1. Escribí el nombre que quieras que se vea en el chat.
 2. Apretá en el botón **Crear sala** para iniciar una sala nueva o también podés ingresar un código o enlace de invitación y apretar **Entrar**.
-3. Compartí el código o enlace de la sala con las personas a invitar.
+3. Compartí el enlace de invitación para que las demás personas entren con la misma configuración de Firebase. Si compartís solo el código, quienes todavía no tengan esa configuración deberán pegarla también.
 4. Pegá un enlace HTTPS directo a un archivo de video y apretá en el botón **Cargar**. Solo permite formatos que pueda reproducir el navegador, como MP4, WebM, Ogg, MOV y M4V. Entre otras opciones, podés usar [![Símbolo de reproducción dentro de un arco azul](docs/assets/branding/videopuente-readme-16.svg) VideoPuente](https://github.com/IgnacioAusili/VideoPuente), un programa de mi autoría para hostear videos temporalmente.
 5. Usá el reproductor para reproducir, pausar, cambiar la velocidad o avanzar y retroceder. En una sala compartida, esos cambios se sincronizan para los participantes.
 6. Conversá en el chat de la sala. Podés moverlo, ocultarlo o abrirlo sobre el reproductor según el espacio que prefieras.
@@ -164,7 +164,9 @@ Se usa Firebase como servicio en la nube para compartir los datos de cada partic
 
 Firebase Realtime Database guarda temporalmente los datos de cada sala, en el proyecto de Firebase configurado para la página. No son un historial permanente: cuando se desconecta el último participante, la aplicación elimina los datos de esa sala. Mientras está activa, la base avisa a los navegadores de los cambios para mantener sincronizados el video cargado y su reproducción, como también los datos del chat. Así, las acciones de una persona se reflejan en las demás sin que tengan que actualizar la página.
 
-La configuración de Firebase para el proyecto se puede establecer en `public/firebase-config.js` o ingresar desde el diálogo de conexión en la demo. Para usar Firebase, habilitá Authentication anónima y Realtime Database. La configuración web es visible para el navegador, así que protegé la base y el almacenamiento con reglas de seguridad adecuadas.
+La configuración de Firebase se puede establecer en `public/firebase-config.js` o pegar completa en el diálogo de conexión. Una persona configura su proyecto; al validarla, la app la incorpora al enlace de invitación. Las demás personas usan ese enlace y se conectan al proyecto de quien creó la sala, sin configurar uno propio.
+
+El proyecto debe tener habilitados Firebase Authentication anónima y Realtime Database, con reglas adecuadas para las rutas de las salas. La configuración web es visible para el navegador y no es una contraseña; las reglas controlan el acceso a los datos. Para enviar audios por el chat también hace falta Firebase Cloud Storage con sus reglas configuradas; el repositorio incluye `storage.rules`.
 
 La aplicación intenta conectarse a Firebase cuando hay una configuración disponible. Si no está configurado o la conexión falla, usa el transporte local: las pestañas del mismo navegador se comunican entre sí y, al levantar la página con `scripts/dev-server.js`, el relay del servidor permite compartir salas entre dispositivos de la red local sin Firebase.
 

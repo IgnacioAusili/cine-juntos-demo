@@ -165,10 +165,4 @@ export default [
       globals: globals.node,
     },
   },
-  {
-    files: ["scripts/verify-mobile-page.js"],
-    languageOptions: {
-      globals: globals.browser,
-    },
-  },
 ];
