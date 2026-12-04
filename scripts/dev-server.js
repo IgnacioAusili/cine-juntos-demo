@@ -278,7 +278,6 @@ const server = http.createServer(async (req, res) => {
     res.end("Not found");
     return;
   }
-
   const ext = path.extname(resolved).toLowerCase();
   res.writeHead(200, { "Content-Type": mimeTypes[ext] || "application/octet-stream" });
   if (req.method === "HEAD") {

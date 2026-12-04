@@ -1,19 +1,9 @@
-<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" data-readme-header="true">
-  <tbody>
-    <tr>
-      <td align="left" valign="middle" width="52%">
-        <h1><img src="docs/readme-header.svg" alt="Logo de Cine Juntos, con un ícono de reproducción y la frase &quot;Mirar, chatear y compartir&quot;." /></h1>
-      </td>
-      <td align="right" valign="middle">
-        <p>
-          <a href="https://github.com/IgnacioAusili/cine-juntos-demo/blob/main/LICENSE"><img src="https://img.shields.io/badge/Licencia-GPL--3.0-blue?style=flat" alt="El proyecto usa la licencia GPL-3.0."></a>
-          <a href="https://github.com/IgnacioAusili/cine-juntos-demo/stargazers"><img src="https://img.shields.io/github/stars/IgnacioAusili/cine-juntos-demo?style=flat&amp;label=Stars" alt="Cantidad de estrellas del repositorio en GitHub."></a>
-        </p>
-      </td>
-    </tr>
-  </tbody>
-</table>
-<p align="center">
+<div align="left">
+  <a href="https://github.com/IgnacioAusili/cine-juntos-demo/stargazers"><img align="right" src="https://img.shields.io/github/stars/IgnacioAusili/cine-juntos-demo?style=flat&amp;label=Stars" alt="Cantidad de estrellas del repositorio en GitHub."></a>
+  <a href="https://github.com/IgnacioAusili/cine-juntos-demo/blob/main/LICENSE"><img align="right" src="https://img.shields.io/badge/Licencia-GPL--3.0-blue?style=flat" alt="El proyecto usa la licencia GPL-3.0."></a>
+  <img src="docs/readme-header.svg" width="460" height="48" alt="Logo de Cine Juntos, con un ícono de reproducción y la frase &quot;Mirar, chatear y compartir&quot;." />
+</div>
+<p align="left">
   <a href="#cómo-usarlo">Cómo usarlo</a> · <a href="#uso-local">Uso local</a> · <a href="#cómo-instalarlo">Cómo instalarlo</a> · <a href="#detalles-técnicos">Detalles técnicos</a> · <a href="#acerca-de">Acerca de</a> · <a href="#licencia">Licencia</a> · <a href="#disclaimer">Disclaimer</a>
 </p>
 
@@ -36,7 +26,8 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 
 ## Cómo usarlo
 
-Para probar el proyecto, podés usar la [demo de Cine Juntos publicada mediante GitHub Pages](https://ignacioausili.github.io/cine-juntos-demo/). Pero para poder compartir una sala con más personas, la página **requiere utilizar el servicio Firebase**: una persona configura su propio proyecto de Firebase y pega su configuración web en la página. Después comparte el enlace de invitación, que lleva esa configuración para que el resto use el mismo proyecto sin tener que crear uno. Firebase ofrece una cuota gratuita sujeta a límites de uso. La demo explica cómo configurarlo y también podés consultar para más información [Servicios de Firebase](#servicios-de-firebase).
+Para probar el proyecto, podés usar la [demo de Cine Juntos publicada mediante GitHub Pages](https://ignacioausili.github.io/cine-juntos-demo/). Desde ahí podés entrar a las salas y compartir la experiencia con más personas. Pero para hacerlo, **necesitás configurar tu propio "proyecto de Firebase"**, un servicio de Google que la página requiere para compartir la información de la sala entre sus participantes. Firebase suele ofrecer una cuota gratuita, sujeta a límites de uso. La demo te explica la funcion y te guía paso a paso sobre cómo configurarlo. Si querés más información, también podés consultar el apartado [Servicios de Firebase](#servicios-de-firebase).
+
 
 Una vez dentro de la página, estos son los pasos generales:
 

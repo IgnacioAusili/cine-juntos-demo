@@ -13,3 +13,4 @@ dev-server*.log
 *.cache
 node_modules/
 dist/
+AGENT.md
