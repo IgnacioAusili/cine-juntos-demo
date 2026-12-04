@@ -21,9 +21,16 @@ El proyecto no aloja ni guarda videos, sino que utiliza enlaces directos a archi
 &nbsp;
 
 ![Pantalla de inicio de Cine Juntos, con el formulario para crear una sala o entrar a otra](docs/screenshots/lobby.gif)
-&emsp;&nbsp;[![Sala de Cine Juntos sin video cargado, con el reproductor vacío y el chat abierto a la derecha. En el chat se leen "Holaa 👋", "Qué ponemos?", "Hola", "No sé, no tengo nada en mente, vos?", "Mmm, se me ocurre algo" y "¡Sorpréndeme!".](docs/screenshots/sala-redim.png)](docs/screenshots/sala.png) [![Sala de Cine Juntos con un video de una flor en reproducción y el chat abierto junto al reproductor. Se leen "¡¡¡Uala!!!", "Wow, qué lindo video, de dónde lo sacaste?" y "Es un clásico, un video de prueba de Mozilla para desarrolladores web".](docs/screenshots/sala-video-redim.png)](docs/screenshots/sala-video.png)
 
-&emsp;&emsp;&emsp;![Pantalla de inicio de Cine Juntos en un celular, con el formulario para crear o abrir una sala](docs/screenshots/lobby-movil.gif) ![Sala de Cine Juntos en un celular en vista vertical, con el campo para cargar un video y el chat a la vista. Se leen "Estoy desde el móvil, pero no sé cómo ver el reproductor, me sale solo el chat 😭😭" y la respuesta "Eso es porque estás en la vista vertical 😅 Probá contraer el chat con la flechita o cambiarlo para que aparezca abajo o girá el teléfono para ver el contenido en horizontal, te puede resultar más cómodo".](docs/screenshots/sala-movil.png)
+<p align="center">
+  <a href="docs/screenshots/sala.png"><img src="docs/screenshots/sala.png" width="48%" alt="Sala de Cine Juntos sin video cargado, con el reproductor vacío y el chat abierto a la derecha. En el chat se leen &quot;Holaa 👋&quot;, &quot;Qué ponemos?&quot;, &quot;Hola&quot;, &quot;No sé, no tengo nada en mente, vos?&quot;, &quot;Mmm, se me ocurre algo&quot; y &quot;¡Sorpréndeme!&quot;."></a>
+  <a href="docs/screenshots/sala-video.png"><img src="docs/screenshots/sala-video.png" width="48%" alt="Sala de Cine Juntos con un video de una flor en reproducción y el chat abierto junto al reproductor. Se leen &quot;¡¡¡Uala!!!&quot;, &quot;Wow, qué lindo video, de dónde lo sacaste?" y &quot;Es un clásico, un video de prueba de Mozilla para desarrolladores web&quot;."></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/lobby-movil.gif" width="48%" alt="Pantalla de inicio de Cine Juntos en un celular, con el formulario para crear una sala o entrar a otra" />
+  <img src="docs/screenshots/sala-movil.png" width="48%" alt="Sala de Cine Juntos en un celular en vista vertical, con el campo para cargar un video y el chat a la vista. Se leen &quot;Estoy desde el móvil, pero no sé cómo ver el reproductor, me sale solo el chat 😭😭&quot; y la respuesta &quot;Eso es porque estás en la vista vertical 😅 Probá contraer el chat con la flechita o cambiarlo para que aparezca abajo o girá el teléfono para ver el contenido en horizontal, te puede resultar más cómodo&quot;." />
+</p>
 
 ![Sala de Cine Juntos en un celular en vista horizontal, con el reproductor a la izquierda y el chat abierto a la derecha. Se lee "Mientras carga el video, mira el afiche de presentación que hice, te gusta?" junto a la imagen del afiche, la respuesta dice "Está muy bueno, tiene los mismos colores de la página".](docs/screenshots/sala-movil-horizontal.png)
 
